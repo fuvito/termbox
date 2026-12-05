@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@noble/hashes": "^2.4.0",
     "@termbox/core": "*",
     "expo": "~58.1.1",
     "expo-asset": "~58.0.21",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
     "expo-document-picker": "~58.0.5",
     "expo-file-system": "~58.0.16",
     "expo-linking": "~58.0.17",
@@ -22,13 +24,16 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run"
   },
   "private": true
 }

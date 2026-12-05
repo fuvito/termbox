@@ -1,8 +1,11 @@
 import { addTerm, emptySource, removeTerm, type TermDraft, updateTerm } from '@termbox/core/edit'
 import { importGlossary } from '@termbox/core/import'
+import { changePin, createProtection, openTerms, sealTerms, unlockWithPin, unlockWithRecoveryKey } from '@termbox/core/secure'
 import type { TermEntry } from '@termbox/core/types'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { mobileCrypto } from './crypto'
 import { addDefaults } from './defaults'
+import { clearExports } from './exportGlossary'
 import { type Library, newSourceId, readLibrary, writeLibrary } from './library'
 import { useSettings } from './settings'
 
@@ -15,7 +18,19 @@ interface LibraryValue {
   create: (name: string) => Promise<string>    // resolves to the new source's id
   saveTerm: (sourceId: string, draft: TermDraft, termId?: string) => Promise<void>
   deleteTerm: (sourceId: string, termId: string) => Promise<void>
+
+  // PIN protection. Decrypted terms are held in memory only.
+  isLocked: (sourceId: string) => boolean
+  termsOf: (sourceId: string) => TermEntry[]    // empty while locked
+  protect: (sourceId: string, pin: string, recoveryKey: string) => Promise<void>
+  unlock: (sourceId: string, pin: string) => Promise<boolean>    // false: wrong PIN
+  recover: (sourceId: string, recoveryKey: string) => Promise<string | null>    // the data key
+  resetPin: (sourceId: string, dekHex: string, pin: string) => Promise<void>
+  lock: (sourceId: string) => void
+  unprotect: (sourceId: string) => Promise<void>
 }
+
+interface Unlocked { dekHex: string; terms: TermEntry[] }
 
 const LibraryCtx = createContext<LibraryValue | null>(null)
 
@@ -24,12 +39,15 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   const [loadError, setLoadError] = useState<string | null>(null)
   const current = useRef<Library | null>(null)
   const queue = useRef(Promise.resolve())
+  const [unlocked, setUnlocked] = useState<Record<string, Unlocked>>({})
+  const open = useRef<Record<string, Unlocked>>({})
   const { t } = useSettings()
   const translate = useRef(t)
   translate.current = t
 
   useEffect(() => {
     async function load() {
+      clearExports()
       let loaded = await readLibrary()
       if (!loaded.hasDefaults) {
         loaded = await addDefaults(loaded)
@@ -43,10 +61,10 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
 
   const actions = useMemo(() => {
     // changes run one at a time, each starting from the result of the one before
-    function change(fn: (library: Library) => Library) {
+    function change(fn: (library: Library) => Library | Promise<Library>) {
       const run = queue.current.then(async () => {
         if (!current.current) return
-        const next = fn(current.current)
+        const next = await fn(current.current)
         await writeLibrary(next)
         current.current = next
         setLibrary(next)
@@ -54,13 +72,39 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       queue.current = run.catch(() => {})
       return run
     }
+    function setOpen(sourceId: string, value: Unlocked | null) {
+      const { [sourceId]: _old, ...rest } = open.current
+      open.current = value ? { ...rest, [sourceId]: value } : rest
+      setUnlocked(open.current)
+    }
+    function secureEntry(lib: Library, sourceId: string) {
+      const entry = lib.secure?.[sourceId]
+      if (!entry) throw new Error(translate.current('pin.error.noSecurityData'))
+      return entry
+    }
+    function openedSource(sourceId: string) {
+      const value = open.current[sourceId]
+      if (!value) throw new Error(translate.current('pin.error.unlockFailed'))
+      return value
+    }
+    async function reveal(sourceId: string, dekHex: string) {
+      const { blob } = secureEntry(current.current as Library, sourceId)
+      setOpen(sourceId, { dekHex, terms: await openTerms(mobileCrypto, blob, dekHex) })
+    }
     function changeTerms(sourceId: string, fn: (terms: TermEntry[]) => TermEntry[]) {
-      return change(lib => {
-        if (!lib.sources.some(s => s.id === sourceId)) return lib
-        const terms = fn(lib.terms[sourceId] ?? [])
+      return change(async lib => {
+        const source = lib.sources.find(s => s.id === sourceId)
+        if (!source) return lib
+        const opened = source.secured ? openedSource(sourceId) : null
+        const terms = fn(opened ? opened.terms : lib.terms[sourceId] ?? [])
         const sources = lib.sources.map(s => s.id === sourceId
           ? { ...s, termCount: terms.length, lastLoaded: new Date().toISOString() } : s)
-        return { ...lib, sources, terms: { ...lib.terms, [sourceId]: terms } }
+        if (!opened) return { ...lib, sources, terms: { ...lib.terms, [sourceId]: terms } }
+        const blob = await sealTerms(mobileCrypto, terms, opened.dekHex)
+        const next = { ...lib, sources, secure: { ...lib.secure, [sourceId]: { ...secureEntry(lib, sourceId), blob } } }
+        // unless it was locked while we were encrypting
+        if (open.current[sourceId]) setOpen(sourceId, { ...opened, terms })
+        return next
       })
     }
     return {
@@ -78,8 +122,51 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       select: (id: string) => change(lib => ({ ...lib, activeId: id })),
       remove: (id: string) => change(lib => {
         const { [id]: _removed, ...terms } = lib.terms
+        const { [id]: _secure, ...secure } = lib.secure ?? {}
         const sources = lib.sources.filter(s => s.id !== id)
-        return { ...lib, sources, terms, activeId: lib.activeId === id ? 'all' : lib.activeId }
+        setOpen(id, null)
+        return { ...lib, sources, terms, secure, activeId: lib.activeId === id ? 'all' : lib.activeId }
+      }),
+      protect: (id: string, pin: string, recoveryKey: string) => change(async lib => {
+        const plain = lib.terms[id] ?? []
+        const { meta, blob, dekHex } = await createProtection(mobileCrypto, id, pin, recoveryKey, plain)
+        const { [id]: _plain, ...terms } = lib.terms
+        setOpen(id, { dekHex, terms: plain })
+        return {
+          ...lib, terms,
+          secure: { ...lib.secure, [id]: { meta, blob } },
+          sources: lib.sources.map(s => s.id === id ? { ...s, secured: true } : s),
+        }
+      }),
+      unlock: async (id: string, pin: string) => {
+        const dekHex = await unlockWithPin(mobileCrypto, secureEntry(current.current as Library, id).meta, pin)
+        if (!dekHex) return false
+        await reveal(id, dekHex)
+        return true
+      },
+      recover: (id: string, recoveryKey: string) =>
+        unlockWithRecoveryKey(mobileCrypto, secureEntry(current.current as Library, id).meta, recoveryKey),
+      resetPin: async (id: string, dekHex: string, pin: string) => {
+        await change(async lib => {
+          const entry = secureEntry(lib, id)
+          const meta = await changePin(mobileCrypto, entry.meta, dekHex, pin)
+          return { ...lib, secure: { ...lib.secure, [id]: { ...entry, meta } } }
+        })
+        await reveal(id, dekHex)
+      },
+      lock: (id: string) => {
+        setOpen(id, null)
+        clearExports()
+      },
+      unprotect: (id: string) => change(lib => {
+        const { terms } = openedSource(id)
+        const { [id]: _secure, ...secure } = lib.secure ?? {}
+        setOpen(id, null)
+        return {
+          ...lib, secure,
+          terms: { ...lib.terms, [id]: terms },
+          sources: lib.sources.map(s => s.id === id ? { ...s, secured: false } : s),
+        }
       }),
       add: (content: string, filename: string) => change(lib => {
         const id = newSourceId()
@@ -92,18 +179,23 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  return <LibraryCtx.Provider value={{ library, loadError, ...actions }}>{children}</LibraryCtx.Provider>
+  const access = useMemo(() => ({
+    isLocked: (id: string) => !!library?.sources.find(s => s.id === id)?.secured && !unlocked[id],
+    termsOf: (id: string) => unlocked[id]?.terms ?? library?.terms[id] ?? [],
+  }), [library, unlocked])
+
+  return <LibraryCtx.Provider value={{ library, loadError, ...actions, ...access }}>{children}</LibraryCtx.Provider>
 }
 
 // The selected glossary, or every glossary when none is selected.
 export function useGlossary() {
-  const { library } = useLibrary()
+  const { library, isLocked, termsOf } = useLibrary()
   return useMemo(() => {
     const sources = library?.sources ?? []
     const active = sources.find(s => s.id === library?.activeId)
-    const glossary = (active ? [active] : sources).flatMap(s => library?.terms[s.id] ?? [])
-    return { sources, active, glossary }
-  }, [library])
+    const glossary = (active ? [active] : sources).flatMap(s => termsOf(s.id))
+    return { sources, active, glossary, locked: !!active && isLocked(active.id) }
+  }, [library, isLocked, termsOf])
 }
 
 export function useLibrary(): LibraryValue {

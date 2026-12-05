@@ -31,5 +31,5 @@ export async function addDefaults(library: Library): Promise<Library> {
     terms[id] = result.terms
   }
   const activeId = library.activeId ?? sources.find(s => s.name === DEFAULT_GLOSSARIES[0].name)?.id ?? 'all'
-  return { sources, terms, activeId, hasDefaults: true }
+  return { ...library, sources, terms, activeId, hasDefaults: true }
 }

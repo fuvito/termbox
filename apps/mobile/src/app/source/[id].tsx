@@ -11,12 +11,14 @@ export default function SourceScreen() {
   const { t } = useSettings()
   const { s } = useFormStyles()
   const { id } = useLocalSearchParams<{ id: string }>()
-  const { library, remove } = useLibrary()
+  const { library, remove, isLocked, termsOf, lock, unprotect } = useLibrary()
   const [error, setError] = useState<string | null>(null)
   const source = library?.sources.find(x => x.id === id)
   if (!library || !source) return null
 
-  const terms = library.terms[source.id] ?? []
+  const terms = termsOf(source.id)
+  const locked = isLocked(source.id)
+  const openPin = (mode: 'setup' | 'unlock') => router.push({ pathname: '/pin', params: { sourceId: source.id, mode } })
   const fail = (e: Error) => setError(e.message)
 
   const share = (format: 'csv' | 'json') => {
@@ -50,12 +52,25 @@ export default function SourceScreen() {
       <Stack.Screen options={{ title: t('sources.title') }} />
       <ScrollView contentContainerStyle={s.content}>
         <Text style={s.title}>{source.name}</Text>
-        <Text style={s.note}>{t(terms.length === 1 ? 'sources.termCount' : 'sources.termCountPlural', { count: terms.length })}</Text>
-        {button(`+ ${t('sources.addTerm.title')}`,
-          () => router.push({ pathname: '/term', params: { sourceId: source.id } }), s.button, s.buttonText)}
-        {button(t('sources.download.csv'), () => share('csv'))}
-        {button(t('sources.download.json'), () => share('json'))}
-        {button(t('sources.delete.title'), confirmDelete, s.secondary, s.dangerText)}
+        <Text style={s.note}>{t(source.termCount === 1 ? 'sources.termCount' : 'sources.termCountPlural', { count: source.termCount })}</Text>
+        {locked ? (
+          // as in the extension, nothing else is possible until the source is unlocked
+          button(t('pin.unlock.title'), () => openPin('unlock'), s.button, s.buttonText)
+        ) : (
+          <>
+            {button(`+ ${t('sources.addTerm.title')}`,
+              () => router.push({ pathname: '/term', params: { sourceId: source.id } }), s.button, s.buttonText)}
+            {button(t('sources.download.csv'), () => share('csv'))}
+            {button(t('sources.download.json'), () => share('json'))}
+            {source.secured ? (
+              <>
+                {button(t('sources.lock.lockNow'), () => lock(source.id))}
+                {button(t('sources.lock.removePin'), () => { unprotect(source.id).catch(fail) })}
+              </>
+            ) : button(t('sources.lock.addPin'), () => openPin('setup'))}
+            {button(t('sources.delete.title'), confirmDelete, s.secondary, s.dangerText)}
+          </>
+        )}
         {error && <Text style={s.error}>{error}</Text>}
       </ScrollView>
     </SafeAreaView>

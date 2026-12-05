@@ -14,9 +14,9 @@ export default function TermScreen() {
   const { t } = useSettings()
   const { s, theme } = useFormStyles()
   const { sourceId, termId } = useLocalSearchParams<{ sourceId: string; termId?: string }>()
-  const { library, saveTerm } = useLibrary()
+  const { library, saveTerm, termsOf } = useLibrary()
   const source = library?.sources.find(x => x.id === sourceId)
-  const existing = library?.terms[sourceId]?.find(x => x.id === termId)
+  const existing = termsOf(sourceId).find(x => x.id === termId)
   const [draft, setDraft] = useState<TermDraft>(() => existing
     ? { term: existing.term, fullForm: existing.fullForm ?? '', definition: existing.definition }
     : EMPTY)

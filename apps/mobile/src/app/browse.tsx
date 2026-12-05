@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useSettings } from '../settings'
+import { LockedNotice } from '../LockedNotice'
 import { TermActions } from '../TermActions'
 import { useGlossary } from '../LibraryContext'
 import { type Theme, useStyles } from '../theme'
@@ -12,7 +13,7 @@ import { type Theme, useStyles } from '../theme'
 export default function BrowseScreen() {
   const { t } = useSettings()
   const s = useStyles(makeStyles)
-  const { sources, active, glossary } = useGlossary()
+  const { sources, active, glossary, locked } = useGlossary()
   const sections = useMemo(
     () => groupByLetter(glossary).map(g => ({ title: g.letter, data: g.terms })),
     [glossary],
@@ -29,6 +30,10 @@ export default function BrowseScreen() {
     setCopiedId(item.id)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopiedId(null), 1500)
+  }
+
+  if (locked && active) {
+    return <LockedNotice source={active} title="browse.lockedTitle" body="browse.lockedBody" action="browse.enterPin" />
   }
 
   function renderItem({ item }: { item: TermEntry }) {

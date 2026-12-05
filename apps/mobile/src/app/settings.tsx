@@ -27,7 +27,10 @@ export default function SettingsScreen() {
     try {
       const picked = await DocumentPicker.getDocumentAsync({ type: '*/*', copyToCacheDirectory: true })
       if (picked.canceled) return
-      const pack = parseLanguagePack(await new File(picked.assets[0].uri).text())
+      const copy = new File(picked.assets[0].uri)
+      const text = await copy.text()
+      copy.delete()    // the picker's temporary copy
+      const pack = parseLanguagePack(text)
       setPending(pack.strings)
       setCode(pack.suggestedCode)
     } catch {

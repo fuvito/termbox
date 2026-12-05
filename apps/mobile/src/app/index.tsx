@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useSettings } from '../settings'
+import { LockedNotice } from '../LockedNotice'
 import { TermActions } from '../TermActions'
 import { useGlossary, useLibrary } from '../LibraryContext'
 import { BRAND, type Theme, useStyles, useTheme } from '../theme'
@@ -19,7 +20,7 @@ export default function SearchScreen() {
   const [mode, setMode] = useState<'term' | 'definition'>('term')
   const [openId, setOpenId] = useState<string | null>(null)
 
-  const { sources, active, glossary } = useGlossary()
+  const { sources, active, glossary, locked } = useGlossary()
   const { results, hasMore } = useMemo(
     () => rankTerms(glossary, query, mode, RESULT_LIMIT),
     [glossary, query, mode],
@@ -90,7 +91,8 @@ export default function SearchScreen() {
           </Pressable>
         ))}
       </View>
-      {sources.length > 0 && (
+      {locked && active && <LockedNotice source={active} title="search.lockedTitle" body="search.lockedBody" action="search.enterPin" />}
+      {sources.length > 0 && !locked && (
         <Pressable onPress={openSources} accessibilityRole="button">
           <Text style={s.subtitle} numberOfLines={1}>
             {active ? active.name : t('search.allSources')} · {t('sources.termCountPlural', { count: glossary.length })} ›
@@ -100,7 +102,7 @@ export default function SearchScreen() {
       {loadError && <Text style={s.error}>{loadError}</Text>}
       <FlatList data={results} keyExtractor={item => item.id} renderItem={renderResult}
         extraData={openId} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
-        contentContainerStyle={s.list} ListEmptyComponent={empty}
+        contentContainerStyle={s.list} ListEmptyComponent={locked ? undefined : empty}
         ListFooterComponent={hasMore ? <Text style={s.empty}>{t('search.hasMore')}</Text> : undefined} />
     </SafeAreaView>
   )

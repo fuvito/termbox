@@ -1,9 +1,11 @@
-import type { GlossarySource, TermEntry } from '@termbox/core/types'
+import type { SealedBlob } from '@termbox/core/secure'
+import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 import { File, Paths } from 'expo-file-system'
 
 export interface Library {
   sources: GlossarySource[]
-  terms: Record<string, TermEntry[]>   // keyed by source id
+  terms: Record<string, TermEntry[]>   // keyed by source id; PIN-protected sources have none here
+  secure?: Record<string, { meta: SecureSourceMeta; blob: SealedBlob }>
   activeId?: string                    // a source id, or 'all'
   hasDefaults?: boolean                // bundled glossaries have been added
 }

@@ -245,7 +245,7 @@ Full step-by-step list: [docs/SAFARI-CHECKLIST.md](docs/SAFARI-CHECKLIST.md). Li
 
 ## Mobile app (in development)
 
-An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, A–Z browsing, an About screen, term adding, editing and deleting, CSV/JSON export, settings (theme, text size, built-in and custom languages), and a Sources screen for choosing, importing, creating and deleting glossaries. PIN protection is not available on mobile yet.
+An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, A–Z browsing, an About screen, term adding, editing and deleting, CSV/JSON export, settings (theme, text size, built-in and custom languages), and a Sources screen for choosing, importing, creating and deleting glossaries. Glossaries can be PIN-protected in the same format as the extension; unlocking takes several seconds because key derivation runs in JavaScript so the app keeps working in Expo Go.
 
 ```bash
 npm install
@@ -334,6 +334,7 @@ termbox/
         import.ts         Turns a loaded file into a glossary source
         crypto.ts         AES-256-GCM encryption helpers (Web Crypto API)
         edit.ts           Term and glossary editing
+        secure.ts         PIN protection workflow
         i18n.ts           Built-in languages and translation function
         locales/          Translation strings
   samples/                Downloadable sample CSVs

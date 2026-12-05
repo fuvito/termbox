@@ -12,7 +12,7 @@ import { BRAND, type Theme, useStyles } from '../theme'
 export default function SourcesScreen() {
   const { t } = useSettings()
   const s = useStyles(makeStyles)
-  const { library, loadError, select, add } = useLibrary()
+  const { library, loadError, select, add, isLocked } = useLibrary()
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -22,6 +22,7 @@ export default function SourcesScreen() {
   const fail = (e: Error) => setError(e.message || t('sources.error.failedToLoad'))
 
   function choose(id: string) {
+    if (isLocked(id)) return router.push({ pathname: '/pin', params: { sourceId: id, mode: 'unlock' } })
     select(id).then(() => router.back()).catch(fail)
   }
 
@@ -33,7 +34,12 @@ export default function SourcesScreen() {
       if (picked.canceled) return
       setBusy(true)
       const asset = picked.assets[0]
-      await add(await new File(asset.uri).text(), asset.name)
+      const copy = new File(asset.uri)
+      try {
+        await add(await copy.text(), asset.name)
+      } finally {
+        copy.delete()    // the picker's temporary copy
+      }
       router.back()
     } catch (e) {
       fail(e as Error)
@@ -68,7 +74,7 @@ export default function SourcesScreen() {
         extraData={library?.activeId}
         ListHeaderComponent={sources.length > 1 ? row('all', t('sources.allSources'), count(total), allSelected) : undefined}
         renderItem={({ item }) => row(
-          item.id, item.name,
+          item.id, item.secured ? `${isLocked(item.id) ? '🔒' : '🔓'} ${item.name}` : item.name,
           `${count(item.termCount)} · ${t('sources.loadedAgo', { ago: timeAgo(t, item.lastLoaded) })}`,
           item.id === library?.activeId,
           () => router.push({ pathname: '/source/[id]', params: { id: item.id } }),

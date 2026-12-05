@@ -3,6 +3,7 @@ import '@fontsource-variable/inter'
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { groupByLetter } from '@termbox/core/browse'
+import { addTerm as appendTerm, isCompleteDraft } from '@termbox/core/edit'
 import {decryptStr, 
   deriveKeyFromPin, deriveKeyFromRecoveryKey, encryptStr, generateDekHex,generateRecoveryKey, 
   generateSaltHex, hashStr,
@@ -816,8 +817,7 @@ function SourcesView({
 
   async function handleAddTerm() {
     if (!addTermSourceId) return
-    const { term, fullForm, definition } = newTerm
-    if (!term.trim() || !definition.trim()) return
+    if (!isCompleteDraft(newTerm)) return
     const src = sources.find(s => s.id === addTermSourceId)
     let existing: TermEntry[]
     let save: (terms: TermEntry[]) => Promise<void>
@@ -830,15 +830,7 @@ function SourcesView({
       existing = await getTerms(addTermSourceId)
       save = terms => setTerms(addTermSourceId, terms)
     }
-    const entry: TermEntry = {
-      id: `${addTermSourceId}_${existing.length}`,
-      term: term.trim(),
-      fullForm: fullForm.trim() || null,
-      definition: definition.trim(),
-      domain: null, sourceReference: null, aliases: [],
-      sourceId: addTermSourceId,
-    }
-    const updated = [...existing, entry]
+    const updated = appendTerm(existing, newTerm, addTermSourceId)
     await save(updated)
     await setSources(sources.map(s =>
       s.id === addTermSourceId ? { ...s, termCount: updated.length, lastLoaded: new Date().toISOString() } : s

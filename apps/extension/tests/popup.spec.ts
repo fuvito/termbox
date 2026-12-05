@@ -475,3 +475,27 @@ test.describe('about credits', () => {
     await expect(page.getByText('Credits')).not.toBeVisible()
   })
 })
+
+test.describe('term ids', () => {
+  test('adding a term after deleting one does not reuse an id', async ({ page }) => {
+    await seedGlossary(page)
+    await gotoPopup(page)
+    await page.getByPlaceholder('Search terms…').fill('API')
+    await page.keyboard.press('Enter')
+    await page.locator('strong', { hasText: 'API' }).click({ button: 'right' })
+    await page.getByRole('button', { name: /Delete/ }).click()
+    await page.getByRole('button', { name: 'Delete' }).last().click()
+    await expect(page.locator('strong', { hasText: 'API' })).not.toBeVisible()
+
+    await page.getByTitle('Manage sources').click()
+    const sourceRow = page.locator('div').filter({ hasText: /^Test Glossary/ }).first()
+    await sourceRow.getByTitle('Add term').click()
+    await page.getByPlaceholder('Term *').fill('LLM')
+    await page.getByPlaceholder('Definition *').fill('A language model')
+    await page.getByRole('button', { name: 'Add term' }).click()
+
+    const ids = () => page.evaluate(id => (JSON.parse(localStorage.getItem(`__termbox_termbox_terms_${id}`) ?? '[]') as { id: string }[]).map(t => t.id), SID)
+    await expect.poll(async () => (await ids()).length).toBe(3)
+    expect(new Set(await ids()).size).toBe(3)
+  })
+})

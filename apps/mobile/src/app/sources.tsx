@@ -1,10 +1,9 @@
 import { timeAgo } from '@termbox/core/time'
-import type { GlossarySource } from '@termbox/core/types'
 import * as DocumentPicker from 'expo-document-picker'
 import { File } from 'expo-file-system'
 import { router } from 'expo-router'
 import { useMemo, useState } from 'react'
-import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { t } from '../i18n'
 import { useLibrary } from '../LibraryContext'
@@ -13,7 +12,7 @@ import { BRAND, type Theme, useTheme } from '../theme'
 export default function SourcesScreen() {
   const theme = useTheme()
   const s = useMemo(() => makeStyles(theme), [theme])
-  const { library, loadError, select, remove, add } = useLibrary()
+  const { library, loadError, select, add } = useLibrary()
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -43,14 +42,7 @@ export default function SourcesScreen() {
     }
   }
 
-  function confirmDelete(source: GlossarySource) {
-    Alert.alert(t('sources.delete.confirm', { name: source.name }), undefined, [
-      { text: t('sources.delete.cancel'), style: 'cancel' },
-      { text: t('sources.delete.delete'), style: 'destructive', onPress: () => { remove(source.id).catch(fail) } },
-    ])
-  }
-
-  function row(id: string, name: string, detail: string, selected: boolean, onDelete?: () => void) {
+  function row(id: string, name: string, detail: string, selected: boolean, onMore?: () => void) {
     return (
       <View style={[s.card, selected && s.cardOn]}>
         <Pressable style={s.main} onPress={() => choose(id)} accessibilityRole="button"
@@ -58,10 +50,10 @@ export default function SourcesScreen() {
           <Text style={s.name}>{selected ? '✓ ' : ''}{name}</Text>
           <Text style={s.detail}>{detail}</Text>
         </Pressable>
-        {onDelete && (
-          <Pressable onPress={onDelete} hitSlop={8} style={s.delete} accessibilityRole="button"
-            accessibilityLabel={t('sources.delete.title')}>
-            <Text style={s.deleteText}>✕</Text>
+        {onMore && (
+          <Pressable onPress={onMore} hitSlop={8} style={s.more} accessibilityRole="button"
+            accessibilityLabel={name}>
+            <Text style={s.moreText}>⋯</Text>
           </Pressable>
         )}
       </View>
@@ -78,12 +70,17 @@ export default function SourcesScreen() {
         renderItem={({ item }) => row(
           item.id, item.name,
           `${count(item.termCount)} · ${t('sources.loadedAgo', { ago: timeAgo(t, item.lastLoaded) })}`,
-          item.id === library?.activeId, () => confirmDelete(item),
+          item.id === library?.activeId,
+          () => router.push({ pathname: '/source/[id]', params: { id: item.id } }),
         )}
         ListEmptyComponent={library ? <Text style={s.empty}>{t('sources.noSources')}</Text> : undefined} />
       {(error ?? loadError) && <Text style={s.error}>{error ?? loadError}</Text>}
       <Pressable style={s.button} onPress={addFromFile} disabled={!library || busy} accessibilityRole="button">
         {busy ? <ActivityIndicator color="#fff" /> : <Text style={s.buttonText}>{t('sources.btn.addFromFile')}</Text>}
+      </Pressable>
+      <Pressable style={s.secondary} onPress={() => router.push('/new-glossary')} disabled={!library}
+        accessibilityRole="button">
+        <Text style={s.secondaryText}>{t('sources.btn.newGlossary')}</Text>
       </Pressable>
     </SafeAreaView>
   )
@@ -97,10 +94,12 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   main: { flex: 1, padding: 12, gap: 4 },
   name: { color: c.text, fontSize: 16, fontWeight: '600' },
   detail: { color: c.muted, fontSize: 12 },
-  delete: { padding: 14 },
-  deleteText: { color: c.error, fontSize: 18 },
+  more: { padding: 14 },
+  moreText: { color: c.primary, fontSize: 20, fontWeight: '700' },
   empty: { color: c.muted, textAlign: 'center', padding: 24 },
   error: { color: c.error, paddingHorizontal: 12 },
+  secondary: { marginHorizontal: 12, marginBottom: 12, alignItems: 'center', borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, padding: 14 },
+  secondaryText: { color: c.primary, fontSize: 16, fontWeight: '600' },
   button: { margin: 12, alignItems: 'center', backgroundColor: BRAND, borderRadius: 10, padding: 14 },
   buttonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
 })

@@ -1,0 +1,68 @@
+import { isCompleteDraft, type TermDraft } from '@termbox/core/edit'
+import { router, Stack, useLocalSearchParams } from 'expo-router'
+import { useState } from 'react'
+import { Pressable, ScrollView, Text, TextInput } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { t } from '../i18n'
+import { useLibrary } from '../LibraryContext'
+import { useFormStyles } from '../ui'
+
+const EMPTY: TermDraft = { term: '', fullForm: '', definition: '' }
+
+// Adds a term to a glossary, or edits one when termId is given.
+export default function TermScreen() {
+  const { s, theme } = useFormStyles()
+  const { sourceId, termId } = useLocalSearchParams<{ sourceId: string; termId?: string }>()
+  const { library, saveTerm } = useLibrary()
+  const source = library?.sources.find(x => x.id === sourceId)
+  const existing = library?.terms[sourceId]?.find(x => x.id === termId)
+  const [draft, setDraft] = useState<TermDraft>(() => existing
+    ? { term: existing.term, fullForm: existing.fullForm ?? '', definition: existing.definition }
+    : EMPTY)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const ready = !!source && isCompleteDraft(draft) && !busy
+
+  async function submit() {
+    if (!ready) return
+    setBusy(true)
+    setError(null)
+    try {
+      await saveTerm(sourceId, draft, termId)
+      if (termId) router.back()
+      else setDraft(EMPTY)    // stay here so several terms can be added in a row
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const input = (key: keyof TermDraft, placeholder: string, multiline = false) => (
+    <TextInput style={[s.input, multiline && s.multiline]} value={draft[key]} multiline={multiline}
+      onChangeText={value => setDraft(d => ({ ...d, [key]: value }))}
+      placeholder={placeholder} placeholderTextColor={theme.muted} />
+  )
+
+  return (
+    <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Stack.Screen options={{ title: termId ? t('search.context.edit') : t('sources.addTerm.title') }} />
+      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+        {source && <Text style={s.note}>
+          {t('sources.addTerm.addingTo', { name: source.name })} · {source.termCount}
+        </Text>}
+        {input('term', t('sources.addTerm.termPlaceholder'))}
+        {input('fullForm', t('sources.addTerm.fullFormPlaceholder'))}
+        {input('definition', t('sources.addTerm.definitionPlaceholder'), true)}
+        <Pressable style={[s.button, !ready && s.disabled]} onPress={() => { void submit() }} disabled={!ready}
+          accessibilityRole="button">
+          <Text style={s.buttonText}>{termId ? t('search.edit.save') : t('sources.addTerm.add')}</Text>
+        </Pressable>
+        <Pressable style={s.secondary} onPress={() => router.back()} accessibilityRole="button">
+          <Text style={s.secondaryText}>{termId ? t('search.edit.cancel') : t('sources.addTerm.done')}</Text>
+        </Pressable>
+        {error && <Text style={s.error}>{error}</Text>}
+      </ScrollView>
+    </SafeAreaView>
+  )
+}

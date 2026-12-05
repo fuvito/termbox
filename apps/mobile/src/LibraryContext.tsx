@@ -1,4 +1,6 @@
+import { addTerm, emptySource, removeTerm, type TermDraft, updateTerm } from '@termbox/core/edit'
 import { importGlossary } from '@termbox/core/import'
+import type { TermEntry } from '@termbox/core/types'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { addDefaults } from './defaults'
 import { t } from './i18n'
@@ -10,6 +12,9 @@ interface LibraryValue {
   select: (id: string) => Promise<void>
   remove: (id: string) => Promise<void>
   add: (content: string, filename: string) => Promise<void>
+  create: (name: string) => Promise<string>    // resolves to the new source's id
+  saveTerm: (sourceId: string, draft: TermDraft, termId?: string) => Promise<void>
+  deleteTerm: (sourceId: string, termId: string) => Promise<void>
 }
 
 const LibraryCtx = createContext<LibraryValue | null>(null)
@@ -46,7 +51,27 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       queue.current = run.catch(() => {})
       return run
     }
+    function changeTerms(sourceId: string, fn: (terms: TermEntry[]) => TermEntry[]) {
+      return change(lib => {
+        if (!lib.sources.some(s => s.id === sourceId)) return lib
+        const terms = fn(lib.terms[sourceId] ?? [])
+        const sources = lib.sources.map(s => s.id === sourceId
+          ? { ...s, termCount: terms.length, lastLoaded: new Date().toISOString() } : s)
+        return { ...lib, sources, terms: { ...lib.terms, [sourceId]: terms } }
+      })
+    }
     return {
+      create: async (name: string) => {
+        const id = newSourceId()
+        await change(lib => {
+          const source = emptySource(name, { id, existing: lib.sources, fallbackName: t('sources.newGlossary.defaultName') })
+          return { ...lib, sources: [...lib.sources, source], terms: { ...lib.terms, [id]: [] }, activeId: id }
+        })
+        return id
+      },
+      saveTerm: (sourceId: string, draft: TermDraft, termId?: string) => changeTerms(sourceId, terms =>
+        termId ? updateTerm(terms, termId, draft) : addTerm(terms, draft, sourceId)),
+      deleteTerm: (sourceId: string, termId: string) => changeTerms(sourceId, terms => removeTerm(terms, termId)),
       select: (id: string) => change(lib => ({ ...lib, activeId: id })),
       remove: (id: string) => change(lib => {
         const { [id]: _removed, ...terms } = lib.terms

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { t } from '../i18n'
+import { TermActions } from '../TermActions'
 import { useGlossary } from '../LibraryContext'
 import { type Theme, useTheme } from '../theme'
 
@@ -46,6 +47,7 @@ export default function BrowseScreen() {
         {open && item.sourceReference &&
           <Text style={s.detail}>{t('browse.sourceRef', { ref: item.sourceReference })}</Text>}
         {sourceName && <Text style={s.detail}>{sourceName}</Text>}
+        {open && <TermActions term={item} />}
       </Pressable>
     )
   }

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { t } from '../i18n'
+import { TermActions } from '../TermActions'
 import { useGlossary, useLibrary } from '../LibraryContext'
 import { BRAND, type Theme, useTheme } from '../theme'
 
@@ -45,6 +46,7 @@ export default function SearchScreen() {
         {open && item.sourceReference &&
           <Text style={s.detail}>{t('search.sourceRef', { ref: item.sourceReference })}</Text>}
         {sourceName && <Text style={s.detail}>{sourceName}</Text>}
+        {open && <TermActions term={item} />}
       </Pressable>
     )
   }

@@ -16,6 +16,9 @@ export default function RootLayout() {
       }}>
         <Stack.Screen name="index" options={{ title: 'TermBox' }} />
         <Stack.Screen name="sources" options={{ title: t('sources.title') }} />
+        <Stack.Screen name="source/[id]" options={{ title: '' }} />
+        <Stack.Screen name="new-glossary" options={{ title: t('sources.btn.newGlossary').replace('+ ', '') }} />
+        <Stack.Screen name="term" options={{ title: t('sources.addTerm.title') }} />
         <Stack.Screen name="browse" options={{ title: t('browse.title') }} />
         <Stack.Screen name="about" options={{ title: t('about.title') }} />
       </Stack>

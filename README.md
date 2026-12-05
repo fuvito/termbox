@@ -245,7 +245,7 @@ Full step-by-step list: [docs/SAFARI-CHECKLIST.md](docs/SAFARI-CHECKLIST.md). Li
 
 ## Mobile app (in development)
 
-An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, A–Z browsing, an About screen, and a Sources screen for choosing, adding (CSV or JSON) and deleting glossaries. PIN protection, term editing, export, settings and custom language packs are not available on mobile yet.
+An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, A–Z browsing, an About screen, term adding, editing and deleting, CSV/JSON export, and a Sources screen for choosing, importing, creating and deleting glossaries. PIN protection, settings and custom language packs are not available on mobile yet.
 
 ```bash
 npm install
@@ -333,6 +333,7 @@ termbox/
         csv.ts            CSV and JSON source pack parsing and export
         import.ts         Turns a loaded file into a glossary source
         crypto.ts         AES-256-GCM encryption helpers (Web Crypto API)
+        edit.ts           Term and glossary editing
         i18n.ts           Built-in languages and translation function
         locales/          Translation strings
   samples/                Downloadable sample CSVs

@@ -21,7 +21,8 @@
     "plugins": [
       "expo-localization",
       "expo-router",
-      "expo-asset"
+      "expo-asset",
+      "expo-sharing"
     ],
     "scheme": "termbox"
   }

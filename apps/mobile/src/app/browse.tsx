@@ -1,0 +1,83 @@
+import { groupByLetter } from '@termbox/core/browse'
+import type { TermEntry } from '@termbox/core/types'
+import * as Clipboard from 'expo-clipboard'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { t } from '../i18n'
+import { useGlossary } from '../LibraryContext'
+import { type Theme, useTheme } from '../theme'
+
+export default function BrowseScreen() {
+  const theme = useTheme()
+  const s = useMemo(() => makeStyles(theme), [theme])
+  const { sources, active, glossary } = useGlossary()
+  const sections = useMemo(
+    () => groupByLetter(glossary).map(g => ({ title: g.letter, data: g.terms })),
+    [glossary],
+  )
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [copiedId, setCopiedId] = useState<string | null>(null)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  async function press(item: TermEntry) {
+    setOpenId(openId === item.id ? null : item.id)
+    await Clipboard.setStringAsync(item.definition)
+    setCopiedId(item.id)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopiedId(null), 1500)
+  }
+
+  function renderItem({ item }: { item: TermEntry }) {
+    const open = openId === item.id
+    const copied = copiedId === item.id
+    const sourceName = !active && sources.length > 1 ? sources.find(x => x.id === item.sourceId)?.name : null
+    return (
+      <Pressable style={s.item} onPress={() => { void press(item) }} accessibilityRole="button">
+        <Text style={s.term}>{item.term}</Text>
+        {item.fullForm && <Text style={s.fullForm}>{item.fullForm}</Text>}
+        {item.domain && <Text style={s.tag}>{item.domain}</Text>}
+        <Text style={[s.definition, copied && s.highlight]} numberOfLines={open ? undefined : 2}>{item.definition}</Text>
+        {copied && <Text style={s.copied}>{t('browse.copied')}</Text>}
+        {open && item.aliases.length > 0 &&
+          <Text style={s.detail}>{t('browse.alsoKnownAs', { aliases: item.aliases.join(', ') })}</Text>}
+        {open && item.sourceReference &&
+          <Text style={s.detail}>{t('browse.sourceRef', { ref: item.sourceReference })}</Text>}
+        {sourceName && <Text style={s.detail}>{sourceName}</Text>}
+      </Pressable>
+    )
+  }
+
+  return (
+    <SafeAreaView edges={['left', 'right']} style={s.screen}>
+      <View style={s.summary}>
+        <Text style={s.summaryText} numberOfLines={1}>{active ? active.name : t('browse.allSources')}</Text>
+        <Text style={s.detail}>{t('browse.termCount', { count: glossary.length })}</Text>
+      </View>
+      <SectionList sections={sections} keyExtractor={item => item.id} renderItem={renderItem}
+        extraData={`${openId} ${copiedId}`} stickySectionHeadersEnabled
+        renderSectionHeader={({ section }) => <Text style={s.letter} accessibilityRole="header">{section.title}</Text>}
+        contentContainerStyle={s.list}
+        ListEmptyComponent={<Text style={s.empty}>{t('browse.noTerms')}</Text>} />
+    </SafeAreaView>
+  )
+}
+
+const makeStyles = (c: Theme) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: c.bg },
+  summary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 8 },
+  summaryText: { flex: 1, color: c.text, fontSize: 14, fontWeight: '600' },
+  list: { paddingBottom: 40 },
+  letter: { backgroundColor: c.border, color: c.secondary, fontSize: 13, fontWeight: '700', paddingHorizontal: 14, paddingVertical: 4 },
+  item: { paddingHorizontal: 14, paddingVertical: 10, gap: 4, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.border },
+  term: { color: c.text, fontSize: 16, fontWeight: '700' },
+  fullForm: { color: c.secondary, fontSize: 14 },
+  tag: { alignSelf: 'flex-start', color: c.tagText, backgroundColor: c.tag, fontSize: 11, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: 'hidden' },
+  definition: { color: c.secondary, fontSize: 14, lineHeight: 20 },
+  highlight: { backgroundColor: '#fef9c3', color: '#111827' },
+  copied: { color: c.primary, fontSize: 12, textAlign: 'right' },
+  detail: { color: c.muted, fontSize: 12 },
+  empty: { color: c.muted, textAlign: 'center', padding: 24 },
+})

@@ -67,6 +67,17 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   return <LibraryCtx.Provider value={{ library, loadError, ...actions }}>{children}</LibraryCtx.Provider>
 }
 
+// The selected glossary, or every glossary when none is selected.
+export function useGlossary() {
+  const { library } = useLibrary()
+  return useMemo(() => {
+    const sources = library?.sources ?? []
+    const active = sources.find(s => s.id === library?.activeId)
+    const glossary = (active ? [active] : sources).flatMap(s => library?.terms[s.id] ?? [])
+    return { sources, active, glossary }
+  }, [library])
+}
+
 export function useLibrary(): LibraryValue {
   const value = useContext(LibraryCtx)
   if (!value) throw new Error('useLibrary needs a LibraryProvider')

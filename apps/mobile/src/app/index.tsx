@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { t } from '../i18n'
-import { useLibrary } from '../LibraryContext'
+import { useGlossary, useLibrary } from '../LibraryContext'
 import { BRAND, type Theme, useTheme } from '../theme'
 
 const RESULT_LIMIT = 50
@@ -17,19 +17,19 @@ export default function SearchScreen() {
   const [mode, setMode] = useState<'term' | 'definition'>('term')
   const [openId, setOpenId] = useState<string | null>(null)
 
-  const sources = library?.sources ?? []
-  const active = sources.find(x => x.id === library?.activeId)
-  const glossary = useMemo(() => {
-    if (!library) return []
-    const selected = library.sources.find(x => x.id === library.activeId)
-    return (selected ? [selected] : library.sources).flatMap(x => library.terms[x.id] ?? [])
-  }, [library])
+  const { sources, active, glossary } = useGlossary()
   const { results, hasMore } = useMemo(
     () => rankTerms(glossary, query, mode, RESULT_LIMIT),
     [glossary, query, mode],
   )
 
   const openSources = () => router.push('/sources')
+
+  const headerButton = (label: string, description: string, onPress: () => void) => (
+    <Pressable onPress={onPress} hitSlop={8} accessibilityRole="button" accessibilityLabel={description}>
+      <Text style={s.headerButton}>{label}</Text>
+    </Pressable>
+  )
 
   function renderResult({ item }: { item: SearchResult }) {
     const open = openId === item.id
@@ -63,11 +63,12 @@ export default function SearchScreen() {
   return (
     <SafeAreaView edges={['left', 'right']} style={s.screen}>
       <Stack.Screen options={{
+        headerLeft: () => headerButton('ⓘ', t('header.about'), () => router.push('/about')),
         headerRight: () => (
-          <Pressable onPress={openSources} hitSlop={12} accessibilityRole="button"
-            accessibilityLabel={t('header.manageSources')}>
-            <Text style={s.menu}>≡</Text>
-          </Pressable>
+          <View style={s.headerButtons}>
+            {headerButton('Az', t('header.browseAZ'), () => router.push('/browse'))}
+            {headerButton('≡', t('header.manageSources'), openSources)}
+          </View>
         ),
       }} />
       <TextInput style={s.input} value={query} onChangeText={setQuery}
@@ -99,7 +100,8 @@ export default function SearchScreen() {
 
 const makeStyles = (c: Theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: c.bg },
-  menu: { color: '#fff', fontSize: 24, paddingHorizontal: 6 },
+  headerButtons: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  headerButton: { color: '#fff', fontSize: 20, paddingHorizontal: 8 },
   input: { margin: 12, padding: 12, fontSize: 16, borderWidth: 1, borderRadius: 10, borderColor: c.border, backgroundColor: c.surface, color: c.text },
   row: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },

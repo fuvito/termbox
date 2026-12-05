@@ -2,6 +2,7 @@ import { devInitReady } from './chrome-mock'
 import '@fontsource-variable/inter'
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { groupByLetter } from '@termbox/core/browse'
 import {decryptStr, 
   deriveKeyFromPin, deriveKeyFromRecoveryKey, encryptStr, generateDekHex,generateRecoveryKey, 
   generateSaltHex, hashStr,
@@ -1293,16 +1294,7 @@ function BrowseView({
   const sourceMap = Object.fromEntries(sources.map(s => [s.id, s.name]))
   const subtitle = activeSourceId === 'all' ? t('browse.allSources') : (activeSrc?.name ?? '')
 
-  const sorted = [...glossary].sort((a, b) =>
-    a.term.localeCompare(b.term, undefined, { sensitivity: 'base' })
-  )
-  const groups: { letter: string; terms: TermEntry[] }[] = []
-  for (const entry of sorted) {
-    const letter = /[a-zA-Z]/.test(entry.term[0] ?? '') ? entry.term[0]?.toUpperCase() ?? '#' : '#'
-    const last = groups[groups.length - 1]
-    if (last?.letter === letter) last.terms.push(entry)
-    else groups.push({ letter, terms: [entry] })
-  }
+  const groups = groupByLetter(glossary)
 
   function copyDef(id: string, definition: string) {
     void navigator.clipboard.writeText(definition).then(() => {

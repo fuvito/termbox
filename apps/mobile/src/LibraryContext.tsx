@@ -14,7 +14,7 @@ interface LibraryValue {
   loadError: string | null
   select: (id: string) => Promise<void>
   remove: (id: string) => Promise<void>
-  add: (content: string, filename: string) => Promise<void>
+  add: (content: string, filename: string, url?: string) => Promise<void>
   create: (name: string) => Promise<string>    // resolves to the new source's id
   saveTerm: (sourceId: string, draft: TermDraft, termId?: string) => Promise<void>
   deleteTerm: (sourceId: string, termId: string) => Promise<void>
@@ -168,13 +168,14 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
           sources: lib.sources.map(s => s.id === id ? { ...s, secured: false } : s),
         }
       }),
-      add: (content: string, filename: string) => change(lib => {
+      add: (content: string, filename: string, url?: string) => change(lib => {
         const id = newSourceId()
         const { source, terms } = importGlossary(content, filename, {
           id, existing: lib.sources, fallbackName: translate.current('autoName.default'),
         })
         if (terms.length === 0) throw new Error(translate.current('sources.error.failedToLoad'))
-        return { ...lib, sources: [...lib.sources, source], terms: { ...lib.terms, [id]: terms }, activeId: id }
+        const added = url ? { ...source, type: 'url' as const, url } : source
+        return { ...lib, sources: [...lib.sources, added], terms: { ...lib.terms, [id]: terms }, activeId: id }
       }),
     }
   }, [])

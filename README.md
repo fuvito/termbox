@@ -192,6 +192,12 @@ Per-browser pre-submission checklists:
 
 ---
 
+## Share links for glossary creators
+
+The mobile app (in development) can add a glossary from a link such as `termbox://import?url=…`, or from **Sources → + Add from URL**. See **[docs/SHARE-LINKS.md](docs/SHARE-LINKS.md)** for creators and affiliates.
+
+---
+
 ## Installation (Chrome)
 
 ### From the Chrome Web Store _(coming soon)_
@@ -335,6 +341,7 @@ termbox/
         crypto.ts         AES-256-GCM encryption helpers (Web Crypto API)
         edit.ts           Term and glossary editing
         secure.ts         PIN protection workflow
+        link.ts           Share links and download rules
         i18n.ts           Built-in languages and translation function
         locales/          Translation strings
   samples/                Downloadable sample CSVs

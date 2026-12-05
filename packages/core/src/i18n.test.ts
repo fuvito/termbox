@@ -45,7 +45,7 @@ describe('parseLanguagePack', () => {
 
 describe('translations', () => {
   it('has every English key in every built-in language', () => {
-    const keys = Object.keys(BUILTIN_STRINGS.en).filter(k => k.startsWith('settings.'))
+    const keys = Object.keys(BUILTIN_STRINGS.en).filter(k => k.startsWith('settings.') || k.startsWith('import.'))
     for (const code of BUILTIN_LOCALES) {
       for (const key of keys) expect(BUILTIN_STRINGS[code][key], `${code} ${key}`).toBeTruthy()
     }

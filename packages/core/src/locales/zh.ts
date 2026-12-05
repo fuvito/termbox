@@ -166,6 +166,16 @@ const zh: Record<string, string> = {
   'settings.title': '设置',
   'settings.system': '跟随系统',
   'settings.textSize': '文字大小',
+
+  'import.title': '从网址添加',
+  'import.addFromUrl': '+ 从网址添加',
+  'import.confirm': '要添加此术语表吗？',
+  'import.warning': '请仅添加来自可信来源的术语表。',
+  'import.add': '下载并添加',
+  'import.error.invalidUrl': '请输入有效的 https:// 网址。',
+  'import.error.tooLarge': '文件超过 5 MB。',
+  'import.error.download': '无法下载文件。',
+  'import.error.notGlossary': '此链接不是 CSV 或 JSON 术语表。',
 }
 
 export default zh

@@ -166,6 +166,16 @@ const tr: Record<string, string> = {
   'settings.title': 'Ayarlar',
   'settings.system': 'Sistem',
   'settings.textSize': 'Yazı boyutu',
+
+  'import.title': 'URL’den ekle',
+  'import.addFromUrl': '+ URL’den ekle',
+  'import.confirm': 'Bu sözlük eklensin mi?',
+  'import.warning': 'Yalnızca güvendiğiniz kaynaklardan sözlük ekleyin.',
+  'import.add': 'İndir ve ekle',
+  'import.error.invalidUrl': 'Geçerli bir https:// adresi girin.',
+  'import.error.tooLarge': 'Dosya 5 MB’den büyük.',
+  'import.error.download': 'Dosya indirilemedi.',
+  'import.error.notGlossary': 'Bu bağlantı bir CSV veya JSON sözlüğü değil.',
 }
 
 export default tr

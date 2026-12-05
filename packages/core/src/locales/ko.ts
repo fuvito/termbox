@@ -166,6 +166,16 @@ const ko: Record<string, string> = {
   'settings.title': '설정',
   'settings.system': '시스템',
   'settings.textSize': '글자 크기',
+
+  'import.title': 'URL에서 추가',
+  'import.addFromUrl': '+ URL에서 추가',
+  'import.confirm': '이 용어집을 추가할까요?',
+  'import.warning': '신뢰할 수 있는 출처의 용어집만 추가하세요.',
+  'import.add': '다운로드 후 추가',
+  'import.error.invalidUrl': '올바른 https:// 주소를 입력하세요.',
+  'import.error.tooLarge': '파일이 5MB보다 큽니다.',
+  'import.error.download': '파일을 다운로드할 수 없습니다.',
+  'import.error.notGlossary': '이 링크는 CSV 또는 JSON 용어집이 아닙니다.',
 }
 
 export default ko

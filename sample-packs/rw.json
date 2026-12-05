@@ -153,5 +153,15 @@
 
   "settings.title": "Igenamiterere",
   "settings.system": "Sisitemu",
-  "settings.textSize": "Ingano y’inyandiko"
+  "settings.textSize": "Ingano y’inyandiko",
+
+  "import.title": "Ongera uvuye kuri URL",
+  "import.addFromUrl": "+ Ongera uvuye kuri URL",
+  "import.confirm": "Wongere iyi nkoranyamagambo?",
+  "import.warning": "Ongera gusa inkoranyamagambo ziva ahantu wizeye.",
+  "import.add": "Manura maze wongere",
+  "import.error.invalidUrl": "Andika aderesi ya https:// yemewe.",
+  "import.error.tooLarge": "Dosiye irengeje 5 MB.",
+  "import.error.download": "Ntibyashobotse kumanura dosiye.",
+  "import.error.notGlossary": "Iyi link si inkoranyamagambo ya CSV cyangwa JSON."
 }

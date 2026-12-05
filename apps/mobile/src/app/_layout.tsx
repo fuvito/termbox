@@ -31,6 +31,7 @@ function Screens() {
         <Stack.Screen name="new-glossary" options={{ title: t('sources.btn.newGlossary').replace('+ ', '') }} />
         <Stack.Screen name="term" options={{ title: t('sources.addTerm.title') }} />
         <Stack.Screen name="browse" options={{ title: t('browse.title') }} />
+        <Stack.Screen name="import" options={{ title: t('import.title') }} />
         <Stack.Screen name="pin" options={{ title: '' }} />
         <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
         <Stack.Screen name="about" options={{ title: t('about.title') }} />

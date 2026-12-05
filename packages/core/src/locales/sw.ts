@@ -166,6 +166,16 @@ const sw: Record<string, string> = {
   'settings.title': 'Mipangilio',
   'settings.system': 'Mfumo',
   'settings.textSize': 'Ukubwa wa maandishi',
+
+  'import.title': 'Ongeza kutoka URL',
+  'import.addFromUrl': '+ Ongeza kutoka URL',
+  'import.confirm': 'Uongeze kamusi hii?',
+  'import.warning': 'Ongeza tu kamusi kutoka vyanzo unavyoviamini.',
+  'import.add': 'Pakua na uongeze',
+  'import.error.invalidUrl': 'Weka anwani sahihi ya https://.',
+  'import.error.tooLarge': 'Faili inazidi MB 5.',
+  'import.error.download': 'Imeshindikana kupakua faili.',
+  'import.error.notGlossary': 'Kiungo hiki si kamusi ya CSV au JSON.',
 }
 
 export default sw

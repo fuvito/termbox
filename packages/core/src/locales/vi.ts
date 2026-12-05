@@ -166,6 +166,16 @@ const vi: Record<string, string> = {
   'settings.title': 'Cài đặt',
   'settings.system': 'Hệ thống',
   'settings.textSize': 'Cỡ chữ',
+
+  'import.title': 'Thêm từ URL',
+  'import.addFromUrl': '+ Thêm từ URL',
+  'import.confirm': 'Thêm bảng thuật ngữ này?',
+  'import.warning': 'Chỉ thêm bảng thuật ngữ từ nguồn bạn tin cậy.',
+  'import.add': 'Tải xuống và thêm',
+  'import.error.invalidUrl': 'Nhập địa chỉ https:// hợp lệ.',
+  'import.error.tooLarge': 'Tệp lớn hơn 5 MB.',
+  'import.error.download': 'Không thể tải tệp xuống.',
+  'import.error.notGlossary': 'Liên kết này không phải bảng thuật ngữ CSV hoặc JSON.',
 }
 
 export default vi

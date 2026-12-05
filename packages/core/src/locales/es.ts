@@ -166,6 +166,16 @@ const es: Record<string, string> = {
   'settings.title': 'Ajustes',
   'settings.system': 'Sistema',
   'settings.textSize': 'Tamaño del texto',
+
+  'import.title': 'Añadir desde URL',
+  'import.addFromUrl': '+ Añadir desde URL',
+  'import.confirm': '¿Añadir este glosario?',
+  'import.warning': 'Añade solo glosarios de fuentes de confianza.',
+  'import.add': 'Descargar y añadir',
+  'import.error.invalidUrl': 'Introduce una dirección https:// válida.',
+  'import.error.tooLarge': 'El archivo supera los 5 MB.',
+  'import.error.download': 'No se pudo descargar el archivo.',
+  'import.error.notGlossary': 'Este enlace no es un glosario CSV o JSON.',
 }
 
 export default es

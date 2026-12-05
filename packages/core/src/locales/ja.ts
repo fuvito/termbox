@@ -166,6 +166,16 @@ const ja: Record<string, string> = {
   'settings.title': '設定',
   'settings.system': 'システム',
   'settings.textSize': '文字サイズ',
+
+  'import.title': 'URLから追加',
+  'import.addFromUrl': '+ URLから追加',
+  'import.confirm': 'この用語集を追加しますか？',
+  'import.warning': '信頼できる提供元の用語集のみ追加してください。',
+  'import.add': 'ダウンロードして追加',
+  'import.error.invalidUrl': '有効な https:// アドレスを入力してください。',
+  'import.error.tooLarge': 'ファイルが5 MBを超えています。',
+  'import.error.download': 'ファイルをダウンロードできませんでした。',
+  'import.error.notGlossary': 'このリンクはCSVまたはJSONの用語集ではありません。',
 }
 
 export default ja

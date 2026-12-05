@@ -84,6 +84,10 @@ export default function SourcesScreen() {
       <Pressable style={s.button} onPress={addFromFile} disabled={!library || busy} accessibilityRole="button">
         {busy ? <ActivityIndicator color="#fff" /> : <Text style={s.buttonText}>{t('sources.btn.addFromFile')}</Text>}
       </Pressable>
+      <Pressable style={s.secondary} onPress={() => router.push('/import')} disabled={!library}
+        accessibilityRole="button">
+        <Text style={s.secondaryText}>{t('import.addFromUrl')}</Text>
+      </Pressable>
       <Pressable style={s.secondary} onPress={() => router.push('/new-glossary')} disabled={!library}
         accessibilityRole="button">
         <Text style={s.secondaryText}>{t('sources.btn.newGlossary')}</Text>

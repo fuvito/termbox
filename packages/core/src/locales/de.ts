@@ -166,6 +166,16 @@ const de: Record<string, string> = {
   'settings.title': 'Einstellungen',
   'settings.system': 'System',
   'settings.textSize': 'Textgröße',
+
+  'import.title': 'Von URL hinzufügen',
+  'import.addFromUrl': '+ Von URL hinzufügen',
+  'import.confirm': 'Dieses Glossar hinzufügen?',
+  'import.warning': 'Füge nur Glossare aus vertrauenswürdigen Quellen hinzu.',
+  'import.add': 'Herunterladen und hinzufügen',
+  'import.error.invalidUrl': 'Gib eine gültige https://-Adresse ein.',
+  'import.error.tooLarge': 'Die Datei ist größer als 5 MB.',
+  'import.error.download': 'Die Datei konnte nicht heruntergeladen werden.',
+  'import.error.notGlossary': 'Dieser Link ist kein CSV- oder JSON-Glossar.',
 }
 
 export default de

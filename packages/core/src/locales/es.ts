@@ -162,6 +162,10 @@ const es: Record<string, string> = {
   'lang.remove.confirm': 'Eliminar',
   'lang.remove.cancel': 'Cancelar',
   'lang.error.invalidJson': 'El archivo no es JSON válido',
+
+  'settings.title': 'Ajustes',
+  'settings.system': 'Sistema',
+  'settings.textSize': 'Tamaño del texto',
 }
 
 export default es

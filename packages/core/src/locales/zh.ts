@@ -162,6 +162,10 @@ const zh: Record<string, string> = {
   'lang.remove.confirm': '移除',
   'lang.remove.cancel': '取消',
   'lang.error.invalidJson': '文件不是有效的JSON',
+
+  'settings.title': '设置',
+  'settings.system': '跟随系统',
+  'settings.textSize': '文字大小',
 }
 
 export default zh

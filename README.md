@@ -245,7 +245,7 @@ Full step-by-step list: [docs/SAFARI-CHECKLIST.md](docs/SAFARI-CHECKLIST.md). Li
 
 ## Mobile app (in development)
 
-An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, A–Z browsing, an About screen, term adding, editing and deleting, CSV/JSON export, and a Sources screen for choosing, importing, creating and deleting glossaries. PIN protection, settings and custom language packs are not available on mobile yet.
+An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, A–Z browsing, an About screen, term adding, editing and deleting, CSV/JSON export, settings (theme, text size, built-in and custom languages), and a Sources screen for choosing, importing, creating and deleting glossaries. PIN protection is not available on mobile yet.
 
 ```bash
 npm install

@@ -162,6 +162,10 @@ const ja: Record<string, string> = {
   'lang.remove.confirm': '削除',
   'lang.remove.cancel': 'キャンセル',
   'lang.error.invalidJson': 'ファイルは有効なJSONではありません',
+
+  'settings.title': '設定',
+  'settings.system': 'システム',
+  'settings.textSize': '文字サイズ',
 }
 
 export default ja

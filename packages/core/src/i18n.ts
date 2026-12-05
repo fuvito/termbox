@@ -38,6 +38,17 @@ export function normalizeLangCode(input: string): string {
 
 export type TFunc = (key: string, vars?: Record<string, string | number>) => string
 
+// Reads a language pack file. Only text entries are kept.
+export function parseLanguagePack(text: string): { strings: Strings; suggestedCode: string } {
+  const parsed = JSON.parse(text) as unknown
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || 'terms' in parsed) {
+    throw new Error('Not a language pack')
+  }
+  const strings = Object.fromEntries(Object.entries(parsed).filter(([, v]) => typeof v === 'string')) as Strings
+  if (Object.keys(strings).length === 0) throw new Error('Not a language pack')
+  return { strings, suggestedCode: strings._name ? normalizeLangCode(strings._name) : '' }
+}
+
 export function createT(strings: Strings): TFunc {
   const fallback = BUILTIN_STRINGS.en
   return (key, vars) => {

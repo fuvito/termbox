@@ -4,14 +4,14 @@ import * as Clipboard from 'expo-clipboard'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { t } from '../i18n'
+import { useSettings } from '../settings'
 import { TermActions } from '../TermActions'
 import { useGlossary } from '../LibraryContext'
-import { type Theme, useTheme } from '../theme'
+import { type Theme, useStyles } from '../theme'
 
 export default function BrowseScreen() {
-  const theme = useTheme()
-  const s = useMemo(() => makeStyles(theme), [theme])
+  const { t } = useSettings()
+  const s = useStyles(makeStyles)
   const { sources, active, glossary } = useGlossary()
   const sections = useMemo(
     () => groupByLetter(glossary).map(g => ({ title: g.letter, data: g.terms })),

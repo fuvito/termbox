@@ -162,6 +162,10 @@ const rw: Record<string, string> = {
   'lang.remove.confirm': 'Vanya',
   'lang.remove.cancel': 'Hagarika',
   'lang.error.invalidJson': 'Dosiye si JSON yemewe',
+
+  'settings.title': 'Igenamiterere',
+  'settings.system': 'Sisitemu',
+  'settings.textSize': 'Ingano y’inyandiko',
 }
 
 export default rw

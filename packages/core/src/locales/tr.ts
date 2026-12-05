@@ -162,6 +162,10 @@ const tr: Record<string, string> = {
   'lang.remove.confirm': 'Kaldır',
   'lang.remove.cancel': 'İptal',
   'lang.error.invalidJson': 'Dosya geçerli bir JSON değil',
+
+  'settings.title': 'Ayarlar',
+  'settings.system': 'Sistem',
+  'settings.textSize': 'Yazı boyutu',
 }
 
 export default tr

@@ -162,6 +162,10 @@ const pt: Record<string, string> = {
   'lang.remove.confirm': 'Remover',
   'lang.remove.cancel': 'Cancelar',
   'lang.error.invalidJson': 'O arquivo não é JSON válido',
+
+  'settings.title': 'Configurações',
+  'settings.system': 'Sistema',
+  'settings.textSize': 'Tamanho do texto',
 }
 
 export default pt

@@ -1,6 +1,5 @@
-import { useMemo } from 'react'
 import { StyleSheet } from 'react-native'
-import { BRAND, type Theme, useTheme } from './theme'
+import { BRAND, type Theme, useStyles, useTheme } from './theme'
 
 // Styles shared by the form and action screens.
 const makeStyles = (c: Theme) => StyleSheet.create({
@@ -21,5 +20,5 @@ const makeStyles = (c: Theme) => StyleSheet.create({
 
 export function useFormStyles() {
   const theme = useTheme()
-  return { theme, s: useMemo(() => makeStyles(theme), [theme]) }
+  return { theme, s: useStyles(makeStyles) }
 }

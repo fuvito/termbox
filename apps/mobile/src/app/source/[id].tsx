@@ -3,11 +3,12 @@ import { useState } from 'react'
 import { Alert, Pressable, ScrollView, type StyleProp, Text, type TextStyle, type ViewStyle } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { exportGlossary } from '../../exportGlossary'
-import { t } from '../../i18n'
+import { useSettings } from '../../settings'
 import { useLibrary } from '../../LibraryContext'
 import { useFormStyles } from '../../ui'
 
 export default function SourceScreen() {
+  const { t } = useSettings()
   const { s } = useFormStyles()
   const { id } = useLocalSearchParams<{ id: string }>()
   const { library, remove } = useLibrary()

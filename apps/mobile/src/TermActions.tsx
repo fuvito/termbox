@@ -1,13 +1,15 @@
 import type { TermEntry } from '@termbox/core/types'
 import { router } from 'expo-router'
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native'
-import { t } from './i18n'
+import { useSettings } from './settings'
 import { useLibrary } from './LibraryContext'
-import { useTheme } from './theme'
+import { useStyles, useTheme } from './theme'
 
 // Edit and delete controls shown under an expanded term.
 export function TermActions({ term }: { term: TermEntry }) {
+  const { t } = useSettings()
   const theme = useTheme()
+  const s = useStyles(makeStyles)
   const { deleteTerm } = useLibrary()
 
   function confirmDelete() {
@@ -34,7 +36,7 @@ export function TermActions({ term }: { term: TermEntry }) {
   )
 }
 
-const s = StyleSheet.create({
+const makeStyles = () => StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'flex-end', gap: 24, paddingTop: 8 },
   action: { fontSize: 14, fontWeight: '600' },
 })

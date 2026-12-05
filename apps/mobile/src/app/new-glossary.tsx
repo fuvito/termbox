@@ -2,11 +2,12 @@ import { router } from 'expo-router'
 import { useState } from 'react'
 import { Pressable, ScrollView, Text, TextInput } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { t } from '../i18n'
+import { useSettings } from '../settings'
 import { useLibrary } from '../LibraryContext'
 import { useFormStyles } from '../ui'
 
 export default function NewGlossaryScreen() {
+  const { t } = useSettings()
   const { s, theme } = useFormStyles()
   const { create } = useLibrary()
   const [name, setName] = useState('')

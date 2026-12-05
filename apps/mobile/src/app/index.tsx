@@ -3,16 +3,17 @@ import { router, Stack } from 'expo-router'
 import { useMemo, useState } from 'react'
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { t } from '../i18n'
+import { useSettings } from '../settings'
 import { TermActions } from '../TermActions'
 import { useGlossary, useLibrary } from '../LibraryContext'
-import { BRAND, type Theme, useTheme } from '../theme'
+import { BRAND, type Theme, useStyles, useTheme } from '../theme'
 
 const RESULT_LIMIT = 50
 
 export default function SearchScreen() {
+  const { t } = useSettings()
   const theme = useTheme()
-  const s = useMemo(() => makeStyles(theme), [theme])
+  const s = useStyles(makeStyles)
   const { library, loadError } = useLibrary()
   const [query, setQuery] = useState('')
   const [mode, setMode] = useState<'term' | 'definition'>('term')
@@ -65,7 +66,12 @@ export default function SearchScreen() {
   return (
     <SafeAreaView edges={['left', 'right']} style={s.screen}>
       <Stack.Screen options={{
-        headerLeft: () => headerButton('ⓘ', t('header.about'), () => router.push('/about')),
+        headerLeft: () => (
+          <View style={s.headerButtons}>
+            {headerButton('ⓘ', t('header.about'), () => router.push('/about'))}
+            {headerButton('⚙\uFE0E', t('settings.title'), () => router.push('/settings'))}
+          </View>
+        ),
         headerRight: () => (
           <View style={s.headerButtons}>
             {headerButton('Az', t('header.browseAZ'), () => router.push('/browse'))}

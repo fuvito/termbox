@@ -1,13 +1,24 @@
 import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
-import { t } from '../i18n'
 import { LibraryProvider } from '../LibraryContext'
+import { SettingsProvider, useSettings } from '../settings'
 import { BRAND, useTheme } from '../theme'
 
 export default function RootLayout() {
-  const theme = useTheme()
   return (
-    <LibraryProvider>
+    <SettingsProvider>
+      <LibraryProvider>
+        <Screens />
+      </LibraryProvider>
+    </SettingsProvider>
+  )
+}
+
+function Screens() {
+  const theme = useTheme()
+  const { t } = useSettings()
+  return (
+    <>
       <Stack screenOptions={{
         headerStyle: { backgroundColor: BRAND },
         headerTintColor: '#fff',
@@ -20,9 +31,10 @@ export default function RootLayout() {
         <Stack.Screen name="new-glossary" options={{ title: t('sources.btn.newGlossary').replace('+ ', '') }} />
         <Stack.Screen name="term" options={{ title: t('sources.addTerm.title') }} />
         <Stack.Screen name="browse" options={{ title: t('browse.title') }} />
+        <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
         <Stack.Screen name="about" options={{ title: t('about.title') }} />
       </Stack>
       <StatusBar style="light" />
-    </LibraryProvider>
+    </>
   )
 }

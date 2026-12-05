@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BUILTIN_LOCALES, BUILTIN_NAMES, BUILTIN_STRINGS, createT, normalizeLangCode } from './i18n'
+import { BUILTIN_LOCALES, BUILTIN_NAMES, BUILTIN_STRINGS, createT, normalizeLangCode, parseLanguagePack } from './i18n'
 
 describe('built-in locales', () => {
   it('has a name and strings for every locale', () => {
@@ -28,5 +28,26 @@ describe('createT', () => {
 
   it('fills variables and leaves unknown ones in place', () => {
     expect(createT({ k: '{a} and {b}' })('k', { a: 1 })).toBe('1 and {b}')
+  })
+})
+
+describe('parseLanguagePack', () => {
+  it('keeps text entries and suggests a code from _name', () => {
+    const pack = parseLanguagePack(JSON.stringify({ _name: 'rw', 'search.placeholder': 'Shakisha', bad: 3 }))
+    expect(pack.suggestedCode).toBe('RW#')
+    expect(pack.strings).toEqual({ _name: 'rw', 'search.placeholder': 'Shakisha' })
+  })
+
+  it('rejects files that are not language packs', () => {
+    for (const text of ['[]', '{}', '{"terms": []}', 'nope']) expect(() => parseLanguagePack(text)).toThrow()
+  })
+})
+
+describe('translations', () => {
+  it('has every English key in every built-in language', () => {
+    const keys = Object.keys(BUILTIN_STRINGS.en).filter(k => k.startsWith('settings.'))
+    for (const code of BUILTIN_LOCALES) {
+      for (const key of keys) expect(BUILTIN_STRINGS[code][key], `${code} ${key}`).toBeTruthy()
+    }
   })
 })

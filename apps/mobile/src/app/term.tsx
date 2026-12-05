@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { Pressable, ScrollView, Text, TextInput } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { t } from '../i18n'
+import { useSettings } from '../settings'
 import { useLibrary } from '../LibraryContext'
 import { useFormStyles } from '../ui'
 
@@ -11,6 +11,7 @@ const EMPTY: TermDraft = { term: '', fullForm: '', definition: '' }
 
 // Adds a term to a glossary, or edits one when termId is given.
 export default function TermScreen() {
+  const { t } = useSettings()
   const { s, theme } = useFormStyles()
   const { sourceId, termId } = useLocalSearchParams<{ sourceId: string; termId?: string }>()
   const { library, saveTerm } = useLibrary()

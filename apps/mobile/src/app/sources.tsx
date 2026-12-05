@@ -2,16 +2,16 @@ import { timeAgo } from '@termbox/core/time'
 import * as DocumentPicker from 'expo-document-picker'
 import { File } from 'expo-file-system'
 import { router } from 'expo-router'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { t } from '../i18n'
+import { useSettings } from '../settings'
 import { useLibrary } from '../LibraryContext'
-import { BRAND, type Theme, useTheme } from '../theme'
+import { BRAND, type Theme, useStyles } from '../theme'
 
 export default function SourcesScreen() {
-  const theme = useTheme()
-  const s = useMemo(() => makeStyles(theme), [theme])
+  const { t } = useSettings()
+  const s = useStyles(makeStyles)
   const { library, loadError, select, add } = useLibrary()
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)

@@ -162,6 +162,10 @@ const sw: Record<string, string> = {
   'lang.remove.confirm': 'Ondoa',
   'lang.remove.cancel': 'Ghairi',
   'lang.error.invalidJson': 'Faili si JSON halali',
+
+  'settings.title': 'Mipangilio',
+  'settings.system': 'Mfumo',
+  'settings.textSize': 'Ukubwa wa maandishi',
 }
 
 export default sw

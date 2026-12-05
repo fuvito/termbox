@@ -1,18 +1,18 @@
 import Constants from 'expo-constants'
-import { useMemo } from 'react'
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { t } from '../i18n'
+import { useSettings } from '../settings'
 import { useLibrary } from '../LibraryContext'
-import { type Theme, useTheme } from '../theme'
+import { type Theme, useStyles } from '../theme'
 
 const REPO = 'https://github.com/fuvito/termbox'
 
 export default function AboutScreen() {
-  const theme = useTheme()
-  const s = useMemo(() => makeStyles(theme), [theme])
+  const { t, packs } = useSettings()
+  const s = useStyles(makeStyles)
   const { library } = useLibrary()
   const credited = (library?.sources ?? []).filter(x => x.author)
+  const packCredits = Object.entries(packs).filter(([, strings]) => strings._author)
 
   const open = (url: string) => { Linking.openURL(url).catch(() => {}) }
   // author links come from imported files, so only web addresses are opened
@@ -46,7 +46,7 @@ export default function AboutScreen() {
           {row(t('about.source'), 'github.com/fuvito/termbox', REPO)}
         </View>
 
-        {credited.length > 0 && (
+        {(credited.length > 0 || packCredits.length > 0) && (
           <View style={s.table}>
             <Text style={s.section}>{t('about.credits')}</Text>
             {credited.map(x => (
@@ -56,6 +56,12 @@ export default function AboutScreen() {
                   <Text style={s.label}>{x.author}</Text>
                   {isWeb(x.authorUrl) && link(t('about.visitSource'), x.authorUrl)}
                 </View>
+              </View>
+            ))}
+            {packCredits.map(([code, strings]) => (
+              <View key={code} style={s.credit}>
+                <Text style={s.value}>{t('about.langPackCredits')} · {code}</Text>
+                <Text style={s.label}>{strings._author}</Text>
               </View>
             ))}
           </View>
@@ -83,7 +89,7 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   label: { color: c.muted, fontSize: 14 },
   value: { color: c.text, fontSize: 14, fontWeight: '500' },
   link: { color: c.primary, fontSize: 14 },
-  section: { color: c.muted, fontSize: 12, fontWeight: '700', textTransform: 'uppercase' },
+  section: { color: c.muted, fontSize: 12, fontWeight: '700' },
   credit: { paddingVertical: 10, gap: 4, borderBottomWidth: 1, borderBottomColor: c.border },
   creditRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 16, marginTop: 24 },

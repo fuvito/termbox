@@ -162,6 +162,10 @@ const vi: Record<string, string> = {
   'lang.remove.confirm': 'Xóa',
   'lang.remove.cancel': 'Hủy',
   'lang.error.invalidJson': 'Tệp không phải JSON hợp lệ',
+
+  'settings.title': 'Cài đặt',
+  'settings.system': 'Hệ thống',
+  'settings.textSize': 'Cỡ chữ',
 }
 
 export default vi

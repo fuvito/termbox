@@ -3,8 +3,8 @@ import { importGlossary } from '@termbox/core/import'
 import type { TermEntry } from '@termbox/core/types'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { addDefaults } from './defaults'
-import { t } from './i18n'
 import { type Library, newSourceId, readLibrary, writeLibrary } from './library'
+import { useSettings } from './settings'
 
 interface LibraryValue {
   library: Library | null    // null until loaded, so a failed load can never be overwritten
@@ -24,6 +24,9 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   const [loadError, setLoadError] = useState<string | null>(null)
   const current = useRef<Library | null>(null)
   const queue = useRef(Promise.resolve())
+  const { t } = useSettings()
+  const translate = useRef(t)
+  translate.current = t
 
   useEffect(() => {
     async function load() {
@@ -64,7 +67,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       create: async (name: string) => {
         const id = newSourceId()
         await change(lib => {
-          const source = emptySource(name, { id, existing: lib.sources, fallbackName: t('sources.newGlossary.defaultName') })
+          const source = emptySource(name, { id, existing: lib.sources, fallbackName: translate.current('sources.newGlossary.defaultName') })
           return { ...lib, sources: [...lib.sources, source], terms: { ...lib.terms, [id]: [] }, activeId: id }
         })
         return id
@@ -81,9 +84,9 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       add: (content: string, filename: string) => change(lib => {
         const id = newSourceId()
         const { source, terms } = importGlossary(content, filename, {
-          id, existing: lib.sources, fallbackName: t('autoName.default'),
+          id, existing: lib.sources, fallbackName: translate.current('autoName.default'),
         })
-        if (terms.length === 0) throw new Error(t('sources.error.failedToLoad'))
+        if (terms.length === 0) throw new Error(translate.current('sources.error.failedToLoad'))
         return { ...lib, sources: [...lib.sources, source], terms: { ...lib.terms, [id]: terms }, activeId: id }
       }),
     }

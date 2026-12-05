@@ -150,5 +150,9 @@
   "lang.remove.title": "Remove this language pack",
   "lang.remove.confirm": "Remove",
   "lang.remove.cancel": "Cancel",
-  "lang.error.invalidJson": "File is not valid JSON"
+  "lang.error.invalidJson": "File is not valid JSON",
+
+  "settings.title": "Settings",
+  "settings.system": "System",
+  "settings.textSize": "Text size"
 }

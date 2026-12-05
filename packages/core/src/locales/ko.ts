@@ -162,6 +162,10 @@ const ko: Record<string, string> = {
   'lang.remove.confirm': '제거',
   'lang.remove.cancel': '취소',
   'lang.error.invalidJson': '파일이 유효한 JSON이 아닙니다',
+
+  'settings.title': '설정',
+  'settings.system': '시스템',
+  'settings.textSize': '글자 크기',
 }
 
 export default ko

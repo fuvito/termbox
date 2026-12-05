@@ -24,7 +24,10 @@
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "test:watch": "npm run test:watch -w @termbox/extension --",
     "lint": "biome lint",
-    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:e2e"
+    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:e2e",
+    "mobile": "npm run start -w @termbox/mobile --",
+    "mobile:ios": "npm run ios -w @termbox/mobile --",
+    "mobile:android": "npm run android -w @termbox/mobile --"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15"

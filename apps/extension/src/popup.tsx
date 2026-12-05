@@ -6,7 +6,8 @@ import {decryptStr,
   deriveKeyFromPin, deriveKeyFromRecoveryKey, encryptStr, generateDekHex,generateRecoveryKey, 
   generateSaltHex, hashStr,
 } from '@termbox/core/crypto'
-import { csvToTermEntries, parseCsv, parseSourcePackJson, termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
+import { csvToTermEntries, parseCsv, termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
+import { importGlossary, uniqueName } from '@termbox/core/import'
 import type { Locale, TFunc } from './locale'
 import {
   BUILTIN_LOCALES, BUILTIN_NAMES,getCustomLangCodes, getCustomStrings,
@@ -95,22 +96,6 @@ function timeAgo(t: TFunc, isoDate: string): string {
   const hours = Math.floor(minutes / 60)
   if (hours < 24) return t('timeAgo.hoursAgo', { h: hours })
   return t('timeAgo.daysAgo', { d: Math.floor(hours / 24) })
-}
-
-function autoName(raw: string, t: TFunc): string {
-  return raw
-    .replace(/\.csv$/i, '')
-    .replace(/[-_]/g, ' ')
-    .replace(/\b\w/g, c => c.toUpperCase())
-    || t('autoName.default')
-}
-
-function uniqueName(base: string, existing: GlossarySource[]): string {
-  const names = new Set(existing.map(s => s.name))
-  if (!names.has(base)) return base
-  let n = 2
-  while (names.has(`${base} - ${n}`)) n++
-  return `${base} - ${n}`
 }
 
 function loadFromFile(file: File): Promise<string> {
@@ -779,28 +764,9 @@ function SourcesView({
     const id = crypto.randomUUID()
     setLoadingId(id)
     try {
-      let terms: TermEntry[]
-      let sourceName: string
-      let author: string | null
-      let authorUrl: string | null
-      if (filename.toLowerCase().endsWith('.json')) {
-        const { terms: jsonTerms, meta, name } = parseSourcePackJson(content)
-        terms = jsonTerms.map((tt, i) => ({ ...tt, id: `${id}_${i}`, sourceId: id }))
-        sourceName = uniqueName(name ?? autoName(filename, t), currentSources)
-        author = meta.author
-        authorUrl = meta.url
-      } else {
-        const { rows, meta } = parseCsv(content, true)
-        terms = csvToTermEntries(rows, id)
-        sourceName = uniqueName(autoName(filename, t), currentSources)
-        author = meta.author
-        authorUrl = meta.url
-      }
-      const source: GlossarySource = {
-        id, name: sourceName, type: 'file', url: null,
-        termCount: terms.length, lastLoaded: new Date().toISOString(),
-        autoRefresh: false, secured: false, author, authorUrl,
-      }
+      const { source, terms } = importGlossary(content, filename, {
+        id, existing: currentSources, fallbackName: t('autoName.default'),
+      })
       await setSources([...currentSources, source])
       await setTerms(id, terms)
       await setActiveSourceId(id)

@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "TermBox",
+    "slug": "termbox",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fuatyazar.termbox.mobile"
+    },
+    "android": {
+      "package": "com.fuatyazar.termbox.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#3B4BC8",
+        "foregroundImage": "./assets/icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-localization"
+    ]
+  }
+}

@@ -243,6 +243,18 @@ Full step-by-step list: [docs/SAFARI-CHECKLIST.md](docs/SAFARI-CHECKLIST.md). Li
 
 ---
 
+## Mobile app (in development)
+
+An Expo / React Native app for iOS and Android lives in `apps/mobile`. It can load a CSV file or JSON source pack, save it on the device and search it. PIN protection, term editing and browsing are not available on mobile yet.
+
+```bash
+npm install
+npm run mobile:ios       # iOS Simulator (macOS + Xcode)
+npm run mobile:android   # Android emulator (needs Android Studio)
+```
+
+---
+
 ## Running locally (browser dev server)
 
 You can develop and test the popup in a regular browser tab — no extension install needed.
@@ -310,12 +322,15 @@ termbox/
         chrome-mock.ts    localStorage + in-memory session mock for dev server
       scripts/            Packaging, icon and screenshot scripts
       tests/              Playwright end-to-end tests
+    mobile/               Expo / React Native app (iOS, Android)
+      src/                Search screen, on-device storage, theme
   packages/
     core/                 Platform-free code, shared between apps
       src/
         types.ts          TermEntry, GlossarySource, SecureSourceMeta interfaces
         search.ts         rankTerms() search algorithm
         csv.ts            CSV and JSON source pack parsing and export
+        import.ts         Turns a loaded file into a glossary source
         crypto.ts         AES-256-GCM encryption helpers (Web Crypto API)
         i18n.ts           Built-in languages and translation function
         locales/          Translation strings

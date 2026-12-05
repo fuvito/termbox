@@ -166,3 +166,7 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Safari
+dist-safari/
+safari/

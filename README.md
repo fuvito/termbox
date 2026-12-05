@@ -49,7 +49,7 @@ No accounts. No backend. No subscription. Works fully offline.
 | Chrome | v1 — available on the Chrome Web Store |
 | Edge | v1 — works without changes (Chromium-based) |
 | Firefox | v1 — publish via `npm run package:firefox` |
-| Safari | Planned |
+| Safari | macOS — generate the Xcode project with `npm run package:safari` (see below) |
 
 ---
 
@@ -188,6 +188,7 @@ Store listing copy, permission justifications, packaging commands, and submissio
 Per-browser pre-submission checklists:
 - Chrome Web Store: [docs/CWS-CHECKLIST.md](docs/CWS-CHECKLIST.md)
 - Firefox AMO: [docs/AMO-CHECKLIST.md](docs/AMO-CHECKLIST.md)
+- Safari (Mac App Store): [docs/SAFARI-CHECKLIST.md](docs/SAFARI-CHECKLIST.md)
 
 ---
 
@@ -213,6 +214,32 @@ Search for **TermBox** in the [Chrome Web Store](https://chrome.google.com/webst
 6. All 5 sample glossaries are loaded automatically on first open
 
 To update after a `git pull`, run `npm run build` again and click the refresh icon on the extension card in `chrome://extensions`.
+
+---
+
+## Installation (Safari)
+
+Requires macOS and Xcode.
+
+1. Generate the Xcode project:
+   ```bash
+   npm install
+   npm run package:safari
+   ```
+   This builds `dist/`, writes a Safari-patched copy to `dist-safari/` (event-page background, Chrome-only manifest keys removed), and runs `xcrun safari-web-extension-converter` to create `safari/TermBox/TermBox.xcodeproj`.
+2. Open the project in Xcode, select your Team under *Signing & Capabilities* for both targets, and Run.
+3. In Safari: **Settings → Extensions** → enable **TermBox** (for unsigned local builds, first enable *Develop → Allow Unsigned Extensions*).
+4. The bundle ID defaults to `com.fuatyazar.termbox`; change it in `scripts/package-safari.mjs` if needed.
+
+### Publishing to the Mac App Store
+
+Safari extensions ship inside a macOS app. Publishing requires an Apple Developer Program membership ($99/year).
+
+1. `npm run package:safari`, open `safari/TermBox/TermBox.xcodeproj`, set your Team on both targets
+2. **Product → Archive → Distribute App → App Store Connect**
+3. Create the app record in App Store Connect, add listing, screenshots, privacy details (**Data Not Collected**) and submit for review
+
+Full step-by-step list: [docs/SAFARI-CHECKLIST.md](docs/SAFARI-CHECKLIST.md). Listing copy and details: [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ---
 
@@ -250,12 +277,14 @@ http://localhost:5173/popup.html?reset
 | `npm run icons` | Regenerate `public/icon16/48/128.png` from the Node.js generator script |
 | `npm run package` | Run all quality gates then build and zip for Chrome Web Store → `termbox.zip` |
 | `npm run package:firefox` | Build and zip for Firefox AMO → `termbox-firefox.zip` |
+| `npm run package:safari` | Build and generate a Safari Xcode project → `safari/` (macOS + Xcode) |
 
 ### Packaging
 
 ```bash
 npm run package           # Chrome → termbox.zip
 npm run package:firefox   # Firefox → termbox-firefox.zip
+npm run package:safari    # Safari → safari/ (Xcode project)
 ```
 
 Both commands run all quality gates (`lint`, `typecheck`, `test:coverage`, `test:e2e`) before building. The build aborts if any gate fails.

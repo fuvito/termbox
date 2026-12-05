@@ -40,9 +40,9 @@ Edge is Chromium-based — the Chrome steps work unchanged:
 2. Open `edge://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select the `dist/` folder.
 
-### Safari (future)
+### Safari
 
-Safari requires an Xcode project wrapper — see the [Safari section](#safari-future) below.
+Requires macOS and Xcode — run `npm run package:safari` and see the [Safari section](#safari-mac-app-store) below.
 
 ---
 
@@ -214,17 +214,31 @@ If a dedicated Edge Add-ons listing is desired in the future, the Chrome package
 
 ---
 
-## Safari (future)
+## Safari (Mac App Store)
 
-Safari requires an Xcode project wrapper generated from the extension build:
+### Build
 
 ```bash
-npm run build
-xcrun safari-web-extension-converter dist/ --project-location . --app-name TermBox
+npm run package:safari
 ```
 
-This produces an Xcode project. Open it, set your Apple Developer team, build, and submit to the Mac App Store. Requires an Apple Developer account ($99/year).
+Runs `npm run build`, then `scripts/package-safari.mjs`, which writes a Safari-patched copy of `dist/` to `dist-safari/` (`dist/` is not modified) and runs `xcrun safari-web-extension-converter` to generate `safari/TermBox/TermBox.xcodeproj` (macOS-only, bundle ID `com.fuatyazar.termbox`). Manifest changes:
+- Replaces `background.service_worker` with `background.scripts`
+- Removes `optional_host_permissions` and `minimum_chrome_version`
 
-No code changes are needed — the `chrome.*` namespace is fully supported in Safari 14+. The only manifest change needed is adding the Safari-specific `browser_specific_settings` block if required.
+Use `node scripts/package-safari.mjs --no-xcode` to produce only `dist-safari/`.
 
-See [Apple's documentation](https://developer.apple.com/documentation/safariservices/safari_web_extensions) for the full submission process.
+### Pre-submission checklist
+
+[docs/SAFARI-CHECKLIST.md](SAFARI-CHECKLIST.md) — covers Xcode signing, smoke testing, App Store Connect setup, store listing fields, and review notes.
+
+### Requirements
+
+- macOS with Xcode (latest) and an Apple Developer Program membership ($99/year)
+- Safari extensions ship inside a macOS app and are distributed via the Mac App Store (or notarized outside it)
+
+### Review timeline
+
+App Review is typically 1–3 days; first submissions or rejections can take longer.
+
+See [Apple's documentation](https://developer.apple.com/documentation/safariservices/safari-web-extensions) for details.

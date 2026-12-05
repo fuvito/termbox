@@ -32,7 +32,7 @@ function pngChunk(type, data) {
   return Buffer.concat([len, t, d, crc])
 }
 
-function encodePng(size, rgba) {
+export function encodePng(size, rgba) {
   const ihdr = Buffer.allocUnsafe(13)
   ihdr.writeUInt32BE(size, 0); ihdr.writeUInt32BE(size, 4)
   ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = ihdr[11] = ihdr[12] = 0
@@ -109,7 +109,7 @@ function createImage(size) {
 const BRAND = [59, 75, 200]   // #3B4BC8
 const WHITE = [255, 255, 255]
 
-function drawIcon(size) {
+export function drawIcon(size) {
   const img = createImage(size)
   const { buf, fillRoundRect, fillRect } = img
   const s = size
@@ -158,10 +158,12 @@ function drawIcon(size) {
 
 // ── Generate files ────────────────────────────────────────────────────────────
 
-for (const size of [16, 48, 128]) {
-  const pixels = drawIcon(size)
-  const png    = encodePng(size, pixels)
-  const path   = resolve(publicDir, `icon${size}.png`)
-  writeFileSync(path, png)
-  console.log(`✓  public/icon${size}.png  (${png.length} B)`)
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  for (const size of [16, 48, 128]) {
+    const pixels = drawIcon(size)
+    const png    = encodePng(size, pixels)
+    const path   = resolve(publicDir, `icon${size}.png`)
+    writeFileSync(path, png)
+    console.log(`✓  public/icon${size}.png  (${png.length} B)`)
+  }
 }

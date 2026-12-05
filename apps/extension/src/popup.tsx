@@ -8,7 +8,7 @@ import {decryptStr,
 } from '@termbox/core/crypto'
 import { csvToTermEntries, parseCsv, termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
 import { importGlossary, uniqueName } from '@termbox/core/import'
-import type { Locale, TFunc } from './locale'
+import type { Locale } from './locale'
 import {
   BUILTIN_LOCALES, BUILTIN_NAMES,getCustomLangCodes, getCustomStrings,
   LocaleCtx, makeT, 
@@ -36,6 +36,7 @@ import {
   setSources,
   setTerms,
 } from './storage'
+import { timeAgo } from '@termbox/core/time'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
 // ─── Theme ────────────────────────────────────────────────────────────────────
@@ -87,16 +88,6 @@ function useStoredPref<T>(key: string, defaultValue: T): [T, (v: T) => void] {
 }
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
-
-function timeAgo(t: TFunc, isoDate: string): string {
-  const diff = Date.now() - new Date(isoDate).getTime()
-  const minutes = Math.floor(diff / 60000)
-  if (minutes < 1) return t('timeAgo.justNow')
-  if (minutes < 60) return t('timeAgo.minutesAgo', { m: minutes })
-  const hours = Math.floor(minutes / 60)
-  if (hours < 24) return t('timeAgo.hoursAgo', { h: hours })
-  return t('timeAgo.daysAgo', { d: Math.floor(hours / 24) })
-}
 
 function loadFromFile(file: File): Promise<string> {
   return new Promise((resolve, reject) => {

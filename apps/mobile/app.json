@@ -19,7 +19,10 @@
       "predictiveBackGestureEnabled": false
     },
     "plugins": [
-      "expo-localization"
-    ]
+      "expo-localization",
+      "expo-router",
+      "expo-asset"
+    ],
+    "scheme": "termbox"
   }
 }

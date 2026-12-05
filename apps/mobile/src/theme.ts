@@ -1,3 +1,5 @@
+import { useColorScheme } from 'react-native'
+
 // Same palette as the browser extension.
 export const BRAND = '#3B4BC8'
 
@@ -14,3 +16,5 @@ export const DARK: Theme = {
   text: '#f9fafb', secondary: '#d1d5db', muted: '#6b7280', primary: '#60a5fa',
   error: '#f87171', tag: '#1e3a5f', tagText: '#93c5fd',
 }
+
+export const useTheme = (): Theme => useColorScheme() === 'dark' ? DARK : LIGHT

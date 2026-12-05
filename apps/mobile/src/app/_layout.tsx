@@ -1,0 +1,23 @@
+import { Stack } from 'expo-router'
+import { StatusBar } from 'expo-status-bar'
+import { t } from '../i18n'
+import { LibraryProvider } from '../LibraryContext'
+import { BRAND, useTheme } from '../theme'
+
+export default function RootLayout() {
+  const theme = useTheme()
+  return (
+    <LibraryProvider>
+      <Stack screenOptions={{
+        headerStyle: { backgroundColor: BRAND },
+        headerTintColor: '#fff',
+        headerBackButtonDisplayMode: 'minimal',
+        contentStyle: { backgroundColor: theme.bg },
+      }}>
+        <Stack.Screen name="index" options={{ title: 'TermBox' }} />
+        <Stack.Screen name="sources" options={{ title: t('sources.title') }} />
+      </Stack>
+      <StatusBar style="light" />
+    </LibraryProvider>
+  )
+}

@@ -245,7 +245,7 @@ Full step-by-step list: [docs/SAFARI-CHECKLIST.md](docs/SAFARI-CHECKLIST.md). Li
 
 ## Mobile app (in development)
 
-An Expo / React Native app for iOS and Android lives in `apps/mobile`. It can load a CSV file or JSON source pack, save it on the device and search it. PIN protection, term editing and browsing are not available on mobile yet.
+An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, and a Sources screen for choosing, adding (CSV or JSON) and deleting glossaries. PIN protection, term editing, export and browsing are not available on mobile yet.
 
 ```bash
 npm install
@@ -323,7 +323,7 @@ termbox/
       scripts/            Packaging, icon and screenshot scripts
       tests/              Playwright end-to-end tests
     mobile/               Expo / React Native app (iOS, Android)
-      src/                Search screen, on-device storage, theme
+      src/                Screens (src/app), on-device storage, theme
   packages/
     core/                 Platform-free code, shared between apps
       src/

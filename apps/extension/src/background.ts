@@ -1,5 +1,6 @@
 // Minimal MV3 service worker — required by the manifest.
 import { csvToTermEntries, parseCsv } from '@termbox/core/csv'
+import { DEFAULT_GLOSSARIES } from '@termbox/core/defaults'
 import { getSources, setActiveSourceId, setSources, setTerms } from './storage'
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
@@ -7,16 +8,8 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   const existing = await getSources()
   if (existing.length > 0) return
 
-  const defaults = [
-    { file: 'artificial-intelligence-and-machine-learning.csv', name: 'AI / ML' },
-    { file: 'biotest-diagnostics.csv', name: 'Biotest Diagnostics' },
-    { file: 'cybersecurity.csv', name: 'Cybersecurity' },
-    { file: 'finance-business-intelligence.csv', name: 'Finance & Business Intelligence' },
-    { file: 'software-engineering-cloud-devops.csv', name: 'Software Engineering & DevOps' },
-  ]
-
   const sources = []
-  for (const { file, name } of defaults) {
+  for (const { file, name } of DEFAULT_GLOSSARIES) {
     try {
       const text = await (await fetch(chrome.runtime.getURL(file))).text()
       const id = crypto.randomUUID()

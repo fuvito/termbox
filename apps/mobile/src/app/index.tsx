@@ -1,0 +1,122 @@
+import { rankTerms, type SearchResult } from '@termbox/core/search'
+import { router, Stack } from 'expo-router'
+import { useMemo, useState } from 'react'
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { t } from '../i18n'
+import { useLibrary } from '../LibraryContext'
+import { BRAND, type Theme, useTheme } from '../theme'
+
+const RESULT_LIMIT = 50
+
+export default function SearchScreen() {
+  const theme = useTheme()
+  const s = useMemo(() => makeStyles(theme), [theme])
+  const { library, loadError } = useLibrary()
+  const [query, setQuery] = useState('')
+  const [mode, setMode] = useState<'term' | 'definition'>('term')
+  const [openId, setOpenId] = useState<string | null>(null)
+
+  const sources = library?.sources ?? []
+  const active = sources.find(x => x.id === library?.activeId)
+  const glossary = useMemo(() => {
+    if (!library) return []
+    const selected = library.sources.find(x => x.id === library.activeId)
+    return (selected ? [selected] : library.sources).flatMap(x => library.terms[x.id] ?? [])
+  }, [library])
+  const { results, hasMore } = useMemo(
+    () => rankTerms(glossary, query, mode, RESULT_LIMIT),
+    [glossary, query, mode],
+  )
+
+  const openSources = () => router.push('/sources')
+
+  function renderResult({ item }: { item: SearchResult }) {
+    const open = openId === item.id
+    const sourceName = !active && sources.length > 1 ? sources.find(x => x.id === item.sourceId)?.name : null
+    return (
+      <Pressable style={s.card} onPress={() => setOpenId(open ? null : item.id)}>
+        <Text style={s.term}>{item.term}</Text>
+        {item.fullForm && <Text style={s.fullForm}>{item.fullForm}</Text>}
+        {item.domain && <Text style={s.tag}>{item.domain}</Text>}
+        <Text style={s.definition} numberOfLines={open ? undefined : 2}>{item.definition}</Text>
+        {open && item.aliases.length > 0 &&
+          <Text style={s.detail}>{t('search.alsoKnownAs', { aliases: item.aliases.join(', ') })}</Text>}
+        {open && item.sourceReference &&
+          <Text style={s.detail}>{t('search.sourceRef', { ref: item.sourceReference })}</Text>}
+        {sourceName && <Text style={s.detail}>{sourceName}</Text>}
+      </Pressable>
+    )
+  }
+
+  const empty = !library ? (loadError ? undefined : <ActivityIndicator style={s.spinner} />)
+    : sources.length === 0 ? (
+      <View>
+        <Text style={s.empty}>{t('search.empty.body')}</Text>
+        <Pressable style={s.button} onPress={openSources} accessibilityRole="button">
+          <Text style={s.buttonText}>{t('search.empty.addGlossary')}</Text>
+        </Pressable>
+      </View>
+    )
+    : <Text style={s.empty}>{query.trim().length < 2 ? t('search.idle') : t('search.noResults', { query: query.trim() })}</Text>
+
+  return (
+    <SafeAreaView edges={['left', 'right']} style={s.screen}>
+      <Stack.Screen options={{
+        headerRight: () => (
+          <Pressable onPress={openSources} hitSlop={12} accessibilityRole="button"
+            accessibilityLabel={t('header.manageSources')}>
+            <Text style={s.menu}>≡</Text>
+          </Pressable>
+        ),
+      }} />
+      <TextInput style={s.input} value={query} onChangeText={setQuery}
+        placeholder={t('search.placeholder')} placeholderTextColor={theme.muted}
+        autoCapitalize="none" autoCorrect={false} clearButtonMode="while-editing" />
+      <View style={s.row}>
+        {(['term', 'definition'] as const).map(m => (
+          <Pressable key={m} onPress={() => setMode(m)} accessibilityRole="button"
+            accessibilityState={{ selected: mode === m }} style={[s.chip, mode === m && s.chipOn]}>
+            <Text style={[s.chipText, mode === m && s.chipTextOn]}>{t(`search.mode.${m}`)}</Text>
+          </Pressable>
+        ))}
+      </View>
+      {sources.length > 0 && (
+        <Pressable onPress={openSources} accessibilityRole="button">
+          <Text style={s.subtitle} numberOfLines={1}>
+            {active ? active.name : t('search.allSources')} · {t('sources.termCountPlural', { count: glossary.length })} ›
+          </Text>
+        </Pressable>
+      )}
+      {loadError && <Text style={s.error}>{loadError}</Text>}
+      <FlatList data={results} keyExtractor={item => item.id} renderItem={renderResult}
+        extraData={openId} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+        contentContainerStyle={s.list} ListEmptyComponent={empty}
+        ListFooterComponent={hasMore ? <Text style={s.empty}>{t('search.hasMore')}</Text> : undefined} />
+    </SafeAreaView>
+  )
+}
+
+const makeStyles = (c: Theme) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: c.bg },
+  menu: { color: '#fff', fontSize: 24, paddingHorizontal: 6 },
+  input: { margin: 12, padding: 12, fontSize: 16, borderWidth: 1, borderRadius: 10, borderColor: c.border, backgroundColor: c.surface, color: c.text },
+  row: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
+  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  chipOn: { backgroundColor: BRAND, borderColor: BRAND },
+  chipText: { color: c.secondary, fontSize: 13 },
+  chipTextOn: { color: '#fff' },
+  subtitle: { color: c.primary, fontSize: 13, paddingHorizontal: 14, paddingVertical: 4 },
+  list: { padding: 12, paddingBottom: 40, gap: 8 },
+  card: { padding: 12, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, gap: 4 },
+  term: { color: c.text, fontSize: 17, fontWeight: '700' },
+  fullForm: { color: c.secondary, fontSize: 14 },
+  tag: { alignSelf: 'flex-start', color: c.tagText, backgroundColor: c.tag, fontSize: 11, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: 'hidden' },
+  definition: { color: c.secondary, fontSize: 14, lineHeight: 20 },
+  detail: { color: c.muted, fontSize: 12 },
+  empty: { color: c.muted, textAlign: 'center', padding: 24 },
+  spinner: { padding: 24 },
+  button: { alignSelf: 'center', backgroundColor: BRAND, borderRadius: 10, paddingHorizontal: 20, paddingVertical: 12 },
+  buttonText: { color: '#fff', fontWeight: '600' },
+  error: { color: c.error, paddingHorizontal: 12, paddingBottom: 8 },
+})

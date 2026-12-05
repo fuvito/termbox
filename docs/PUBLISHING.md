@@ -14,7 +14,7 @@ For day-to-day pre-submission checklists see the per-store files linked below.
    npm run build
    ```
 2. Open `chrome://extensions` and enable **Developer mode** (top-right toggle).
-3. Click **Load unpacked** and select the `dist/` folder.
+3. Click **Load unpacked** and select the `apps/extension/dist/` folder.
 4. The TermBox icon appears in the toolbar — all 5 sample glossaries load automatically on first open.
 
 To update after a code change: run `npm run build` again, then click the refresh icon on the extension card in `chrome://extensions`.
@@ -38,7 +38,7 @@ Edge is Chromium-based — the Chrome steps work unchanged:
 
 1. Build: `npm run build`
 2. Open `edge://extensions` and enable **Developer mode**.
-3. Click **Load unpacked** and select the `dist/` folder.
+3. Click **Load unpacked** and select the `apps/extension/dist/` folder.
 
 ### Safari
 
@@ -140,7 +140,7 @@ No analytics, no tracking, no external connections.
 npm run package:firefox
 ```
 
-Builds `dist/` then injects `browser_specific_settings.gecko` into `manifest.json` inside the zip without modifying `dist/`.
+Builds `apps/extension/dist/` then injects `browser_specific_settings.gecko` into `manifest.json` inside the zip without modifying `apps/extension/dist/`.
 Produces **`termbox-firefox.zip`** — upload this to addons.mozilla.org.
 
 The script also transforms the manifest for Firefox compatibility:
@@ -194,7 +194,7 @@ To reproduce the build:
   # produces termbox-firefox.zip
 
 The only difference from the Chrome package is browser_specific_settings injected
-into manifest.json by scripts/zip-firefox.mjs at zip time. No source files are modified.
+into manifest.json by apps/extension/scripts/zip-firefox.mjs at zip time. No source files are modified.
 
 All logic runs locally. No remote code. No eval(). No external requests at runtime.
 chrome.storage.session is used to hold PIN session DEKs in memory (not persisted to disk).
@@ -222,11 +222,11 @@ If a dedicated Edge Add-ons listing is desired in the future, the Chrome package
 npm run package:safari
 ```
 
-Runs `npm run build`, then `scripts/package-safari.mjs`, which writes a Safari-patched copy of `dist/` to `dist-safari/` (`dist/` is not modified) and runs `xcrun safari-web-extension-converter` to generate `safari/TermBox/TermBox.xcodeproj` (macOS-only, bundle ID `com.fuatyazar.termbox`). Manifest changes:
+Runs `npm run build`, then `apps/extension/scripts/package-safari.mjs`, which writes a Safari-patched copy of `apps/extension/dist/` to `apps/extension/dist-safari/` (`apps/extension/dist/` is not modified) and runs `xcrun safari-web-extension-converter` to generate `apps/extension/safari/TermBox/TermBox.xcodeproj` (macOS-only, bundle ID `com.fuatyazar.termbox`). Manifest changes:
 - Replaces `background.service_worker` with `background.scripts`
 - Removes `optional_host_permissions` and `minimum_chrome_version`
 
-Use `node scripts/package-safari.mjs --no-xcode` to produce only `dist-safari/`.
+Use `node apps/extension/scripts/package-safari.mjs --no-xcode` to produce only `apps/extension/dist-safari/`.
 
 ### Pre-submission checklist
 

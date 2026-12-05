@@ -167,6 +167,10 @@ vite.config.ts.timestamp-*
 # Turbo Repo
 .turbo
 
+# Playwright
+test-results/
+playwright-report/
+
 # Safari
 dist-safari/
 safari/

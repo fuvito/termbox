@@ -209,7 +209,7 @@ Search for **TermBox** in the [Chrome Web Store](https://chrome.google.com/webst
    ```
 2. Open Chrome and go to `chrome://extensions`
 3. Enable **Developer mode** (top-right toggle)
-4. Click **Load unpacked** and select the `dist/` folder
+4. Click **Load unpacked** and select the `apps/extension/dist/` folder
 5. The TermBox icon appears in your toolbar — click it to open
 6. All 5 sample glossaries are loaded automatically on first open
 
@@ -226,16 +226,16 @@ Requires macOS and Xcode.
    npm install
    npm run package:safari
    ```
-   This builds `dist/`, writes a Safari-patched copy to `dist-safari/` (event-page background, Chrome-only manifest keys removed), and runs `xcrun safari-web-extension-converter` to create `safari/TermBox/TermBox.xcodeproj`.
+   This builds `apps/extension/dist/`, writes a Safari-patched copy to `apps/extension/dist-safari/` (event-page background, Chrome-only manifest keys removed), and runs `xcrun safari-web-extension-converter` to create `apps/extension/safari/TermBox/TermBox.xcodeproj`.
 2. Open the project in Xcode, select your Team under *Signing & Capabilities* for both targets, and Run.
 3. In Safari: **Settings → Extensions** → enable **TermBox** (for unsigned local builds, first enable *Develop → Allow Unsigned Extensions*).
-4. The bundle ID defaults to `com.fuatyazar.termbox`; change it in `scripts/package-safari.mjs` if needed.
+4. The bundle ID defaults to `com.fuatyazar.termbox`; change it in `apps/extension/scripts/package-safari.mjs` if needed.
 
 ### Publishing to the Mac App Store
 
 Safari extensions ship inside a macOS app. Publishing requires an Apple Developer Program membership ($99/year).
 
-1. `npm run package:safari`, open `safari/TermBox/TermBox.xcodeproj`, set your Team on both targets
+1. `npm run package:safari`, open `apps/extension/safari/TermBox/TermBox.xcodeproj`, set your Team on both targets
 2. **Product → Archive → Distribute App → App Store Connect**
 3. Create the app record in App Store Connect, add listing, screenshots, privacy details (**Data Not Collected**) and submit for review
 
@@ -271,20 +271,20 @@ http://localhost:5173/popup.html?reset
 | Command | Description |
 |---|---|
 | `npm run serve` | Start Vite dev server — test in browser without installing as extension |
-| `npm run dev` | Watch-build to `dist/` — reload unpacked extension in Chrome as you edit |
-| `npm run build` | Production build to `dist/` |
+| `npm run dev` | Watch-build to `apps/extension/dist/` — reload unpacked extension in Chrome as you edit |
+| `npm run build` | Production build to `apps/extension/dist/` |
 | `npm run typecheck` | TypeScript type check (no emit) |
-| `npm run icons` | Regenerate `public/icon16/48/128.png` from the Node.js generator script |
-| `npm run package` | Run all quality gates then build and zip for Chrome Web Store → `termbox.zip` |
-| `npm run package:firefox` | Build and zip for Firefox AMO → `termbox-firefox.zip` |
-| `npm run package:safari` | Build and generate a Safari Xcode project → `safari/` (macOS + Xcode) |
+| `npm run icons` | Regenerate `apps/extension/public/icon16/48/128.png` from the Node.js generator script |
+| `npm run package` | Run all quality gates then build and zip for Chrome Web Store → `apps/extension/termbox.zip` |
+| `npm run package:firefox` | Build and zip for Firefox AMO → `apps/extension/termbox-firefox.zip` |
+| `npm run package:safari` | Build and generate a Safari Xcode project → `apps/extension/safari/` (macOS + Xcode) |
 
 ### Packaging
 
 ```bash
 npm run package           # Chrome → termbox.zip
 npm run package:firefox   # Firefox → termbox-firefox.zip
-npm run package:safari    # Safari → safari/ (Xcode project)
+npm run package:safari    # Safari → apps/extension/safari/ (Xcode project)
 ```
 
 Both commands run all quality gates (`lint`, `typecheck`, `test:coverage`, `test:e2e`) before building. The build aborts if any gate fails.
@@ -295,23 +295,33 @@ See [docs/PUBLISHING.md](docs/PUBLISHING.md) for store listing copy, submission 
 
 ## Project structure
 
+npm workspaces monorepo. Run all commands from the repo root.
+
 ```
 termbox/
-  public/
-    manifest.json       Chrome MV3 manifest
-  src/
-    popup.tsx           React UI — SearchView, SourcesView, PinModal, App
-    background.ts       Minimal MV3 service worker
-    types.ts            TermEntry, GlossarySource, SecureSourceMeta interfaces
-    search.ts           rankTerms() search algorithm
-    csv.ts              RFC 4180 CSV parser
-    crypto.ts           AES-256-GCM encryption helpers (Web Crypto API)
-    storage.ts          chrome.storage.local / session helpers
-    chrome-mock.ts      localStorage + in-memory session mock for dev server
-  popup.html            Extension popup shell
-  vite.config.ts        Dual entry (popup + background)
-  tsconfig.json
-  package.json
+  apps/
+    extension/            Browser extension (Chrome, Edge, Firefox, Safari)
+      public/             Manifest, icons, bundled glossaries
+      src/
+        popup.tsx         React UI — SearchView, SourcesView, PinModal, App
+        background.ts     Minimal MV3 service worker
+        storage.ts        chrome.storage.local / session helpers
+        locale.ts         Custom language packs and React locale context
+        chrome-mock.ts    localStorage + in-memory session mock for dev server
+      scripts/            Packaging, icon and screenshot scripts
+      tests/              Playwright end-to-end tests
+  packages/
+    core/                 Platform-free code, shared between apps
+      src/
+        types.ts          TermEntry, GlossarySource, SecureSourceMeta interfaces
+        search.ts         rankTerms() search algorithm
+        csv.ts            CSV and JSON source pack parsing and export
+        crypto.ts         AES-256-GCM encryption helpers (Web Crypto API)
+        i18n.ts           Built-in languages and translation function
+        locales/          Translation strings
+  samples/                Downloadable sample CSVs
+  sample-packs/           Source and language pack templates
+  docs/
 ```
 
 ---

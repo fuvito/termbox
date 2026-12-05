@@ -1,7 +1,11 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
 	"files": {
-		"includes": ["src/**/*.ts", "src/**/*.tsx"]
+		"includes": [
+			"apps/*/src/**/*.ts",
+			"apps/*/src/**/*.tsx",
+			"packages/*/src/**/*.ts"
+		]
 	},
 	"linter": {
 		"enabled": true,
@@ -25,7 +29,9 @@
 	},
 	"overrides": [
 		{
-			"includes": ["src/**/*.test.ts"],
+			"includes": [
+				"**/*.test.ts"
+			],
 			"linter": {
 				"rules": {
 					"style": {

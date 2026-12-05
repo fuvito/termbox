@@ -9,7 +9,7 @@ import net from 'net'
 
 const __dir = path.dirname(fileURLToPath(import.meta.url))
 const ROOT  = path.join(__dir, '..')
-const OUT   = path.join(ROOT, 'docs', 'screenshots')
+const OUT   = path.join(ROOT, '..', '..', 'docs', 'screenshots')
 const POPUP = 'http://localhost:5173/popup.html'
 const W = 1280, H = 800
 

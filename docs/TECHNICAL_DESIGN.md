@@ -1,5 +1,8 @@
 # TermBox — Technical Design
 
+> The repo is now an npm workspaces monorepo. The extension lives in `apps/extension`; types, CSV parsing, search, crypto and translations live in `packages/core`. Paths below predate this layout.
+
+
 ## Architecture
 
 Single Chrome MV3 extension (v1). No backend. No authentication. No external services (except explicit user-provided CSV URLs).

@@ -6,7 +6,7 @@ A standalone Chrome MV3 extension (v1) that lets anyone load a CSV glossary (fro
 
 Safari and Firefox support is planned after v1. Write the code with that in mind: use `chrome.*` APIs only (both Safari 14+ and Firefox 109+ support the `chrome` namespace as an alias), avoid any Chrome-specific APIs, and keep `manifest.json` in standard WebExtensions format. The only file that will need changes per browser is `manifest.json`.
 
-This project does NOT live inside the TermUp monorepo. It is a separate flat project with no workspace dependencies. Create it in a new directory (e.g. `C:\dev\termbox` or wherever the user specifies).
+This project does NOT live inside the TermUp monorepo. It is its own npm workspaces repo: the browser extension is in `apps/extension`, shared code in `packages/core`. The notes below describe the original v1 build; file paths in them predate this layout.
 
 Read `DESCRIPTION.md`, `TASKLIST.md`, and `TECHNICAL_DESIGN.md` in this same folder before starting. Those files contain the full spec.
 
@@ -306,7 +306,7 @@ Safari and Firefox are planned after Chrome v1 ships. Write code now so that por
 
 ## What NOT to do
 
-- Do not create a monorepo or add workspace packages
+- Keep the npm workspaces layout: `apps/*` for apps, `packages/core` for platform-free code (no DOM, `chrome.*` or React in core)
 - Do not add Supabase or any auth
 - Do not add a backend or any server-side code
 - Do not add Tailwind or any CSS framework

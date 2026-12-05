@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { generateDekHex } from './crypto'
+import { generateDekHex } from '@termbox/core/crypto'
 import {
   clearSessionDek,
   deleteEncryptedBlob,deleteSecureMeta,deleteTerms,
@@ -13,7 +13,7 @@ import {
   setSecureTerms,
   setSessionDek,setSources,setTerms, 
 } from './storage'
-import type { GlossarySource, SecureSourceMeta, TermEntry } from './types'
+import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
 // ─── chrome mock ──────────────────────────────────────────────────────────────
 // Stub chrome before any module-level code in storage.ts runs.

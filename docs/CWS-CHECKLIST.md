@@ -36,11 +36,11 @@ npm run test:coverage  # all thresholds ≥ 90%
 
 ## 3. Manifest Sanity Check
 
-Open `public/manifest.json` and verify:
+Open `apps/extension/public/manifest.json` and verify:
 
 - [ ] `"version"` matches the intended release (e.g. `"1.0.6"`)
 - [ ] `"description"` is ≤ 132 characters
-- [ ] Icons listed: `"16"`, `"48"`, `"128"` — all files present in `dist/`
+- [ ] Icons listed: `"16"`, `"48"`, `"128"` — all files present in `apps/extension/dist/`
 - [ ] Permissions: only `"storage"` declared as required
 - [ ] `optional_host_permissions`: `"<all_urls>"` (reserved for future URL loading — not used at runtime)
 - [ ] No `"content_scripts"` with broad match patterns
@@ -53,8 +53,8 @@ Open `public/manifest.json` and verify:
 Load the **built** extension (not dev server) and walk through each flow:
 
 ```
-# Load dist/ as unpacked extension
-1. chrome://extensions → enable Developer mode → Load unpacked → select dist/
+# Load apps/extension/dist/ as unpacked extension
+1. chrome://extensions → enable Developer mode → Load unpacked → select apps/extension/dist/
 ```
 
 - [ ] Popup opens on first run with all 5 bundled glossaries loaded (AI / ML, Biotest Diagnostics, Cybersecurity, Software Engineering & DevOps, Finance & Business Intelligence)
@@ -80,7 +80,7 @@ All files in `docs/screenshots/`:
 
 | Asset | File | Size | Required |
 |---|---|---|---|
-| Icon | `dist/icon128.png` | 128×128 | ✅ Yes |
+| Icon | `apps/extension/dist/icon128.png` | 128×128 | ✅ Yes |
 | Small promo tile | `docs/screenshots/promo-tile-440x280.png` | 440×280 | Recommended |
 | Large promo tile | `docs/screenshots/large-promo-920x680.png` | 920×680 | Recommended |
 | Marquee | `docs/screenshots/marquee-promo-1400x560.png` | 1400×560 | Optional |

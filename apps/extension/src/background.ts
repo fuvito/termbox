@@ -1,5 +1,5 @@
 // Minimal MV3 service worker — required by the manifest.
-import { csvToTermEntries, parseCsv } from './csv'
+import { csvToTermEntries, parseCsv } from '@termbox/core/csv'
 import { getSources, setActiveSourceId, setSources, setTerms } from './storage'
 
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {

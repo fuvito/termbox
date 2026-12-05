@@ -11,7 +11,7 @@ export default defineConfig({
     {
       name: 'serve-samples',
       configureServer(server) {
-        const samplesDir = resolve(import.meta.dirname, 'samples')
+        const samplesDir = resolve(import.meta.dirname, '../../samples')
         server.middlewares.use((req, res, next) => {
           const name = (req.url ?? '/').split('?')[0].slice(1)
           if (!name.endsWith('.csv')) return next()
@@ -43,7 +43,6 @@ export default defineConfig({
         'src/chrome-mock.ts',
         'src/background.ts',
         'src/importer.ts',
-        'src/locales/**',
       ],
       thresholds: {
         statements: 90,

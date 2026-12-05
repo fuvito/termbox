@@ -1,43 +1,32 @@
 {
   "name": "termbox",
-  "version": "1.0.6",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "serve": "vite",
-    "dev": "vite build --watch --mode development",
-    "build": "vite build",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test",
-    "lint": "biome lint src",
-    "icons": "node scripts/generate-icons.mjs",
-    "screenshots": "node scripts/take-screenshots.mjs",
-    "promo": "node scripts/generate-promo.mjs",
-    "promo:large": "node scripts/generate-large-promo.mjs",
-    "marquee": "node scripts/generate-marquee.mjs",
-    "prepackage": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:e2e",
-    "package": "npm run build && node scripts/zip.mjs",
-    "package:firefox": "npm run build && node scripts/zip-firefox.mjs",
-    "package:safari": "npm run build && node scripts/package-safari.mjs"
-  },
-  "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "serve": "npm run serve -w @termbox/extension --",
+    "dev": "npm run dev -w @termbox/extension --",
+    "build": "npm run build -w @termbox/extension --",
+    "test:e2e": "npm run test:e2e -w @termbox/extension --",
+    "icons": "npm run icons -w @termbox/extension --",
+    "screenshots": "npm run screenshots -w @termbox/extension --",
+    "promo": "npm run promo -w @termbox/extension --",
+    "promo:large": "npm run promo:large -w @termbox/extension --",
+    "marquee": "npm run marquee -w @termbox/extension --",
+    "package": "npm run package -w @termbox/extension --",
+    "package:firefox": "npm run package:firefox -w @termbox/extension --",
+    "package:safari": "npm run package:safari -w @termbox/extension --",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "test:watch": "npm run test:watch -w @termbox/extension --",
+    "lint": "biome lint",
+    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run test:e2e"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@playwright/test": "^1.64.1",
-    "@types/chrome": "^0.3.5",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "@vitest/coverage-v8": "^5.0.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.5"
+    "@biomejs/biome": "2.5.15"
   }
 }

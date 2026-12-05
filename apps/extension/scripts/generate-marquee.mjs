@@ -13,7 +13,7 @@ import net from 'net'
 
 const __dir = path.dirname(fileURLToPath(import.meta.url))
 const ROOT  = path.join(__dir, '..')
-const OUT   = path.join(ROOT, 'docs', 'screenshots', 'marquee-promo-1400x560.png')
+const OUT   = path.join(ROOT, '..', '..', 'docs', 'screenshots', 'marquee-promo-1400x560.png')
 const W = 1400, H = 560
 
 // ─── PNG utils ────────────────────────────────────────────────────────────────

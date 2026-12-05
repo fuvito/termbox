@@ -1,7 +1,7 @@
 // Activates only outside a real Chrome extension context (e.g. `npm run serve`).
 // Backs chrome.storage.local with localStorage and chrome.storage.session with
 // an in-memory object so the popup works in a browser tab.
-import type { GlossarySource } from './types'
+import type { GlossarySource } from '@termbox/core/types'
 
 // biome-ignore lint/suspicious/noExplicitAny: globalThis needs any to attach chrome mock
 const g = globalThis as any
@@ -90,7 +90,7 @@ if (!g.chrome?.storage) {
     const existing = await getSources()
     if (existing.length > 0) { _devInitResolve(); return }
 
-    const { csvToTermEntries, parseCsv } = await import('./csv')
+    const { csvToTermEntries, parseCsv } = await import('@termbox/core/csv')
     const defaults = [
       { file: 'artificial-intelligence-and-machine-learning.csv', name: 'AI / ML' },
       { file: 'biotest-diagnostics.csv', name: 'Biotest Diagnostics' },

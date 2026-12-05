@@ -5,8 +5,8 @@ import { createRoot } from 'react-dom/client'
 import {decryptStr, 
   deriveKeyFromPin, deriveKeyFromRecoveryKey, encryptStr, generateDekHex,generateRecoveryKey, 
   generateSaltHex, hashStr,
-} from './crypto'
-import { csvToTermEntries, parseCsv, parseSourcePackJson, termEntriesToCsv, termEntriesToSourcePackJson } from './csv'
+} from '@termbox/core/crypto'
+import { csvToTermEntries, parseCsv, parseSourcePackJson, termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
 import type { Locale, TFunc } from './locale'
 import {
   BUILTIN_LOCALES, BUILTIN_NAMES,getCustomLangCodes, getCustomStrings,
@@ -14,8 +14,8 @@ import {
   normalizeLangCode, removeCustomPack,
   saveCustomPack, useLocale,
 } from './locale'
-import type { SearchResult } from './search'
-import { rankTerms } from './search'
+import type { SearchResult } from '@termbox/core/search'
+import { rankTerms } from '@termbox/core/search'
 import {
   clearSessionDek,
   deleteEncryptedBlob,
@@ -35,7 +35,7 @@ import {
   setSources,
   setTerms,
 } from './storage'
-import type { GlossarySource, SecureSourceMeta, TermEntry } from './types'
+import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
 // ─── Theme ────────────────────────────────────────────────────────────────────
 

@@ -10,9 +10,9 @@ The extension code is already Firefox-compatible — `chrome.*` is supported as 
 npm run package:firefox
 ```
 
-This runs `npm run build` then `scripts/zip-firefox.mjs`, which:
-- Zips the same `dist/` folder as the Chrome package
-- Transforms `manifest.json` inside the zip (does **not** modify `dist/`):
+This runs `npm run build` then `apps/extension/scripts/zip-firefox.mjs`, which:
+- Zips the same `apps/extension/dist/` folder as the Chrome package
+- Transforms `manifest.json` inside the zip (does **not** modify `apps/extension/dist/`):
   - Injects `browser_specific_settings.gecko`
   - Replaces `background.service_worker` with `background.scripts`
   - Removes `optional_host_permissions` (unsupported before Firefox 128)
@@ -98,7 +98,7 @@ To reproduce the build:
   # produces termbox-firefox.zip
 
 The only difference from the Chrome package is browser_specific_settings injected
-into manifest.json by scripts/zip-firefox.mjs at zip time. No source files are modified.
+into manifest.json by apps/extension/scripts/zip-firefox.mjs at zip time. No source files are modified.
 
 All logic runs locally. No remote code. No eval(). No external requests at runtime.
 chrome.storage.session is used to hold PIN session DEKs in memory (not persisted to disk).

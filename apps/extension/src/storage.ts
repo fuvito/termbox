@@ -1,5 +1,5 @@
-import { decryptStr, encryptStr, importDekHex } from './crypto'
-import type { GlossarySource, SecureSourceMeta, TermEntry } from './types'
+import { decryptStr, encryptStr, importDekHex } from '@termbox/core/crypto'
+import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
 const SOURCES_KEY = 'termbox_sources'
 const termsKey = (sourceId: string) => `termbox_terms_${sourceId}`

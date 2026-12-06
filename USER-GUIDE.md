@@ -337,6 +337,8 @@ The header has three buttons, and the glossary name below it opens Glossary Sour
 | **Book icon** | Open Glossary Sources |
 | **⋯ (More)** | Opens a menu with **Text size** (A− / A+), **Dark / Light mode**, **Language** and **About TermBox** |
 
+Dark mode starts from your system setting until you choose one in the menu.
+
 The popup can be **resized** by dragging any edge or corner.
 
 All display preferences are saved automatically and persist across sessions.

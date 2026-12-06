@@ -118,6 +118,19 @@ declare const __APP_VERSION__: string
 
 // ─── AboutView ────────────────────────────────────────────────────────────────
 
+// The back button in the header of every screen except search.
+function BackButton({ onBack, label }: { onBack: () => void; label: string }) {
+  return (
+    <button type="button" onClick={onBack} title={label} aria-label={label}
+      style={{
+        background: 'rgba(255,255,255,0.16)', border: 'none', borderRadius: 8, color: '#fff', cursor: 'pointer',
+        width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, flexShrink: 0,
+      }}>
+      <Icon name="chevronLeft" size={20} />
+    </button>
+  )
+}
+
 function AboutView({ onBack, theme, prefs, sources }: {
   onBack: () => void
   theme: Theme
@@ -157,10 +170,7 @@ function AboutView({ onBack, theme, prefs, sources }: {
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: theme.bg }}>
 
       <header style={{ background: BRAND, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-        <button type="button" onClick={onBack}
-          style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', fontSize: 20, padding: '0 4px 0 0', lineHeight: 1, opacity: 0.85 }}>
-          ←
-        </button>
+        <BackButton onBack={onBack} label={t('pin.back')} />
         <span style={{ fontWeight: 700, color: '#fff', fontSize: 18 }}>{t('about.title')}</span>
       </header>
 
@@ -942,8 +952,8 @@ function SourcesView({
   }
 
   const iconBtn: React.CSSProperties = {
-    background: 'none', border: 'none', cursor: 'pointer',
-    padding: '4px 6px', borderRadius: 4, color: theme.muted, fontSize: 14, lineHeight: 1,
+    background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center',
+    padding: '5px 6px', borderRadius: 8, color: theme.muted, fontSize: 14, lineHeight: 1,
   }
 
   return (
@@ -951,10 +961,7 @@ function SourcesView({
 
       {/* Header */}
       <header style={{ background: BRAND, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-        <button type="button" onClick={onBack}
-          style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', fontSize: 20, padding: '0 4px 0 0', lineHeight: 1, opacity: 0.85 }}>
-          ←
-        </button>
+        <BackButton onBack={onBack} label={t('pin.back')} />
         <span style={{ fontWeight: 700, color: '#fff', fontSize: 18 }}>{t('sources.title')}</span>
       </header>
 
@@ -1024,8 +1031,8 @@ function SourcesView({
                       if (!unlocked) { onRequestUnlock(source.id); return }
                       setManagingSourceId(managingSourceId === source.id ? null : source.id)
                     }}
-                    style={{ ...iconBtn, color, fontSize: 15, opacity: isBusy ? 0.4 : 1 }}>
-                    {secured && unlocked ? '🔓' : '🔒'}
+                    style={{ ...iconBtn, color, opacity: isBusy ? 0.4 : 1 }}>
+                    <Icon name={secured && unlocked ? 'unlock' : 'lock'} size={17} />
                   </button>
                 )
               })()}
@@ -1034,8 +1041,8 @@ function SourcesView({
                   onClick={() => { void handleRefresh(source) }}
                   disabled={isBusy}
                   title={t('sources.refresh.title')}
-                  style={{ ...iconBtn, fontSize: 18, opacity: isBusy ? 0.4 : 1 }}>
-                  {loadingId === source.id ? '⌛' : '↻'}
+                  style={{ ...iconBtn, opacity: isBusy ? 0.4 : 1 }}>
+                  {loadingId === source.id ? '…' : <Icon name="refresh" size={17} />}
                 </button>
               )}
               <button type="button"
@@ -1045,16 +1052,16 @@ function SourcesView({
                 }}
                 disabled={isBusy}
                 title={t('sources.addTerm.title')}
-                style={{ ...iconBtn, fontSize: 16, opacity: isBusy ? 0.4 : 1 }}>
-                +
+                style={{ ...iconBtn, opacity: isBusy ? 0.4 : 1 }}>
+                <Icon name="plus" size={17} />
               </button>
               <div style={{ position: 'relative' }}>
                 <button type="button"
                   onClick={() => setDownloadMenuId(downloadMenuId === source.id ? null : source.id)}
                   disabled={isBusy}
                   title={t('sources.download.title')}
-                  style={{ ...iconBtn, fontSize: 15, opacity: isBusy ? 0.4 : 1 }}>
-                  ↓
+                  style={{ ...iconBtn, opacity: isBusy ? 0.4 : 1 }}>
+                  <Icon name="download" size={17} />
                 </button>
                 {downloadMenuId === source.id && (<>
                   {/* biome-ignore lint/a11y/noStaticElementInteractions: dismiss overlay */}
@@ -1083,7 +1090,7 @@ function SourcesView({
                 disabled={isBusy}
                 title={t('sources.delete.title')}
                 style={{ ...iconBtn, color: theme.error, opacity: isBusy ? 0.4 : 1 }}>
-                ✕
+                <Icon name="trash" size={17} />
               </button>
             </div>
             {/* Lock-manage dropdown for secured+unlocked sources */}
@@ -1284,15 +1291,10 @@ function BrowseView({
     })
   }
 
-  const hdrBtn: React.CSSProperties = {
-    background: 'none', border: 'none', color: '#fff', fontSize: fs,
-    cursor: 'pointer', padding: '2px 6px', borderRadius: 4, fontFamily: 'inherit',
-  }
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: theme.bg }}>
       <header style={{ background: BRAND, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-        <button type="button" onClick={onBack} style={{ ...hdrBtn, fontSize: 18, padding: '0 4px' }}>←</button>
+        <BackButton onBack={onBack} label={t('pin.back')} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <span style={{ fontWeight: 700, color: '#fff', fontSize: 18 }}>{t('browse.title')}</span>
           {subtitle && (
@@ -1408,6 +1410,11 @@ function BrowseView({
 }
 
 // ─── SearchView ───────────────────────────────────────────────────────────────
+
+// Dark mode starts from the system setting until the person chooses.
+function prefersDark(): boolean {
+  try { return window.matchMedia('(prefers-color-scheme: dark)').matches } catch { return false }
+}
 
 function Icon({ name, size = 18, width = 2 }: { name: IconName; size?: number; width?: number }) {
   return (
@@ -2055,7 +2062,7 @@ interface AppData {
 }
 
 function App() {
-  const [dark, setDark] = useStoredPref('pref_dark', false)
+  const [dark, setDark] = useStoredPref('pref_dark', prefersDark())
   const [fontSize, setFontSize] = useStoredPref('pref_fontSize', 13)
   const [locale, setLocale] = useStoredPref<Locale>('pref_locale', 'en')
   const theme = dark ? DARK : LIGHT

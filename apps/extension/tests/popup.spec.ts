@@ -152,7 +152,7 @@ test.describe('sources view', () => {
   })
 
   test('← back returns to search view', async ({ page }) => {
-    await page.getByRole('button', { name: '←' }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByPlaceholder('Search terms…')).toBeVisible()
   })
 
@@ -171,9 +171,9 @@ test.describe('sources view', () => {
     await page.getByPlaceholder('Term *').fill('LLM')
     await page.getByPlaceholder('Full form (optional)').fill('Large Language Model')
     await page.getByPlaceholder('Definition *').fill('A neural network trained on vast text data')
-    await page.getByRole('button', { name: 'Add term' }).click()
+    await page.getByRole('button', { name: 'Add term' }).last().click()
     // Go back and search
-    await page.getByRole('button', { name: '←' }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.getByPlaceholder('Search terms…').fill('LLM')
     await page.keyboard.press('Enter')
     await expect(page.getByText('Large Language Model')).toBeVisible()
@@ -207,7 +207,7 @@ test.describe('about view', () => {
     await gotoPopup(page)
     await openMenu(page)
     await page.getByTitle('About TermBox').click()
-    await page.getByRole('button', { name: '←' }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByText('TermBox')).toBeVisible()
     await expect(page.locator('header')).toHaveCSS('background-color', /rgb/)
   })
@@ -255,7 +255,7 @@ test.describe('browse view', () => {
   })
 
   test('← back returns to search view', async ({ page }) => {
-    await page.getByRole('button', { name: '←' }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByPlaceholder('Search terms…')).toBeVisible()
   })
 })
@@ -424,7 +424,7 @@ test.describe('PIN protection', () => {
     await page.getByRole('button', { name: /Lock now/ }).click()
 
     // Go back to search
-    await page.getByRole('button', { name: '←' }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByText(/is locked/)).toBeVisible()
     await expect(page.getByRole('button', { name: 'Enter PIN' })).toBeVisible()
   })
@@ -443,7 +443,7 @@ test.describe('PIN protection', () => {
     await page.getByRole('button', { name: /Lock now/ }).click()
 
     // Try to unlock with wrong PIN
-    await page.getByRole('button', { name: '←' }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.getByRole('button', { name: 'Enter PIN' }).click()
     await page.getByPlaceholder('PIN').fill('wrongpin')
     await page.getByRole('button', { name: 'Unlock' }).click({ timeout: 15_000 })
@@ -465,7 +465,7 @@ test.describe('PIN protection', () => {
     await page.getByRole('button', { name: /Lock now/ }).click()
 
     // Go to search and unlock
-    await page.getByRole('button', { name: '←' }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.getByRole('button', { name: 'Enter PIN' }).click()
     await page.getByPlaceholder('PIN').fill('open1234')
     await page.getByRole('button', { name: 'Unlock' }).click({ timeout: 15_000 })
@@ -489,13 +489,13 @@ test.describe('download dropdown', () => {
   })
 
   test('clicking ↓ opens dropdown with CSV and JSON options', async ({ page }) => {
-    await page.getByRole('button', { name: '↓' }).click()
+    await page.getByTitle('Download').click()
     await expect(page.getByRole('menuitem', { name: /CSV/ })).toBeVisible()
     await expect(page.getByRole('menuitem', { name: /JSON/ })).toBeVisible()
   })
 
   test('clicking the overlay closes the dropdown', async ({ page }) => {
-    await page.getByRole('button', { name: '↓' }).click()
+    await page.getByTitle('Download').click()
     await expect(page.getByRole('menuitem', { name: /CSV/ })).toBeVisible()
     // Click top-left corner which hits the fixed dismiss overlay (not the menu)
     await page.mouse.click(5, 5)
@@ -566,10 +566,26 @@ test.describe('term ids', () => {
     await sourceRow.getByTitle('Add term').click()
     await page.getByPlaceholder('Term *').fill('LLM')
     await page.getByPlaceholder('Definition *').fill('A language model')
-    await page.getByRole('button', { name: 'Add term' }).click()
+    await page.getByRole('button', { name: 'Add term' }).last().click()
 
     const ids = () => page.evaluate(id => (JSON.parse(localStorage.getItem(`__termbox_termbox_terms_${id}`) ?? '[]') as { id: string }[]).map(t => t.id), SID)
     await expect.poll(async () => (await ids()).length).toBe(3)
     expect(new Set(await ids()).size).toBe(3)
+  })
+})
+
+// ─── Dark mode follows the system until chosen ────────────────────────────────
+
+test.describe('system theme', () => {
+  test('starts dark when the system is dark, and the choice sticks', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await seedGlossary(page)
+    await gotoPopup(page)
+    await openMenu(page)
+    await expect(page.getByTitle('Light mode')).toBeVisible()
+    await page.getByTitle('Light mode').click()
+    await page.reload()
+    await openMenu(page)
+    await expect(page.getByTitle('Dark mode')).toBeVisible()
   })
 })

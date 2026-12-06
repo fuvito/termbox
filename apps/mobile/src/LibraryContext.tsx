@@ -3,7 +3,6 @@ import { importGlossary } from '@termbox/core/import'
 import { changePin, createProtection, openTerms, sealTerms, unlockWithPin, unlockWithRecoveryKey } from '@termbox/core/secure'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { mobileCrypto } from './crypto'
 import { addDefaults } from './defaults'
 import { clearExports } from './exportGlossary'
 import { type Library, newSourceId, readLibrary, writeLibrary } from './library'
@@ -31,6 +30,10 @@ interface LibraryValue {
   lock: (sourceId: string) => void
   unprotect: (sourceId: string) => Promise<void>
 }
+
+// Loaded on first use: if the phone's Expo Go lacks the native crypto module, only
+// PIN protection fails instead of the whole app.
+const loadCrypto = async () => (await import('./crypto')).mobileCrypto
 
 interface Unlocked { dekHex: string; terms: TermEntry[] }
 
@@ -91,7 +94,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     }
     async function reveal(sourceId: string, dekHex: string) {
       const { blob } = secureEntry(current.current as Library, sourceId)
-      setOpen(sourceId, { dekHex, terms: await openTerms(mobileCrypto, blob, dekHex) })
+      setOpen(sourceId, { dekHex, terms: await openTerms(await loadCrypto(), blob, dekHex) })
     }
     function changeTerms(sourceId: string, fn: (terms: TermEntry[]) => TermEntry[], patch: Partial<GlossarySource> = {}) {
       return change(async lib => {
@@ -102,7 +105,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         const sources = lib.sources.map(s => s.id === sourceId
           ? { ...s, ...patch, termCount: terms.length, lastLoaded: new Date().toISOString() } : s)
         if (!opened) return { ...lib, sources, terms: { ...lib.terms, [sourceId]: terms } }
-        const blob = await sealTerms(mobileCrypto, terms, opened.dekHex)
+        const blob = await sealTerms(await loadCrypto(), terms, opened.dekHex)
         const next = { ...lib, sources, secure: { ...lib.secure, [sourceId]: { ...secureEntry(lib, sourceId), blob } } }
         // unless it was locked while we were encrypting
         if (open.current[sourceId]) setOpen(sourceId, { ...opened, terms })
@@ -135,7 +138,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       }),
       protect: (id: string, pin: string, recoveryKey: string) => change(async lib => {
         const plain = lib.terms[id] ?? []
-        const { meta, blob, dekHex } = await createProtection(mobileCrypto, id, pin, recoveryKey, plain)
+        const { meta, blob, dekHex } = await createProtection(await loadCrypto(), id, pin, recoveryKey, plain)
         const { [id]: _plain, ...terms } = lib.terms
         setOpen(id, { dekHex, terms: plain })
         return {
@@ -145,17 +148,17 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         }
       }),
       unlock: async (id: string, pin: string) => {
-        const dekHex = await unlockWithPin(mobileCrypto, secureEntry(current.current as Library, id).meta, pin)
+        const dekHex = await unlockWithPin(await loadCrypto(), secureEntry(current.current as Library, id).meta, pin)
         if (!dekHex) return false
         await reveal(id, dekHex)
         return true
       },
-      recover: (id: string, recoveryKey: string) =>
-        unlockWithRecoveryKey(mobileCrypto, secureEntry(current.current as Library, id).meta, recoveryKey),
+      recover: async (id: string, recoveryKey: string) =>
+        unlockWithRecoveryKey(await loadCrypto(), secureEntry(current.current as Library, id).meta, recoveryKey),
       resetPin: async (id: string, dekHex: string, pin: string) => {
         await change(async lib => {
           const entry = secureEntry(lib, id)
-          const meta = await changePin(mobileCrypto, entry.meta, dekHex, pin)
+          const meta = await changePin(await loadCrypto(), entry.meta, dekHex, pin)
           return { ...lib, secure: { ...lib.secure, [id]: { ...entry, meta } } }
         })
         await reveal(id, dekHex)

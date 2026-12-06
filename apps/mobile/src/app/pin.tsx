@@ -3,7 +3,6 @@ import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { ActivityIndicator, Platform, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { generateRecoveryKey } from '../crypto'
 import { useLibrary } from '../LibraryContext'
 import { useSettings } from '../settings'
 import { useFormStyles } from '../ui'
@@ -59,10 +58,14 @@ export default function PinScreen() {
     }, 'pin.error.unlockFailed')
   }
 
-  function submitSetup() {
+  async function submitSetup() {
     const problem = newPinProblem(pin, confirm)
     if (problem) return setError(t(problem))
-    setRecoveryKey(generateRecoveryKey())
+    try {
+      setRecoveryKey((await import('../crypto')).generateRecoveryKey())
+    } catch {
+      return setError(t('pin.error.unlockFailed'))
+    }
     setError(null)
     setStep('show-recovery')    // keeps the chosen PIN
   }
@@ -133,8 +136,8 @@ export default function PinScreen() {
         {step === 'setup' && (
           <>
             {pinInput(pin, setPin, 'pin.setup.pinPlaceholder', submitSetup, true)}
-            {pinInput(confirm, setConfirm, 'pin.setup.confirmPlaceholder', submitSetup)}
-            {button('pin.setup.next', 'pin.setup.next', submitSetup)}
+            {pinInput(confirm, setConfirm, 'pin.setup.confirmPlaceholder', () => { void submitSetup() })}
+            {button('pin.setup.next', 'pin.setup.next', () => { void submitSetup() })}
           </>
         )}
 

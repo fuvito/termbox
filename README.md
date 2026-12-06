@@ -198,6 +198,12 @@ The mobile app (in development) can add a glossary from a link such as `termbox:
 
 ---
 
+## Releasing the mobile apps
+
+See [docs/MOBILE-RELEASE.md](docs/MOBILE-RELEASE.md) for builds, store text and a checklist.
+
+---
+
 ## Roadmap
 
 See [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) for planned improvements and ideas.
@@ -257,7 +263,7 @@ Full step-by-step list: [docs/SAFARI-CHECKLIST.md](docs/SAFARI-CHECKLIST.md). Li
 
 ## Mobile app (in development)
 
-An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, A–Z browsing, an About screen, term adding, editing and deleting, CSV/JSON export, settings (theme, text size, built-in and custom languages), and a Sources screen for choosing, importing, creating and deleting glossaries. Glossaries can be PIN-protected in the same format as the extension; unlocking takes several seconds because key derivation runs in JavaScript so the app keeps working in Expo Go.
+An Expo / React Native app for iOS and Android lives in `apps/mobile`. It includes the bundled glossaries, search, A–Z browsing, an About screen, term adding, editing and deleting, CSV/JSON export, settings (theme, text size, built-in and custom languages), and a Sources screen for choosing, importing, creating and deleting glossaries. It can add glossaries from a web address or `termbox://` share link, check them for updates, and back up and restore the whole library. Glossaries can be PIN-protected in the same format as the extension, and lock again after the app has been in the background for a chosen time; unlocking takes several seconds because key derivation runs in JavaScript so the app keeps working in Expo Go.
 
 ```bash
 npm install

@@ -183,6 +183,17 @@ const tr: Record<string, string> = {
   'update.warning': 'Bu sözlükte düzenlediğiniz veya eklediğiniz terimlerin yerine yenileri gelir.',
   'update.apply': 'Güncelle',
   'update.upToDate': 'Bu sözlük güncel.',
+
+  'settings.autoLock': 'Uygulamadan çıkınca korumalı sözlükleri kilitle',
+  'settings.autoLock.now': 'Hemen',
+  'settings.autoLock.minutes': '{count} dk',
+  'settings.autoLock.never': 'Asla',
+  'backup.title': 'Yedek',
+  'backup.create': 'Kitaplığı yedekle',
+  'backup.restore': 'Yedekten geri yükle',
+  'backup.warning': 'Yedek, PIN’siz sözlükleri okunabilir metin olarak içerir. Güvenli bir yerde saklayın. Korumalı sözlükler şifreli kalır.',
+  'backup.done': 'Eklenen: {added} · Zaten var: {skipped}',
+  'backup.error': 'Bu bir TermBox yedeği değil.',
 }
 
 export default tr

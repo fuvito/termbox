@@ -183,6 +183,17 @@ const zh: Record<string, string> = {
   'update.warning': '你在此术语表中编辑或添加的术语将被替换。',
   'update.apply': '更新',
   'update.upToDate': '此术语表已是最新。',
+
+  'settings.autoLock': '离开应用后锁定受保护的术语表',
+  'settings.autoLock.now': '立即',
+  'settings.autoLock.minutes': '{count} 分钟',
+  'settings.autoLock.never': '从不',
+  'backup.title': '备份',
+  'backup.create': '备份资料库',
+  'backup.restore': '从备份恢复',
+  'backup.warning': '备份会以可读文本包含没有 PIN 的术语表。请妥善保管。受保护的术语表仍保持加密。',
+  'backup.done': '已添加：{added} · 已存在：{skipped}',
+  'backup.error': '这不是 TermBox 备份。',
 }
 
 export default zh

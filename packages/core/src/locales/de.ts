@@ -183,6 +183,17 @@ const de: Record<string, string> = {
   'update.warning': 'Begriffe, die du in diesem Glossar bearbeitet oder hinzugefügt hast, werden ersetzt.',
   'update.apply': 'Aktualisieren',
   'update.upToDate': 'Dieses Glossar ist aktuell.',
+
+  'settings.autoLock': 'Geschützte Glossare nach Verlassen der App sperren',
+  'settings.autoLock.now': 'Sofort',
+  'settings.autoLock.minutes': '{count} Min.',
+  'settings.autoLock.never': 'Nie',
+  'backup.title': 'Sicherung',
+  'backup.create': 'Bibliothek sichern',
+  'backup.restore': 'Aus Sicherung wiederherstellen',
+  'backup.warning': 'Eine Sicherung enthält Glossare ohne PIN als lesbaren Text. Bewahre sie sicher auf. Geschützte Glossare bleiben verschlüsselt.',
+  'backup.done': 'Hinzugefügt: {added} · Bereits vorhanden: {skipped}',
+  'backup.error': 'Das ist keine TermBox-Sicherung.',
 }
 
 export default de

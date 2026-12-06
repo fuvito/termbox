@@ -1,7 +1,9 @@
 import { addTerm, emptySource, removeTerm, type TermDraft, updateTerm } from '@termbox/core/edit'
+import { type BackupLibrary, mergeBackup, parseBackup } from '@termbox/core/backup'
 import { importGlossary } from '@termbox/core/import'
 import { changePin, createProtection, openTerms, sealTerms, unlockWithPin, unlockWithRecoveryKey } from '@termbox/core/secure'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
+import { AppState } from 'react-native'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { addDefaults } from './defaults'
 import { clearExports } from './exportGlossary'
@@ -28,6 +30,8 @@ interface LibraryValue {
   recover: (sourceId: string, recoveryKey: string) => Promise<string | null>    // the data key
   resetPin: (sourceId: string, dekHex: string, pin: string) => Promise<void>
   lock: (sourceId: string) => void
+  // adds the glossaries of a backup file that are not here yet
+  restore: (backup: string) => Promise<{ added: number; skipped: number }>
   unprotect: (sourceId: string) => Promise<void>
 }
 
@@ -46,9 +50,30 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   const queue = useRef(Promise.resolve())
   const [unlocked, setUnlocked] = useState<Record<string, Unlocked>>({})
   const open = useRef<Record<string, Unlocked>>({})
-  const { t } = useSettings()
+  const { t, autoLock } = useSettings()
   const translate = useRef(t)
   translate.current = t
+
+  // Protected glossaries lock again after the app has been in the background long enough.
+  useEffect(() => {
+    if (autoLock < 0) return
+    let leftAt: number | null = null
+    const lockAll = () => {
+      open.current = {}
+      setUnlocked({})
+      clearExports()
+    }
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'background' && leftAt === null) {
+        leftAt = Date.now()
+        if (autoLock === 0) lockAll()
+      } else if (state === 'active') {
+        if (leftAt !== null && Date.now() - leftAt >= autoLock * 60_000) lockAll()
+        leftAt = null
+      }
+    })
+    return () => subscription.remove()
+  }, [autoLock])
 
   useEffect(() => {
     async function load() {
@@ -162,6 +187,16 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
           return { ...lib, secure: { ...lib.secure, [id]: { ...entry, meta } } }
         })
         await reveal(id, dekHex)
+      },
+      restore: async (backup: string) => {
+        const incoming = parseBackup(backup)
+        let result = { added: 0, skipped: 0 }
+        await change(lib => {
+          const { library: merged, added, skipped } = mergeBackup(lib as BackupLibrary, incoming)
+          result = { added, skipped }
+          return { ...lib, ...merged }
+        })
+        return result
       },
       lock: (id: string) => {
         setOpen(id, null)

@@ -1,19 +1,24 @@
+import { BackupError, createBackup } from '@termbox/core/backup'
 import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack, type Strings } from '@termbox/core/i18n'
 import * as DocumentPicker from 'expo-document-picker'
 import { File } from 'expo-file-system'
 import { useState } from 'react'
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { exportBackup } from '../exportGlossary'
+import { useLibrary } from '../LibraryContext'
 import { TEXT_SIZE_MAX, TEXT_SIZE_MIN, type ThemeChoice, useSettings } from '../settings'
 import { BRAND, type Theme, useStyles, useTheme } from '../theme'
 
 export default function SettingsScreen() {
-  const { t, theme: themeChoice, textSize, locale, packs, update } = useSettings()
+  const { t, theme: themeChoice, textSize, locale, packs, autoLock, update } = useSettings()
+  const { library, restore } = useLibrary()
   const theme = useTheme()
   const s = useStyles(makeStyles)
   const [pending, setPending] = useState<Strings | null>(null)    // pack waiting for a code
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
 
   const fail = (e: Error) => setError(e.message)
   const save: typeof update = fn => update(fn).catch(fail)
@@ -35,6 +40,38 @@ export default function SettingsScreen() {
       setCode(pack.suggestedCode)
     } catch {
       setError(t('lang.error.invalidJson'))
+    }
+  }
+
+  async function backUp() {
+    if (!library || busy) return
+    setError(null)
+    setBusy(true)
+    try {
+      await exportBackup(createBackup(library))
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function restoreBackup() {
+    if (busy) return
+    setError(null)
+    setBusy(true)
+    try {
+      const picked = await DocumentPicker.getDocumentAsync({ type: '*/*', copyToCacheDirectory: true })
+      if (picked.canceled) return
+      const copy = new File(picked.assets[0].uri)
+      const content = await copy.text()
+      copy.delete()    // the picker's temporary copy
+      const { added, skipped } = await restore(content)
+      Alert.alert(t('backup.done', { added, skipped }))
+    } catch (e) {
+      setError(e instanceof BackupError ? t('backup.error') : (e as Error).message)
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -103,6 +140,20 @@ export default function SettingsScreen() {
           {button('A−', () => { save(c => ({ textSize: Math.max(TEXT_SIZE_MIN, c.textSize - 1) })) }, false, t('header.decreaseFontSize'))}
           {button('A+', () => { save(c => ({ textSize: Math.min(TEXT_SIZE_MAX, c.textSize + 1) })) }, false, t('header.increaseFontSize'))}
           <Text style={s.size}>{textSize > 0 ? `+${textSize}` : textSize}</Text>
+        </View>
+
+        <Text style={s.section}>{t('settings.autoLock')}</Text>
+        <View style={s.row}>
+          {([0, 1, 5, 15, -1] as const).map(minutes => button(
+            minutes === 0 ? t('settings.autoLock.now') : minutes < 0 ? t('settings.autoLock.never') : t('settings.autoLock.minutes', { count: minutes }),
+            () => { save(() => ({ autoLock: minutes })) }, autoLock === minutes, `lock-${minutes}`))}
+        </View>
+
+        <Text style={s.section}>{t('backup.title')}</Text>
+        <Text style={s.hint}>{t('backup.warning')}</Text>
+        <View style={s.row}>
+          {button(t('backup.create'), () => { void backUp() })}
+          {button(t('backup.restore'), () => { void restoreBackup() })}
         </View>
 
         <Text style={s.section}>{t('lang.title')}</Text>

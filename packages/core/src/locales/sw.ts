@@ -183,6 +183,17 @@ const sw: Record<string, string> = {
   'update.warning': 'Maneno uliyohariri au kuongeza kwenye kamusi hii yatabadilishwa.',
   'update.apply': 'Sasisha',
   'update.upToDate': 'Kamusi hii imesasishwa.',
+
+  'settings.autoLock': 'Funga kamusi zilizolindwa baada ya kuondoka kwenye programu',
+  'settings.autoLock.now': 'Mara moja',
+  'settings.autoLock.minutes': 'Dak. {count}',
+  'settings.autoLock.never': 'Kamwe',
+  'backup.title': 'Nakala rudufu',
+  'backup.create': 'Hifadhi nakala ya maktaba',
+  'backup.restore': 'Rejesha kutoka nakala rudufu',
+  'backup.warning': 'Nakala rudufu ina kamusi zisizo na PIN kama maandishi yanayosomeka. Iweke mahali salama. Kamusi zilizolindwa hubaki zimefichwa.',
+  'backup.done': 'Zilizoongezwa: {added} · Tayari zipo: {skipped}',
+  'backup.error': 'Hii si nakala rudufu ya TermBox.',
 }
 
 export default sw

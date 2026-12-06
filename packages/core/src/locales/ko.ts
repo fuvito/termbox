@@ -183,6 +183,17 @@ const ko: Record<string, string> = {
   'update.warning': '이 용어집에서 직접 편집하거나 추가한 용어는 교체됩니다.',
   'update.apply': '업데이트',
   'update.upToDate': '이 용어집은 최신 상태입니다.',
+
+  'settings.autoLock': '앱을 떠나면 보호된 용어집 잠금',
+  'settings.autoLock.now': '즉시',
+  'settings.autoLock.minutes': '{count}분',
+  'settings.autoLock.never': '안 함',
+  'backup.title': '백업',
+  'backup.create': '라이브러리 백업',
+  'backup.restore': '백업에서 복원',
+  'backup.warning': '백업에는 PIN이 없는 용어집이 읽을 수 있는 텍스트로 들어 있습니다. 안전한 곳에 보관하세요. 보호된 용어집은 암호화된 상태로 유지됩니다.',
+  'backup.done': '추가됨: {added} · 이미 있음: {skipped}',
+  'backup.error': 'TermBox 백업이 아닙니다.',
 }
 
 export default ko

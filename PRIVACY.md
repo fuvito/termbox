@@ -1,10 +1,10 @@
 # TermBox — Privacy Policy
 
-_Last updated: 2026-10-22_
+_Last updated: 2026-12-05_
 
 ## Summary
 
-TermBox does not collect, transmit, or share any personal data. Everything stays on your device.
+TermBox does not collect, transmit, or share any personal data. Everything stays on your device. This policy covers the browser extension and the TermBox mobile apps for iOS and Android; where they differ, the mobile section below says so.
 
 ---
 
@@ -40,6 +40,14 @@ TermBox does **not**:
 |---|---|
 | `storage` | Save glossary data and preferences locally on your device |
 | `optional_host_permissions: <all_urls>` | Reserved for a future URL-loading feature. Not used at runtime in the current version — no permission is ever requested or granted at install time. |
+
+## Mobile apps (iOS and Android)
+
+- **Storage.** Glossaries, settings and PIN security data are stored in the app's private storage on your device. Protected glossaries are stored encrypted (AES-256-GCM); the PIN and recovery key are never stored. A protected glossary stays readable in the app's memory until you lock it, the app has been in the background for the time you chose in Settings, or the app is closed.
+- **Network requests.** The app makes a network request only when you add a glossary from a web address or tap **Check for updates** on one you added that way. The request goes to the address you chose or opened, over `https`, and that site receives the usual technical details of any web request, such as your IP address. TermBox itself receives nothing.
+- **Files you share.** Exports and backups are written to a temporary file and handed to the system share sheet. Where they go from there is your choice. Unprotected glossaries in a backup are readable text; protected ones stay encrypted. Temporary files are removed when you lock a glossary and when the app starts.
+- **Permissions.** The apps ask for no device permissions such as location, contacts, camera or microphone.
+- **No analytics, ads, accounts or tracking.** The same as the extension.
 
 ## Changes
 

@@ -183,6 +183,17 @@ const fr: Record<string, string> = {
   'update.warning': 'Les termes que vous avez modifiés ou ajoutés dans ce glossaire seront remplacés.',
   'update.apply': 'Mettre à jour',
   'update.upToDate': 'Ce glossaire est à jour.',
+
+  'settings.autoLock': 'Verrouiller les glossaires protégés en quittant l’app',
+  'settings.autoLock.now': 'Immédiatement',
+  'settings.autoLock.minutes': '{count} min',
+  'settings.autoLock.never': 'Jamais',
+  'backup.title': 'Sauvegarde',
+  'backup.create': 'Sauvegarder la bibliothèque',
+  'backup.restore': 'Restaurer une sauvegarde',
+  'backup.warning': 'Une sauvegarde contient les glossaires sans code PIN en texte lisible. Conservez-la en lieu sûr. Les glossaires protégés restent chiffrés.',
+  'backup.done': 'Ajoutés : {added} · Déjà présents : {skipped}',
+  'backup.error': 'Ce n’est pas une sauvegarde TermBox.',
 }
 
 export default fr

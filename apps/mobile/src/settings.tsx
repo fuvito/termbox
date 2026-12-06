@@ -14,9 +14,10 @@ interface Settings {
   textSize: number                  // points added to every font size
   locale: string | null             // null follows the device language
   packs: Record<string, Strings>    // custom language packs by 3-character code
+  autoLock: number                  // minutes in the background before protected glossaries lock; 0 at once, -1 never
 }
 
-const DEFAULTS: Settings = { theme: 'system', textSize: 0, locale: null, packs: {} }
+const DEFAULTS: Settings = { theme: 'system', textSize: 0, locale: null, packs: {}, autoLock: 5 }
 
 interface SettingsValue extends Settings {
   t: TFunc

@@ -183,6 +183,17 @@ const vi: Record<string, string> = {
   'update.warning': 'Các thuật ngữ bạn đã sửa hoặc thêm trong bảng này sẽ bị thay thế.',
   'update.apply': 'Cập nhật',
   'update.upToDate': 'Bảng thuật ngữ này đã mới nhất.',
+
+  'settings.autoLock': 'Khóa bảng thuật ngữ được bảo vệ sau khi rời ứng dụng',
+  'settings.autoLock.now': 'Ngay lập tức',
+  'settings.autoLock.minutes': '{count} phút',
+  'settings.autoLock.never': 'Không bao giờ',
+  'backup.title': 'Sao lưu',
+  'backup.create': 'Sao lưu thư viện',
+  'backup.restore': 'Khôi phục từ bản sao lưu',
+  'backup.warning': 'Bản sao lưu chứa các bảng thuật ngữ không có PIN dưới dạng văn bản đọc được. Hãy cất ở nơi an toàn. Các bảng được bảo vệ vẫn được mã hóa.',
+  'backup.done': 'Đã thêm: {added} · Đã có: {skipped}',
+  'backup.error': 'Đây không phải bản sao lưu của TermBox.',
 }
 
 export default vi

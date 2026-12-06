@@ -171,5 +171,16 @@
   "update.summary": "New: {added} · Changed: {changed} · Removed: {removed}",
   "update.warning": "Terms you edited or added yourself in this glossary will be replaced.",
   "update.apply": "Update",
-  "update.upToDate": "This glossary is up to date."
+  "update.upToDate": "This glossary is up to date.",
+
+  "settings.autoLock": "Lock protected glossaries after leaving the app",
+  "settings.autoLock.now": "Immediately",
+  "settings.autoLock.minutes": "{count} min",
+  "settings.autoLock.never": "Never",
+  "backup.title": "Backup",
+  "backup.create": "Back up library",
+  "backup.restore": "Restore from backup",
+  "backup.warning": "A backup contains glossaries without a PIN as readable text. Keep it somewhere safe. Protected glossaries stay encrypted.",
+  "backup.done": "Added: {added} · Already here: {skipped}",
+  "backup.error": "This is not a TermBox backup."
 }

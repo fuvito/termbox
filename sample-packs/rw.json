@@ -170,5 +170,16 @@
   "update.summary": "Bishya: {added} · Bihinduwe: {changed} · Byakuweho: {removed}",
   "update.warning": "Amagambo wahinduye cyangwa wongeye muri iyi nkoranyamagambo azasimbuzwa.",
   "update.apply": "Vugurura",
-  "update.upToDate": "Iyi nkoranyamagambo irashya."
+  "update.upToDate": "Iyi nkoranyamagambo irashya.",
+
+  "settings.autoLock": "Funga inkoranyamagambo zirinzwe nyuma yo gusohoka muri porogaramu",
+  "settings.autoLock.now": "Ako kanya",
+  "settings.autoLock.minutes": "Iminota {count}",
+  "settings.autoLock.never": "Ntibikore",
+  "backup.title": "Kopi y’ubwirinzi",
+  "backup.create": "Bika kopi ya bibitabo byose",
+  "backup.restore": "Garura ukoresheje kopi",
+  "backup.warning": "Kopi iba irimo inkoranyamagambo zidafite PIN nk’inyandiko isomeka. Yibike ahantu hizewe. Inkoranyamagambo zirinzwe zikomeza kuba ibanga.",
+  "backup.done": "Byongewe: {added} · Byari bihari: {skipped}",
+  "backup.error": "Iyi si kopi ya TermBox."
 }

@@ -183,6 +183,17 @@ const ja: Record<string, string> = {
   'update.warning': 'この用語集で編集または追加した用語は置き換えられます。',
   'update.apply': '更新',
   'update.upToDate': 'この用語集は最新です。',
+
+  'settings.autoLock': 'アプリを離れたら保護された用語集をロック',
+  'settings.autoLock.now': 'すぐに',
+  'settings.autoLock.minutes': '{count}分',
+  'settings.autoLock.never': 'しない',
+  'backup.title': 'バックアップ',
+  'backup.create': 'ライブラリをバックアップ',
+  'backup.restore': 'バックアップから復元',
+  'backup.warning': 'バックアップには、PINのない用語集が読める形で含まれます。安全な場所に保管してください。保護された用語集は暗号化されたままです。',
+  'backup.done': '追加: {added} · 既にあり: {skipped}',
+  'backup.error': 'これはTermBoxのバックアップではありません。',
 }
 
 export default ja

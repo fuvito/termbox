@@ -183,6 +183,17 @@ const pt: Record<string, string> = {
   'update.warning': 'Os termos que você editou ou adicionou neste glossário serão substituídos.',
   'update.apply': 'Atualizar',
   'update.upToDate': 'Este glossário está atualizado.',
+
+  'settings.autoLock': 'Bloquear glossários protegidos ao sair do app',
+  'settings.autoLock.now': 'Imediatamente',
+  'settings.autoLock.minutes': '{count} min',
+  'settings.autoLock.never': 'Nunca',
+  'backup.title': 'Backup',
+  'backup.create': 'Fazer backup da biblioteca',
+  'backup.restore': 'Restaurar de um backup',
+  'backup.warning': 'Um backup contém glossários sem PIN como texto legível. Guarde-o em local seguro. Os glossários protegidos continuam criptografados.',
+  'backup.done': 'Adicionados: {added} · Já existentes: {skipped}',
+  'backup.error': 'Este não é um backup do TermBox.',
 }
 
 export default pt

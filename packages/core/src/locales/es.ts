@@ -183,6 +183,17 @@ const es: Record<string, string> = {
   'update.warning': 'Los términos que hayas editado o añadido en este glosario se reemplazarán.',
   'update.apply': 'Actualizar',
   'update.upToDate': 'Este glosario está actualizado.',
+
+  'settings.autoLock': 'Bloquear los glosarios protegidos al salir de la app',
+  'settings.autoLock.now': 'Al instante',
+  'settings.autoLock.minutes': '{count} min',
+  'settings.autoLock.never': 'Nunca',
+  'backup.title': 'Copia de seguridad',
+  'backup.create': 'Hacer copia de la biblioteca',
+  'backup.restore': 'Restaurar desde copia',
+  'backup.warning': 'Una copia contiene los glosarios sin PIN como texto legible. Guárdala en un lugar seguro. Los glosarios protegidos siguen cifrados.',
+  'backup.done': 'Añadidos: {added} · Ya existentes: {skipped}',
+  'backup.error': 'Esto no es una copia de TermBox.',
 }
 
 export default es

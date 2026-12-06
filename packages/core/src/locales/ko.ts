@@ -200,6 +200,8 @@ const ko: Record<string, string> = {
   'header.more': '더 보기',
 
   'search.matchedAlias': '별칭 일치: {alias}',
+
+  'search.context.copy': '복사',
 }
 
 export default ko

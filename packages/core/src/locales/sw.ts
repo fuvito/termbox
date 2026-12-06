@@ -200,6 +200,8 @@ const sw: Record<string, string> = {
   'header.more': 'Zaidi',
 
   'search.matchedAlias': 'Imelingana na jina mbadala: {alias}',
+
+  'search.context.copy': 'Nakili',
 }
 
 export default sw

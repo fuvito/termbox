@@ -55,7 +55,7 @@ TermBox comes with two built-in glossaries pre-loaded: **Biotest Diagnostics** a
 - Substring match
 - Alias substring match
 
-**Right-click any result** to edit or delete that term.
+**Open a result** to see **Copy**, **Edit** and **Delete** buttons under it (Delete asks first). Right-clicking a result still opens the same Edit and Delete menu.
 
 ---
 
@@ -347,7 +347,7 @@ All display preferences are saved automatically and persist across sessions.
 
 - **Keyboard:** Press **Escape** in any form to cancel
 - **Copy on click:** Click any search result to instantly copy its definition to the clipboard
-- **Edit / delete:** Right-click any search result to edit or delete that term
+- **Edit / delete:** Open a search result and use its **Edit** or **Delete** button (or right-click it)
 - **Browse:** Use the **Az** button when you can't find a term by search — scroll the full list to spot it
 - **Restore search:** If you close the popup mid-search, the last query and results are restored when you reopen it — use ✕ to clear
 - **Resize:** Drag the bottom, left, or right edge of the popup to resize it — the size is remembered
@@ -368,6 +368,7 @@ TermBox is also being built for iOS and Android. It is not released yet. This se
 - **PIN protection:** unlocking takes several seconds on a phone, with a progress indicator. A protected glossary locks again after the app has been in the background for the time you choose in **Settings** (immediately, 1, 5 or 15 minutes, or never; the default is 5), and when the app is closed. **Lock now** is also available.
 - **Backup and restore:** **Settings → Back up library** saves everything to one file through the share sheet. **Restore from backup** adds glossaries that are not already in the app and never overwrites anything. Glossaries without a PIN are readable text in the backup, so keep it somewhere safe. Protected glossaries stay encrypted and still need their PIN.
 - **Settings:** theme, text size, language and custom language packs work as in the extension.
+- **Actions:** open a result to **Copy** its definition, **Edit** it or **Delete** it.
 - **Layout:** the header has icon buttons for About and Settings on the left and Browse A–Z and Glossaries on the right; the active glossary is the button above the search field.
 
 ---

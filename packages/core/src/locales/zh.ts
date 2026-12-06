@@ -200,6 +200,8 @@ const zh: Record<string, string> = {
   'header.more': '更多',
 
   'search.matchedAlias': '匹配别名：{alias}',
+
+  'search.context.copy': '复制',
 }
 
 export default zh

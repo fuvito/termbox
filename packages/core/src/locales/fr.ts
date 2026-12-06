@@ -200,6 +200,8 @@ const fr: Record<string, string> = {
   'header.more': 'Plus',
 
   'search.matchedAlias': 'Correspond à l’alias : {alias}',
+
+  'search.context.copy': 'Copier',
 }
 
 export default fr

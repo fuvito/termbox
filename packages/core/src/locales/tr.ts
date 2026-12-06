@@ -200,6 +200,8 @@ const tr: Record<string, string> = {
   'header.more': 'Daha fazla',
 
   'search.matchedAlias': 'Eşleşen takma ad: {alias}',
+
+  'search.context.copy': 'Kopyala',
 }
 
 export default tr

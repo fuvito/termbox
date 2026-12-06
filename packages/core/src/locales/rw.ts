@@ -200,6 +200,8 @@ const rw: Record<string, string> = {
   'header.more': 'Ibindi',
 
   'search.matchedAlias': 'Byahuye n’izina ry’indi: {alias}',
+
+  'search.context.copy': 'Koporora',
 }
 
 export default rw

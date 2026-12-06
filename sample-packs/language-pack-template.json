@@ -188,5 +188,7 @@
 
   "header.more": "More",
 
-  "search.matchedAlias": "Matched alias: {alias}"
+  "search.matchedAlias": "Matched alias: {alias}",
+
+  "search.context.copy": "Copy"
 }

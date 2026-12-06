@@ -40,6 +40,7 @@ import {
 } from './storage'
 import { matchedAlias, matchRange, splitMatch } from '@termbox/core/highlight'
 import { ICONS, type IconName } from '@termbox/core/icons'
+import { plainLabel } from '@termbox/core/labels'
 import { BRAND, DARK, LIGHT, type Palette } from '@termbox/core/tokens'
 import { timeAgo } from '@termbox/core/time'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
@@ -1658,6 +1659,10 @@ function SearchView({
     width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0,
     fontFamily: 'inherit',
   }
+  const actionBtn: React.CSSProperties = {
+    display: 'flex', alignItems: 'center', gap: 5, background: 'none', border: `1px solid ${theme.border}`, borderRadius: 8,
+    padding: '4px 10px', fontSize: fs - 2, color: theme.secondary, cursor: 'pointer', fontFamily: 'inherit',
+  }
   const edgeH:  React.CSSProperties = { position: 'absolute', bottom: 0, left: 14, right: 14, height: 5, cursor: 'ns-resize', zIndex: 10 }
   const edgeVR: React.CSSProperties = { position: 'absolute', top: 0, right: 0, width: 5, bottom: 14, cursor: 'ew-resize', zIndex: 10 }
   const edgeVL: React.CSSProperties = { position: 'absolute', top: 0, left: 0,  width: 5, bottom: 14, cursor: 'ew-resize', zIndex: 10 }
@@ -1928,6 +1933,36 @@ function SearchView({
                           <p style={{ fontSize: fs - 2, color: theme.muted, margin: '4px 0 0' }}>
                             {t('search.sourceRef', { ref: r.sourceReference })}
                           </p>
+                        )}
+                        {expanded === r.id && (
+                          // biome-ignore lint/a11y/noStaticElementInteractions: keeps clicks on the actions from toggling the card
+                          <div role="presentation" onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}
+                            style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 10 }}>
+                            {confirmDeleteId === r.id && !contextMenu ? (
+                              <>
+                                <span style={{ fontSize: fs - 1, color: theme.text, fontWeight: 600, marginRight: 'auto' }}>{t('search.context.deleteThisTerm')}</span>
+                                <button type="button" onClick={() => { void handleTermDelete(r) }}
+                                  style={{ ...actionBtn, background: theme.error, borderColor: theme.error, color: '#fff' }}>
+                                  {t('search.context.confirm.delete')}
+                                </button>
+                                <button type="button" onClick={() => setConfirmDeleteId(null)} style={actionBtn}>
+                                  {t('search.context.confirm.cancel')}
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <button type="button" onClick={() => copyDefinition(r.id, r.definition)} style={actionBtn}>
+                                  <Icon name="copy" size={14} />{t('search.context.copy')}
+                                </button>
+                                <button type="button" onClick={() => startEdit(r)} style={actionBtn}>
+                                  <Icon name="pencil" size={14} />{plainLabel(t('search.context.edit'))}
+                                </button>
+                                <button type="button" onClick={() => setConfirmDeleteId(r.id)} style={{ ...actionBtn, color: theme.error }}>
+                                  <Icon name="trash" size={14} />{plainLabel(t('search.context.delete'))}
+                                </button>
+                              </>
+                            )}
+                          </div>
                         )}
                       </>
                     )}

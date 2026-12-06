@@ -313,6 +313,47 @@ test.describe('context menu', () => {
   })
 })
 
+// ─── Visible Copy / Edit / Delete actions ─────────────────────────────────────
+
+test.describe('result actions', () => {
+  test.beforeEach(async ({ page }) => {
+    await seedGlossary(page)
+    await gotoPopup(page)
+    await page.getByPlaceholder('Search terms…').fill('DNA')
+    await page.locator('strong', { hasText: 'DNA' }).click()
+  })
+
+  test('an opened result shows Copy, Edit and Delete buttons', async ({ page }) => {
+    await expect(page.getByRole('button', { name: 'Copy' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Edit' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Delete' })).toBeVisible()
+  })
+
+  test('Copy puts the definition on the clipboard', async ({ page }) => {
+    await page.getByRole('button', { name: 'Copy' }).click()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('Deoxyribonucleic acid')
+  })
+
+  test('Edit changes the term without right-clicking', async ({ page }) => {
+    await page.getByRole('button', { name: 'Edit' }).click()
+    const defInput = page.getByPlaceholder('Definition *')
+    await defInput.clear()
+    await defInput.fill('Changed by button')
+    await page.getByRole('button', { name: 'Save' }).click()
+    await expect(page.getByText('Changed by button')).toBeVisible()
+  })
+
+  test('Delete asks first, then removes the term', async ({ page }) => {
+    await page.getByRole('button', { name: 'Delete' }).click()
+    await expect(page.getByText('Delete this term?')).toBeVisible()
+    await page.getByRole('button', { name: 'Cancel' }).click()
+    await expect(page.locator('strong', { hasText: 'DNA' })).toBeVisible()
+    await page.getByRole('button', { name: 'Delete' }).click()
+    await page.getByRole('button', { name: 'Delete' }).last().click()
+    await expect(page.locator('strong', { hasText: 'DNA' })).not.toBeVisible()
+  })
+})
+
 // ─── PIN protection ───────────────────────────────────────────────────────────
 
 test.describe('PIN protection', () => {

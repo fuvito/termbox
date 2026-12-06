@@ -187,5 +187,7 @@
 
   "header.more": "Ibindi",
 
-  "search.matchedAlias": "Byahuye n’izina ry’indi: {alias}"
+  "search.matchedAlias": "Byahuye n’izina ry’indi: {alias}",
+
+  "search.context.copy": "Koporora"
 }

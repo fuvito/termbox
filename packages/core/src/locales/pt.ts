@@ -200,6 +200,8 @@ const pt: Record<string, string> = {
   'header.more': 'Mais',
 
   'search.matchedAlias': 'Corresponde ao alias: {alias}',
+
+  'search.context.copy': 'Copiar',
 }
 
 export default pt

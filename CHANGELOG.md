@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 - More results than the first 10 can be reached with **Show more**
 
 ### Added
+- Opened results show visible **Copy**, **Edit** and **Delete** buttons, so editing no longer depends on right-clicking (the right-click menu still works)
 - The part of a result that matches your search is highlighted (the term in Term mode, the definition in Definition mode), including when accents are ignored. A result found through an alias says which alias matched
 - Searching ignores accents and case in both directions (`cafe` finds `Café`, `istanbul` finds `İstanbul`, `strasse` finds `Straße`, `isik` finds `Işık`) and extra spaces
 - A single letter now finds terms that are exactly that letter, such as `R` or `C`

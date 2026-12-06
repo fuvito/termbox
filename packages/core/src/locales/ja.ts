@@ -200,6 +200,8 @@ const ja: Record<string, string> = {
   'header.more': 'その他',
 
   'search.matchedAlias': '別名に一致: {alias}',
+
+  'search.context.copy': 'コピー',
 }
 
 export default ja

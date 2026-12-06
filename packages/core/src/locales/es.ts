@@ -200,6 +200,8 @@ const es: Record<string, string> = {
   'header.more': 'Más',
 
   'search.matchedAlias': 'Coincide con el alias: {alias}',
+
+  'search.context.copy': 'Copiar',
 }
 
 export default es

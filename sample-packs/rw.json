@@ -185,5 +185,7 @@
 
   "search.showMore": "Erekana byinshi",
 
-  "header.more": "Ibindi"
+  "header.more": "Ibindi",
+
+  "search.matchedAlias": "Byahuye n’izina ry’indi: {alias}"
 }

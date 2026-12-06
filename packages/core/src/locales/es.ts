@@ -198,6 +198,8 @@ const es: Record<string, string> = {
   'search.showMore': 'Mostrar más',
 
   'header.more': 'Más',
+
+  'search.matchedAlias': 'Coincide con el alias: {alias}',
 }
 
 export default es

@@ -198,6 +198,8 @@ const ja: Record<string, string> = {
   'search.showMore': 'もっと見る',
 
   'header.more': 'その他',
+
+  'search.matchedAlias': '別名に一致: {alias}',
 }
 
 export default ja

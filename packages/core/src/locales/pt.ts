@@ -198,6 +198,8 @@ const pt: Record<string, string> = {
   'search.showMore': 'Mostrar mais',
 
   'header.more': 'Mais',
+
+  'search.matchedAlias': 'Corresponde ao alias: {alias}',
 }
 
 export default pt

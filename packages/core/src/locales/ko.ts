@@ -198,6 +198,8 @@ const ko: Record<string, string> = {
   'search.showMore': '더 보기',
 
   'header.more': '더 보기',
+
+  'search.matchedAlias': '별칭 일치: {alias}',
 }
 
 export default ko

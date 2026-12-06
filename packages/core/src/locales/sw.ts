@@ -198,6 +198,8 @@ const sw: Record<string, string> = {
   'search.showMore': 'Onyesha zaidi',
 
   'header.more': 'Zaidi',
+
+  'search.matchedAlias': 'Imelingana na jina mbadala: {alias}',
 }
 
 export default sw

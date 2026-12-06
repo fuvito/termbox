@@ -198,6 +198,8 @@ const vi: Record<string, string> = {
   'search.showMore': 'Xem thêm',
 
   'header.more': 'Thêm',
+
+  'search.matchedAlias': 'Khớp với bí danh: {alias}',
 }
 
 export default vi

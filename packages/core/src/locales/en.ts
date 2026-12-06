@@ -198,6 +198,8 @@ const en: Record<string, string> = {
   'search.showMore': 'Show more',
 
   'header.more': 'More',
+
+  'search.matchedAlias': 'Matched alias: {alias}',
 }
 
 export default en

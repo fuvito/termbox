@@ -198,6 +198,8 @@ const zh: Record<string, string> = {
   'search.showMore': '显示更多',
 
   'header.more': '更多',
+
+  'search.matchedAlias': '匹配别名：{alias}',
 }
 
 export default zh

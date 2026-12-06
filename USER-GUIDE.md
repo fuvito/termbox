@@ -42,6 +42,8 @@ TermBox comes with two built-in glossaries pre-loaded: **Biotest Diagnostics** a
 
 **Matching:** capital letters, accents, spaces and a few special letters do not matter (`cafe` finds `Café`, `istanbul` finds `İstanbul`, `strasse` finds `Straße`). A single letter finds only a term or alias that is exactly that letter, such as `R` or `C`; Definition mode needs at least 2 characters.
 
+**Highlighting:** the part of a result that matches your search is marked. If a term was found through one of its aliases, a line under the definition says which.
+
 **Search modes** — use the **Term / Definition** toggle below the search box:
 - **Term** — matches the term name and its aliases
 - **Definition** — searches inside definition text
@@ -366,6 +368,7 @@ TermBox is also being built for iOS and Android. It is not released yet. This se
 - **PIN protection:** unlocking takes several seconds on a phone, with a progress indicator. A protected glossary locks again after the app has been in the background for the time you choose in **Settings** (immediately, 1, 5 or 15 minutes, or never; the default is 5), and when the app is closed. **Lock now** is also available.
 - **Backup and restore:** **Settings → Back up library** saves everything to one file through the share sheet. **Restore from backup** adds glossaries that are not already in the app and never overwrites anything. Glossaries without a PIN are readable text in the backup, so keep it somewhere safe. Protected glossaries stay encrypted and still need their PIN.
 - **Settings:** theme, text size, language and custom language packs work as in the extension.
+- **Layout:** the header has icon buttons for About and Settings on the left and Browse A–Z and Glossaries on the right; the active glossary is the button above the search field.
 
 ---
 

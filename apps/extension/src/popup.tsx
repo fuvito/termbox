@@ -38,6 +38,7 @@ import {
   setSources,
   setTerms,
 } from './storage'
+import { matchedAlias, matchRange, splitMatch } from '@termbox/core/highlight'
 import { ICONS, type IconName } from '@termbox/core/icons'
 import { BRAND, DARK, LIGHT, type Palette } from '@termbox/core/tokens'
 import { timeAgo } from '@termbox/core/time'
@@ -1416,6 +1417,13 @@ function Icon({ name, size = 18, width = 2 }: { name: IconName; size?: number; w
   )
 }
 
+// Text with the part that matches the search marked.
+function Marked({ text, query, theme }: { text: string; query: string; theme: Theme }) {
+  const { before, match, after } = splitMatch(text, matchRange(text, query))
+  if (!match) return <>{text}</>
+  return <>{before}<mark style={{ background: theme.mark, color: 'inherit', borderRadius: 3, padding: '0 1px' }}>{match}</mark>{after}</>
+}
+
 // The header's "more" menu: text size, theme, language and About.
 function HeaderMenu({ prefs, onOpenAbout, onOpenLanguage, language, t, theme, button }: {
   prefs: Prefs; onOpenAbout: () => void; onOpenLanguage: () => void; language: string
@@ -1830,7 +1838,7 @@ function SearchView({
                   <li
                     key={r.id}
                     style={{
-                      padding: '10px 14px', borderBottom: `1px solid ${theme.border}`,
+                      padding: '12px 16px', borderBottom: `1px solid ${theme.border}`,
                       cursor: editingId === r.id ? 'default' : 'pointer',
                       background: expanded === r.id || hoveredId === r.id ? theme.bg : theme.surface,
                       transition: 'background-color 0.1s',
@@ -1877,12 +1885,12 @@ function SearchView({
                       /* ── Normal result display ── */
                       <>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
-                          <strong style={{ fontSize: fs, color: theme.text }}>{r.term}</strong>
+                          <strong style={{ fontSize: fs + 1, color: theme.text }}>{searchMode === 'term' ? <Marked text={r.term} query={query} theme={theme} /> : r.term}</strong>
                           {r.fullForm && (
                             <span style={{ fontSize: fs - 1, color: theme.secondary }}>{r.fullForm}</span>
                           )}
                           {r.domain && (
-                            <span style={{ fontSize: fs - 2, color: theme.tagText, background: theme.tag, borderRadius: 4, padding: '1px 6px' }}>
+                            <span style={{ fontSize: fs - 2, color: theme.tagText, background: theme.tag, borderRadius: 999, padding: '2px 9px' }}>
                               {r.domain}
                             </span>
                           )}
@@ -1893,14 +1901,19 @@ function SearchView({
                           )}
                         </div>
                         <p style={{
-                          fontSize: fs - 1, color: theme.secondary, lineHeight: 1.5, margin: 0,
+                          fontSize: fs, color: theme.secondary, lineHeight: 1.55, margin: 0,
                           background: copiedId === r.id ? '#fef9c3' : 'transparent',
                           borderRadius: copiedId === r.id ? 4 : 0,
                           padding: copiedId === r.id ? '3px 5px' : '0',
                           transition: 'background 0.25s',
                         }}>
-                          {r.definition}
+                          {searchMode === 'definition' ? <Marked text={r.definition} query={query} theme={theme} /> : r.definition}
                         </p>
+                        {searchMode === 'term' && r.matchType === 'alias' && matchedAlias(r, query) && (
+                          <p style={{ fontSize: fs - 2, color: theme.muted, margin: '6px 0 0' }}>
+                            {t('search.matchedAlias', { alias: matchedAlias(r, query) as string })}
+                          </p>
+                        )}
                         {copiedId === r.id && (
                           <p style={{ fontSize: fs - 2, color: '#92400e', margin: '4px 0 0', textAlign: 'right' }}>
                             {t('search.copied')}

@@ -198,6 +198,8 @@ const rw: Record<string, string> = {
   'search.showMore': 'Erekana byinshi',
 
   'header.more': 'Ibindi',
+
+  'search.matchedAlias': 'Byahuye n’izina ry’indi: {alias}',
 }
 
 export default rw

@@ -198,6 +198,8 @@ const de: Record<string, string> = {
   'search.showMore': 'Mehr anzeigen',
 
   'header.more': 'Mehr',
+
+  'search.matchedAlias': 'Treffer über Alias: {alias}',
 }
 
 export default de

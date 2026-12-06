@@ -198,6 +198,8 @@ const tr: Record<string, string> = {
   'search.showMore': 'Daha fazla göster',
 
   'header.more': 'Daha fazla',
+
+  'search.matchedAlias': 'Eşleşen takma ad: {alias}',
 }
 
 export default tr

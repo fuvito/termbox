@@ -23,6 +23,11 @@ describe('palettes', () => {
     }
   })
 
+  it.each(cases)('%s: matched text stays readable on the highlight', (_, p) => {
+    expect(contrast(p.text, p.mark)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(p.secondary, p.mark)).toBeGreaterThanOrEqual(4.5)
+  })
+
   it.each(cases)('%s: tags and errors are readable', (_, p) => {
     expect(contrast(p.tagText, p.tag)).toBeGreaterThanOrEqual(4.5)
     expect(contrast(p.error, p.bg)).toBeGreaterThanOrEqual(4.5)

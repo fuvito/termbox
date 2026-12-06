@@ -8,6 +8,7 @@ export interface Palette {
   text: string; secondary: string; muted: string; primary: string
   inputBorder: string; error: string; tag: string; tagText: string
   focus: string
+  mark: string    // background behind matched text
 }
 
 // Muted text meets 4.5:1 against bg and surface in both palettes.
@@ -15,14 +16,14 @@ export const LIGHT: Palette = {
   bg: '#f9fafb', surface: '#fff', border: '#e5e7eb',
   text: '#111827', secondary: '#374151', muted: '#6b7280', primary: '#2563eb',
   inputBorder: '#d1d5db', error: '#dc2626', tag: '#eff6ff', tagText: '#2563eb',
-  focus: '#6d7bf0',
+  focus: '#6d7bf0', mark: '#dbe0ff',
 }
 
 export const DARK: Palette = {
   bg: '#111827', surface: '#1f2937', border: '#374151',
   text: '#f9fafb', secondary: '#d1d5db', muted: '#9ca3af', primary: '#60a5fa',
   inputBorder: '#4b5563', error: '#f87171', tag: '#1e3a5f', tagText: '#93c5fd',
-  focus: '#8b97f5',
+  focus: '#8b97f5', mark: '#3b4380',
 }
 
 export const SPACE = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const

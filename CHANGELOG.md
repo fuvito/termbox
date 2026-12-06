@@ -8,11 +8,13 @@ All notable changes to this project are documented here.
 
 ### Changed
 - New look for the popup header and search: three icon buttons (Browse A–Z, Glossaries, **⋯ More** with text size, dark mode, language and About), the active glossary shown as a button above a larger search field with a clear button inside it
+- Result cards have more space, a larger term and pill-shaped domain tags
 - Muted text is darker in light mode and lighter in dark mode so it is readable (4.5:1 contrast), and keyboard focus is now visible
 - Search now runs as you type, and switching between Term and Definition updates the results at once. The search button is gone; Enter is no longer needed
 - More results than the first 10 can be reached with **Show more**
 
 ### Added
+- The part of a result that matches your search is highlighted (the term in Term mode, the definition in Definition mode), including when accents are ignored. A result found through an alias says which alias matched
 - Searching ignores accents and case in both directions (`cafe` finds `Café`, `istanbul` finds `İstanbul`, `strasse` finds `Straße`, `isik` finds `Işık`) and extra spaces
 - A single letter now finds terms that are exactly that letter, such as `R` or `C`
 

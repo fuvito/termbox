@@ -186,5 +186,7 @@
 
   "search.showMore": "Show more",
 
-  "header.more": "More"
+  "header.more": "More",
+
+  "search.matchedAlias": "Matched alias: {alias}"
 }

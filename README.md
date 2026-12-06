@@ -198,6 +198,12 @@ The mobile app (in development) can add a glossary from a link such as `termbox:
 
 ---
 
+## Roadmap
+
+See [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) for planned improvements and ideas.
+
+---
+
 ## Installation (Chrome)
 
 ### From the Chrome Web Store _(coming soon)_

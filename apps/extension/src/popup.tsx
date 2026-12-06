@@ -1927,7 +1927,7 @@ function SearchView({
                         }}>
                           {searchMode === 'definition' ? <Marked text={r.definition} query={query} theme={theme} /> : r.definition}
                         </p>
-                        {searchMode === 'term' && r.matchType === 'alias' && matchedAlias(r, query) && (
+                        {expanded !== r.id && searchMode === 'term' && r.matchType === 'alias' && matchedAlias(r, query) && (
                           <p style={{ fontSize: fs - 2, color: theme.muted, margin: '6px 0 0' }}>
                             {t('search.matchedAlias', { alias: matchedAlias(r, query) as string })}
                           </p>

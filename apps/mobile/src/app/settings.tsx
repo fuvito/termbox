@@ -9,6 +9,7 @@ import { exportBackup } from '../exportGlossary'
 import { KeyboardAvoid } from '../KeyboardAvoid'
 import { useLibrary } from '../LibraryContext'
 import { TEXT_SIZE_MAX, TEXT_SIZE_MIN, type ThemeChoice, useSettings } from '../settings'
+import { Icon } from '../Icon'
 import { BRAND, type Theme, useStyles, useTheme } from '../theme'
 
 export default function SettingsScreen() {
@@ -118,7 +119,10 @@ export default function SettingsScreen() {
     <View key={value ?? 'device'} style={s.language}>
       <Pressable style={s.languageName} onPress={() => { save(() => ({ locale: value })) }}
         accessibilityRole="button" accessibilityState={{ selected: locale === value }}>
-        <Text style={[s.languageText, locale === value && s.selected]}>{locale === value ? '✓ ' : ''}{label}</Text>
+        <View style={s.languageLabel}>
+          {locale === value && <Icon name="check" size={16} color={theme.primary} width={2.6} />}
+          <Text style={[s.languageText, locale === value && s.selected]}>{label}</Text>
+        </View>
       </Pressable>
       {value && packs[value] && (
         <Pressable onPress={() => confirmRemove(value)} hitSlop={8} style={s.remove}
@@ -193,6 +197,7 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   chipTextOn: { color: '#fff' },
   size: { color: c.muted, fontSize: 14 },
   language: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: c.border },
+  languageLabel: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   languageName: { flex: 1, paddingVertical: 12 },
   languageText: { color: c.text, fontSize: 16 },
   selected: { color: c.primary, fontWeight: '700' },

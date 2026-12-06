@@ -51,7 +51,7 @@ export default function SearchScreen() {
         <Text style={s.definition} numberOfLines={open ? undefined : 2}>
           {mode === 'definition' ? <Marked text={item.definition} query={query} /> : item.definition}
         </Text>
-        {mode === 'term' && item.matchType === 'alias' && matchedAlias(item, query) &&
+        {!open && mode === 'term' && item.matchType === 'alias' && matchedAlias(item, query) &&
           <Text style={s.detail}>{t('search.matchedAlias', { alias: matchedAlias(item, query) as string })}</Text>}
         {open && item.aliases.length > 0 &&
           <Text style={s.detail}>{t('search.alsoKnownAs', { aliases: item.aliases.join(', ') })}</Text>}

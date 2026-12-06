@@ -1,0 +1,29 @@
+// Design tokens shared by the extension and the mobile app, so the two cannot drift.
+// Plain data only: no DOM, React or React Native.
+
+export const BRAND = '#3B4BC8'
+
+export interface Palette {
+  bg: string; surface: string; border: string
+  text: string; secondary: string; muted: string; primary: string
+  inputBorder: string; error: string; tag: string; tagText: string
+  focus: string
+}
+
+// Muted text meets 4.5:1 against bg and surface in both palettes.
+export const LIGHT: Palette = {
+  bg: '#f9fafb', surface: '#fff', border: '#e5e7eb',
+  text: '#111827', secondary: '#374151', muted: '#6b7280', primary: '#2563eb',
+  inputBorder: '#d1d5db', error: '#dc2626', tag: '#eff6ff', tagText: '#2563eb',
+  focus: '#6d7bf0',
+}
+
+export const DARK: Palette = {
+  bg: '#111827', surface: '#1f2937', border: '#374151',
+  text: '#f9fafb', secondary: '#d1d5db', muted: '#9ca3af', primary: '#60a5fa',
+  inputBorder: '#4b5563', error: '#f87171', tag: '#1e3a5f', tagText: '#93c5fd',
+  focus: '#8b97f5',
+}
+
+export const SPACE = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 } as const
+export const RADIUS = { sm: 8, md: 12, lg: 16, pill: 999 } as const

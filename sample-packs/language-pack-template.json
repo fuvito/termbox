@@ -184,5 +184,7 @@
   "backup.done": "Added: {added} · Already here: {skipped}",
   "backup.error": "This is not a TermBox backup.",
 
-  "search.showMore": "Show more"
+  "search.showMore": "Show more",
+
+  "header.more": "More"
 }

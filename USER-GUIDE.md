@@ -59,7 +59,7 @@ TermBox comes with two built-in glossaries pre-loaded: **Biotest Diagnostics** a
 
 ## 3. Browsing all terms A–Z
 
-Click **Az** in the header to open the Browse view — a full alphabetical list of every term in the active glossary.
+Click the **list** button in the header to open the Browse view — a full alphabetical list of every term in the active glossary.
 
 - Terms are grouped by first letter with sticky section headers
 - Click any term to **copy its definition** and expand aliases and source reference
@@ -72,7 +72,7 @@ Click **Az** in the header to open the Browse view — a full alphabetical list 
 
 ## 4. Loading a glossary from a CSV file
 
-1. Open TermBox and click **≡** (top-right) to open Glossary Sources
+1. Open TermBox and click the **book** button (or the glossary name under the header) to open Glossary Sources
 2. Click **+ Add from file**
 3. Select a `.csv` file from your computer
 4. The glossary is parsed and saved locally — it will be available offline from now on
@@ -87,7 +87,7 @@ If a glossary with the same name is already loaded, TermBox automatically append
 
 TermBox also accepts glossary source packs in `.json` format. The format mirrors the CSV columns but uses a structured object.
 
-1. Open TermBox and click **≡** to open Glossary Sources
+1. Open TermBox and click the **book** button to open Glossary Sources
 2. Click **+ Add from file**
 3. Select a `.json` source pack file
 
@@ -99,7 +99,7 @@ See [section 12](#12-json-source-pack-format) for the full JSON format specifica
 
 You don't need a CSV file to get started — you can build a glossary directly inside TermBox.
 
-1. Open **≡ → Glossary Sources**
+1. Open **book button → Glossary Sources**
 2. Click **+ New glossary**
 3. Type a name (e.g. "My Project Terms") and press **Enter** or click **Create**
 4. An empty glossary is created and set as the active source
@@ -123,7 +123,7 @@ You don't need a CSV file to get started — you can build a glossary directly i
 
 You can load as many glossaries as you like and switch between them.
 
-- **Select a source** — open **≡** and click anywhere on a source row (the name, term count, or radio button)
+- **Select a source** — open the **book** button and click anywhere on a source row (the name, term count, or radio button)
 - **Search all sources at once** — if you have more than one source, select **All sources** at the top of the list
 - **Delete a source** — click **✕** on the source row, then confirm in the inline panel that appears
 
@@ -137,7 +137,7 @@ You can protect any glossary source with a PIN. When locked, the terms are encry
 
 ### Setting up a PIN
 
-1. Open **≡ → Glossary Sources**
+1. Open **book button → Glossary Sources**
 2. Click the **🔒** icon on the source row you want to protect
 3. Enter a PIN (minimum 4 characters) and confirm it
 4. Click **Next** — a **recovery key** is displayed
@@ -173,7 +173,7 @@ If you forget your PIN, click **Forgot PIN?** on the PIN entry screen, then ente
 
 ## 9. Exporting a glossary to CSV
 
-1. Open **≡ → Glossary Sources**
+1. Open **book button → Glossary Sources**
 2. Click the **↓** button on a source row (a PIN prompt appears if the source is locked)
 3. A CSV file is downloaded to your computer
 
@@ -234,7 +234,7 @@ Supported keys (case-insensitive):
 | `author` | Name of the glossary author or maintainer |
 | `url` | Link to the original source or author page |
 
-When a CSV with these credits is loaded, the author information is stored with the source and displayed in **ⓘ About → Credits**.
+When a CSV with these credits is loaded, the author information is stored with the source and displayed in **⋯ → About → Credits**.
 
 ---
 
@@ -287,7 +287,7 @@ The following ready-made CSV files are available to download and load into TermB
 | [software-engineering-cloud-devops.csv](https://github.com/fuvito/termbox/blob/main/samples/software-engineering-cloud-devops.csv) | 528-term software engineering, cloud, and DevOps glossary |
 | [finance-business-intelligence.csv](https://github.com/fuvito/termbox/blob/main/samples/finance-business-intelligence.csv) | 715-term finance and business intelligence glossary |
 
-Download any file and load it via **≡ → Add from file**.
+Download any file and load it via **book button → Add from file**.
 
 ---
 
@@ -295,14 +295,14 @@ Download any file and load it via **≡ → Add from file**.
 
 TermBox ships with 12 built-in languages. To switch language:
 
-1. Click the **🌐** (language) button in the header
+1. Open **⋯ → Language** in the header
 2. Select your language from the list
 
 ### Installing a custom language pack
 
 If your language is not in the list, you can install a language pack from a `.json` file:
 
-1. Click **🌐** → **Install from file…**
+1. Open **⋯ → Language** → **Install from file…**
 2. Select a `.json` language pack file
 3. Enter a 1–3 character code for the pack (e.g. `pl` for Polish) — shorter codes are padded with `#`
 4. Click **Install**
@@ -319,25 +319,21 @@ If your language is not in the list, you can install a language pack from a `.js
 }
 ```
 
-The `_name` field is used to pre-fill the code input. The `_author` field is displayed in **ⓘ About → Credits**. All other keys are translation strings. Missing keys fall back to English.
+The `_name` field is used to pre-fill the code input. The `_author` field is displayed in **⋯ → About → Credits**. All other keys are translation strings. Missing keys fall back to English.
 
-To remove a custom language pack: click **🌐**, then click **✕** next to the pack and confirm.
+To remove a custom language pack: open **⋯ → Language**, then click **✕** next to the pack and confirm.
 
 ---
 
 ## 15. Display settings
 
-All settings are in the popup header bar:
+The header has three buttons, and the glossary name below it opens Glossary Sources too:
 
 | Button | Action |
 |---|---|
-| **A−** | Decrease font size |
-| **A+** | Increase font size |
-| **☾ / ☀** | Toggle dark / light mode |
-| **Az** | Browse all terms A–Z |
-| **≡** | Open Glossary Sources |
-| **🌐** | Change language |
-| **ⓘ** | Open About / legal links |
+| **List icon** | Browse all terms A–Z |
+| **Book icon** | Open Glossary Sources |
+| **⋯ (More)** | Opens a menu with **Text size** (A− / A+), **Dark / Light mode**, **Language** and **About TermBox** |
 
 The popup can be **resized** by dragging any edge or corner.
 
@@ -354,9 +350,9 @@ All display preferences are saved automatically and persist across sessions.
 - **Restore search:** If you close the popup mid-search, the last query and results are restored when you reopen it — use ✕ to clear
 - **Resize:** Drag the bottom, left, or right edge of the popup to resize it — the size is remembered
 - **Offline:** Once a glossary is loaded, TermBox works with no internet connection
-- **Font size:** If text feels too small or large, use **A−** / **A+** in the header
+- **Font size:** If text feels too small or large, use **A−** / **A+** in the **⋯** menu
 - **PIN session:** An unlocked source stays unlocked until the browser closes — you don't need to re-enter the PIN every time you open the popup
-- **Language:** Switch language from **🌐** in the header — all UI text updates instantly
+- **Language:** Switch language from **⋯ → Language** — all UI text updates instantly
 
 ---
 

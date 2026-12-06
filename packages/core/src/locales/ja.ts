@@ -196,6 +196,8 @@ const ja: Record<string, string> = {
   'backup.error': 'これはTermBoxのバックアップではありません。',
 
   'search.showMore': 'もっと見る',
+
+  'header.more': 'その他',
 }
 
 export default ja

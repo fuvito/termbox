@@ -196,6 +196,8 @@ const tr: Record<string, string> = {
   'backup.error': 'Bu bir TermBox yedeği değil.',
 
   'search.showMore': 'Daha fazla göster',
+
+  'header.more': 'Daha fazla',
 }
 
 export default tr

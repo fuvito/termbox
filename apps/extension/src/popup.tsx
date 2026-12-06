@@ -38,31 +38,17 @@ import {
   setSources,
   setTerms,
 } from './storage'
+import { ICONS, type IconName } from '@termbox/core/icons'
+import { BRAND, DARK, LIGHT, type Palette } from '@termbox/core/tokens'
 import { timeAgo } from '@termbox/core/time'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
 // ─── Theme ────────────────────────────────────────────────────────────────────
 
-type Theme = {
-  bg: string; surface: string; border: string
-  text: string; secondary: string; muted: string; primary: string
-  inputBorder: string; error: string; tag: string; tagText: string
-}
+type Theme = Palette
 
-const BRAND = '#3B4BC8'
 const RESULT_PAGE = 10    // results shown at first, and added by each "show more"
 
-const LIGHT: Theme = {
-  bg: '#f9fafb', surface: '#fff', border: '#e5e7eb',
-  text: '#111827', secondary: '#374151', muted: '#9ca3af', primary: '#2563eb',
-  inputBorder: '#d1d5db', error: '#dc2626', tag: '#eff6ff', tagText: '#2563eb',
-}
-
-const DARK: Theme = {
-  bg: '#111827', surface: '#1f2937', border: '#374151',
-  text: '#f9fafb', secondary: '#d1d5db', muted: '#6b7280', primary: '#60a5fa',
-  inputBorder: '#4b5563', error: '#f87171', tag: '#1e3a5f', tagText: '#93c5fd',
-}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -1421,6 +1407,78 @@ function BrowseView({
 
 // ─── SearchView ───────────────────────────────────────────────────────────────
 
+function Icon({ name, size = 18, width = 2 }: { name: IconName; size?: number; width?: number }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+      {ICONS[name].map(d => <path key={d} d={d} />)}
+    </svg>
+  )
+}
+
+// The header's "more" menu: text size, theme, language and About.
+function HeaderMenu({ prefs, onOpenAbout, onOpenLanguage, language, t, theme, button }: {
+  prefs: Prefs; onOpenAbout: () => void; onOpenLanguage: () => void; language: string
+  t: (key: string) => string; theme: Theme; button: React.CSSProperties
+}) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onAway = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('mousedown', onAway)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('mousedown', onAway); document.removeEventListener('keydown', onKey) }
+  }, [open])
+
+  const row: React.CSSProperties = {
+    display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '9px 12px', border: 'none',
+    background: 'none', color: theme.text, fontSize: 13, fontFamily: 'inherit', cursor: 'pointer', textAlign: 'left',
+  }
+  const step: React.CSSProperties = {
+    border: `1px solid ${theme.border}`, background: theme.bg, color: theme.text, borderRadius: 8,
+    padding: '3px 10px', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit',
+  }
+  const choose = (action: () => void) => () => { setOpen(false); action() }
+
+  return (
+    <div ref={box} style={{ position: 'relative' }}>
+      <button type="button" style={button} title={t('header.more')} aria-label={t('header.more')}
+        aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        <Icon name="more" size={20} width={2.6} />
+      </button>
+      {open && (
+        <div role="menu" style={{
+          position: 'absolute', right: 0, top: 40, zIndex: 30, minWidth: 210, padding: '4px 0', background: theme.surface,
+          border: `1px solid ${theme.border}`, borderRadius: 12, boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
+        }}>
+          <div style={{ ...row, cursor: 'default', justifyContent: 'space-between' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="type" size={16} />{t('settings.textSize')}</span>
+            <span style={{ display: 'flex', gap: 4 }}>
+              <button type="button" style={step} title={t('header.decreaseFontSize')} aria-label={t('header.decreaseFontSize')}
+                onClick={() => prefs.setFontSize(Math.max(11, prefs.fontSize - 1))}>A−</button>
+              <button type="button" style={step} title={t('header.increaseFontSize')} aria-label={t('header.increaseFontSize')}
+                onClick={() => prefs.setFontSize(Math.min(17, prefs.fontSize + 1))}>A+</button>
+            </span>
+          </div>
+          <button type="button" role="menuitem" style={row} title={prefs.dark ? t('header.lightMode') : t('header.darkMode')}
+            onClick={choose(() => prefs.setDark(!prefs.dark))}>
+            <Icon name={prefs.dark ? 'sun' : 'moon'} size={16} />{prefs.dark ? t('header.lightMode') : t('header.darkMode')}
+          </button>
+          <button type="button" role="menuitem" style={row} title={t('header.language')} onClick={choose(onOpenLanguage)}>
+            <Icon name="globe" size={16} />{t('header.language')}<span style={{ marginLeft: 'auto', color: theme.muted, fontSize: 12 }}>{language.toUpperCase()}</span>
+          </button>
+          <button type="button" role="menuitem" style={row} title={t('header.about')} onClick={choose(onOpenAbout)}>
+            <Icon name="info" size={16} />{t('header.about')}
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function SearchView({
   sources,
   activeSourceId,
@@ -1588,8 +1646,8 @@ function SearchView({
     : sources.find(s => s.id === activeSourceId)?.name ?? sources[0]?.name ?? null
 
   const hdrBtn: React.CSSProperties = {
-    background: 'rgba(255,255,255,0.15)', border: 'none', borderRadius: 4,
-    color: '#fff', cursor: 'pointer', padding: '3px 7px', fontSize: 11, lineHeight: 1.4,
+    background: 'rgba(255,255,255,0.16)', border: 'none', borderRadius: 8, color: '#fff', cursor: 'pointer',
+    width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0,
     fontFamily: 'inherit',
   }
   const edgeH:  React.CSSProperties = { position: 'absolute', bottom: 0, left: 14, right: 14, height: 5, cursor: 'ns-resize', zIndex: 10 }
@@ -1598,6 +1656,11 @@ function SearchView({
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', width: '100%', height: '100%', background: theme.bg, overflow: 'hidden' }}>
+      <style>{`
+        .tb-field:focus-within { border-color: ${theme.focus}; box-shadow: 0 0 0 3px ${theme.focus}55; }
+        button:focus-visible, input:focus-visible, [role=menuitem]:focus-visible { outline: 2px solid ${theme.focus} !important; outline-offset: 1px; }
+        .tb-field input:focus-visible { outline: none !important; }
+      `}</style>
 
       {/* Resize handles — pointer-only drag controls, no keyboard equivalent */}
       {/* biome-ignore lint/a11y/noStaticElementInteractions: drag handle */}
@@ -1626,31 +1689,17 @@ function SearchView({
       </div>
 
       {/* Header */}
-      <header style={{ background: BRAND, padding: '10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
-        <div>
-          <span style={{ fontWeight: 700, color: '#fff', fontSize: 20, letterSpacing: '-0.3px' }}>TermBox</span>
-          {activeSourceLabel && (
-            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', marginTop: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 160 }}>
-              {activeSourceLabel}
-            </div>
-          )}
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          <button type="button" style={hdrBtn} title={t('header.decreaseFontSize')} onClick={() => prefs.setFontSize(Math.max(11, prefs.fontSize - 1))}>A−</button>
-          <button type="button" style={hdrBtn} title={t('header.increaseFontSize')} onClick={() => prefs.setFontSize(Math.min(17, prefs.fontSize + 1))}>A+</button>
-          <button type="button" style={hdrBtn} title={prefs.dark ? t('header.lightMode') : t('header.darkMode')} onClick={() => prefs.setDark(!prefs.dark)}>
-            {prefs.dark ? '☀' : '☾'}
+      <header style={{ background: BRAND, padding: '10px 12px 10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+        <span style={{ fontWeight: 700, color: '#fff', fontSize: 20, letterSpacing: '-0.3px' }}>TermBox</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button type="button" onClick={onOpenBrowse} style={hdrBtn} title={t('header.browseAZ')} aria-label={t('header.browseAZ')}>
+            <Icon name="list" size={19} />
           </button>
-          <span style={{ width: 1, height: 14, background: 'rgba(255,255,255,0.3)', margin: '0 3px', flexShrink: 0 }} />
-          <button type="button" onClick={onOpenBrowse} style={hdrBtn} title={t('header.browseAZ')}>Az</button>
-          <button type="button" onClick={onOpenSources} style={{ ...hdrBtn, fontSize: 17, padding: '1px 6px' }} title={t('header.manageSources')}>≡</button>
-          <button type="button" onClick={onOpenAbout} style={{ ...hdrBtn, fontSize: 15, padding: '1px 6px' }} title={t('header.about')}>ⓘ</button>
-          <button type="button"
-            title={t('header.language')}
-            onClick={() => setShowLangModal(true)}
-            style={{ ...hdrBtn, fontSize: 10, letterSpacing: '0.5px', padding: '3px 6px', fontWeight: 700 }}>
-            {locale.toUpperCase()}
+          <button type="button" onClick={onOpenSources} style={hdrBtn} title={t('header.manageSources')} aria-label={t('header.manageSources')}>
+            <Icon name="book" size={19} />
           </button>
+          <HeaderMenu prefs={prefs} onOpenAbout={onOpenAbout} onOpenLanguage={() => setShowLangModal(true)}
+            language={locale} t={t} theme={theme} button={hdrBtn} />
         </div>
       </header>
       {showLangModal && (
@@ -1695,41 +1744,56 @@ function SearchView({
         <>
           {/* Search panel */}
           <div style={{ background: theme.surface, padding: '12px 14px', borderBottom: `1px solid ${theme.border}`, flexShrink: 0 }}>
-            <div style={{ display: 'flex', gap: 8 }}>
+            {activeSourceLabel && (
+              <button type="button" onClick={onOpenSources} aria-label={activeSourceLabel}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 6, maxWidth: '100%', marginBottom: 10, padding: '4px 10px',
+                  border: `1px solid ${theme.border}`, borderRadius: 999, background: theme.bg, color: theme.secondary,
+                  fontSize: fs - 1, fontFamily: 'inherit', cursor: 'pointer',
+                }}>
+                <Icon name="book" size={13} />
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeSourceLabel}</span>
+                <Icon name="chevronDown" size={13} />
+              </button>
+            )}
+            <div className="tb-field" style={{
+              display: 'flex', alignItems: 'center', gap: 8, height: 42, padding: '0 6px 0 12px', borderRadius: 12,
+              border: `1px solid ${theme.inputBorder}`, background: theme.bg, color: theme.muted,
+            }}>
+              <Icon name="search" size={18} />
               <input
                 ref={inputRef}
                 type="text"
                 placeholder={t('search.placeholder')}
+                aria-label={t('search.placeholder')}
                 value={query}
                 onChange={e => { setQuery(e.target.value); setLimit(RESULT_PAGE) }}
                 style={{
-                  flex: 1, border: `1px solid ${theme.inputBorder}`, borderRadius: 6,
-                  padding: '7px 10px', fontSize: fs, outline: 'none',
-                  background: theme.bg, color: theme.text,
+                  flex: 1, minWidth: 0, border: 'none', background: 'transparent', color: theme.text,
+                  fontSize: fs + 1, outline: 'none', fontFamily: 'inherit',
                 }}
               />
               {query.length > 0 && (
-                <button type="button" title={t('search.clearSearch')}
+                <button type="button" title={t('search.clearSearch')} aria-label={t('search.clearSearch')}
                   onClick={() => {
                     setQuery('')
                     setLimit(RESULT_PAGE)
                     inputRef.current?.focus()
                   }}
                   style={{
-                    background: 'none', border: `1px solid ${theme.border}`, borderRadius: 6,
-                    padding: '0 10px', cursor: 'pointer', color: theme.muted, fontSize: 16,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                    background: 'none', border: 'none', borderRadius: 8, width: 30, height: 30, cursor: 'pointer',
+                    color: theme.muted, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                   }}>
-                  ✕
+                  <Icon name="x" size={16} />
                 </button>
               )}
             </div>
-            <div style={{ display: 'flex', marginTop: 9, background: theme.bg, borderRadius: 6, padding: 2, border: `1px solid ${theme.border}` }}>
+            <div style={{ display: 'flex', marginTop: 10, background: theme.bg, borderRadius: 10, padding: 3, border: `1px solid ${theme.border}` }}>
               {(['term', 'definition'] as const).map(mode => (
                 <button key={mode} type="button"
                   onClick={() => { setSearchMode(mode); setLimit(RESULT_PAGE); try { localStorage.setItem('lastSearchMode', mode) } catch {} }}
                   style={{
-                    flex: 1, padding: '4px 0', fontSize: fs - 1, border: 'none', borderRadius: 4,
+                    flex: 1, padding: '6px 0', fontSize: fs - 1, border: 'none', borderRadius: 8,
                     cursor: 'pointer', fontFamily: 'inherit',
                     background: searchMode === mode ? BRAND : 'transparent',
                     color: searchMode === mode ? '#fff' : theme.secondary,

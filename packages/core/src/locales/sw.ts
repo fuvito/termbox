@@ -196,6 +196,8 @@ const sw: Record<string, string> = {
   'backup.error': 'Hii si nakala rudufu ya TermBox.',
 
   'search.showMore': 'Onyesha zaidi',
+
+  'header.more': 'Zaidi',
 }
 
 export default sw

@@ -196,6 +196,8 @@ const zh: Record<string, string> = {
   'backup.error': '这不是 TermBox 备份。',
 
   'search.showMore': '显示更多',
+
+  'header.more': '更多',
 }
 
 export default zh

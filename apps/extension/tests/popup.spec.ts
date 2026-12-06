@@ -29,6 +29,10 @@ async function seedGlossary(page: Page, extraSource = false) {
   }, { sid: SID, sid2: SID2, source: BASE_SOURCE, terms: BASE_TERMS, extra: extraSource })
 }
 
+async function openMenu(page: Page) {
+  await page.getByTitle('More', { exact: true }).click()
+}
+
 async function gotoPopup(page: Page) {
   await page.goto('/popup.html?noinit')
 }
@@ -189,6 +193,7 @@ test.describe('sources view', () => {
 test.describe('about view', () => {
   test('opens and shows version and links', async ({ page }) => {
     await gotoPopup(page)
+    await openMenu(page)
     await page.getByTitle('About TermBox').click()
     await expect(page.getByText('About')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'TermBox' })).toBeVisible()
@@ -200,6 +205,7 @@ test.describe('about view', () => {
 
   test('← back returns to search view', async ({ page }) => {
     await gotoPopup(page)
+    await openMenu(page)
     await page.getByTitle('About TermBox').click()
     await page.getByRole('button', { name: '←' }).click()
     await expect(page.getByText('TermBox')).toBeVisible()
@@ -261,8 +267,10 @@ test.describe('dark mode', () => {
     await gotoPopup(page)
     const body = page.locator('body')
     // Default is light — background is near-white
+    await openMenu(page)
     await page.getByTitle('Dark mode').click()
     await expect(body).toHaveCSS('background-color', 'rgb(17, 24, 39)')
+    await openMenu(page)
     await page.getByTitle('Light mode').click()
     await expect(body).toHaveCSS('background-color', 'rgb(249, 250, 251)')
   })
@@ -459,6 +467,7 @@ test.describe('download dropdown', () => {
 test.describe('language switcher', () => {
   test('opens language modal from header', async ({ page }) => {
     await gotoPopup(page)
+    await openMenu(page)
     await page.getByTitle('Language').click()
     await expect(page.getByText('Language')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Install from file…' })).toBeVisible()
@@ -467,6 +476,7 @@ test.describe('language switcher', () => {
   test('✕ button closes language modal', async ({ page }) => {
     await seedGlossary(page)
     await gotoPopup(page)
+    await openMenu(page)
     await page.getByTitle('Language').click()
     // Close the modal with the ✕ button in the modal header (inside the backdrop div)
     await page.locator('[role="presentation"]').getByRole('button', { name: '✕' }).click()
@@ -484,6 +494,7 @@ test.describe('about credits', () => {
       localStorage.setItem(PFX + `termbox_terms_${sid}`, JSON.stringify(terms))
     }, { sid: SID, source: AUTHORED_SOURCE, terms: BASE_TERMS })
     await gotoPopup(page)
+    await openMenu(page)
     await page.getByTitle('About TermBox').click()
     await expect(page.getByText('Credits')).toBeVisible()
     await expect(page.getByText('Jane Doe')).toBeVisible()
@@ -492,6 +503,7 @@ test.describe('about credits', () => {
   test('Credits section is hidden when no source has an author', async ({ page }) => {
     await seedGlossary(page)
     await gotoPopup(page)
+    await openMenu(page)
     await page.getByTitle('About TermBox').click()
     await expect(page.getByText('Credits')).not.toBeVisible()
   })

@@ -194,3 +194,5 @@ Not re-verified: B6's count of 18 matches for `ci`.
 ### Status (2026-12-06)
 
 Done: B1, B2, B3, B4, B5, B6 (steps of 10 in the extension, 20 on mobile), the search index (R1) and the folding table (R2), with unit and end-to-end tests. The extension's saved last query is now written once typing pauses (R3). Not done: B7 and B9 to B13, the missing items above, and the visual refresh in section 5.
+
+First design slice (2026-12-06): done in the extension: shared design tokens and icon set in `packages/core` (`tokens.ts`, `icons.ts`), new header with a ⋯ menu, glossary button, search field with leading icon and inner clear button, visible keyboard focus (B10), readable muted text (B11, checked by a unit test), accessible names on header buttons (part of B12). The mobile app uses the shared palette but not yet the new icons or layout. Not done: result cards, highlighting, mobile header and tabs, B7, B9, B13.

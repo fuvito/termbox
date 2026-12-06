@@ -196,6 +196,8 @@ const vi: Record<string, string> = {
   'backup.error': 'Đây không phải bản sao lưu của TermBox.',
 
   'search.showMore': 'Xem thêm',
+
+  'header.more': 'Thêm',
 }
 
 export default vi

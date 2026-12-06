@@ -196,6 +196,8 @@ const de: Record<string, string> = {
   'backup.error': 'Das ist keine TermBox-Sicherung.',
 
   'search.showMore': 'Mehr anzeigen',
+
+  'header.more': 'Mehr',
 }
 
 export default de

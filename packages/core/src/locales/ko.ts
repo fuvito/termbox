@@ -196,6 +196,8 @@ const ko: Record<string, string> = {
   'backup.error': 'TermBox 백업이 아닙니다.',
 
   'search.showMore': '더 보기',
+
+  'header.more': '더 보기',
 }
 
 export default ko

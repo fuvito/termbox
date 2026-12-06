@@ -196,6 +196,8 @@ const rw: Record<string, string> = {
   'backup.error': 'Iyi si kopi ya TermBox.',
 
   'search.showMore': 'Erekana byinshi',
+
+  'header.more': 'Ibindi',
 }
 
 export default rw

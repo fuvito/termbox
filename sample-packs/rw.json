@@ -183,5 +183,7 @@
   "backup.done": "Byongewe: {added} · Byari bihari: {skipped}",
   "backup.error": "Iyi si kopi ya TermBox.",
 
-  "search.showMore": "Erekana byinshi"
+  "search.showMore": "Erekana byinshi",
+
+  "header.more": "Ibindi"
 }

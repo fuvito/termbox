@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Changed
+- New look for the popup header and search: three icon buttons (Browse A–Z, Glossaries, **⋯ More** with text size, dark mode, language and About), the active glossary shown as a button above a larger search field with a clear button inside it
+- Muted text is darker in light mode and lighter in dark mode so it is readable (4.5:1 contrast), and keyboard focus is now visible
 - Search now runs as you type, and switching between Term and Definition updates the results at once. The search button is gone; Enter is no longer needed
 - More results than the first 10 can be reached with **Show more**
 

@@ -1,7 +1,7 @@
 import { newPinProblem, PIN_MIN_LENGTH } from '@termbox/core/secure'
 import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
-import { ActivityIndicator, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Platform, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { generateRecoveryKey } from '../crypto'
 import { useLibrary } from '../LibraryContext'
@@ -141,7 +141,7 @@ export default function PinScreen() {
         {step === 'show-recovery' && (
           <>
             <Text style={s.note}>{t('pin.setup.showRecovery.body')}</Text>
-            <Text style={[s.input, { fontFamily: 'Courier' }]} selectable>{recoveryKey}</Text>
+            <Text style={[s.input, { fontFamily: Platform.select({ ios: 'Courier', default: 'monospace' }) }]} selectable>{recoveryKey}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <Switch value={saved} onValueChange={setSaved} disabled={busy} />
               <Text style={[s.note, { flex: 1 }]}>{t('pin.setup.showRecovery.confirm')}</Text>

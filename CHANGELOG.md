@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-06
+
 ### Changed
 - New look for the popup header and search: three icon buttons (Browse A–Z, Glossaries, **⋯ More** with text size, dark mode, language and About), the active glossary shown as a button above a larger search field with a clear button inside it
 - Every screen now uses the same header: a round back button with an arrow icon, and the glossary row buttons (lock, refresh, add term, download, delete) are icons instead of text symbols and emoji

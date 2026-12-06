@@ -13,7 +13,9 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 ## Open to-do
 
 - [ ] Push the local commits (`git push origin main`)
-- [ ] Release the extension's duplicate-term-ID fix with a version bump (see `CHANGELOG.md`); repair IDs already saved by users
+- [x] Version bumped to 1.1.0 and store zip built (2026-12-06)
+- [ ] Upload 1.1.0 to the Chrome Web Store and Firefox (AMO), and build and submit Safari; then tag the release and create the GitHub release
+- [ ] Repair duplicate term IDs already saved by users (the fix only prevents new ones)
 - [ ] Add continuous integration running `npm run check`
 - [x] Test in Safari after the redesign (2026-12-06: new look and functions work; Xcode needed the app bundle ID lowercased to `com.fuatyazar.termbox`)
 - [ ] Test in Firefox and Edge after the redesign

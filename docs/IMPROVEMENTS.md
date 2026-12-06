@@ -30,7 +30,7 @@ Written 2026-12-05, from work on the `mobile` branch. These are proposals, not c
 | Add from URL | Mobile has it; the extension has it disabled | Revisit in the extension using optional host permissions | M |
 | Error messages | Some from the parser are English only | Return error keys and translate them | S |
 | Wording | "Source", "glossary" and "source pack" are mixed | Say "glossary" everywhere users can see | S |
-| Versions | Extension 1.0.6, mobile 0.1.0 | Keep separate, with tagged releases and one changelog section each | S |
+| Versions | Extension 1.1.0, mobile 0.1.0 | Keep separate, with tagged releases and one changelog section each | S |
 | `popup.tsx` | One very large file | Split by screen, as mobile is | M |
 
 ## 3. Clarity

@@ -1,5 +1,39 @@
 # TermBox — Task List
 
+This is the working backlog. Rules: when a new assignment or bug comes in, **add it here first** (under Assignments or Bugs), then do the work, then tick it with the date and, where useful, the commit. Ideas that are not committed to go in `IMPROVEMENTS.md`.
+
+## Assignments
+
+- [ ] _(new assignments go here, newest first)_
+
+## Bugs
+
+- [ ] _(none open)_
+
+## Open to-do
+
+- [ ] Push the local commits (`git push origin main`)
+- [ ] Release the extension's duplicate-term-ID fix with a version bump (see `CHANGELOG.md`); repair IDs already saved by users
+- [ ] Add continuous integration running `npm run check`
+- [ ] Test in Safari, Firefox and Edge after the redesign
+- [ ] Test a 100-character query on both apps (layout and typing)
+- [ ] Mobile release prep: see the checklist in `MOBILE-RELEASE.md` (accounts, builds, splash screen, store listing, Kinyarwanda and Swahili review)
+- [ ] Mobile: Face ID or fingerprint unlock; tablet layout (optional)
+- [ ] Extension: keyboard shortcut to open; semicolon and tab separated imports
+- [ ] Content check for published glossaries (profanity, hate speech)
+- [ ] Plural forms review for languages with more than two forms
+
+## Done since the mobile app began (2026-12)
+
+- [x] Mobile app: search, Browse A–Z, Sources, create and edit terms, export, settings, About
+- [x] Mobile: PIN protection, auto-lock, backup and restore, Add from URL and share links, check for updates
+- [x] Both apps: live search, accent folding, single-letter search, show more, match highlighting
+- [x] Both apps: shared design tokens and icons, new header, result cards, visible Copy, Edit and Delete
+- [x] Extension: same header on every screen, icon buttons in the glossary list, dark mode follows the system
+- [x] Mobile: new look on Sources, forms, Browse tags and Settings
+- [x] Screen reader pass in both apps, axe checks in the tests, Android keyboard fix
+- [x] Documentation: share links, mobile release guide, improvements, evaluation, user guide and technical design for mobile
+
 ## Phase 1: Project scaffold ✓
 
 - [x] Create new repo / project directory (flat, not monorepo)

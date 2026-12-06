@@ -6,6 +6,7 @@ import { chromium } from '@playwright/test'
 import { deflateSync, inflateSync } from 'zlib'
 import { writeFileSync } from 'fs'
 import { spawn } from 'child_process'
+import { popupShots } from './promo-popups.mjs'
 import { setTimeout as sleep } from 'timers/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -115,7 +116,7 @@ function toRgb(pixels, w, h) {
 
 // ─── Marquee HTML ─────────────────────────────────────────────────────────────
 
-const HTML = /* html */`<!DOCTYPE html>
+const html = (shots) => /* html */`<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -184,86 +185,7 @@ const HTML = /* html */`<!DOCTYPE html>
     padding-right: 64px;
   }
 
-  /* ── Mock popup ── */
-  .popup {
-    width: 334px;
-    background: #f9fafb;
-    border-radius: 13px;
-    overflow: hidden;
-    box-shadow: 0 32px 88px rgba(0,0,0,0.40), 0 8px 28px rgba(0,0,0,0.22);
-  }
-
-  /* Header */
-  .ph {
-    background: #3B4BC8;
-    padding: 9px 13px;
-    display:flex; align-items:center; justify-content:space-between;
-  }
-  .ph-left { display:flex; flex-direction:column; }
-  .ph-title { font-size:15.5px; font-weight:700; color:#fff; letter-spacing:-0.3px; }
-  .ph-sub   { font-size:9.5px; color:rgba(255,255,255,0.62); margin-top:1px; }
-  .ph-btns  { display:flex; gap:4px; align-items:center; }
-  .hb {
-    background:rgba(255,255,255,0.14); border:none; border-radius:4px;
-    color:#fff; font-size:10.5px; padding:3px 5px; font-family:inherit;
-  }
-  .hb-sep { width:1px; height:13px; background:rgba(255,255,255,0.28); margin:0 2px; }
-
-  /* Body */
-  .pb { padding:10px 11px 11px; }
-
-  /* Search row */
-  .sr { display:flex; gap:5px; margin-bottom:7px; }
-  .si {
-    flex:1; border:1px solid #d1d5db; border-radius:5px;
-    padding:7px 9px; font-size:13px; font-family:inherit;
-    color:#111827; background:#fff;
-  }
-  .sbtn {
-    background:#3B4BC8; border:none; border-radius:5px;
-    width:32px; color:#fff; font-size:13px; display:flex;
-    align-items:center; justify-content:center;
-  }
-  .clr {
-    background:none; border:none; color:#9ca3af; font-size:14px;
-    display:flex; align-items:center; justify-content:center; width:22px;
-    cursor:default;
-  }
-
-  /* Pill toggle */
-  .pt {
-    display:flex; background:#f9fafb; border:1px solid #e5e7eb;
-    border-radius:6px; padding:2px; margin-bottom:9px;
-  }
-  .ptb {
-    flex:1; padding:4px 0; font-size:12px; border:none; border-radius:4px;
-    font-family:inherit; text-align:center; cursor:default;
-  }
-  .ptb-on  { background:#3B4BC8; color:#fff; font-weight:600; }
-  .ptb-off { background:transparent; color:#374151; }
-
-  /* Results */
-  .res {
-    padding:8px 9px; border-radius:6px; margin-bottom:4px;
-    background:#fff; border:1px solid #f0f0f0;
-    cursor:default;
-  }
-  .res:hover { background:#f9fafb; }
-  .rh { display:flex; align-items:baseline; gap:5px; margin-bottom:3px; flex-wrap:wrap; }
-  .rt  { font-size:13px; font-weight:700; color:#111827; }
-  .rf  { font-size:11px; color:#374151; }
-  .tag {
-    font-size:10px; background:#eff6ff; color:#2563eb;
-    border-radius:4px; padding:1px 5px; margin-left:auto; white-space:nowrap;
-    flex-shrink:0;
-  }
-  .rd  { font-size:11.5px; color:#374151; line-height:1.45; }
-
-  /* Partial last result (cut off at bottom) */
-  .res-p {
-    padding:8px 9px 6px; border-radius:6px;
-    background:#fff; border:1px solid #f0f0f0;
-  }
+  .shot { width: 334px; border-radius: 13px; box-shadow: 0 32px 88px rgba(0,0,0,0.40), 0 8px 28px rgba(0,0,0,0.22); }
 </style>
 </head>
 <body>
@@ -303,72 +225,7 @@ const HTML = /* html */`<!DOCTYPE html>
 
   <!-- Right: popup mock -->
   <div class="right">
-    <div class="popup">
-
-      <!-- Header -->
-      <div class="ph">
-        <div class="ph-left">
-          <span class="ph-title">TermBox</span>
-          <span class="ph-sub">Biotest Diagnostics</span>
-        </div>
-        <div class="ph-btns">
-          <span class="hb">A−</span>
-          <span class="hb">A+</span>
-          <span class="hb">☾</span>
-          <span class="hb-sep"></span>
-          <span class="hb">Az</span>
-          <span class="hb">≡</span>
-          <span class="hb">ⓘ</span>
-        </div>
-      </div>
-
-      <!-- Body -->
-      <div class="pb">
-
-        <!-- Search -->
-        <div class="sr">
-          <div class="si">pcr</div>
-          <div class="sbtn">&#x1F50D;</div>
-          <div class="clr">✕</div>
-        </div>
-
-        <!-- Mode toggle -->
-        <div class="pt">
-          <div class="ptb ptb-on">Term</div>
-          <div class="ptb ptb-off">Definition</div>
-        </div>
-
-        <!-- Result 1 -->
-        <div class="res">
-          <div class="rh">
-            <span class="rt">PCR</span>
-            <span class="rf">Polymerase Chain Reaction</span>
-            <span class="tag">Molecular Biology</span>
-          </div>
-          <div class="rd">A molecular biology technique that amplifies a specific segment of DNA, enabling detection of pathogens from a tiny sample.</div>
-        </div>
-
-        <!-- Result 2 -->
-        <div class="res">
-          <div class="rh">
-            <span class="rt">qPCR</span>
-            <span class="rf">Quantitative PCR</span>
-            <span class="tag">Molecular Biology</span>
-          </div>
-          <div class="rd">Measures the quantity of a target DNA or RNA in real time using fluorescent reporters.</div>
-        </div>
-
-        <!-- Result 3 (partial) -->
-        <div class="res-p">
-          <div class="rh">
-            <span class="rt">ddPCR</span>
-            <span class="rf">Droplet Digital PCR</span>
-            <span class="tag">Molecular Biology</span>
-          </div>
-        </div>
-
-      </div><!-- /pb -->
-    </div><!-- /popup -->
+    <img class="shot" src="${shots.light}" alt="">
   </div><!-- /right -->
 </body>
 </html>`
@@ -404,10 +261,11 @@ async function main() {
   const browser = await chromium.launch()
   const ctx     = await browser.newContext({ viewport: { width: W, height: H } })
   const page    = await ctx.newPage()
+  const shots   = await popupShots(browser)
 
   // Serve the marquee HTML from localhost:5173 so Inter (if referenced) resolves correctly
   await page.route('http://localhost:5173/marquee-gen.html', route =>
-    route.fulfill({ contentType: 'text/html; charset=utf-8', body: HTML })
+    route.fulfill({ contentType: 'text/html; charset=utf-8', body: html(shots) })
   )
   await page.goto('http://localhost:5173/marquee-gen.html', { waitUntil: 'networkidle' })
   await sleep(200)

@@ -14,6 +14,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 
 - [ ] Push the local commits (`git push origin main`)
 - [x] Version bumped to 1.1.0 and store zip built (2026-12-06)
+- [x] Store screenshots and promo images retaken with the new look (2026-12-06; the promo scripts now use real popup screenshots)
 - [ ] Upload 1.1.0 to the Chrome Web Store and Firefox (AMO), and build and submit Safari; then tag the release and create the GitHub release
 - [ ] Repair duplicate term IDs already saved by users (the fix only prevents new ones)
 - [ ] Add continuous integration running `npm run check`

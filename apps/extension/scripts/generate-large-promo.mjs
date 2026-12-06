@@ -6,6 +6,7 @@ import { chromium } from '@playwright/test'
 import { deflateSync, inflateSync } from 'zlib'
 import { writeFileSync } from 'fs'
 import { spawn } from 'child_process'
+import { popupShots } from './promo-popups.mjs'
 import { setTimeout as sleep } from 'timers/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -79,7 +80,7 @@ function toRgb(pixels,w,h){
 
 // ─── Large promo HTML (920×680) ───────────────────────────────────────────────
 
-const HTML = /* html */`<!DOCTYPE html>
+const html = (shots) => /* html */`<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -132,60 +133,8 @@ const HTML = /* html */`<!DOCTYPE html>
     gap: 14px;
   }
 
-  /* ── Popup mocks ── */
-  .popup {
-    width: 244px;
-    background: #f9fafb;
-    border-radius: 11px;
-    overflow: hidden;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.38), 0 6px 20px rgba(0,0,0,0.18);
-  }
-  .popup-dark {
-    background: #1f2937;
-  }
-
-  /* Header */
-  .ph { background: #3B4BC8; padding: 8px 11px; display:flex; align-items:center; justify-content:space-between; }
-  .ph-left { display:flex; flex-direction:column; }
-  .ph-title { font-size: 13.5px; font-weight: 700; color: #fff; letter-spacing: -0.2px; }
-  .ph-sub   { font-size: 8.5px; color: rgba(255,255,255,0.60); margin-top: 1px; }
-  .ph-btns  { display: flex; gap: 3px; align-items: center; }
-  .hb { background: rgba(255,255,255,0.14); border: none; border-radius: 3px; color: #fff; font-size: 9.5px; padding: 2px 4px; font-family: inherit; }
-  .hb-sep { width: 1px; height: 11px; background: rgba(255,255,255,0.28); margin: 0 1px; }
-
-  /* Body light */
-  .pb { padding: 8px 9px 9px; }
-
-  /* Search row */
-  .sr { display:flex; gap:4px; margin-bottom:6px; }
-  .si { flex:1; border:1px solid #d1d5db; border-radius:4px; padding:5.5px 7px; font-size:11.5px; font-family:inherit; color:#111827; background:#fff; }
-  .sbtn { background:#3B4BC8; border:none; border-radius:4px; width:26px; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; }
-
-  /* Pill toggle */
-  .pt { display:flex; background:#f9fafb; border:1px solid #e5e7eb; border-radius:5px; padding:2px; margin-bottom:7px; }
-  .ptb { flex:1; padding:3.5px 0; font-size:10.5px; border:none; border-radius:3px; font-family:inherit; text-align:center; cursor:default; }
-  .ptb-on  { background:#3B4BC8; color:#fff; font-weight:600; }
-  .ptb-off { background:transparent; color:#374151; }
-
-  /* Results */
-  .res { padding:6px 7px; border-radius:5px; margin-bottom:3px; background:#fff; border:1px solid #f0f0f0; }
-  .rh { display:flex; align-items:baseline; gap:4px; margin-bottom:2px; flex-wrap:wrap; }
-  .rt  { font-size:11.5px; font-weight:700; color:#111827; }
-  .rf  { font-size:9.5px; color:#374151; }
-  .tag { font-size:8.5px; background:#eff6ff; color:#2563eb; border-radius:3px; padding:1px 4px; margin-left:auto; white-space:nowrap; flex-shrink:0; }
-  .rd  { font-size:10px; color:#374151; line-height:1.42; }
-
-  /* Dark results */
-  .res-dk { padding:6px 7px; border-radius:5px; margin-bottom:3px; background:#374151; border:1px solid #4b5563; }
-  .rt-dk  { font-size:11.5px; font-weight:700; color:#f9fafb; }
-  .rf-dk  { font-size:9.5px; color:#d1d5db; }
-  .tag-dk { font-size:8.5px; background:#1e3a5f; color:#93c5fd; border-radius:3px; padding:1px 4px; margin-left:auto; white-space:nowrap; flex-shrink:0; }
-  .rd-dk  { font-size:10px; color:#d1d5db; line-height:1.42; }
-
-  /* Dark search input */
-  .si-dk { flex:1; border:1px solid #4b5563; border-radius:4px; padding:5.5px 7px; font-size:11.5px; font-family:inherit; color:#f9fafb; background:#374151; }
-  .pt-dk { display:flex; background:#1f2937; border:1px solid #374151; border-radius:5px; padding:2px; margin-bottom:7px; }
-  .ptb-off-dk { background:transparent; color:#d1d5db; }
+  .shot { width: 244px; border-radius: 11px; box-shadow: 0 24px 64px rgba(0,0,0,0.38), 0 6px 20px rgba(0,0,0,0.18); }
+  .shot2 { margin-top: 36px; }
 </style>
 </head>
 <body>
@@ -220,79 +169,8 @@ const HTML = /* html */`<!DOCTYPE html>
   <!-- Right: two popup mocks (light + dark) -->
   <div class="right">
 
-    <!-- Light popup — PCR search -->
-    <div class="popup">
-      <div class="ph">
-        <div class="ph-left">
-          <span class="ph-title">TermBox</span>
-          <span class="ph-sub">Biotest Diagnostics</span>
-        </div>
-        <div class="ph-btns">
-          <span class="hb">A−</span><span class="hb">A+</span><span class="hb">☾</span>
-          <span class="hb-sep"></span>
-          <span class="hb">Az</span><span class="hb">≡</span><span class="hb">ⓘ</span>
-        </div>
-      </div>
-      <div class="pb">
-        <div class="sr">
-          <div class="si">pcr</div>
-          <div class="sbtn">🔍</div>
-        </div>
-        <div class="pt">
-          <div class="ptb ptb-on">Term</div>
-          <div class="ptb ptb-off">Definition</div>
-        </div>
-        <div class="res">
-          <div class="rh"><span class="rt">PCR</span><span class="rf">Polymerase Chain Reaction</span><span class="tag">Molecular Biology</span></div>
-          <div class="rd">Amplifies a specific segment of DNA, enabling detection of pathogens from a tiny sample.</div>
-        </div>
-        <div class="res">
-          <div class="rh"><span class="rt">qPCR</span><span class="rf">Quantitative PCR</span><span class="tag">Molecular Biology</span></div>
-          <div class="rd">Measures DNA or RNA quantity in real time using fluorescent reporters.</div>
-        </div>
-        <div class="res">
-          <div class="rh"><span class="rt">ddPCR</span><span class="rf">Droplet Digital PCR</span><span class="tag">Molecular Biology</span></div>
-          <div class="rd">Absolute quantification of nucleic acids without a standard curve.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Dark popup — AI/ML search -->
-    <div class="popup popup-dark">
-      <div class="ph">
-        <div class="ph-left">
-          <span class="ph-title">TermBox</span>
-          <span class="ph-sub">AI / ML</span>
-        </div>
-        <div class="ph-btns">
-          <span class="hb">A−</span><span class="hb">A+</span><span class="hb">☀</span>
-          <span class="hb-sep"></span>
-          <span class="hb">Az</span><span class="hb">≡</span><span class="hb">ⓘ</span>
-        </div>
-      </div>
-      <div class="pb">
-        <div class="sr">
-          <div class="si-dk">transformer</div>
-          <div class="sbtn">🔍</div>
-        </div>
-        <div class="pt pt-dk">
-          <div class="ptb ptb-on">Term</div>
-          <div class="ptb ptb-off-dk">Definition</div>
-        </div>
-        <div class="res-dk">
-          <div class="rh"><span class="rt-dk">Transformer</span><span class="tag-dk">LLMs</span></div>
-          <div class="rd-dk">Neural network architecture using self-attention. Foundation of virtually all modern LLMs.</div>
-        </div>
-        <div class="res-dk">
-          <div class="rh"><span class="rt-dk">Attention</span><span class="tag-dk">LLMs</span></div>
-          <div class="rd-dk">Mechanism that lets a network weigh the relevance of input tokens when producing each output.</div>
-        </div>
-        <div class="res-dk">
-          <div class="rh"><span class="rt-dk">Fine-tuning</span><span class="tag-dk">Training</span></div>
-          <div class="rd-dk">Training a pre-trained model on a smaller, task-specific dataset.</div>
-        </div>
-      </div>
-    </div>
+    <img class="shot" src="${shots.light}" alt="">
+    <img class="shot shot2" src="${shots.dark}" alt="">
 
   </div><!-- /right -->
 </body>
@@ -329,9 +207,10 @@ async function main() {
   const browser = await chromium.launch()
   const ctx     = await browser.newContext({ viewport: { width: W, height: H } })
   const page    = await ctx.newPage()
+  const shots   = await popupShots(browser)
 
   await page.route('http://localhost:5173/large-promo-gen.html', route =>
-    route.fulfill({ contentType: 'text/html; charset=utf-8', body: HTML })
+    route.fulfill({ contentType: 'text/html; charset=utf-8', body: html(shots) })
   )
   await page.goto('http://localhost:5173/large-promo-gen.html', { waitUntil: 'networkidle' })
   await sleep(200)

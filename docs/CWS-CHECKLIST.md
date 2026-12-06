@@ -89,7 +89,7 @@ All files in `docs/screenshots/`:
 - [ ] All image files exist and open correctly
 - [ ] Promo images are 24-bit RGB PNG (no alpha channel) — CWS requirement
 
-Regenerate if UI has changed since last run:
+Regenerate if UI has changed since last run (the large promo and marquee use real popup screenshots from `scripts/promo-popups.mjs`; the small tile is text only):
 ```bash
 npm run screenshots    # all 8 UI screenshots
 npm run promo          # 440×280 small promo tile

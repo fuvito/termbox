@@ -232,8 +232,9 @@ async function main() {
       seed: { src: [BIO_SRC, AI_SRC], trm: { [S1]: BIO, [S2]: AI }, aid: S1 },
       interact: async (page) => {
         await page.getByPlaceholder('Search terms…').fill('pcr')
-        await page.keyboard.press('Enter')
         await page.waitForSelector('ul li')
+        await page.locator('ul li').first().click()   // opens the result: shows Copy, Edit and Delete
+        await sleep(150)
       },
     })
 
@@ -297,6 +298,7 @@ async function main() {
     await shot(browser, 'language_switcher.png', {
       seed: { src: [BIO_SRC, AI_SRC], trm: { [S1]: BIO, [S2]: AI }, aid: S1 },
       interact: async (page) => {
+        await page.locator('[aria-haspopup="true"]').click()   // the ⋯ menu
         await page.getByTitle('Language').click()
         await page.waitForSelector('text=Language')
         await sleep(100)
@@ -307,6 +309,7 @@ async function main() {
     await shot(browser, 'about_credits.png', {
       seed: { src: [BIO_SRC, AI_SRC], trm: { [S1]: BIO, [S2]: AI }, aid: S1 },
       interact: async (page) => {
+        await page.locator('[aria-haspopup="true"]').click()   // the ⋯ menu
         await page.getByTitle('About TermBox').click()
         await page.waitForSelector('text=Credits')
         // Scroll the about panel to the bottom to reveal Credits

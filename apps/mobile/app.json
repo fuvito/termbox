@@ -8,7 +8,9 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "config": { "usesNonExemptEncryption": true },
+      "config": {
+        "usesNonExemptEncryption": true
+      },
       "bundleIdentifier": "com.fuatyazar.termbox.mobile"
     },
     "android": {
@@ -23,7 +25,8 @@
       "expo-localization",
       "expo-router",
       "expo-asset",
-      "expo-sharing"
+      "expo-sharing",
+      ["expo-splash-screen", { "image": "./assets/adaptive-icon.png", "imageWidth": 200, "backgroundColor": "#ffffff", "dark": { "backgroundColor": "#111827" } }]
     ],
     "scheme": "termbox"
   }

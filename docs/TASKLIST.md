@@ -15,7 +15,8 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [ ] Push the local commits (`git push origin main`)
 - [ ] Release the extension's duplicate-term-ID fix with a version bump (see `CHANGELOG.md`); repair IDs already saved by users
 - [ ] Add continuous integration running `npm run check`
-- [ ] Test in Safari, Firefox and Edge after the redesign
+- [x] Test in Safari after the redesign (2026-12-06: new look and functions work; Xcode needed the app bundle ID lowercased to `com.fuatyazar.termbox`)
+- [ ] Test in Firefox and Edge after the redesign
 - [ ] Test a 100-character query on both apps (layout and typing)
 - [ ] Mobile release prep: see the checklist in `MOBILE-RELEASE.md` (accounts, builds, splash screen, store listing, Kinyarwanda and Swahili review)
 - [ ] Mobile: Face ID or fingerprint unlock; tablet layout (optional)

@@ -126,7 +126,7 @@ Safari-specific: check the popup at its default size and with *Increase Contrast
 - [x] Muted text passes 4.5:1 in light and dark
 - [x] Icon buttons have accessible names (VoiceOver, TalkBack, screen readers)
 - [x] Both apps use the same words, icons and palette, taken from shared tokens
-- [ ] Tested in Chrome, Edge, Firefox, Safari, iOS and Android
+- [ ] Tested in Chrome, Edge, Firefox, Safari, iOS and Android (done: Chrome, Safari, iOS, Android; left: Edge, Firefox)
 
 
 ---

@@ -116,16 +116,16 @@ Safari-specific: check the popup at its default size and with *Increase Contrast
 
 ## 7. Checklist to tick off after fixes
 
-- [ ] Typing in the extension shows results immediately
-- [ ] Changing Term / Definition or glossary updates results at once
-- [ ] `cafe` finds `Café`; `istanbul` finds `İstanbul`; `R` finds `R`; double spaces do not matter
-- [ ] More than the cap of matches can be reached in both apps
+- [x] Typing in the extension shows results immediately
+- [x] Changing Term / Definition or glossary updates results at once
+- [x] `cafe` finds `Café`; `istanbul` finds `İstanbul`; `R` finds `R`; double spaces do not matter
+- [x] More than the cap of matches can be reached in both apps
 - [ ] A 100-character query does not break the layout or freeze the input
-- [ ] Editing a term on mobile shows "Edit term" in the title
-- [ ] Every input shows a visible keyboard focus
-- [ ] Muted text passes 4.5:1 in light and dark
-- [ ] Icon buttons have accessible names (VoiceOver, TalkBack, screen readers)
-- [ ] Both apps use the same words, icons and palette, taken from shared tokens
+- [x] Editing a term on mobile shows "Edit term" in the title
+- [x] Every input shows a visible keyboard focus
+- [x] Muted text passes 4.5:1 in light and dark
+- [x] Icon buttons have accessible names (VoiceOver, TalkBack, screen readers)
+- [x] Both apps use the same words, icons and palette, taken from shared tokens
 - [ ] Tested in Chrome, Edge, Firefox, Safari, iOS and Android
 
 
@@ -184,12 +184,12 @@ Not re-verified: B6's count of 18 matches for `ci`.
 
 ### Additional checklist items
 
-- [ ] Search uses a precomputed normalised index; typing in a 60,000-term glossary stays responsive on a mid-range phone
-- [ ] `isik`, `strasse`, `lodz` and `ore` find `Işık`, `Straße`, `Łódź` and `Øre`
-- [ ] Reopening the extension restores the last query and results without flicker
-- [ ] The extension has a visible way to edit and delete a term without right-click
-- [ ] Keyboard does not cover fields on an Android phone
-- [ ] Screen reader pass on mobile (header buttons, result cards, PIN screen)
+- [x] Search uses a precomputed normalised index; typing in a 60,000-term glossary stays responsive on a mid-range phone
+- [x] `isik`, `strasse`, `lodz` and `ore` find `Işık`, `Straße`, `Łódź` and `Øre`
+- [x] Reopening the extension restores the last query and results without flicker
+- [x] The extension has a visible way to edit and delete a term without right-click
+- [x] Keyboard does not cover fields on an Android phone
+- [x] Screen reader pass on mobile (header buttons, result cards, PIN screen)
 
 ### Status (2026-12-06)
 

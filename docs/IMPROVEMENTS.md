@@ -8,13 +8,15 @@ Written 2026-12-05, from work on the `mobile` branch. These are proposals, not c
 
 ## 1. Do these first
 
+✅ marks items done as of 2026-12-06. Items 2 and 3 are fixed in code, but not yet released.
+
 | # | Item | Why | Effort |
 |---|---|---|---|
-| 1 | Test and merge `mobile` into `main`; load the rebuilt extension in each browser | Everything since the restructure is unreleased | S |
+| 1 | ✅ Test and merge `mobile` into `main`; load the rebuilt extension in each browser | Everything since the restructure is unreleased | S |
 | 2 | Release the extension's duplicate term ID fix, with a version bump and changelog entry | Editing or deleting one term can affect another | S |
 | 3 | Repair duplicate IDs already saved by users | The fix only prevents new ones | S |
-| 4 | Update the privacy policy for mobile and URL downloads | Needed for store review and to stay accurate | S |
-| 5 | Run the app on an Android device or emulator | It has only been bundled, never run | M |
+| 4 | ✅ Update the privacy policy for mobile and URL downloads | Needed for store review and to stay accurate | S |
+| 5 | ✅ Run the app on an Android device or emulator | It has only been bundled, never run | M |
 | 6 | Add continuous integration running `npm run check` | Both apps now share code; a change can break either | S |
 
 ## 2. Consistency between extension and mobile
@@ -38,16 +40,16 @@ Written 2026-12-05, from work on the `mobile` branch. These are proposals, not c
 - **Explain locking:** state that "unlocked" lasts until the app or browser is closed. (S)
 - **Warn on export:** exported files from protected glossaries are plain text. (S)
 - **Keep credits in CSV export:** write the `# author` and `# url` lines back. (S)
-- **Documentation:** the user guide covers only the extension. Add a mobile section with screenshots. Refresh `TECHNICAL_DESIGN.md`. (M)
+- ✅ **Documentation:** the user guide covers only the extension. Add a mobile section with screenshots. Refresh `TECHNICAL_DESIGN.md`. (M)
 - **Plural forms:** fix counts such as "1 terms" and review languages with more than two forms. (S)
 - **Translations:** have native speakers check the strings added for mobile, especially Kinyarwanda and Swahili. (S)
 
 ## 4. UI and UX
 
 ### Search
-- Ignore accents when matching (`cafe` finds `café`) and handle Turkish dotted and dotless i. (S)
-- Allow one-character searches for exact matches such as `R` or `C`; search now needs two. (S)
-- Highlight the matching text. (S)
+- ✅ Ignore accents when matching (`cafe` finds `café`) and handle Turkish dotted and dotless i. (S)
+- ✅ Allow one-character searches for exact matches such as `R` or `C`; search now needs two. (S)
+- ✅ Highlight the matching text. (S)
 - Tolerate typos ("did you mean"). (M)
 - Recent searches and favorite terms. (M)
 
@@ -76,12 +78,12 @@ Written 2026-12-05, from work on the `mobile` branch. These are proposals, not c
 
 ### Accessibility
 - Test with VoiceOver, TalkBack and desktop screen readers. (M)
-- Check contrast of muted text in both themes. (S)
+- ✅ Check contrast of muted text in both themes. (S)
 - Respect the phone's text size setting alongside the app's own. (S)
 
 ## 5. Reliability and security
 
-- Back up and restore the whole library, including protected glossaries. This is also the simplest way to move between devices without accounts. (M)
+- ✅ Back up and restore the whole library, including protected glossaries. This is also the simplest way to move between devices without accounts. (M)
 - Neutralize cells starting with `=`, `+`, `-` or `@` in CSV export, so spreadsheets do not run them as formulas. (S)
 - Accept semicolon and tab separated files, common from Excel in many countries. (S)
 - Store each glossary separately on mobile; every change now rewrites the whole library. (M)

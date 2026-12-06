@@ -79,6 +79,27 @@ test.describe('search', () => {
     await expect(page.getByText('DNA')).toBeVisible()
   })
 
+  test('searches while typing, without Enter', async ({ page }) => {
+    await page.getByPlaceholder('Search terms…').pressSequentially('ap')
+    await expect(page.getByText('A set of rules for software communication')).toBeVisible()
+    await page.getByPlaceholder('Search terms…').fill('')
+    await expect(page.getByText('A set of rules for software communication')).toBeHidden()
+  })
+
+  test('changing the search mode updates the results at once', async ({ page }) => {
+    await page.getByPlaceholder('Search terms…').fill('amplify')
+    await expect(page.getByText(/No results for/)).toBeVisible()
+    await page.getByRole('button', { name: 'Definition' }).click()
+    await expect(page.getByText('A technique used to amplify DNA segments')).toBeVisible()
+    await page.getByRole('button', { name: 'Term', exact: true }).click()
+    await expect(page.getByText(/No results for/)).toBeVisible()
+  })
+
+  test('one letter finds only an exact term', async ({ page }) => {
+    await page.getByPlaceholder('Search terms…').fill('a')
+    await expect(page.getByText(/No results for/)).toBeVisible()
+  })
+
   test('shows no-results message for unmatched query', async ({ page }) => {
     await page.getByPlaceholder('Search terms…').fill('xyz')
     await page.keyboard.press('Enter')

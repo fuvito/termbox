@@ -190,3 +190,7 @@ Not re-verified: B6's count of 18 matches for `ci`.
 - [ ] The extension has a visible way to edit and delete a term without right-click
 - [ ] Keyboard does not cover fields on an Android phone
 - [ ] Screen reader pass on mobile (header buttons, result cards, PIN screen)
+
+### Status (2026-12-06)
+
+Done: B1, B2, B3, B4, B5, B6 (steps of 10 in the extension, 20 on mobile), the search index (R1) and the folding table (R2), with unit and end-to-end tests. The extension's saved last query is now written once typing pauses (R3). Not done: B7 and B9 to B13, the missing items above, and the visual refresh in section 5.

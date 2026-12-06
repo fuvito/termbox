@@ -194,6 +194,8 @@ const tr: Record<string, string> = {
   'backup.warning': 'Yedek, PIN’siz sözlükleri okunabilir metin olarak içerir. Güvenli bir yerde saklayın. Korumalı sözlükler şifreli kalır.',
   'backup.done': 'Eklenen: {added} · Zaten var: {skipped}',
   'backup.error': 'Bu bir TermBox yedeği değil.',
+
+  'search.showMore': 'Daha fazla göster',
 }
 
 export default tr

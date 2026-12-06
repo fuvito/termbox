@@ -9,7 +9,7 @@ import { TermActions } from '../TermActions'
 import { useGlossary, useLibrary } from '../LibraryContext'
 import { BRAND, type Theme, useStyles, useTheme } from '../theme'
 
-const RESULT_LIMIT = 50
+const RESULT_PAGE = 20    // shown at first, and added by each "show more"
 
 export default function SearchScreen() {
   const { t } = useSettings()
@@ -19,11 +19,12 @@ export default function SearchScreen() {
   const [query, setQuery] = useState('')
   const [mode, setMode] = useState<'term' | 'definition'>('term')
   const [openId, setOpenId] = useState<string | null>(null)
+  const [limit, setLimit] = useState(RESULT_PAGE)
 
   const { sources, active, glossary, locked } = useGlossary()
   const { results, hasMore } = useMemo(
-    () => rankTerms(glossary, query, mode, RESULT_LIMIT),
-    [glossary, query, mode],
+    () => rankTerms(glossary, query, mode, limit),
+    [glossary, query, mode, limit],
   )
 
   const openSources = () => router.push('/sources')
@@ -80,12 +81,12 @@ export default function SearchScreen() {
           </View>
         ),
       }} />
-      <TextInput style={s.input} value={query} onChangeText={setQuery}
+      <TextInput style={s.input} value={query} onChangeText={text => { setQuery(text); setLimit(RESULT_PAGE) }}
         placeholder={t('search.placeholder')} placeholderTextColor={theme.muted}
         autoCapitalize="none" autoCorrect={false} clearButtonMode="while-editing" />
       <View style={s.row}>
         {(['term', 'definition'] as const).map(m => (
-          <Pressable key={m} onPress={() => setMode(m)} accessibilityRole="button"
+          <Pressable key={m} onPress={() => { setMode(m); setLimit(RESULT_PAGE) }} accessibilityRole="button"
             accessibilityState={{ selected: mode === m }} style={[s.chip, mode === m && s.chipOn]}>
             <Text style={[s.chipText, mode === m && s.chipTextOn]}>{t(`search.mode.${m}`)}</Text>
           </Pressable>
@@ -103,7 +104,11 @@ export default function SearchScreen() {
       <FlatList data={results} keyExtractor={item => item.id} renderItem={renderResult}
         extraData={openId} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
         contentContainerStyle={s.list} ListEmptyComponent={locked ? undefined : empty}
-        ListFooterComponent={hasMore ? <Text style={s.empty}>{t('search.hasMore')}</Text> : undefined} />
+        ListFooterComponent={hasMore ? (
+          <Pressable style={s.secondary} onPress={() => setLimit(n => n + RESULT_PAGE)} accessibilityRole="button">
+            <Text style={s.secondaryText}>{t('search.showMore')}</Text>
+          </Pressable>
+        ) : undefined} />
     </SafeAreaView>
   )
 }
@@ -116,6 +121,8 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   row: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   chipOn: { backgroundColor: BRAND, borderColor: BRAND },
+  secondary: { margin: 12, padding: 12, alignItems: 'center', borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  secondaryText: { color: c.primary, fontSize: 15, fontWeight: '600' },
   chipText: { color: c.secondary, fontSize: 13 },
   chipTextOn: { color: '#fff' },
   subtitle: { color: c.primary, fontSize: 13, paddingHorizontal: 14, paddingVertical: 4 },

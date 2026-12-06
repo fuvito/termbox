@@ -194,6 +194,8 @@ const ja: Record<string, string> = {
   'backup.warning': 'バックアップには、PINのない用語集が読める形で含まれます。安全な場所に保管してください。保護された用語集は暗号化されたままです。',
   'backup.done': '追加: {added} · 既にあり: {skipped}',
   'backup.error': 'これはTermBoxのバックアップではありません。',
+
+  'search.showMore': 'もっと見る',
 }
 
 export default ja

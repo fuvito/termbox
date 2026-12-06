@@ -194,6 +194,8 @@ const sw: Record<string, string> = {
   'backup.warning': 'Nakala rudufu ina kamusi zisizo na PIN kama maandishi yanayosomeka. Iweke mahali salama. Kamusi zilizolindwa hubaki zimefichwa.',
   'backup.done': 'Zilizoongezwa: {added} · Tayari zipo: {skipped}',
   'backup.error': 'Hii si nakala rudufu ya TermBox.',
+
+  'search.showMore': 'Onyesha zaidi',
 }
 
 export default sw

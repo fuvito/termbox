@@ -138,3 +138,87 @@ describe('rankTerms (definition mode)', () => {
     expect(results).toHaveLength(1)
   })
 })
+
+// ─── folding and the index ────────────────────────────────────────────────────
+
+describe('rankTerms (folding)', () => {
+  const names = (terms: TermEntry[], query: string, mode: 'term' | 'definition' = 'term') =>
+    rankTerms(terms, query, mode).results.map(r => r.term)
+
+  it('ignores accents in both directions', () => {
+    const glossary = [entry('Café'), entry('Ünite'), entry('naive')]
+    expect(names(glossary, 'cafe')).toEqual(['Café'])
+    expect(names(glossary, 'UNITE')).toEqual(['Ünite'])
+    expect(names(glossary, 'naïve')).toEqual(['naive'])
+  })
+
+  it('handles Turkish dotted and dotless i', () => {
+    const glossary = [entry('İstanbul'), entry('Işık')]
+    expect(names(glossary, 'istanbul')).toEqual(['İstanbul'])
+    expect(names(glossary, 'ISTANBUL')).toEqual(['İstanbul'])
+    expect(names(glossary, 'İstanbul')).toEqual(['İstanbul'])
+    expect(names(glossary, 'isik')).toEqual(['Işık'])
+  })
+
+  it('folds letters that have no accent form', () => {
+    const glossary = [entry('Straße'), entry('Łódź'), entry('Øre'), entry('Þing')]
+    expect(names(glossary, 'strasse')).toEqual(['Straße'])
+    expect(names(glossary, 'lodz')).toEqual(['Łódź'])
+    expect(names(glossary, 'ore')).toEqual(['Øre'])
+    expect(names(glossary, 'thing')).toEqual(['Þing'])
+  })
+
+  it('handles Vietnamese tone marks', () => {
+    expect(names([entry('Từ điển')], 'tu dien')).toEqual(['Từ điển'])
+  })
+
+  it('does not merge letters in other scripts', () => {
+    const hindi = [entry('कि'), entry('क')]
+    expect(names(hindi, 'कि')).toEqual(['कि'])
+    const kana = [entry('がっこう'), entry('かん')]
+    expect(names(kana, 'かん')).toEqual(['かん'])
+    expect(names([entry('한국어'), entry('한글')], '한글')).toEqual(['한글'])
+  })
+
+  it('ignores extra spaces', () => {
+    expect(names([entry('Test Driven Development')], '  test   driven ')).toEqual(['Test Driven Development'])
+    expect(names([entry('Test   Driven')], 'test driven')).toEqual(['Test   Driven'])
+  })
+
+  it('folds definitions and aliases too', () => {
+    const glossary = [entry('TDD', { definition: 'Développement piloté', aliases: ['Qualité'] })]
+    expect(names(glossary, 'developpement', 'definition')).toEqual(['TDD'])
+    expect(names(glossary, 'qualite')).toEqual(['TDD'])
+  })
+})
+
+describe('rankTerms (one character)', () => {
+  it('finds only exact terms and aliases', () => {
+    const glossary = [entry('R'), entry('C', { aliases: ['c'] }), entry('Rust'), entry('Go', { aliases: ['R'] })]
+    expect(rankTerms(glossary, 'r').results.map(r => [r.term, r.matchType])).toEqual([['R', 'exact'], ['Go', 'alias']])
+  })
+
+  it('does nothing in definition mode or for an empty query', () => {
+    const glossary = [entry('R')]
+    expect(rankTerms(glossary, 'r', 'definition').results).toEqual([])
+    expect(rankTerms(glossary, '   ').results).toEqual([])
+  })
+})
+
+describe('rankTerms (index)', () => {
+  it('reflects a new glossary array', () => {
+    const first = [entry('Alpha')]
+    expect(rankTerms(first, 'alpha').results).toHaveLength(1)
+    const second = [...first, entry('Alphabet')]
+    expect(rankTerms(second, 'alpha').results).toHaveLength(2)
+    expect(rankTerms(first, 'alpha').results).toHaveLength(1)
+  })
+
+  it('stays fast on a large glossary once indexed', () => {
+    const big = Array.from({ length: 60_000 }, (_, i) => entry(`Ünite ${i}`))
+    rankTerms(big, 'unit')
+    const started = performance.now()
+    for (let i = 0; i < 20; i++) rankTerms(big, 'unite 5')
+    expect((performance.now() - started) / 20).toBeLessThan(50)
+  })
+})

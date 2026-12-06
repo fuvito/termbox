@@ -36,9 +36,11 @@ TermBox comes with two built-in glossaries pre-loaded: **Biotest Diagnostics** a
 
 ## 2. Searching for a term
 
-1. Type at least **2 characters** into the search box
-2. Press **Enter** or click the blue search button
+1. Start typing in the search box. Results appear as you type, and change straight away when you switch between **Term** and **Definition**
+2. Show more results with **Show more** at the bottom of the list (10 at a time)
 3. Click any result to **copy the definition to your clipboard** — a yellow highlight confirms the copy
+
+**Matching:** capital letters, accents, spaces and a few special letters do not matter (`cafe` finds `Café`, `istanbul` finds `İstanbul`, `strasse` finds `Straße`). A single letter finds only a term or alias that is exactly that letter, such as `R` or `C`; Definition mode needs at least 2 characters.
 
 **Search modes** — use the **Term / Definition** toggle below the search box:
 - **Term** — matches the term name and its aliases
@@ -345,7 +347,7 @@ All display preferences are saved automatically and persist across sessions.
 
 ## 16. Tips and shortcuts
 
-- **Keyboard:** Press **Enter** in the search box to search; press **Escape** in any form to cancel
+- **Keyboard:** Press **Escape** in any form to cancel
 - **Copy on click:** Click any search result to instantly copy its definition to the clipboard
 - **Edit / delete:** Right-click any search result to edit or delete that term
 - **Browse:** Use the **Az** button when you can't find a term by search — scroll the full list to spot it

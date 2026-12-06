@@ -194,6 +194,8 @@ const fr: Record<string, string> = {
   'backup.warning': 'Une sauvegarde contient les glossaires sans code PIN en texte lisible. Conservez-la en lieu sûr. Les glossaires protégés restent chiffrés.',
   'backup.done': 'Ajoutés : {added} · Déjà présents : {skipped}',
   'backup.error': 'Ce n’est pas une sauvegarde TermBox.',
+
+  'search.showMore': 'Afficher plus',
 }
 
 export default fr

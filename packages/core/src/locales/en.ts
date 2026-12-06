@@ -194,6 +194,8 @@ const en: Record<string, string> = {
   'backup.warning': 'A backup contains glossaries without a PIN as readable text. Keep it somewhere safe. Protected glossaries stay encrypted.',
   'backup.done': 'Added: {added} · Already here: {skipped}',
   'backup.error': 'This is not a TermBox backup.',
+
+  'search.showMore': 'Show more',
 }
 
 export default en

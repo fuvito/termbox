@@ -6,6 +6,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+- Search now runs as you type, and switching between Term and Definition updates the results at once. The search button is gone; Enter is no longer needed
+- More results than the first 10 can be reached with **Show more**
+
+### Added
+- Searching ignores accents and case in both directions (`cafe` finds `Café`, `istanbul` finds `İstanbul`, `strasse` finds `Straße`, `isik` finds `Işık`) and extra spaces
+- A single letter now finds terms that are exactly that letter, such as `R` or `C`
+
 ### Fixed
 - Adding a term after deleting one could reuse an existing term ID, so editing or deleting one term could affect another. New terms now always get an unused ID. Duplicates already saved are not repaired.
 

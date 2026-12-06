@@ -194,6 +194,8 @@ const vi: Record<string, string> = {
   'backup.warning': 'Bản sao lưu chứa các bảng thuật ngữ không có PIN dưới dạng văn bản đọc được. Hãy cất ở nơi an toàn. Các bảng được bảo vệ vẫn được mã hóa.',
   'backup.done': 'Đã thêm: {added} · Đã có: {skipped}',
   'backup.error': 'Đây không phải bản sao lưu của TermBox.',
+
+  'search.showMore': 'Xem thêm',
 }
 
 export default vi

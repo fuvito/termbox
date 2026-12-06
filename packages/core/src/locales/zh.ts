@@ -194,6 +194,8 @@ const zh: Record<string, string> = {
   'backup.warning': '备份会以可读文本包含没有 PIN 的术语表。请妥善保管。受保护的术语表仍保持加密。',
   'backup.done': '已添加：{added} · 已存在：{skipped}',
   'backup.error': '这不是 TermBox 备份。',
+
+  'search.showMore': '显示更多',
 }
 
 export default zh

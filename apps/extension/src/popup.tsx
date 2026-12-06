@@ -1,6 +1,6 @@
 import { devInitReady } from './chrome-mock'
 import '@fontsource-variable/inter'
-import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
+import { StrictMode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { groupByLetter } from '@termbox/core/browse'
 import { addTerm as appendTerm, isCompleteDraft } from '@termbox/core/edit'
@@ -50,6 +50,7 @@ type Theme = {
 }
 
 const BRAND = '#3B4BC8'
+const RESULT_PAGE = 10    // results shown at first, and added by each "show more"
 
 const LIGHT: Theme = {
   bg: '#f9fafb', surface: '#fff', border: '#e5e7eb',
@@ -1455,9 +1456,7 @@ function SearchView({
   const [searchMode, setSearchMode] = useState<'term' | 'definition'>(() => {
     try { return (localStorage.getItem('lastSearchMode') as 'term' | 'definition') ?? 'term' } catch { return 'term' }
   })
-  const [results, setResults] = useState<SearchResult[]>([])
-  const [hasMore, setHasMore] = useState(false)
-  const [hasSearched, setHasSearched] = useState(false)
+  const [limit, setLimit] = useState(RESULT_PAGE)
   const [expanded, setExpanded] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [contextMenu, setContextMenu] = useState<{ id: string; x: number; y: number } | null>(null)
@@ -1508,7 +1507,6 @@ function SearchView({
       const terms = await getTerms(r.sourceId)
       await setTerms(r.sourceId, terms.map(t => t.id === r.id ? { ...t, ...patch } : t))
     }
-    setResults(prev => prev.map(x => x.id === r.id ? { ...x, ...patch } : x))
     setEditingId(null)
     await onReload()
   }
@@ -1528,38 +1526,26 @@ function SearchView({
       await setTerms(r.sourceId, updated)
     }
     await setSources((await getSources()).map(s => s.id === r.sourceId ? { ...s, termCount: updated.length } : s))
-    setResults(prev => prev.filter(x => x.id !== r.id))
     setContextMenu(null)
     setConfirmDeleteId(null)
     await onReload()
   }
 
-  const didAutoSearch = useRef(false)
   const fs = prefs.fontSize
   const { t, locale } = useLocale()
 
   useEffect(() => { inputRef.current?.focus() }, [])
 
+  // remembered for the next time the popup opens, once typing pauses
   useEffect(() => {
-    if (didAutoSearch.current || glossary.length === 0) return
-    const q = query.trim()
-    if (q.length < 2) return
-    didAutoSearch.current = true
-    const { results: ranked, hasMore: more } = rankTerms(glossary, q, searchMode)
-    setResults(ranked)
-    setHasMore(more)
-    setHasSearched(true)
-  }, [glossary, query, searchMode])
-
-  const handleSearch = useCallback(() => {
-    const q = query.trim()
-    if (q.length < 2 || glossary.length === 0) return
-    setHasSearched(true)
-    const { results: ranked, hasMore: more } = rankTerms(glossary, q, searchMode)
-    setResults(ranked)
-    setHasMore(more)
-    try { localStorage.setItem('lastQuery', q) } catch {}
-  }, [query, searchMode, glossary])
+    const timer = setTimeout(() => {
+      try {
+        if (query.trim()) localStorage.setItem('lastQuery', query.trim())
+        else localStorage.removeItem('lastQuery')
+      } catch {}
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [query])
 
   const makeResizer = (edges: { right?: boolean; left?: boolean; bottom?: boolean }) => (e: React.MouseEvent) => {
     e.preventDefault()
@@ -1586,7 +1572,13 @@ function SearchView({
     ? sources.find(s => s.id === activeSourceId) ?? sources[0]
     : null
   const activeIsLocked = activeSrc?.secured && !unlockedSources.has(activeSrc.id)
-  const canSearch = query.trim().length >= 2 && !noSources && !activeIsLocked
+  const canSearch = query.trim().length >= 1 && !noSources && !activeIsLocked
+  // results follow the query, mode and glossary, so nothing goes stale when one changes
+  const { results, hasMore } = useMemo(
+    () => canSearch ? rankTerms(glossary, query, searchMode, limit) : { results: [] as SearchResult[], hasMore: false },
+    [canSearch, glossary, query, searchMode, limit],
+  )
+  const hasSearched = canSearch && (searchMode === 'term' || query.trim().length >= 2)
   const sourceMap = Object.fromEntries(sources.map(s => [s.id, s.name]))
   const showSourceBadge = sources.length > 1
 
@@ -1709,33 +1701,19 @@ function SearchView({
                 type="text"
                 placeholder={t('search.placeholder')}
                 value={query}
-                onChange={e => setQuery(e.target.value)}
-                onKeyDown={e => { if (e.key === 'Enter' && canSearch) handleSearch() }}
+                onChange={e => { setQuery(e.target.value); setLimit(RESULT_PAGE) }}
                 style={{
                   flex: 1, border: `1px solid ${theme.inputBorder}`, borderRadius: 6,
                   padding: '7px 10px', fontSize: fs, outline: 'none',
                   background: theme.bg, color: theme.text,
                 }}
               />
-              <button type="button"
-                onClick={handleSearch}
-                disabled={!canSearch}
-                style={{
-                  background: BRAND, border: 'none', borderRadius: 6, padding: '0 13px',
-                  cursor: canSearch ? 'pointer' : 'not-allowed', opacity: canSearch ? 1 : 0.4,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                }}>
-                <svg aria-hidden="true" width="15" height="15" fill="none" stroke="#fff" strokeWidth={2.5} viewBox="0 0 24 24">
-                  <circle cx={11} cy={11} r={8} />
-                  <path d="m21 21-4.35-4.35" strokeLinecap="round" />
-                </svg>
-              </button>
-              {hasSearched && (
+              {query.length > 0 && (
                 <button type="button" title={t('search.clearSearch')}
                   onClick={() => {
-                    setQuery(''); setResults([]); setHasSearched(false); setHasMore(false)
-                    didAutoSearch.current = false
-                    try { localStorage.removeItem('lastQuery') } catch {}
+                    setQuery('')
+                    setLimit(RESULT_PAGE)
+                    inputRef.current?.focus()
                   }}
                   style={{
                     background: 'none', border: `1px solid ${theme.border}`, borderRadius: 6,
@@ -1749,7 +1727,7 @@ function SearchView({
             <div style={{ display: 'flex', marginTop: 9, background: theme.bg, borderRadius: 6, padding: 2, border: `1px solid ${theme.border}` }}>
               {(['term', 'definition'] as const).map(mode => (
                 <button key={mode} type="button"
-                  onClick={() => { setSearchMode(mode); try { localStorage.setItem('lastSearchMode', mode) } catch {} }}
+                  onClick={() => { setSearchMode(mode); setLimit(RESULT_PAGE); try { localStorage.setItem('lastSearchMode', mode) } catch {} }}
                   style={{
                     flex: 1, padding: '4px 0', fontSize: fs - 1, border: 'none', borderRadius: 4,
                     cursor: 'pointer', fontFamily: 'inherit',
@@ -1882,9 +1860,11 @@ function SearchView({
             )}
 
             {hasMore && (
-              <p style={{ fontSize: fs - 1, color: theme.muted, padding: '8px 16px', borderTop: `1px solid ${theme.border}`, textAlign: 'center' }}>
-                {t('search.hasMore')}
-              </p>
+              <button type="button" onClick={() => setLimit(n => n + RESULT_PAGE)}
+                style={{ display: 'block', width: '100%', fontSize: fs - 1, color: theme.primary, background: 'none', border: 'none',
+                  borderTop: `1px solid ${theme.border}`, padding: '10px 16px', textAlign: 'center', cursor: 'pointer', fontFamily: 'inherit' }}>
+                {t('search.showMore')}
+              </button>
             )}
           </div>
 

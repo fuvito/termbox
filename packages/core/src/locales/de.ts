@@ -194,6 +194,8 @@ const de: Record<string, string> = {
   'backup.warning': 'Eine Sicherung enthält Glossare ohne PIN als lesbaren Text. Bewahre sie sicher auf. Geschützte Glossare bleiben verschlüsselt.',
   'backup.done': 'Hinzugefügt: {added} · Bereits vorhanden: {skipped}',
   'backup.error': 'Das ist keine TermBox-Sicherung.',
+
+  'search.showMore': 'Mehr anzeigen',
 }
 
 export default de

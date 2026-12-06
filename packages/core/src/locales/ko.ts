@@ -194,6 +194,8 @@ const ko: Record<string, string> = {
   'backup.warning': '백업에는 PIN이 없는 용어집이 읽을 수 있는 텍스트로 들어 있습니다. 안전한 곳에 보관하세요. 보호된 용어집은 암호화된 상태로 유지됩니다.',
   'backup.done': '추가됨: {added} · 이미 있음: {skipped}',
   'backup.error': 'TermBox 백업이 아닙니다.',
+
+  'search.showMore': '더 보기',
 }
 
 export default ko

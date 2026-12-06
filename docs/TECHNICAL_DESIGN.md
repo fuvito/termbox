@@ -164,7 +164,7 @@ Ranking tiers (term mode):
 
 Definition mode: starts-with bucket first, then contains.
 
-Minimum query length: 2 characters.
+Queries and terms are compared after folding (`foldText` in `packages/core/src/search.ts`): lower case, Latin accent marks removed, a few letters with no accent form folded (`ı ß ł ø æ œ đ ð þ`), repeated spaces collapsed. Marks in other scripts (Hindi, Japanese, Korean) are kept. A glossary is folded once and cached by array identity, so a changed glossary must be a new array. Minimum query length is 1 character, but a single character matches only an exact term or alias; Definition mode needs 2. Both apps search as you type and show more results in steps (10 in the extension, 20 on mobile).
 
 ## UI design
 

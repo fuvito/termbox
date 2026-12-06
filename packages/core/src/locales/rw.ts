@@ -194,6 +194,8 @@ const rw: Record<string, string> = {
   'backup.warning': 'Kopi iba irimo inkoranyamagambo zidafite PIN nk’inyandiko isomeka. Yibike ahantu hizewe. Inkoranyamagambo zirinzwe zikomeza kuba ibanga.',
   'backup.done': 'Byongewe: {added} · Byari bihari: {skipped}',
   'backup.error': 'Iyi si kopi ya TermBox.',
+
+  'search.showMore': 'Erekana byinshi',
 }
 
 export default rw

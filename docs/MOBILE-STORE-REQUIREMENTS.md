@@ -147,7 +147,7 @@ Concrete items to change or decide before the first submission. None has been ch
 | G7 | Public support email | Google requires a public contact email | Play Console |
 | G8 | Confirm `PRIVACY.md` is public and current for mobile | Both stores check the link | Repository |
 | G9 | Release plan for the extension fix mentioned in `MOBILE-RELEASE.md` | The duplicate-ID fix should ship first or together. It is in extension 1.1.0 (built, not yet uploaded) | `CHANGELOG.md` |
-| G10 | Splash screen | Only the icon is set up; consider a simple splash before the first build. Not seen on a device | `apps/mobile/app.json` |
+| G10 | ~~Splash screen~~ Added 2026-12-06 (icon on white, dark grey in dark mode). Still to check on a device | `apps/mobile/app.json` |
 
 **For the iPhone release only G1, G2, G3, G4, G5 (iPhone part), G6, G8, G9 and G10 matter. G7 (Google contact email) can wait for Android.**
 

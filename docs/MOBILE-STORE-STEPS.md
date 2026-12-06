@@ -49,11 +49,11 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 - [x] In `apps/mobile/app.json`: `ios.supportsTablet` set to `false` (G2)
 - [x] `apps/mobile/assets/icon.png` is 1024 × 1024 with **no transparency** (checked 2026-12-06: RGB, no alpha)
 - [ ] `CHANGELOG.md` has a section for this release
-- [ ] `PRIVACY.md` on the public repository covers the mobile apps and is reachable by link
+- [x] `PRIVACY.md` covers the mobile apps (re-read 2026-12-06 against the app; clipboard line added). Still to do: push it so the public link works
 - [ ] The duplicate-ID fix for the extension is released first or together (G9). Extension 1.1.0 contains it; upload it to the extension stores first
 - [ ] Commit and push, so the store links work
-- [ ] Take the **iPhone screenshots** (a simulator or your own iPhone): search results, an opened term with Copy, Edit and Delete, Browse A–Z, Sources, dark mode, PIN screen. PNG or JPEG, **no alpha**. Check Apple's current size list when you start the listing
-- [ ] Optional: add a splash screen (`expo-splash-screen` settings in `app.json`); today only the icon is set
+- [x] **iPhone screenshots** taken (2026-12-06) in `docs/store/iphone-6.9/`: search with an opened term, Browse A–Z, Sources, dark mode, Settings. 1320 × 2868 JPEG (iPhone 18 Pro Max simulator, status bar 9:41), no alpha. Check Apple's current size list when you start the listing; retake after any visible change and add a PIN screen if you like
+- [x] Splash screen added (2026-12-06): the app icon on white, dark grey in dark mode (`expo-splash-screen` in `app.json`). Not yet seen on a device; check it in the TestFlight build
 
 ---
 

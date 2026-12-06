@@ -1,6 +1,6 @@
 # TermBox — Privacy Policy
 
-_Last updated: 2026-12-05_
+_Last updated: 2026-12-06_
 
 ## Summary
 
@@ -46,6 +46,7 @@ TermBox does **not**:
 - **Storage.** Glossaries, settings and PIN security data are stored in the app's private storage on your device. Protected glossaries are stored encrypted (AES-256-GCM); the PIN and recovery key are never stored. A protected glossary stays readable in the app's memory until you lock it, the app has been in the background for the time you chose in Settings, or the app is closed.
 - **Network requests.** The app makes a network request only when you add a glossary from a web address or tap **Check for updates** on one you added that way. The request goes to the address you chose or opened, over `https`, and that site receives the usual technical details of any web request, such as your IP address. TermBox itself receives nothing.
 - **Files you share.** Exports and backups are written to a temporary file and handed to the system share sheet. Where they go from there is your choice. Unprotected glossaries in a backup are readable text; protected ones stay encrypted. Temporary files are removed when you lock a glossary and when the app starts.
+- **Clipboard.** The **Copy** button puts a term's definition on your clipboard when you tap it. The apps never read the clipboard.
 - **Permissions.** The apps ask for no device permissions such as location, contacts, camera or microphone.
 - **No analytics, ads, accounts or tracking.** The same as the extension.
 

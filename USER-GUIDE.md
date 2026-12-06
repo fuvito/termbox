@@ -22,6 +22,7 @@ TermBox is a browser extension that turns any CSV file into a fast, searchable g
 14. [Language settings](#14-language-settings)
 15. [Display settings](#15-display-settings)
 16. [Tips and shortcuts](#16-tips-and-shortcuts)
+17. [TermBox mobile app (in development)](#17-termbox-mobile-app-in-development)
 
 ---
 
@@ -354,6 +355,19 @@ All display preferences are saved automatically and persist across sessions.
 - **Font size:** If text feels too small or large, use **A−** / **A+** in the header
 - **PIN session:** An unlocked source stays unlocked until the browser closes — you don't need to re-enter the PIN every time you open the popup
 - **Language:** Switch language from **🌐** in the header — all UI text updates instantly
+
+---
+
+## 17. TermBox mobile app (in development)
+
+TermBox is also being built for iOS and Android. It is not released yet. This section describes how it differs from the browser extension; everything else in this guide (CSV and JSON formats, sample glossaries, language packs) applies to both.
+
+- **Same glossaries:** CSV files, JSON source packs and PIN-protected glossaries use the same formats, and the bundled glossaries are included.
+- **Add from a web address:** **Sources → + Add from URL**, or tap a `termbox://import?url=…` link. The app shows the address and asks before downloading. Only `https` addresses, up to 5 MB. See [docs/SHARE-LINKS.md](docs/SHARE-LINKS.md) if you create glossaries for others.
+- **Check for updates:** for a glossary added from a web address, open **Sources → ⋯ → Check for updates**. The app shows how many terms are new, changed or removed, and updates only after you confirm. Terms you edited or added yourself in that glossary are replaced.
+- **PIN protection:** unlocking takes several seconds on a phone, with a progress indicator. A protected glossary locks again after the app has been in the background for the time you choose in **Settings** (immediately, 1, 5 or 15 minutes, or never; the default is 5), and when the app is closed. **Lock now** is also available.
+- **Backup and restore:** **Settings → Back up library** saves everything to one file through the share sheet. **Restore from backup** adds glossaries that are not already in the app and never overwrites anything. Glossaries without a PIN are readable text in the backup, so keep it somewhere safe. Protected glossaries stay encrypted and still need their PIN.
+- **Settings:** theme, text size, language and custom language packs work as in the extension.
 
 ---
 

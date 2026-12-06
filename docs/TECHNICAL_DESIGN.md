@@ -1,6 +1,6 @@
 # TermBox — Technical Design
 
-> The repo is now an npm workspaces monorepo. The extension lives in `apps/extension`; types, CSV parsing, search, crypto and translations live in `packages/core`. Paths below predate this layout.
+> The repo is now an npm workspaces monorepo: the extension in `apps/extension`, the mobile app in `apps/mobile`, and shared platform-free code in `packages/core`. The sections below describe the extension and use its original flat file paths (`src/…` is now `apps/extension/src/…`; shared code such as `csv.ts`, `search.ts`, `types.ts` and `crypto.ts` is now in `packages/core/src`). The [mobile app](#mobile-app) section is at the end.
 
 
 ## Architecture
@@ -27,7 +27,7 @@ termbox/
   vite.config.ts
 ```
 
-No monorepo. All code lives in one flat package. No shared workspace packages.
+This was the original flat layout. The code is now split into workspaces: `apps/extension`, `apps/mobile` and `packages/core` (no DOM, `chrome.*` or React in core).
 
 ## Tech stack
 
@@ -340,6 +340,33 @@ export default defineConfig({
 }
 ```
 
+## Mobile app
+
+`apps/mobile` is an Expo (SDK 58) / React Native app using expo-router. It runs in Expo Go during development; no native code of its own.
+
+**Shared code (`packages/core`):** types, CSV and JSON parsing and export, search, A–Z grouping, term editing, glossary import, translations, and:
+
+| Module | Purpose |
+|---|---|
+| `secure.ts` | PIN protection workflow over a `PinCrypto` interface (create protection, unlock with PIN or recovery key, change PIN). `crypto.ts` implements the interface with Web Crypto; `apps/mobile/src/crypto.ts` implements it natively |
+| `link.ts` | Share link and download rules: https only, 5 MB, 20 s, GitHub page → raw file, link rewriting |
+| `refresh.ts` | Counts new, changed and removed terms between a glossary and a fresh download, matching by term text |
+| `backup.ts` | Whole-library backup format `termbox-backup` version 1, validation and merge |
+
+**Storage:** two JSON files in the app's document directory: `termbox-library.json` (sources, plain terms, encrypted blobs with their security metadata, active source) and `termbox-settings.json` (theme, text size, language, language packs, auto-lock time). Writes go through a queue so changes apply one at a time.
+
+**PIN protection:** the same format as the extension, so data protected on one can be read by the other: PBKDF2-SHA256 with 100,000 iterations derives a key that encrypts a random data key (AES-256-GCM); a second copy is encrypted with the recovery key. AES-GCM, SHA-256 and random numbers use `expo-crypto` (native). PBKDF2 is not native in Expo Go, so it runs in JavaScript with `@noble/hashes` (about 6–14 seconds on a device JavaScript engine). The crypto module is loaded on first use, so a missing native module breaks only PIN protection. Decrypted terms are kept in memory only. They are cleared on Lock now, after the time chosen in Settings (using `AppState`), and when the app closes. The iteration count is not lowered, because it would weaken protection and change the format. A development build with a native PBKDF2 (such as `react-native-quick-crypto`) would make unlocking fast, and only `apps/mobile/src/crypto.ts` would need to change.
+
+**Share links and downloads:** `termbox://import?url=…` is handled by `src/app/+native-intent.ts`, which converts the address to hex before routing, because routers can decode a query more than once and cut an address at its first `&`. The import screen shows the address and downloads only after confirmation. `src/download.ts` enforces https (including after redirects), the size limit by counting received bytes, and the time limit.
+
+**Plain-text files:** exports and backups are written to a cache folder, handed to the share sheet, and deleted when a glossary is locked and when the app starts. Copies made by the file picker are deleted after reading.
+
+**Backup merge:** a glossary in a backup is skipped if the id exists, or an unprotected glossary has the same name and term count (so bundled glossaries are not duplicated). Nothing existing is changed. Restored protected glossaries stay locked.
+
+**Tests:** shared logic in `packages/core` and the crypto adapter and downloader in `apps/mobile` have unit tests. There are no automated screen tests; screens have been checked by hand in the iOS simulator and on devices.
+
+**Build and release:** see [MOBILE-RELEASE.md](MOBILE-RELEASE.md) for EAS builds and store information.
+
 ## Key decisions
 
 | Decision | Choice | Reason |
@@ -350,4 +377,5 @@ export default defineConfig({
 | No auto-refresh on open | Off by default | Avoid surprising network requests; user can toggle per source |
 | Inline styles | Yes | Same as TermUp; no Tailwind needed for a small extension |
 | No content script | No | No page injection needed; purely a popup tool |
+| Monorepo (npm workspaces) | Yes | The extension and mobile app share parsing, search, crypto and translations; one repository keeps them in step |
 | `chrome.*` namespace only | Yes | Safari 14+ and Firefox 109+ both alias `chrome` → `browser`; avoids a polyfill dep and keeps Safari/Firefox porting to manifest-only changes |

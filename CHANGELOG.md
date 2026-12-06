@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- Adding a term after deleting one could reuse an existing term ID, so editing or deleting one term could affect another. New terms now always get an unused ID. Duplicates already saved are not repaired.
+
+### Notes
+- The repository is now an npm workspaces monorepo (`apps/extension`, `apps/mobile`, `packages/core`). The extension itself is unchanged apart from the fix above. The TermBox mobile app for iOS and Android is in development and not released.
+
+---
+
 ## [1.0.6] — 2026-10-24
 
 ### Added

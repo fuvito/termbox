@@ -2,6 +2,10 @@ import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { Alert, Pressable, ScrollView, type StyleProp, Text, type TextStyle, type ViewStyle } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { LinkError } from '@termbox/core/link'
+import { diffTerms, hasChanges } from '@termbox/core/refresh'
+import { importGlossary } from '@termbox/core/import'
+import { downloadGlossary } from '../../download'
 import { exportGlossary } from '../../exportGlossary'
 import { useSettings } from '../../settings'
 import { useLibrary } from '../../LibraryContext'
@@ -11,8 +15,9 @@ export default function SourceScreen() {
   const { t } = useSettings()
   const { s } = useFormStyles()
   const { id } = useLocalSearchParams<{ id: string }>()
-  const { library, remove, isLocked, termsOf, lock, unprotect } = useLibrary()
+  const { library, remove, isLocked, termsOf, lock, unprotect, refresh } = useLibrary()
   const [error, setError] = useState<string | null>(null)
+  const [checking, setChecking] = useState(false)
   const source = library?.sources.find(x => x.id === id)
   if (!library || !source) return null
 
@@ -24,6 +29,27 @@ export default function SourceScreen() {
   const share = (format: 'csv' | 'json') => {
     setError(null)
     exportGlossary(source, terms, format).catch(fail)
+  }
+
+  async function checkForUpdate() {
+    if (!source?.url) return
+    setError(null)
+    setChecking(true)
+    try {
+      const file = await downloadGlossary(source.url)
+      const fresh = importGlossary(file.content, file.filename, { id: source.id, existing: [], fallbackName: source.name }).terms
+      const changes = diffTerms(terms, fresh)
+      if (fresh.length === 0) throw new LinkError('import.error.notGlossary')
+      if (!hasChanges(changes)) return Alert.alert(t('update.upToDate'))
+      Alert.alert(t('update.title'), `${t('update.summary', { ...changes })}\n\n${t('update.warning')}`, [
+        { text: t('sources.delete.cancel'), style: 'cancel' },
+        { text: t('update.apply'), onPress: () => { refresh(source.id, file.content, file.filename).catch(fail) } },
+      ])
+    } catch (e) {
+      setError(t(e instanceof LinkError ? e.key : 'import.error.download'))
+    } finally {
+      setChecking(false)
+    }
   }
 
   function confirmDelete() {
@@ -60,6 +86,8 @@ export default function SourceScreen() {
           <>
             {button(`+ ${t('sources.addTerm.title')}`,
               () => router.push({ pathname: '/term', params: { sourceId: source.id } }), s.button, s.buttonText)}
+            {source.type === 'url' && source.url && button(
+              checking ? '…' : t('update.check'), () => { if (!checking) void checkForUpdate() })}
             {button(t('sources.download.csv'), () => share('csv'))}
             {button(t('sources.download.json'), () => share('json'))}
             {source.secured ? (

@@ -176,6 +176,13 @@ const zh: Record<string, string> = {
   'import.error.tooLarge': '文件超过 5 MB。',
   'import.error.download': '无法下载文件。',
   'import.error.notGlossary': '此链接不是 CSV 或 JSON 术语表。',
+
+  'update.check': '检查更新',
+  'update.title': '有可用更新',
+  'update.summary': '新增：{added} · 更改：{changed} · 删除：{removed}',
+  'update.warning': '你在此术语表中编辑或添加的术语将被替换。',
+  'update.apply': '更新',
+  'update.upToDate': '此术语表已是最新。',
 }
 
 export default zh

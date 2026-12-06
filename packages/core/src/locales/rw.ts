@@ -176,6 +176,13 @@ const rw: Record<string, string> = {
   'import.error.tooLarge': 'Dosiye irengeje 5 MB.',
   'import.error.download': 'Ntibyashobotse kumanura dosiye.',
   'import.error.notGlossary': 'Iyi link si inkoranyamagambo ya CSV cyangwa JSON.',
+
+  'update.check': 'Reba ibishya',
+  'update.title': 'Hari ibishya',
+  'update.summary': 'Bishya: {added} · Bihinduwe: {changed} · Byakuweho: {removed}',
+  'update.warning': 'Amagambo wahinduye cyangwa wongeye muri iyi nkoranyamagambo azasimbuzwa.',
+  'update.apply': 'Vugurura',
+  'update.upToDate': 'Iyi nkoranyamagambo irashya.',
 }
 
 export default rw

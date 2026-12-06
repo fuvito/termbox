@@ -41,7 +41,7 @@ Or paste your address into any "URL encoder" tool and put the result after `term
 
 Without a link, they can do the same from **Sources → + Add from URL** by pasting your file address.
 
-A link only adds a glossary. It cannot replace, change or delete anything the reader already has. Opening the same link again adds a second copy. Updates to your file do not reach people who already added it; they need to add it again.
+A link only adds a glossary. It cannot replace, change or delete anything the reader already has. Opening the same link again adds a second copy. Updates to your file reach people who added it when they open the glossary in **Sources** and tap **Check for updates**. The app shows how many terms are new, changed or removed, and replaces the glossary only after they confirm. Any terms they edited or added themselves in that glossary are replaced. Nothing updates automatically.
 
 ---
 

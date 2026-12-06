@@ -176,6 +176,13 @@ const tr: Record<string, string> = {
   'import.error.tooLarge': 'Dosya 5 MB’den büyük.',
   'import.error.download': 'Dosya indirilemedi.',
   'import.error.notGlossary': 'Bu bağlantı bir CSV veya JSON sözlüğü değil.',
+
+  'update.check': 'Güncellemeleri denetle',
+  'update.title': 'Güncelleme var',
+  'update.summary': 'Yeni: {added} · Değişen: {changed} · Kaldırılan: {removed}',
+  'update.warning': 'Bu sözlükte düzenlediğiniz veya eklediğiniz terimlerin yerine yenileri gelir.',
+  'update.apply': 'Güncelle',
+  'update.upToDate': 'Bu sözlük güncel.',
 }
 
 export default tr

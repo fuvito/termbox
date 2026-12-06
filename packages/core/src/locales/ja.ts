@@ -176,6 +176,13 @@ const ja: Record<string, string> = {
   'import.error.tooLarge': 'ファイルが5 MBを超えています。',
   'import.error.download': 'ファイルをダウンロードできませんでした。',
   'import.error.notGlossary': 'このリンクはCSVまたはJSONの用語集ではありません。',
+
+  'update.check': '更新を確認',
+  'update.title': '更新があります',
+  'update.summary': '新規: {added} · 変更: {changed} · 削除: {removed}',
+  'update.warning': 'この用語集で編集または追加した用語は置き換えられます。',
+  'update.apply': '更新',
+  'update.upToDate': 'この用語集は最新です。',
 }
 
 export default ja

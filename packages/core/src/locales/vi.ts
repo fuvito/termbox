@@ -176,6 +176,13 @@ const vi: Record<string, string> = {
   'import.error.tooLarge': 'Tệp lớn hơn 5 MB.',
   'import.error.download': 'Không thể tải tệp xuống.',
   'import.error.notGlossary': 'Liên kết này không phải bảng thuật ngữ CSV hoặc JSON.',
+
+  'update.check': 'Kiểm tra cập nhật',
+  'update.title': 'Có bản cập nhật',
+  'update.summary': 'Mới: {added} · Thay đổi: {changed} · Đã xóa: {removed}',
+  'update.warning': 'Các thuật ngữ bạn đã sửa hoặc thêm trong bảng này sẽ bị thay thế.',
+  'update.apply': 'Cập nhật',
+  'update.upToDate': 'Bảng thuật ngữ này đã mới nhất.',
 }
 
 export default vi

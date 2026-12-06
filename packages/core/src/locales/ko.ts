@@ -176,6 +176,13 @@ const ko: Record<string, string> = {
   'import.error.tooLarge': '파일이 5MB보다 큽니다.',
   'import.error.download': '파일을 다운로드할 수 없습니다.',
   'import.error.notGlossary': '이 링크는 CSV 또는 JSON 용어집이 아닙니다.',
+
+  'update.check': '업데이트 확인',
+  'update.title': '업데이트 있음',
+  'update.summary': '신규: {added} · 변경: {changed} · 삭제: {removed}',
+  'update.warning': '이 용어집에서 직접 편집하거나 추가한 용어는 교체됩니다.',
+  'update.apply': '업데이트',
+  'update.upToDate': '이 용어집은 최신 상태입니다.',
 }
 
 export default ko

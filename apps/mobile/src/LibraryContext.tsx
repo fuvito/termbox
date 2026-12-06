@@ -1,7 +1,7 @@
 import { addTerm, emptySource, removeTerm, type TermDraft, updateTerm } from '@termbox/core/edit'
 import { importGlossary } from '@termbox/core/import'
 import { changePin, createProtection, openTerms, sealTerms, unlockWithPin, unlockWithRecoveryKey } from '@termbox/core/secure'
-import type { TermEntry } from '@termbox/core/types'
+import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { mobileCrypto } from './crypto'
 import { addDefaults } from './defaults'
@@ -18,6 +18,8 @@ interface LibraryValue {
   create: (name: string) => Promise<string>    // resolves to the new source's id
   saveTerm: (sourceId: string, draft: TermDraft, termId?: string) => Promise<void>
   deleteTerm: (sourceId: string, termId: string) => Promise<void>
+  // replaces a glossary's terms with a newly downloaded copy of the same file
+  refresh: (sourceId: string, content: string, filename: string) => Promise<void>
 
   // PIN protection. Decrypted terms are held in memory only.
   isLocked: (sourceId: string) => boolean
@@ -91,14 +93,14 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       const { blob } = secureEntry(current.current as Library, sourceId)
       setOpen(sourceId, { dekHex, terms: await openTerms(mobileCrypto, blob, dekHex) })
     }
-    function changeTerms(sourceId: string, fn: (terms: TermEntry[]) => TermEntry[]) {
+    function changeTerms(sourceId: string, fn: (terms: TermEntry[]) => TermEntry[], patch: Partial<GlossarySource> = {}) {
       return change(async lib => {
         const source = lib.sources.find(s => s.id === sourceId)
         if (!source) return lib
         const opened = source.secured ? openedSource(sourceId) : null
         const terms = fn(opened ? opened.terms : lib.terms[sourceId] ?? [])
         const sources = lib.sources.map(s => s.id === sourceId
-          ? { ...s, termCount: terms.length, lastLoaded: new Date().toISOString() } : s)
+          ? { ...s, ...patch, termCount: terms.length, lastLoaded: new Date().toISOString() } : s)
         if (!opened) return { ...lib, sources, terms: { ...lib.terms, [sourceId]: terms } }
         const blob = await sealTerms(mobileCrypto, terms, opened.dekHex)
         const next = { ...lib, sources, secure: { ...lib.secure, [sourceId]: { ...secureEntry(lib, sourceId), blob } } }
@@ -118,6 +120,10 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       },
       saveTerm: (sourceId: string, draft: TermDraft, termId?: string) => changeTerms(sourceId, terms =>
         termId ? updateTerm(terms, termId, draft) : addTerm(terms, draft, sourceId)),
+      refresh: (sourceId: string, content: string, filename: string) => {
+        const { source, terms } = importGlossary(content, filename, { id: sourceId, existing: [], fallbackName: '' })
+        return changeTerms(sourceId, () => terms, { author: source.author, authorUrl: source.authorUrl })
+      },
       deleteTerm: (sourceId: string, termId: string) => changeTerms(sourceId, terms => removeTerm(terms, termId)),
       select: (id: string) => change(lib => ({ ...lib, activeId: id })),
       remove: (id: string) => change(lib => {

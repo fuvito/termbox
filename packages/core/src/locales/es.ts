@@ -176,6 +176,13 @@ const es: Record<string, string> = {
   'import.error.tooLarge': 'El archivo supera los 5 MB.',
   'import.error.download': 'No se pudo descargar el archivo.',
   'import.error.notGlossary': 'Este enlace no es un glosario CSV o JSON.',
+
+  'update.check': 'Buscar actualizaciones',
+  'update.title': 'Actualización disponible',
+  'update.summary': 'Nuevos: {added} · Modificados: {changed} · Eliminados: {removed}',
+  'update.warning': 'Los términos que hayas editado o añadido en este glosario se reemplazarán.',
+  'update.apply': 'Actualizar',
+  'update.upToDate': 'Este glosario está actualizado.',
 }
 
 export default es

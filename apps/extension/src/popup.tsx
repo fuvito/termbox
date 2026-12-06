@@ -346,12 +346,12 @@ function LanguageModal({ theme, prefs, onClose }: {
       style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.48)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 500 }}
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
       onKeyDown={e => { if (e.key === 'Escape') onClose() }}>
-      <div style={{ background: theme.surface, borderRadius: 10, width: 272, maxHeight: 400, display: 'flex', flexDirection: 'column', boxShadow: '0 8px 32px rgba(0,0,0,0.28)', border: `1px solid ${theme.border}`, overflow: 'hidden' }}>
+      <div role="dialog" aria-modal="true" aria-label={t('lang.title')} style={{ background: theme.surface, borderRadius: 10, width: 272, maxHeight: 400, display: 'flex', flexDirection: 'column', boxShadow: '0 8px 32px rgba(0,0,0,0.28)', border: `1px solid ${theme.border}`, overflow: 'hidden' }}>
 
         {/* Header */}
         <div style={{ background: BRAND, padding: '10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
           <span style={{ fontWeight: 700, color: '#fff', fontSize: fs + 1 }}>{t('lang.title')}</span>
-          <button type="button" onClick={onClose}
+          <button type="button" onClick={onClose} aria-label={t('pin.cancel')} title={t('pin.cancel')}
             style={{ background: 'none', border: 'none', color: '#fff', fontSize: 16, cursor: 'pointer', lineHeight: 1, padding: '0 2px', opacity: 0.8 }}>
             ✕
           </button>
@@ -590,7 +590,7 @@ function PinModal({
     <div role="presentation" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.48)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 500 }}
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
       onKeyDown={e => { if (e.key === 'Escape') onClose() }}>
-      <div style={{ background: theme.surface, borderRadius: 10, padding: 22, width: 272, boxShadow: '0 8px 32px rgba(0,0,0,0.28)', border: `1px solid ${theme.border}` }}>
+      <div role="dialog" aria-modal="true" aria-label={sourceName} style={{ background: theme.surface, borderRadius: 10, padding: 22, width: 272, boxShadow: '0 8px 32px rgba(0,0,0,0.28)', border: `1px solid ${theme.border}` }}>
 
         {step === 'enter' && (
           <>
@@ -1298,13 +1298,13 @@ function BrowseView({
         <div style={{ flex: 1, minWidth: 0 }}>
           <span style={{ fontWeight: 700, color: '#fff', fontSize: 18 }}>{t('browse.title')}</span>
           {subtitle && (
-            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', marginTop: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {subtitle}
             </div>
           )}
         </div>
         {!isLocked && glossary.length > 0 && (
-          <span style={{ fontSize: fs - 2, color: 'rgba(255,255,255,0.65)', whiteSpace: 'nowrap' }}>
+          <span style={{ fontSize: fs - 2, color: 'rgba(255,255,255,0.85)', whiteSpace: 'nowrap' }}>
             {t('browse.termCount', { count: glossary.length })}
           </span>
         )}
@@ -1384,7 +1384,7 @@ function BrowseView({
                       {term.definition}
                     </p>
                     {isCopied && (
-                      <p style={{ fontSize: fs - 2, color: '#92400e', margin: '4px 0 0', textAlign: 'right' }}>
+                      <p style={{ fontSize: fs - 2, color: theme.warn, margin: '4px 0 0', textAlign: 'right' }}>
                         {t('browse.copied')}
                       </p>
                     )}
@@ -1462,31 +1462,31 @@ function HeaderMenu({ prefs, onOpenAbout, onOpenLanguage, language, t, theme, bu
   return (
     <div ref={box} style={{ position: 'relative' }}>
       <button type="button" style={button} title={t('header.more')} aria-label={t('header.more')}
-        aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(o => !o)}>
         <Icon name="more" size={20} width={2.6} />
       </button>
       {open && (
-        <div role="menu" style={{
+        <div style={{
           position: 'absolute', right: 0, top: 40, zIndex: 30, minWidth: 210, padding: '4px 0', background: theme.surface,
           border: `1px solid ${theme.border}`, borderRadius: 12, boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
         }}>
           <div style={{ ...row, cursor: 'default', justifyContent: 'space-between' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="type" size={16} />{t('settings.textSize')}</span>
             <span style={{ display: 'flex', gap: 4 }}>
-              <button type="button" style={step} title={t('header.decreaseFontSize')} aria-label={t('header.decreaseFontSize')}
+              <button type="button" style={step} title={t('header.decreaseFontSize')} aria-label={`A− ${t('header.decreaseFontSize')}`}
                 onClick={() => prefs.setFontSize(Math.max(11, prefs.fontSize - 1))}>A−</button>
-              <button type="button" style={step} title={t('header.increaseFontSize')} aria-label={t('header.increaseFontSize')}
+              <button type="button" style={step} title={t('header.increaseFontSize')} aria-label={`A+ ${t('header.increaseFontSize')}`}
                 onClick={() => prefs.setFontSize(Math.min(17, prefs.fontSize + 1))}>A+</button>
             </span>
           </div>
-          <button type="button" role="menuitem" style={row} title={prefs.dark ? t('header.lightMode') : t('header.darkMode')}
+          <button type="button" style={row} title={prefs.dark ? t('header.lightMode') : t('header.darkMode')}
             onClick={choose(() => prefs.setDark(!prefs.dark))}>
             <Icon name={prefs.dark ? 'sun' : 'moon'} size={16} />{prefs.dark ? t('header.lightMode') : t('header.darkMode')}
           </button>
-          <button type="button" role="menuitem" style={row} title={t('header.language')} onClick={choose(onOpenLanguage)}>
+          <button type="button" style={row} title={t('header.language')} onClick={choose(onOpenLanguage)}>
             <Icon name="globe" size={16} />{t('header.language')}<span style={{ marginLeft: 'auto', color: theme.muted, fontSize: 12 }}>{language.toUpperCase()}</span>
           </button>
-          <button type="button" role="menuitem" style={row} title={t('header.about')} onClick={choose(onOpenAbout)}>
+          <button type="button" style={row} title={t('header.about')} onClick={choose(onOpenAbout)}>
             <Icon name="info" size={16} />{t('header.about')}
           </button>
         </div>
@@ -1678,7 +1678,7 @@ function SearchView({
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', width: '100%', height: '100%', background: theme.bg, overflow: 'hidden' }}>
       <style>{`
         .tb-field:focus-within { border-color: ${theme.focus}; box-shadow: 0 0 0 3px ${theme.focus}55; }
-        button:focus-visible, input:focus-visible, [role=menuitem]:focus-visible { outline: 2px solid ${theme.focus} !important; outline-offset: 1px; }
+        button:focus-visible, input:focus-visible, [role=menuitem]:focus-visible, li:focus-visible { outline: 2px solid ${theme.focus} !important; outline-offset: 1px; }
         .tb-field input:focus-visible { outline: none !important; }
       `}</style>
 
@@ -1710,7 +1710,7 @@ function SearchView({
 
       {/* Header */}
       <header style={{ background: BRAND, padding: '10px 12px 10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
-        <span style={{ fontWeight: 700, color: '#fff', fontSize: 20, letterSpacing: '-0.3px' }}>TermBox</span>
+        <h1 style={{ margin: 0, fontWeight: 700, color: '#fff', fontSize: 20, letterSpacing: '-0.3px' }}>TermBox</h1>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <button type="button" onClick={onOpenBrowse} style={hdrBtn} title={t('header.browseAZ')} aria-label={t('header.browseAZ')}>
             <Icon name="list" size={19} />
@@ -1810,7 +1810,7 @@ function SearchView({
             </div>
             <div style={{ display: 'flex', marginTop: 10, background: theme.bg, borderRadius: 10, padding: 3, border: `1px solid ${theme.border}` }}>
               {(['term', 'definition'] as const).map(mode => (
-                <button key={mode} type="button"
+                <button key={mode} type="button" aria-pressed={searchMode === mode}
                   onClick={() => { setSearchMode(mode); setLimit(RESULT_PAGE); try { localStorage.setItem('lastSearchMode', mode) } catch {} }}
                   style={{
                     flex: 1, padding: '6px 0', fontSize: fs - 1, border: 'none', borderRadius: 8,
@@ -1834,12 +1834,17 @@ function SearchView({
                   <circle cx={11} cy={11} r={8} />
                   <path d="m21 21-4.35-4.35" strokeLinecap="round" />
                 </svg>
-                <p style={{ fontSize: fs, margin: 0, opacity: 0.6 }}>{t('search.idle')}</p>
+                <p style={{ fontSize: fs, margin: 0 }}>{t('search.idle')}</p>
               </div>
             )}
 
+            {/* read out by screen readers whenever the results change */}
+            <div role="status" aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
+              {hasSearched && results.length > 0 ? t('search.resultCount', { count: `${results.length}${hasMore ? '+' : ''}` }) : ''}
+            </div>
+
             {hasSearched && results.length === 0 && (
-              <p style={{ fontSize: fs, color: theme.muted, padding: '14px 16px' }}>
+              <p role="status" style={{ fontSize: fs, color: theme.muted, padding: '14px 16px' }}>
                 {t('search.noResults', { query })}
               </p>
             )}
@@ -1859,7 +1864,8 @@ function SearchView({
                     onMouseLeave={() => setHoveredId(null)}
                     onClick={() => { if (editingId === r.id) return; copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) }}
                     onContextMenu={e => openContextMenu(e, r)}
-                    onKeyDown={(e) => { if (editingId === r.id) return; if (e.key === 'Enter' || e.key === ' ') { copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) } }}>
+                    tabIndex={editingId === r.id ? -1 : 0}
+                    onKeyDown={(e) => { if (editingId === r.id || e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) } }}>
 
                     {editingId === r.id ? (
                       /* ── Inline edit form ── */
@@ -1927,7 +1933,7 @@ function SearchView({
                           </p>
                         )}
                         {copiedId === r.id && (
-                          <p style={{ fontSize: fs - 2, color: '#92400e', margin: '4px 0 0', textAlign: 'right' }}>
+                          <p style={{ fontSize: fs - 2, color: theme.warn, margin: '4px 0 0', textAlign: 'right' }}>
                             {t('search.copied')}
                           </p>
                         )}

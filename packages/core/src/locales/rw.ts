@@ -202,6 +202,8 @@ const rw: Record<string, string> = {
   'search.matchedAlias': 'Byahuye n’izina ry’indi: {alias}',
 
   'search.context.copy': 'Koporora',
+
+  'search.resultCount': 'Ibyabonetse: {count}',
 }
 
 export default rw

@@ -189,5 +189,7 @@
 
   "search.matchedAlias": "Byahuye n’izina ry’indi: {alias}",
 
-  "search.context.copy": "Koporora"
+  "search.context.copy": "Koporora",
+
+  "search.resultCount": "Ibyabonetse: {count}"
 }

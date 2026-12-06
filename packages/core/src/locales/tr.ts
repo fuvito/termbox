@@ -202,6 +202,8 @@ const tr: Record<string, string> = {
   'search.matchedAlias': 'Eşleşen takma ad: {alias}',
 
   'search.context.copy': 'Kopyala',
+
+  'search.resultCount': 'Sonuçlar: {count}',
 }
 
 export default tr

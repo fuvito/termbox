@@ -3,6 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { Pressable, ScrollView, Text, TextInput } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { KeyboardAvoid } from '../KeyboardAvoid'
 import { useSettings } from '../settings'
 import { useLibrary } from '../LibraryContext'
 import { useFormStyles } from '../ui'
@@ -42,13 +43,13 @@ export default function TermScreen() {
   const input = (key: keyof TermDraft, placeholder: string, multiline = false) => (
     <TextInput style={[s.input, multiline && s.multiline]} value={draft[key]} multiline={multiline}
       onChangeText={value => setDraft(d => ({ ...d, [key]: value }))}
-      placeholder={placeholder} placeholderTextColor={theme.muted} />
+      placeholder={placeholder} accessibilityLabel={placeholder} placeholderTextColor={theme.muted} />
   )
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
       <Stack.Screen options={{ title: termId ? t('search.context.edit') : t('sources.addTerm.title') }} />
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+      <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         {source && <Text style={s.note}>
           {t('sources.addTerm.addingTo', { name: source.name })} · {source.termCount}
         </Text>}
@@ -63,7 +64,7 @@ export default function TermScreen() {
           <Text style={s.secondaryText}>{termId ? t('search.edit.cancel') : t('sources.addTerm.done')}</Text>
         </Pressable>
         {error && <Text style={s.error}>{error}</Text>}
-      </ScrollView>
+      </ScrollView></KeyboardAvoid>
     </SafeAreaView>
   )
 }

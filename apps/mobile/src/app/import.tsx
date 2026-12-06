@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, TextInput } from 'react
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { downloadGlossary } from '../download'
 import { useLibrary } from '../LibraryContext'
+import { KeyboardAvoid } from '../KeyboardAvoid'
 import { useSettings } from '../settings'
 import { useFormStyles } from '../ui'
 
@@ -55,15 +56,15 @@ function ImportForm({ linked }: { linked?: string }) {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+      <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         {linked === undefined ? (
           <TextInput style={s.input} value={typed} onChangeText={setTyped} autoFocus editable={!busy}
-            placeholder="https://…/glossary.csv" placeholderTextColor={theme.muted}
+            placeholder="https://…/glossary.csv" accessibilityLabel={t('import.title')} placeholderTextColor={theme.muted}
             autoCapitalize="none" autoCorrect={false} keyboardType="url"
             returnKeyType="done" onSubmitEditing={() => { void submit() }} />
         ) : (
           <>
-            <Text style={s.title}>{t('import.confirm')}</Text>
+            <Text style={s.title} accessibilityRole="header">{t('import.confirm')}</Text>
             {target && <Text style={s.title}>{target.hostname}</Text>}
             <Text style={s.input} selectable>{target?.href ?? linked}</Text>
           </>
@@ -78,7 +79,7 @@ function ImportForm({ linked }: { linked?: string }) {
           <Text style={s.secondaryText}>{t('sources.delete.cancel')}</Text>
         </Pressable>
         {(error || invalid) && <Text style={s.error}>{error ?? t('import.error.invalidUrl')}</Text>}
-      </ScrollView>
+      </ScrollView></KeyboardAvoid>
     </SafeAreaView>
   )
 }

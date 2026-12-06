@@ -202,6 +202,8 @@ const vi: Record<string, string> = {
   'search.matchedAlias': 'Khớp với bí danh: {alias}',
 
   'search.context.copy': 'Sao chép',
+
+  'search.resultCount': 'Kết quả: {count}',
 }
 
 export default vi

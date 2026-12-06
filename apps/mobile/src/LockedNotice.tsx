@@ -12,7 +12,7 @@ export function LockedNotice({ source, title, body, action }: {
   const { s } = useFormStyles()
   return (
     <View style={s.content}>
-      <Text style={s.title}>🔒 {t(title, { name: source.name })}</Text>
+      <Text style={s.title} accessibilityRole="header">🔒 {t(title, { name: source.name })}</Text>
       <Text style={s.note}>{t(body)}</Text>
       <Pressable style={s.button} accessibilityRole="button"
         onPress={() => router.push({ pathname: '/pin', params: { sourceId: source.id, mode: 'unlock' } })}>

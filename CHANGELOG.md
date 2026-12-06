@@ -9,6 +9,8 @@ All notable changes to this project are documented here.
 ### Changed
 - New look for the popup header and search: three icon buttons (Browse A–Z, Glossaries, **⋯ More** with text size, dark mode, language and About), the active glossary shown as a button above a larger search field with a clear button inside it
 - Every screen now uses the same header: a round back button with an arrow icon, and the glossary row buttons (lock, refresh, add term, download, delete) are icons instead of text symbols and emoji
+- Screen reader support: the number of results and "no results" are announced, the current search mode is exposed, results open from the keyboard, dialogs are labelled, and low-contrast text in the header and dark mode is fixed. Automated accessibility checks (axe) now run in the tests
+- Mobile: form fields are labelled and headings are marked for screen readers; on Android the fields now stay above the keyboard
 - Dark mode now starts from the system setting (until you choose light or dark in the ⋯ menu)
 - Result cards have more space, a larger term and pill-shaped domain tags
 - Muted text is darker in light mode and lighter in dark mode so it is readable (4.5:1 contrast), and keyboard focus is now visible

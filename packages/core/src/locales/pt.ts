@@ -202,6 +202,8 @@ const pt: Record<string, string> = {
   'search.matchedAlias': 'Corresponde ao alias: {alias}',
 
   'search.context.copy': 'Copiar',
+
+  'search.resultCount': 'Resultados: {count}',
 }
 
 export default pt

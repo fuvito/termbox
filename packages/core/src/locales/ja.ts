@@ -202,6 +202,8 @@ const ja: Record<string, string> = {
   'search.matchedAlias': '別名に一致: {alias}',
 
   'search.context.copy': 'コピー',
+
+  'search.resultCount': '結果: {count}',
 }
 
 export default ja

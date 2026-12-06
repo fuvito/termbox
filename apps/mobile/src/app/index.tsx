@@ -43,7 +43,8 @@ export default function SearchScreen() {
     const open = openId === item.id
     const sourceName = !active && sources.length > 1 ? sources.find(x => x.id === item.sourceId)?.name : null
     return (
-      <Pressable style={s.card} onPress={() => setOpenId(open ? null : item.id)}>
+      <Pressable style={s.card} onPress={() => setOpenId(open ? null : item.id)} accessibilityRole="button"
+        accessibilityState={{ expanded: open }}>
         <Text style={s.term}>{mode === 'term' ? <Marked text={item.term} query={query} /> : item.term}</Text>
         {item.fullForm && <Text style={s.fullForm}>{item.fullForm}</Text>}
         {item.domain && <Text style={s.tag}>{item.domain}</Text>}
@@ -99,7 +100,7 @@ export default function SearchScreen() {
       <View style={s.field}>
         <Icon name="search" size={18} color={theme.muted} />
         <TextInput style={s.fieldInput} value={query} onChangeText={text => { setQuery(text); setLimit(RESULT_PAGE) }}
-          placeholder={t('search.placeholder')} placeholderTextColor={theme.muted}
+          placeholder={t('search.placeholder')} accessibilityLabel={t('search.placeholder')} placeholderTextColor={theme.muted}
           autoCapitalize="none" autoCorrect={false} returnKeyType="search" />
         {query.length > 0 && (
           <Pressable onPress={() => { setQuery(''); setLimit(RESULT_PAGE) }} hitSlop={10} accessibilityRole="button"

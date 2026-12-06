@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { exportBackup } from '../exportGlossary'
+import { KeyboardAvoid } from '../KeyboardAvoid'
 import { useLibrary } from '../LibraryContext'
 import { TEXT_SIZE_MAX, TEXT_SIZE_MIN, type ThemeChoice, useSettings } from '../settings'
 import { BRAND, type Theme, useStyles, useTheme } from '../theme'
@@ -130,33 +131,33 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+      <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <View style={s.row}>
           {themes.map(([value, label]) => button(label, () => { save(() => ({ theme: value })) }, themeChoice === value))}
         </View>
 
-        <Text style={s.section}>{t('settings.textSize')}</Text>
+        <Text style={s.section} accessibilityRole="header">{t('settings.textSize')}</Text>
         <View style={s.row}>
           {button('A−', () => { save(c => ({ textSize: Math.max(TEXT_SIZE_MIN, c.textSize - 1) })) }, false, t('header.decreaseFontSize'))}
           {button('A+', () => { save(c => ({ textSize: Math.min(TEXT_SIZE_MAX, c.textSize + 1) })) }, false, t('header.increaseFontSize'))}
           <Text style={s.size}>{textSize > 0 ? `+${textSize}` : textSize}</Text>
         </View>
 
-        <Text style={s.section}>{t('settings.autoLock')}</Text>
+        <Text style={s.section} accessibilityRole="header">{t('settings.autoLock')}</Text>
         <View style={s.row}>
           {([0, 1, 5, 15, -1] as const).map(minutes => button(
             minutes === 0 ? t('settings.autoLock.now') : minutes < 0 ? t('settings.autoLock.never') : t('settings.autoLock.minutes', { count: minutes }),
             () => { save(() => ({ autoLock: minutes })) }, autoLock === minutes, `lock-${minutes}`))}
         </View>
 
-        <Text style={s.section}>{t('backup.title')}</Text>
+        <Text style={s.section} accessibilityRole="header">{t('backup.title')}</Text>
         <Text style={s.hint}>{t('backup.warning')}</Text>
         <View style={s.row}>
           {button(t('backup.create'), () => { void backUp() })}
           {button(t('backup.restore'), () => { void restoreBackup() })}
         </View>
 
-        <Text style={s.section}>{t('lang.title')}</Text>
+        <Text style={s.section} accessibilityRole="header">{t('lang.title')}</Text>
         <View>
           {language(null, t('settings.system'))}
           {BUILTIN_LOCALES.map(l => language(l, BUILTIN_NAMES[l]))}
@@ -166,7 +167,7 @@ export default function SettingsScreen() {
         {pending ? (
           <View style={s.naming}>
             <Text style={s.hint}>{t('lang.naming.hint')}</Text>
-            <TextInput style={s.input} value={code} onChangeText={setCode} maxLength={3} autoFocus
+            <TextInput style={s.input} value={code} onChangeText={setCode} maxLength={3} autoFocus accessibilityLabel={t('lang.naming.placeholder')}
               autoCapitalize="characters" autoCorrect={false}
               placeholder={t('lang.naming.placeholder')} placeholderTextColor={theme.muted} />
             <View style={s.row}>
@@ -176,7 +177,7 @@ export default function SettingsScreen() {
           </View>
         ) : button(t('lang.installFromFile'), () => { void pickPack() })}
         {error && <Text style={s.error}>{error}</Text>}
-      </ScrollView>
+      </ScrollView></KeyboardAvoid>
     </SafeAreaView>
   )
 }

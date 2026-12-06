@@ -2,6 +2,7 @@ import { router } from 'expo-router'
 import { useState } from 'react'
 import { Pressable, ScrollView, Text, TextInput } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { KeyboardAvoid } from '../KeyboardAvoid'
 import { useSettings } from '../settings'
 import { useLibrary } from '../LibraryContext'
 import { useFormStyles } from '../ui'
@@ -28,16 +29,16 @@ export default function NewGlossaryScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+      <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         <TextInput style={s.input} value={name} onChangeText={setName} autoFocus returnKeyType="done"
           onSubmitEditing={() => { void submit() }}
-          placeholder={t('sources.newGlossary.namePlaceholder')} placeholderTextColor={theme.muted} />
+          placeholder={t('sources.newGlossary.namePlaceholder')} accessibilityLabel={t('sources.newGlossary.namePlaceholder')} placeholderTextColor={theme.muted} />
         <Pressable style={[s.button, busy && s.disabled]} onPress={() => { void submit() }} disabled={busy}
           accessibilityRole="button">
           <Text style={s.buttonText}>{t('sources.newGlossary.create')}</Text>
         </Pressable>
         {error && <Text style={s.error}>{error}</Text>}
-      </ScrollView>
+      </ScrollView></KeyboardAvoid>
     </SafeAreaView>
   )
 }

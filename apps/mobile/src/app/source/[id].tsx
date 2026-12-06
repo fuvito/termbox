@@ -77,7 +77,7 @@ export default function SourceScreen() {
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
       <Stack.Screen options={{ title: t('sources.title') }} />
       <ScrollView contentContainerStyle={s.content}>
-        <Text style={s.title}>{source.name}</Text>
+        <Text style={s.title} accessibilityRole="header">{source.name}</Text>
         <Text style={s.note}>{t(source.termCount === 1 ? 'sources.termCount' : 'sources.termCountPlural', { count: source.termCount })}</Text>
         {locked ? (
           // as in the extension, nothing else is possible until the source is unlocked

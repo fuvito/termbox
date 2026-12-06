@@ -202,6 +202,8 @@ const ko: Record<string, string> = {
   'search.matchedAlias': '별칭 일치: {alias}',
 
   'search.context.copy': '복사',
+
+  'search.resultCount': '결과: {count}',
 }
 
 export default ko

@@ -190,5 +190,7 @@
 
   "search.matchedAlias": "Matched alias: {alias}",
 
-  "search.context.copy": "Copy"
+  "search.context.copy": "Copy",
+
+  "search.resultCount": "Results: {count}"
 }

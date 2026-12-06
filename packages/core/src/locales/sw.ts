@@ -202,6 +202,8 @@ const sw: Record<string, string> = {
   'search.matchedAlias': 'Imelingana na jina mbadala: {alias}',
 
   'search.context.copy': 'Nakili',
+
+  'search.resultCount': 'Matokeo: {count}',
 }
 
 export default sw

@@ -202,6 +202,8 @@ const de: Record<string, string> = {
   'search.matchedAlias': 'Treffer über Alias: {alias}',
 
   'search.context.copy': 'Kopieren',
+
+  'search.resultCount': 'Ergebnisse: {count}',
 }
 
 export default de

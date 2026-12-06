@@ -35,7 +35,7 @@ export default function AboutScreen() {
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
       <ScrollView contentContainerStyle={s.content}>
         <Image source={require('../../assets/icon.png')} style={s.logo} />
-        <Text style={s.title}>TermBox</Text>
+        <Text style={s.title} accessibilityRole="header">TermBox</Text>
         <Text style={s.label}>{t('about.version', { v: Constants.expoConfig?.version ?? '' })}</Text>
         <Text style={s.tagline}>{t('about.tagline')}</Text>
 
@@ -48,7 +48,7 @@ export default function AboutScreen() {
 
         {(credited.length > 0 || packCredits.length > 0) && (
           <View style={s.table}>
-            <Text style={s.section}>{t('about.credits')}</Text>
+            <Text style={s.section} accessibilityRole="header">{t('about.credits')}</Text>
             {credited.map(x => (
               <View key={x.id} style={s.credit}>
                 <Text style={s.value}>{x.name}</Text>

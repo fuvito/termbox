@@ -520,7 +520,7 @@ test.describe('language switcher', () => {
     await openMenu(page)
     await page.getByTitle('Language').click()
     // Close the modal with the ✕ button in the modal header (inside the backdrop div)
-    await page.locator('[role="presentation"]').getByRole('button', { name: '✕' }).click()
+    await page.locator('[role="presentation"]').getByRole('button', { name: 'Cancel' }).click()
     await expect(page.getByPlaceholder('Search terms…')).toBeVisible()
   })
 })

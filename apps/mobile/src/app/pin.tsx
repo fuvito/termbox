@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ActivityIndicator, Platform, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useLibrary } from '../LibraryContext'
+import { KeyboardAvoid } from '../KeyboardAvoid'
 import { useSettings } from '../settings'
 import { useFormStyles } from '../ui'
 
@@ -97,7 +98,7 @@ export default function PinScreen() {
   }
 
   const pinInput = (value: string, onChange: (v: string) => void, placeholder: string, onSubmit: () => void, focus = false) => (
-    <TextInput style={s.input} value={value} onChangeText={onChange} placeholder={t(placeholder)}
+    <TextInput style={s.input} value={value} onChangeText={onChange} placeholder={t(placeholder)} accessibilityLabel={t(placeholder)}
       placeholderTextColor={theme.muted} secureTextEntry autoFocus={focus} editable={!busy}
       autoCapitalize="none" autoCorrect={false} onSubmitEditing={onSubmit} />
   )
@@ -119,8 +120,8 @@ export default function PinScreen() {
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
       <Stack.Screen options={{ title: '', gestureEnabled: !busy, headerBackVisible: !busy }} />
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
-        <Text style={s.title}>{t(title)}</Text>
+      <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+        <Text style={s.title} accessibilityRole="header">{t(title)}</Text>
         <Text style={s.note}>{source?.name ?? t('pin.thisSource')}</Text>
 
         {step === 'enter' && (
@@ -156,7 +157,7 @@ export default function PinScreen() {
         {step === 'forgot' && (
           <>
             <TextInput style={s.input} value={recoveryInput} onChangeText={setRecoveryInput}
-              placeholder={t('pin.forgot.placeholder')} placeholderTextColor={theme.muted} autoFocus
+              placeholder={t('pin.forgot.placeholder')} accessibilityLabel={t('pin.forgot.placeholder')} placeholderTextColor={theme.muted} autoFocus
               autoCapitalize="none" autoCorrect={false} editable={!busy} onSubmitEditing={submitRecovery} />
             {button('pin.forgot.submit', 'pin.forgot.submitting', submitRecovery)}
           </>
@@ -171,7 +172,7 @@ export default function PinScreen() {
         )}
 
         {error && <Text style={s.error}>{error}</Text>}
-      </ScrollView>
+      </ScrollView></KeyboardAvoid>
     </SafeAreaView>
   )
 }

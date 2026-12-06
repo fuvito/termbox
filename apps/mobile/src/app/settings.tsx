@@ -186,7 +186,7 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   content: { padding: 14, gap: 12 },
   section: { color: c.muted, fontSize: 12, fontWeight: '700', marginTop: 10 },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
-  chip: { alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  chip: { alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   chipOn: { backgroundColor: BRAND, borderColor: BRAND },
   chipText: { color: c.text, fontSize: 14, fontWeight: '600' },
   chipTextOn: { color: '#fff' },
@@ -199,6 +199,6 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   removeText: { color: c.error, fontSize: 18 },
   naming: { gap: 10 },
   hint: { color: c.secondary, fontSize: 13 },
-  input: { padding: 12, fontSize: 16, borderWidth: 1, borderRadius: 10, borderColor: c.border, backgroundColor: c.surface, color: c.text },
+  input: { padding: 14, fontSize: 16, borderWidth: 1, borderRadius: 12, borderColor: c.border, backgroundColor: c.surface, color: c.text },
   error: { color: c.error, fontSize: 14 },
 })

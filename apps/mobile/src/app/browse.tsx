@@ -81,7 +81,7 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   item: { paddingHorizontal: 14, paddingVertical: 10, gap: 4, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.border },
   term: { color: c.text, fontSize: 16, fontWeight: '700' },
   fullForm: { color: c.secondary, fontSize: 14 },
-  tag: { alignSelf: 'flex-start', color: c.tagText, backgroundColor: c.tag, fontSize: 11, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: 'hidden' },
+  tag: { alignSelf: 'flex-start', color: c.tagText, backgroundColor: c.tag, fontSize: 11, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999, overflow: 'hidden' },
   definition: { color: c.secondary, fontSize: 14, lineHeight: 20 },
   highlight: { backgroundColor: '#fef9c3', color: '#111827' },
   copied: { color: c.primary, fontSize: 12, textAlign: 'right' },

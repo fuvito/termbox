@@ -19,12 +19,12 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 
 ## A0 — Decisions (about half an hour)
 
-- [ ] **Individual or organisation** for the Apple account (organisation needs a legal entity and a D-U-N-S number)
-- [ ] **Developer name** shown publicly on the App Store (your legal name if individual)
-- [ ] **iPad:** recommended **no** for now (`"supportsTablet": false`); see the plan above
-- [ ] **First public version number**, for example `1.0.0` (`app.json`, `version`)
+- [x] **Individual** account for Apple (decided 2026-12-06)
+- [x] **Developer name:** Fuat Yazar (decided 2026-12-06)
+- [x] **iPad:** off for now (decided 2026-12-06; `supportsTablet` is `false`)
+- [x] **First public version number:** `1.0.0` (decided 2026-12-06)
 - [ ] **Encryption declaration** for the Apple export-compliance question (requirements doc, section 3.3). Write down your answer and the reason
-- [ ] **Bundle ID** confirmed: `com.fuatyazar.termbox.mobile` (cannot change after the first upload)
+- [x] **Bundle ID** confirmed: `com.fuatyazar.termbox.mobile` (2026-12-06; cannot change after the first upload)
 - [ ] App name `TermBox` is available on the App Store (you find out when you create the app record)
 
 ---
@@ -44,9 +44,9 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 ## A2 — Prepare the project
 
 - [ ] `npm install` at the repository root, then `npm run check` passes (lint, typecheck, tests)
-- [ ] In `apps/mobile/app.json`: set the **version** (G3)
+- [x] In `apps/mobile/app.json`: **version** set to `1.0.0` (G3)
 - [ ] In `apps/mobile/app.json`: set the encryption declaration explicitly, `expo.ios.config.usesNonExemptEncryption` to your decision from A0 (G1)
-- [ ] In `apps/mobile/app.json`: set `ios.supportsTablet` to `false` unless you decided to support iPad (G2)
+- [x] In `apps/mobile/app.json`: `ios.supportsTablet` set to `false` (G2)
 - [x] `apps/mobile/assets/icon.png` is 1024 × 1024 with **no transparency** (checked 2026-12-06: RGB, no alpha)
 - [ ] `CHANGELOG.md` has a section for this release
 - [ ] `PRIVACY.md` on the public repository covers the mobile apps and is reachable by link

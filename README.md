@@ -199,7 +199,9 @@ Per-browser pre-submission checklists:
 | [USER-GUIDE.md](USER-GUIDE.md) | Using TermBox, including a mobile section |
 | [docs/TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md) | How it is built, extension and mobile |
 | [docs/SHARE-LINKS.md](docs/SHARE-LINKS.md) | Glossary creators and affiliates |
-| [docs/MOBILE-RELEASE.md](docs/MOBILE-RELEASE.md) | Releasing the mobile apps |
+| [docs/MOBILE-STORE-REQUIREMENTS.md](docs/MOBILE-STORE-REQUIREMENTS.md) | App Store and Google Play requirements |
+| [docs/MOBILE-STORE-STEPS.md](docs/MOBILE-STORE-STEPS.md) | Publishing the mobile apps, step by step with checkboxes |
+| [docs/MOBILE-RELEASE.md](docs/MOBILE-RELEASE.md) | Mobile store text and questionnaire answers |
 | [docs/PUBLISHING.md](docs/PUBLISHING.md) | Releasing the extension |
 | [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) | Planned improvements and ideas |
 | [CHANGELOG.md](CHANGELOG.md), [PRIVACY.md](PRIVACY.md), [TERMS.md](TERMS.md) | Changes, privacy and terms |
@@ -214,7 +216,7 @@ The mobile app (in development) can add a glossary from a link such as `termbox:
 
 ## Releasing the mobile apps
 
-See [docs/MOBILE-RELEASE.md](docs/MOBILE-RELEASE.md) for builds, store text and a checklist.
+Requirements for both stores are in [docs/MOBILE-STORE-REQUIREMENTS.md](docs/MOBILE-STORE-REQUIREMENTS.md) and the step-by-step checklist is in [docs/MOBILE-STORE-STEPS.md](docs/MOBILE-STORE-STEPS.md). Store text and questionnaire answers are in [docs/MOBILE-RELEASE.md](docs/MOBILE-RELEASE.md).
 
 ---
 

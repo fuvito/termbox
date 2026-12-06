@@ -4,6 +4,8 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 
 ## Assignments
 
+- [x] Checked and updated `MOBILE-STORE-REQUIREMENTS.md`, `MOBILE-STORE-STEPS.md` and `MOBILE-RELEASE.md`; iPhone first, Android later (2026-12-06)
+- [ ] iPhone release: follow Part A of `MOBILE-STORE-STEPS.md` (decisions A0, Apple account A1, project settings A2, TestFlight build A3, listing A4)
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs
@@ -21,7 +23,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] Test in Safari after the redesign (2026-12-06: new look and functions work; Xcode needed the app bundle ID lowercased to `com.fuatyazar.termbox`)
 - [ ] Test in Firefox and Edge after the redesign
 - [ ] Test a 100-character query on both apps (layout and typing)
-- [ ] Mobile release prep: see the checklist in `MOBILE-RELEASE.md` (accounts, builds, splash screen, store listing, Kinyarwanda and Swahili review)
+- [ ] Mobile release prep: follow `MOBILE-STORE-STEPS.md` (requirements in `MOBILE-STORE-REQUIREMENTS.md`; store text in `MOBILE-RELEASE.md`) (accounts, builds, splash screen, store listing, Kinyarwanda and Swahili review)
 - [ ] Mobile: Face ID or fingerprint unlock; tablet layout (optional)
 - [ ] Extension: keyboard shortcut to open; semicolon and tab separated imports
 - [ ] Content check for published glossaries (profanity, hate speech)

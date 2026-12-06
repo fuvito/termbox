@@ -1,5 +1,7 @@
 # Releasing the TermBox mobile apps
 
+> **Start with [MOBILE-STORE-STEPS.md](MOBILE-STORE-STEPS.md)** (step by step, iPhone first, Android later) and [MOBILE-STORE-REQUIREMENTS.md](MOBILE-STORE-REQUIREMENTS.md). This page keeps the draft store text and the questionnaire answers.
+
 A checklist and draft store text. Items marked **you** need your accounts or decisions. Verify each store requirement against the store's current pages, since they change.
 
 ## 1. Accounts (you)
@@ -18,9 +20,9 @@ The app identifiers are already `com.fuatyazar.termbox.mobile` on both platforms
 cd apps/mobile
 npx eas-cli login
 npx eas-cli build:configure          # first time only; links the project to your Expo account
-npx eas-cli build --profile preview --platform android    # installable test build (APK or AAB link)
-npx eas-cli build --profile preview --platform ios        # needs the Apple account; registers test devices
-npx eas-cli build --profile production --platform all
+npx eas-cli build --profile production --platform ios     # iPhone: goes to TestFlight after submit
+npx eas-cli build --profile preview --platform android    # installable Android test build (later)
+npx eas-cli build --profile production --platform android # .aab for Google Play (later)
 npx eas-cli submit --platform ios
 npx eas-cli submit --platform android
 ```
@@ -38,7 +40,10 @@ npx eas-cli submit --platform android
 
 **Name:** TermBox
 
-**Subtitle / short description (80 characters at most):**
+**Apple subtitle (30 characters at most):**
+> Offline glossary & acronyms
+
+**Google Play short description (80 characters at most):**
 > Search acronyms and terms offline, in your pocket
 
 **Description:**
@@ -48,7 +53,7 @@ npx eas-cli submit --platform android
 > • Browse A–Z
 > • Start with ready glossaries for AI, cybersecurity, finance, software engineering and more
 > • Add your own from a CSV or JSON file, or from a web address
-> • Create and edit terms yourself
+> • Create, edit, copy and delete terms yourself
 > • Protect a glossary with a PIN. It is encrypted on your device
 > • Check a glossary you added from a link for updates
 > • Back up and restore your library
@@ -78,6 +83,8 @@ npx eas-cli submit --platform android
 Take them on current devices in each size the stores list when you start a listing. Useful screens: search results, an expanded term, Browse A–Z, the Sources list, dark mode, and the PIN unlock screen.
 
 ## 4. Before the first public release
+
+(The detailed, ordered list is in `MOBILE-STORE-STEPS.md`. This is the short version.)
 
 - [ ] Developer accounts created and verified
 - [ ] `PRIVACY.md` published at a public address and linked in both listings

@@ -1,0 +1,244 @@
+# TermBox mobile — publishing step by step
+
+Written 2026-12-06, reordered the same day: **iPhone first (Part A), Android later (Part B).** Tick each box as you finish it. What each requirement means, and why, is in [MOBILE-STORE-REQUIREMENTS.md](MOBILE-STORE-REQUIREMENTS.md). Draft store text and questionnaire answers are in [MOBILE-RELEASE.md](MOBILE-RELEASE.md).
+
+**Plan for the iPhone release**
+
+1. Decide (A0) and enrol in the Apple Developer Program (A1). Enrolment can take days, so start it first.
+2. While you wait: prepare the project (A2) and take the iPhone screenshots.
+3. Build once with the `production` profile and install it through **TestFlight** (A3). This skips the ad hoc `preview` route, which would need your iPhone registered with Apple first and gains nothing here.
+4. Fill in the App Store listing and submit (A4).
+
+**Recommendation for the first release: iPhone only.** Set `"supportsTablet": false` so Apple does not ask for iPad screenshots and you do not have to make a tablet layout first. The app still installs on an iPad, shown in a phone-sized window. Turn iPad support on in a later version, together with the tablet layout.
+
+Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` if it is not installed globally.
+
+---
+
+# Part A — iPhone (App Store)
+
+## A0 — Decisions (about half an hour)
+
+- [ ] **Individual or organisation** for the Apple account (organisation needs a legal entity and a D-U-N-S number)
+- [ ] **Developer name** shown publicly on the App Store (your legal name if individual)
+- [ ] **iPad:** recommended **no** for now (`"supportsTablet": false`); see the plan above
+- [ ] **First public version number**, for example `1.0.0` (`app.json`, `version`)
+- [ ] **Encryption declaration** for the Apple export-compliance question (requirements doc, section 3.3). Write down your answer and the reason
+- [ ] **Bundle ID** confirmed: `com.fuatyazar.termbox.mobile` (cannot change after the first upload)
+- [ ] App name `TermBox` is available on the App Store (you find out when you create the app record)
+
+---
+
+## A1 — Accounts (start now; enrolment can take days)
+
+- [ ] Apple ID with two-factor authentication turned on
+- [ ] Enrol in the **Apple Developer Program** at developer.apple.com/programs (pay the yearly fee)
+- [ ] Wait for enrolment approval; complete any identity checks
+- [ ] Sign in to **App Store Connect** and accept all agreements (Business section)
+- [ ] Note your **Team ID** (Membership details)
+- [ ] Expo: `eas login` succeeds
+- [ ] The project is linked: `eas build:configure` (first time only; it records a project ID in `app.json`)
+
+---
+
+## A2 — Prepare the project
+
+- [ ] `npm install` at the repository root, then `npm run check` passes (lint, typecheck, tests)
+- [ ] In `apps/mobile/app.json`: set the **version** (G3)
+- [ ] In `apps/mobile/app.json`: set the encryption declaration explicitly, `expo.ios.config.usesNonExemptEncryption` to your decision from A0 (G1)
+- [ ] In `apps/mobile/app.json`: set `ios.supportsTablet` to `false` unless you decided to support iPad (G2)
+- [x] `apps/mobile/assets/icon.png` is 1024 × 1024 with **no transparency** (checked 2026-12-06: RGB, no alpha)
+- [ ] `CHANGELOG.md` has a section for this release
+- [ ] `PRIVACY.md` on the public repository covers the mobile apps and is reachable by link
+- [ ] The duplicate-ID fix for the extension is released first or together (G9). Extension 1.1.0 contains it; upload it to the extension stores first
+- [ ] Commit and push, so the store links work
+- [ ] Take the **iPhone screenshots** (a simulator or your own iPhone): search results, an opened term with Copy, Edit and Delete, Browse A–Z, Sources, dark mode, PIN screen. PNG or JPEG, **no alpha**. Check Apple's current size list when you start the listing
+- [ ] Optional: add a splash screen (`expo-splash-screen` settings in `app.json`); today only the icon is set
+
+---
+
+## A3 — Build, install through TestFlight, and test on your iPhone
+
+- [ ] `eas build --profile production --platform ios` completes (the build number increases automatically; EAS signs the app with certificates it creates for you, asking for your Apple sign-in)
+- [ ] Create the **app record** first (see "App record" in A4), then `eas submit --platform ios` uploads the build (select it; sign in to Apple when asked)
+- [ ] The build appears in **TestFlight** (usually within 10–15 minutes) and its status is not "Missing Compliance"; if it is, answer the export-compliance questions, and fix `app.json` so it does not recur (G1)
+- [ ] Install the **TestFlight** app on your iPhone, accept the invitation (add yourself as an internal tester), install TermBox
+
+Walk through on the iPhone:
+
+- [ ] First launch loads the five bundled glossaries; AI / ML is active
+- [ ] Search (Term and Definition), browse A–Z, open a result, copy, edit and delete a term
+- [ ] Add from a CSV file, from a JSON pack, and from a web address; check for updates on a URL glossary
+- [ ] `termbox://import?url=…` opens the import screen with the app **closed** and with it **already running**
+- [ ] PIN: set, lock, unlock; check how long unlocking takes on a real iPhone (the native build should be much faster than Expo Go)
+- [ ] Auto-lock after the chosen time in the background
+- [ ] Backup and restore round trip
+- [ ] Change language (including Kinyarwanda and Swahili), dark mode, text size
+- [ ] **Splash screen** looks acceptable (never seen outside Expo Go)
+- [ ] Screen reader pass with **VoiceOver**
+- [ ] No crashes or red error screens
+
+If something needs fixing: change the code, bump nothing (build numbers increase on their own), and run the build and submit again.
+
+---
+
+## A4 — App Store listing and submission
+
+### App record
+
+- [ ] In App Store Connect → **Apps → New App**: platform **iOS**, name `TermBox`, primary language, bundle ID `com.fuatyazar.termbox.mobile`, SKU (any unique string, for example `termbox-mobile`)
+  - Or let `eas submit` create it the first time you sign in with your Apple ID
+- [ ] Note the **Apple ID** of the app (App Information → General); this is `ascAppId` for `eas.json` (G4)
+
+### Build and upload (already done in A3)
+
+- [ ] The TestFlight build you tested in A3 is the one to submit
+
+### Listing
+
+- [ ] **Screenshots:** at least one for iPhone with Dynamic Island, and one for **iPad 13-inch** only if iPad is supported; PNG or JPEG, **no alpha**
+- [ ] **Subtitle** (up to 30 characters; the draft is `Offline glossary & acronyms`), **description**, **keywords** (up to 100 characters), **promotional text** (optional)
+- [ ] **Support URL** `https://fuatyazar.com/termbox`; **Marketing URL** (optional); **Privacy Policy URL**
+- [ ] **Category** (Reference), **copyright** (`© Fuat Yazar`)
+- [ ] **App Privacy:** **Data Not Collected**
+- [ ] **Age rating:** complete the questionnaire
+- [ ] **Export compliance:** matches the declaration you set in `app.json`
+- [ ] **Pricing and availability:** Free; choose countries
+- [ ] **Select the build** for the version
+- [ ] **Notes for review:** no login; five glossaries are bundled; PIN protection optional; how to test "add from address" (give a link to a sample CSV in the repository such as `https://github.com/fuvito/termbox/blob/main/samples/cybersecurity.csv`)
+- [ ] **Version release:** manual, automatic, or phased
+- [ ] **Add for review** → **Submit to App Review**
+- [ ] Respond to any reviewer message in App Store Connect; resubmit if rejected
+
+---
+
+---
+
+# Part B — Android (Google Play), later
+
+Start this when the iPhone release is submitted. Google's closed test (14 days) is the longest step of the whole project, so begin it early if you want Android soon.
+
+## B0 — Decisions
+
+- [ ] **Individual or organisation** for the Google account (Google's 12-tester rule applies to personal accounts created after 13 November 2023)
+- [ ] **Developer name** to show publicly on Google Play
+- [ ] **Public support email** for the Play listing
+
+---
+
+## B1 — Accounts
+
+- [ ] Create a **Google Play Console** developer account at play.google.com/console (pay the one-time fee)
+- [ ] Complete identity verification (and organisation details if applicable)
+- [ ] Note the date the account was created (decides whether the 12-tester rule applies)
+- [ ] Add a public contact email in the account details
+
+---
+
+## B2 — Prepare and test the Android build
+
+- [ ] `apps/mobile/assets/adaptive-icon.png` looks right inside Android's circle, squircle and square masks (keep the artwork inside the centre two thirds). Note: it is stored as RGBA, which is fine for Android
+- [ ] `eas build --profile preview --platform android` completes, and you install it on a **real Android phone**
+- [ ] Test on the **oldest Android version** you can find (the minimum is Android 7) and on a **recent Android (15 or newer)**: header and content are not hidden under the status or navigation bars (edge-to-edge)
+- [ ] Check the keyboard never covers a field (Term, Settings, PIN screens) and run the walkthrough from A3 on Android, with **TalkBack** instead of VoiceOver
+
+---
+
+## B3 — Google Play: app setup and listing
+
+Do this while testing; it does not need a finished build except for the closed test.
+
+- [ ] In Play Console choose **Create app**: name `TermBox`, default language, **App**, **Free**, accept the declarations
+- [ ] Work through the dashboard's **Set up your app** tasks:
+  - [ ] **Privacy policy:** enter the public URL
+  - [ ] **App access:** all functionality is available without logging in
+  - [ ] **Ads:** No
+  - [ ] **Content rating:** complete the questionnaire
+  - [ ] **Target audience and content:** adults / general audience, not directed to children
+  - [ ] **News app / Government / Financial features / Health:** answer each (none apply, unless Play lists others)
+  - [ ] **Data safety:** no data collected or shared; data encrypted on the device
+- [ ] **Store listing:**
+  - [ ] Short description (up to 80 characters) and full description (from `MOBILE-RELEASE.md`)
+  - [ ] App icon, 512 × 512 PNG
+  - [ ] Feature graphic, 1024 × 500
+  - [ ] Phone screenshots (at least two); tablet screenshots if you want them
+  - [ ] Category and contact details (email, website `https://fuatyazar.com/termbox`)
+- [ ] **Play App Signing:** accept it at the first upload (a Google-generated app signing key is the safest)
+
+### Google service account (for `eas submit`; or skip and upload by hand)
+
+- [ ] In Google Cloud, create a project (or use one), then create a **service account** and download its **JSON key**
+- [ ] Enable the **Google Play Android Developer API** for that project
+- [ ] In Play Console → **Users and permissions**, invite the service account's email and give it access to the app (release permissions)
+- [ ] Upload the key to Expo: `eas credentials --platform android` → production → Google Service Account → set up a key for Play Store submissions
+- [ ] Keep the JSON key **out of git** (never commit it) and store it safely
+
+---
+
+## B4 — Google Play: closed test and production
+
+- [ ] `eas build --profile production --platform android` produces an `.aab`
+- [ ] Submit it: `eas submit --platform android` (creates the first release on the **internal testing** track), or upload the `.aab` by hand in Play Console
+- [ ] **Internal test:** add yourself to a testers list; install from the Play link; check the app works
+- [ ] **Closed test** (needed if your personal account is newer than 13 November 2023):
+  - [ ] Create a closed-testing track and a testers list
+  - [ ] Recruit **at least 12 testers** and have each one **opt in** with the test link
+  - [ ] Keep all 12 opted in **for 14 days in a row** (testers who leave and rejoin restart their 14 days; keep a few extra in case someone drops out)
+  - [ ] Ask testers to use all features, so you can describe real testing when you apply
+  - [ ] Fix problems they report, and upload a new build if needed (the 14 days are about opt-in time, not the build)
+- [ ] Apply for **production access** on the Play Console dashboard and answer its questions
+- [ ] Create the **Production** release, add release notes, **roll out** (consider a staged rollout, for example 20%)
+- [ ] Wait for Google's review; fix and resubmit if rejected
+
+If your account is exempt from the closed test (organisation, or created before 13 November 2023), you can go from internal testing straight to a production release once the setup tasks are complete.
+
+---
+
+# Part C — After release
+
+## C1 — After release
+
+- [ ] Open the store page(s) in a browser and from a phone; check text, screenshots and links
+- [ ] Install from the store on a clean device and run the first-launch test
+- [ ] Tag the release in git (`mobile-v1.0.0`) and update `CHANGELOG.md`
+- [ ] Add the store links to `README.md` and to the homepage
+- [ ] Watch store reviews and crash reports (App Store Connect → Crashes; Play Console → Android vitals)
+- [ ] Answer reviews and support email
+- [ ] Update `PRIVACY.md` first if the app ever starts collecting anything or adds analytics
+
+---
+
+## C2 — Updating
+
+- [ ] Bump `version` in `app.json` (build numbers and version codes increase automatically)
+- [ ] Update `CHANGELOG.md`
+- [ ] `eas build --profile production --platform all`
+- [ ] `eas submit --platform ios` and `eas submit --platform android`
+- [ ] Apple: add "What's New", select the build, submit for review
+- [ ] Google: promote the release on the production track (staged rollout)
+- [ ] **Yearly:** renew the Apple Developer Program membership (the app disappears from sale if it lapses)
+- [ ] **Watch the deadlines:** Apple's April 2027 SDK 27 minimum, and Google's yearly target-API increase (each August). Upgrade the Expo SDK in time so you can still publish updates
+
+---
+
+## Quick reference — commands
+
+```bash
+cd apps/mobile
+eas login
+eas build:configure                                       # first time only
+eas build --profile production --platform ios             # iPhone: store build, then TestFlight
+eas submit --platform ios
+
+# Later, for Android
+eas build --profile preview --platform android            # installable test build
+eas build --profile production --platform android         # .aab for Google Play
+eas submit --platform android
+
+# Only if you want an ad hoc iPhone build without TestFlight
+eas device:create                                         # register an iPhone with Apple first
+eas build --profile preview --platform ios
+eas credentials --platform android                        # service account key for submits
+```
+
+`eas.json` has a `preview` profile (internal distribution) and a `production` profile (automatic build numbers). Its `submit.production` section is empty today; see G4 in the requirements document.

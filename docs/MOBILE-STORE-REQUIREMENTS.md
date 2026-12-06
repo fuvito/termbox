@@ -138,7 +138,7 @@ Concrete items to change or decide before the first submission. None has been ch
 
 | # | Item | Why | Where |
 |---|---|---|---|
-| G1 | Decide the encryption declaration and set it explicitly | `ITSAppUsesNonExemptEncryption` is not set, so the answer is either an unexamined default or a prompt on every upload | `apps/mobile/app.json` (section 3.3) |
+| G1 | ~~Decide the encryption declaration and set it explicitly~~ Done 2026-12-06: set to `true` (non-exempt) in `app.json` | `ITSAppUsesNonExemptEncryption` is not set, so the answer is either an unexamined default or a prompt on every upload | `apps/mobile/app.json` (section 3.3) |
 | G2 | Decide iPad: support it (iPad screenshots, a layout that works, multitasking) or turn `supportsTablet` off. **Recommended for the first release: turn it off** | iPad support makes iPad screenshots mandatory. A tablet layout is listed as not done in the evaluation | `apps/mobile/app.json`; `docs/EVALUATION-2026-12-06.md` |
 | G3 | Choose the first public version number (for example `1.0.0`) | `app.json` says `0.1.0`; the store shows this | `apps/mobile/app.json` |
 | G4 | Add submit settings to `eas.json` | `submit.production` is empty; it needs the Apple app ID and the path to the Google service account key for non-interactive submits | `apps/mobile/eas.json` |

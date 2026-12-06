@@ -23,7 +23,7 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 - [x] **Developer name:** Fuat Yazar (decided 2026-12-06)
 - [x] **iPad:** off for now (decided 2026-12-06; `supportsTablet` is `false`)
 - [x] **First public version number:** `1.0.0` (decided 2026-12-06)
-- [ ] **Encryption declaration** for the Apple export-compliance question (requirements doc, section 3.3). Write down your answer and the reason
+- [x] **Encryption declaration:** declared as using non-exempt encryption (decided 2026-12-06). Reason: the app encrypts the user's protected glossaries with standard algorithms (AES-256-GCM, PBKDF2), which is not in the exempt list as understood; declaring more than needed is the safer error
 - [x] **Bundle ID** confirmed: `com.fuatyazar.termbox.mobile` (2026-12-06; cannot change after the first upload)
 - [ ] App name `TermBox` is available on the App Store (you find out when you create the app record)
 
@@ -45,7 +45,7 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 
 - [ ] `npm install` at the repository root, then `npm run check` passes (lint, typecheck, tests)
 - [x] In `apps/mobile/app.json`: **version** set to `1.0.0` (G3)
-- [ ] In `apps/mobile/app.json`: set the encryption declaration explicitly, `expo.ios.config.usesNonExemptEncryption` to your decision from A0 (G1)
+- [x] In `apps/mobile/app.json`: `expo.ios.config.usesNonExemptEncryption` set to `true` (G1)
 - [x] In `apps/mobile/app.json`: `ios.supportsTablet` set to `false` (G2)
 - [x] `apps/mobile/assets/icon.png` is 1024 × 1024 with **no transparency** (checked 2026-12-06: RGB, no alpha)
 - [ ] `CHANGELOG.md` has a section for this release
@@ -61,7 +61,7 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 
 - [ ] `eas build --profile production --platform ios` completes (the build number increases automatically; EAS signs the app with certificates it creates for you, asking for your Apple sign-in)
 - [ ] Create the **app record** first (see "App record" in A4), then `eas submit --platform ios` uploads the build (select it; sign in to Apple when asked)
-- [ ] The build appears in **TestFlight** (usually within 10–15 minutes) and its status is not "Missing Compliance"; if it is, answer the export-compliance questions, and fix `app.json` so it does not recur (G1)
+- [ ] The build appears in **TestFlight** (usually within 10–15 minutes) and its status is not "Missing Compliance"; if it is, answer the export-compliance questions (the app uses standard encryption to protect data on the device; it is not sent anywhere). Note your answers in this file for next time (G1)
 - [ ] Install the **TestFlight** app on your iPhone, accept the invitation (add yourself as an internal tester), install TermBox
 
 Walk through on the iPhone:

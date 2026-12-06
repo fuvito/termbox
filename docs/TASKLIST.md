@@ -6,7 +6,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 
 - [x] Checked and updated `MOBILE-STORE-REQUIREMENTS.md`, `MOBILE-STORE-STEPS.md` and `MOBILE-RELEASE.md`; iPhone first, Android later (2026-12-06)
 - [x] A0 decisions made (2026-12-06): individual account, developer name Fuat Yazar, iPad off, version 1.0.0, bundle ID unchanged. Set in `app.json`; encryption declaration still open
-- [ ] Encryption declaration: decide, then set `ios.config.usesNonExemptEncryption` in `app.json`
+- [x] Encryption declaration (2026-12-06): `ios.config.usesNonExemptEncryption` set to `true` in `app.json` (the app encrypts users' protected glossaries with AES-256-GCM; not treated as exempt). Expect export-compliance follow-up questions in App Store Connect
 - [ ] iPhone release: follow Part A of `MOBILE-STORE-STEPS.md` (decisions A0, Apple account A1, project settings A2, TestFlight build A3, listing A4)
 - [ ] _(new assignments go here, newest first)_
 

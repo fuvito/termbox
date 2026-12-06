@@ -8,6 +8,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
+      "config": { "usesNonExemptEncryption": true },
       "bundleIdentifier": "com.fuatyazar.termbox.mobile"
     },
     "android": {

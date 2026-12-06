@@ -192,6 +192,20 @@ Per-browser pre-submission checklists:
 
 ---
 
+## Documentation
+
+| Document | For |
+|---|---|
+| [USER-GUIDE.md](USER-GUIDE.md) | Using TermBox, including a mobile section |
+| [docs/TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md) | How it is built, extension and mobile |
+| [docs/SHARE-LINKS.md](docs/SHARE-LINKS.md) | Glossary creators and affiliates |
+| [docs/MOBILE-RELEASE.md](docs/MOBILE-RELEASE.md) | Releasing the mobile apps |
+| [docs/PUBLISHING.md](docs/PUBLISHING.md) | Releasing the extension |
+| [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) | Planned improvements and ideas |
+| [CHANGELOG.md](CHANGELOG.md), [PRIVACY.md](PRIVACY.md), [TERMS.md](TERMS.md) | Changes, privacy and terms |
+
+---
+
 ## Share links for glossary creators
 
 The mobile app (in development) can add a glossary from a link such as `termbox://import?url=…`, or from **Sources → + Add from URL**. See **[docs/SHARE-LINKS.md](docs/SHARE-LINKS.md)** for creators and affiliates.

@@ -23,7 +23,7 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 - [x] **Developer name:** Fuat Yazar (decided 2026-12-06)
 - [x] **iPad:** off for now (decided 2026-12-06; `supportsTablet` is `false`)
 - [x] **First public version number:** `1.0.0` (decided 2026-12-06)
-- [x] **Encryption declaration:** declared as using non-exempt encryption (decided 2026-12-06). Reason: the app encrypts the user's protected glossaries with standard algorithms (AES-256-GCM, PBKDF2), which is not in the exempt list as understood; declaring more than needed is the safer error
+- [x] **Encryption declaration:** declared exempt (`ITSAppUsesNonExemptEncryption = false`), decided 2026-12-07. First decided `true` on 2026-12-06, but build 5 was rejected with ITMS-90592 because a non-exempt declaration needs an export-compliance code and documentation in App Store Connect. Reason for exempt: the app uses only standard algorithms (AES-256-GCM, PBKDF2) to protect the user's own data on the device; it does not send anything or provide encryption as a service. Answer Apple's questions the same way if asked
 - [x] **Bundle ID** confirmed: `com.fuatyazar.termbox.mobile` (2026-12-06; cannot change after the first upload)
 - [ ] App name `TermBox` is available on the App Store (you find out when you create the app record)
 
@@ -45,7 +45,7 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 
 - [ ] `npm install` at the repository root, then `npm run check` passes (lint, typecheck, tests)
 - [x] In `apps/mobile/app.json`: **version** set to `1.0.0` (G3)
-- [x] In `apps/mobile/app.json`: `expo.ios.config.usesNonExemptEncryption` set to `true` (G1)
+- [x] In `apps/mobile/app.json`: `expo.ios.config.usesNonExemptEncryption` set to `false` (G1; was `true` until 2026-12-07)
 - [x] In `apps/mobile/app.json`: `ios.supportsTablet` set to `false` (G2)
 - [x] `apps/mobile/assets/icon.png` is 1024 × 1024 with **no transparency** (checked 2026-12-06: RGB, no alpha)
 - [ ] `CHANGELOG.md` has a section for this release

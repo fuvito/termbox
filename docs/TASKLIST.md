@@ -10,7 +10,9 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] iPhone prep that needs no account (2026-12-06): splash screen added, five iPhone screenshots in `docs/store/iphone-6.9/`, privacy policy re-read and updated
 - [x] Apple Developer enrolment approved and Expo project linked (2026-12-07)
 - [x] First iOS production build with EAS finished (2026-12-07); Apple sign-in failed at first ("first argument must be of type string…"), then worked
-- [ ] Create the App Store Connect app record (Apps → New App, bundle ID `com.fuatyazar.termbox.mobile`, SKU `termbox-mobile`) and note its Apple ID for `ascAppId` in `eas.json`
+- [ ] Apple emailed about a problem with the delivery of build 5 (version 1.0.0); the issue list was cut off in the message, so get the full text, fix it, and upload a new build (2026-12-07)
+- [x] App Store Connect app record exists; Apple ID `6844037538` added to `eas.json` as `ascAppId` (2026-12-07)
+- [x] (old line) Create the App Store Connect app record (Apps → New App, bundle ID `com.fuatyazar.termbox.mobile`, SKU `termbox-mobile`) and note its Apple ID for `ascAppId` in `eas.json`
 - [ ] Submit the build to TestFlight: `npx eas-cli@latest submit --platform ios --latest` from `apps/mobile`; answer the export-compliance questions and keep a note of the answers
 - [ ] Check `eas credentials -p ios` for a stale App Store Connect API key (the first `eas submit` said Apple rejected the API credentials; the second attempt was waiting, 2026-12-07); remove or replace it if the message returns
 - [ ] TestFlight check on a real iPhone (A3): splash screen, `termbox://import?url=…` with the app closed and open, PIN unlock speed, VoiceOver

@@ -9,7 +9,13 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] Encryption declaration (2026-12-06): `ios.config.usesNonExemptEncryption` set to `true` in `app.json` (the app encrypts users' protected glossaries with AES-256-GCM; not treated as exempt). Expect export-compliance follow-up questions in App Store Connect
 - [x] iPhone prep that needs no account (2026-12-06): splash screen added, five iPhone screenshots in `docs/store/iphone-6.9/`, privacy policy re-read and updated
 - [x] Apple Developer enrolment approved and Expo project linked (2026-12-07)
-- [ ] iPhone release: follow Part A of `MOBILE-STORE-STEPS.md` (decisions A0, Apple account A1, project settings A2, TestFlight build A3, listing A4)
+- [x] First iOS production build with EAS finished (2026-12-07); Apple sign-in failed at first ("first argument must be of type string…"), then worked
+- [ ] Create the App Store Connect app record (Apps → New App, bundle ID `com.fuatyazar.termbox.mobile`, SKU `termbox-mobile`) and note its Apple ID for `ascAppId` in `eas.json`
+- [ ] Submit the build to TestFlight: `npx eas-cli@latest submit --platform ios --latest` from `apps/mobile`; answer the export-compliance questions and keep a note of the answers
+- [ ] TestFlight check on a real iPhone (A3): splash screen, `termbox://import?url=…` with the app closed and open, PIN unlock speed, VoiceOver
+- [ ] App Store listing and submission (A4), with the screenshots in `docs/store/iphone-6.9/`
+- [x] Repo checked for secrets (2026-12-07): no keys, certificates, passwords or Team ID in tracked files or history; `.gitignore` covers `.env`, `.p8`, `.p12`, `.jks`, `.mobileprovision`, `.pem`
+- [ ] Decide whether to rewrite git history so older commits use one author email (two personal emails appear in public commit metadata; optional)
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

@@ -12,6 +12,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] First iOS production build with EAS finished (2026-12-07); Apple sign-in failed at first ("first argument must be of type string…"), then worked
 - [ ] Create the App Store Connect app record (Apps → New App, bundle ID `com.fuatyazar.termbox.mobile`, SKU `termbox-mobile`) and note its Apple ID for `ascAppId` in `eas.json`
 - [ ] Submit the build to TestFlight: `npx eas-cli@latest submit --platform ios --latest` from `apps/mobile`; answer the export-compliance questions and keep a note of the answers
+- [ ] Check `eas credentials -p ios` for a stale App Store Connect API key (the first `eas submit` said Apple rejected the API credentials; the second attempt was waiting, 2026-12-07); remove or replace it if the message returns
 - [ ] TestFlight check on a real iPhone (A3): splash screen, `termbox://import?url=…` with the app closed and open, PIN unlock speed, VoiceOver
 - [ ] App Store listing and submission (A4), with the screenshots in `docs/store/iphone-6.9/`
 - [x] Repo checked for secrets (2026-12-07): no keys, certificates, passwords or Team ID in tracked files or history; `.gitignore` covers `.env`, `.p8`, `.p12`, `.jks`, `.mobileprovision`, `.pem`

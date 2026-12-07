@@ -11,6 +11,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] Apple Developer enrolment approved and Expo project linked (2026-12-07)
 - [x] First iOS production build with EAS finished (2026-12-07); Apple sign-in failed at first ("first argument must be of type string…"), then worked
 - [ ] Apple emailed about a problem with the delivery of build 5 (version 1.0.0); the issue list was cut off in the message, so get the full text, fix it, and upload a new build (2026-12-07)
+- [ ] Apple rejected build 5 with ITMS-90592 (Invalid Export Compliance Code: `app.json` says non-exempt encryption but the Info.plist has no code matching the documentation in App Store Connect). Choose: A) add the code from App Information → App Encryption Documentation as `ios.infoPlist.ITSEncryptionExportComplianceCode`, or B) declare the app exempt (`usesNonExemptEncryption: false`). Then rebuild and submit (build 6) (2026-12-07)
 - [x] App Store Connect app record exists; Apple ID `6844037538` added to `eas.json` as `ascAppId` (2026-12-07)
 - [x] (old line) Create the App Store Connect app record (Apps → New App, bundle ID `com.fuatyazar.termbox.mobile`, SKU `termbox-mobile`) and note its Apple ID for `ascAppId` in `eas.json`
 - [ ] Submit the build to TestFlight: `npx eas-cli@latest submit --platform ios --latest` from `apps/mobile`; answer the export-compliance questions and keep a note of the answers

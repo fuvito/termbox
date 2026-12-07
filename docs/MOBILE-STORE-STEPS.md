@@ -31,13 +31,13 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 
 ## A1 — Accounts (start now; enrolment can take days)
 
-- [ ] Apple ID with two-factor authentication turned on
-- [ ] Enrol in the **Apple Developer Program** at developer.apple.com/programs (pay the yearly fee)
-- [ ] Wait for enrolment approval; complete any identity checks
-- [ ] Sign in to **App Store Connect** and accept all agreements (Business section)
-- [ ] Note your **Team ID** (Membership details)
-- [ ] Expo: `eas login` succeeds
-- [ ] The project is linked: `eas build:configure` (first time only; it records a project ID in `app.json`)
+- [x] Apple ID with two-factor authentication turned on
+- [x] Enrol in the **Apple Developer Program** at developer.apple.com/programs (pay the yearly fee)
+- [x] Wait for enrolment approval; complete any identity checks (done 2026-12-07)
+- [x] Sign in to **App Store Connect** and accept all agreements (Business section)
+- [x] Note your **Team ID** (Membership details); kept out of the repository, enter it when `eas build` asks
+- [x] Expo: `eas login` succeeds (account `fuatyazar`)
+- [x] The project is linked with `eas init` (2026-12-07): project ID and owner are in `apps/mobile/app.json`. Run `eas` commands from `apps/mobile`, not the repository root
 
 ---
 

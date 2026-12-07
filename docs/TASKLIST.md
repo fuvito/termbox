@@ -8,6 +8,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] A0 decisions made (2026-12-06): individual account, developer name Fuat Yazar, iPad off, version 1.0.0, bundle ID unchanged. Set in `app.json`; encryption declaration still open
 - [x] Encryption declaration (2026-12-06): `ios.config.usesNonExemptEncryption` set to `true` in `app.json` (the app encrypts users' protected glossaries with AES-256-GCM; not treated as exempt). Expect export-compliance follow-up questions in App Store Connect
 - [x] iPhone prep that needs no account (2026-12-06): splash screen added, five iPhone screenshots in `docs/store/iphone-6.9/`, privacy policy re-read and updated
+- [x] Apple Developer enrolment approved and Expo project linked (2026-12-07)
 - [ ] iPhone release: follow Part A of `MOBILE-STORE-STEPS.md` (decisions A0, Apple account A1, project settings A2, TestFlight build A3, listing A4)
 - [ ] _(new assignments go here, newest first)_
 

@@ -26,8 +26,24 @@
       "expo-router",
       "expo-asset",
       "expo-sharing",
-      ["expo-splash-screen", { "image": "./assets/adaptive-icon.png", "imageWidth": 200, "backgroundColor": "#ffffff", "dark": { "backgroundColor": "#111827" } }]
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/adaptive-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "backgroundColor": "#111827"
+          }
+        }
+      ]
     ],
-    "scheme": "termbox"
+    "scheme": "termbox",
+    "owner": "fuatyazar",
+    "extra": {
+      "eas": {
+        "projectId": "3719dbba-8aa3-4959-a18c-10017d1bc6a7"
+      }
+    }
   }
 }

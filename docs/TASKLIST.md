@@ -25,6 +25,8 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 
 ## Bugs
 
+- [x] (fixed 2026-12-08, test added, screenshot retaken) Dark mode: the definition highlighted after copying is pale text on pale yellow and unreadable (extension Browse; visible in the `full_screen_image.png` store screenshot) (found 2026-12-08)
+
 - [ ] _(none open)_
 
 ## Open to-do

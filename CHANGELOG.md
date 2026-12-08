@@ -26,6 +26,7 @@ All notable changes to this project are documented here.
 - Opened results show visible **Copy**, **Edit** and **Delete** buttons, so editing no longer depends on right-clicking (the right-click menu still works)
 - The part of a result that matches your search is highlighted (the term in Term mode, the definition in Definition mode), including when accents are ignored. A result found through an alias says which alias matched
 - Searching ignores accents and case in both directions (`cafe` finds `Café`, `istanbul` finds `İstanbul`, `strasse` finds `Straße`, `isik` finds `Işık`) and extra spaces
+- Dark mode: a definition you just copied is readable again (dark text on the yellow highlight)
 - A single letter now finds terms that are exactly that letter, such as `R` or `C`
 
 ### Fixed

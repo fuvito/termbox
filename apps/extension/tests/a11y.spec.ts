@@ -32,6 +32,20 @@ for (const dark of [false, true]) {
       expect(await violations(page)).toEqual([])
     })
 
+    // the clipboard has to be allowed, or nothing is ever marked as copied
+    test('a copied definition stays readable', async ({ page, context }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+      await open(page, dark)
+      await page.getByPlaceholder('Search terms…').fill('api')
+      await page.locator('li').first().click()
+      await expect(page.getByText('Copied to clipboard')).toBeVisible()
+      expect(await violations(page)).toEqual([])
+      await page.getByTitle('Browse all terms A–Z').click()
+      await page.getByText('PCR', { exact: true }).click()
+      await expect(page.getByText('Copied to clipboard')).toBeVisible()
+      expect(await violations(page)).toEqual([])
+    })
+
     test('menu, sources, browse and about have no violations', async ({ page }) => {
       await open(page, dark)
       await page.getByTitle('More', { exact: true }).click()

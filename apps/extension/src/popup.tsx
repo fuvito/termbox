@@ -1375,11 +1375,10 @@ function BrowseView({
                       )}
                     </div>
                     <p style={{
-                      fontSize: fs - 1, color: theme.secondary, lineHeight: 1.5, margin: 0,
+                      fontSize: fs - 1, color: isCopied ? '#111827' : theme.secondary, lineHeight: 1.5, margin: 0,
                       background: isCopied ? '#fef9c3' : 'transparent',
                       borderRadius: isCopied ? 4 : 0,
                       padding: isCopied ? '3px 5px' : '0',
-                      transition: 'background 0.25s',
                     }}>
                       {term.definition}
                     </p>
@@ -1919,11 +1918,10 @@ function SearchView({
                           )}
                         </div>
                         <p style={{
-                          fontSize: fs, color: theme.secondary, lineHeight: 1.55, margin: 0,
+                          fontSize: fs, color: copiedId === r.id ? '#111827' : theme.secondary, lineHeight: 1.55, margin: 0,
                           background: copiedId === r.id ? '#fef9c3' : 'transparent',
                           borderRadius: copiedId === r.id ? 4 : 0,
                           padding: copiedId === r.id ? '3px 5px' : '0',
-                          transition: 'background 0.25s',
                         }}>
                           {searchMode === 'definition' ? <Marked text={r.definition} query={query} theme={theme} /> : r.definition}
                         </p>

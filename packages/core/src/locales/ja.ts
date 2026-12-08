@@ -176,6 +176,8 @@ const ja: Record<string, string> = {
   'import.error.tooLarge': 'ファイルが5 MBを超えています。',
   'import.error.download': 'ファイルをダウンロードできませんでした。',
   'import.error.notGlossary': 'このリンクはCSVまたはJSONの用語集ではありません。',
+  'import.exists': 'この用語集はすでに追加されています: {name}',
+  'import.open': '開く',
 
   'update.check': '更新を確認',
   'update.title': '更新があります',

@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Alert, Pressable, ScrollView, type StyleProp, Text, type TextStyle, type ViewStyle } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { LinkError } from '@termbox/core/link'
@@ -14,11 +14,16 @@ import { useFormStyles } from '../../ui'
 export default function SourceScreen() {
   const { t } = useSettings()
   const { s } = useFormStyles()
-  const { id } = useLocalSearchParams<{ id: string }>()
+  const { id, check } = useLocalSearchParams<{ id: string; check?: string }>()    // check: look for updates on arrival
   const { library, remove, isLocked, termsOf, lock, unprotect, refresh } = useLibrary()
   const [error, setError] = useState<string | null>(null)
   const [checking, setChecking] = useState(false)
   const source = library?.sources.find(x => x.id === id)
+  // once, on arrival from the import screen
+  // biome-ignore lint/correctness/useExhaustiveDependencies: must not run again when the library changes
+  useEffect(() => {
+    if (check && source && !isLocked(source.id)) void checkForUpdate()
+  }, [])
   if (!library || !source) return null
 
   const terms = termsOf(source.id)

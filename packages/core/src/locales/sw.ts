@@ -176,6 +176,8 @@ const sw: Record<string, string> = {
   'import.error.tooLarge': 'Faili inazidi MB 5.',
   'import.error.download': 'Imeshindikana kupakua faili.',
   'import.error.notGlossary': 'Kiungo hiki si kamusi ya CSV au JSON.',
+  'import.exists': 'Tayari una kamusi hii: {name}',
+  'import.open': 'Fungua',
 
   'update.check': 'Angalia masasisho',
   'update.title': 'Sasisho linapatikana',

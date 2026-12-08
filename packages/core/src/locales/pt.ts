@@ -176,6 +176,8 @@ const pt: Record<string, string> = {
   'import.error.tooLarge': 'O arquivo é maior que 5 MB.',
   'import.error.download': 'Não foi possível baixar o arquivo.',
   'import.error.notGlossary': 'Este link não é um glossário CSV ou JSON.',
+  'import.exists': 'Você já tem este glossário: {name}',
+  'import.open': 'Abrir',
 
   'update.check': 'Verificar atualizações',
   'update.title': 'Atualização disponível',

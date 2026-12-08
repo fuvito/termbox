@@ -176,6 +176,8 @@ const ko: Record<string, string> = {
   'import.error.tooLarge': '파일이 5MB보다 큽니다.',
   'import.error.download': '파일을 다운로드할 수 없습니다.',
   'import.error.notGlossary': '이 링크는 CSV 또는 JSON 용어집이 아닙니다.',
+  'import.exists': '이미 있는 용어집입니다: {name}',
+  'import.open': '열기',
 
   'update.check': '업데이트 확인',
   'update.title': '업데이트 있음',

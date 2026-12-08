@@ -1,6 +1,9 @@
 // Glossary share links and the rules for downloading from them. Anyone can send
 // a link, so everything here treats the address and the file as untrusted.
 
+import { DEFAULT_GLOSSARIES } from './defaults'
+import type { GlossarySource } from './types'
+
 export const MAX_DOWNLOAD_BYTES = 5 * 1024 * 1024
 export const DOWNLOAD_TIMEOUT_MS = 20_000
 
@@ -63,4 +66,25 @@ export function rewriteImportLink(link: string): string {
 export function decodeLinkSource(hex: string): string {
   if (!/^(?:[0-9a-f]{2})*$/.test(hex)) return ''
   return new TextDecoder().decode(Uint8Array.from(hex.match(/../g) ?? [], pair => Number.parseInt(pair, 16)))
+}
+
+// Where the bundled glossaries are published; bundled sources carry no address of their own.
+const BUNDLED_BASE = 'https://raw.githubusercontent.com/fuvito/termbox/main/samples/'
+
+// The same file with or without `www.`, or given as a GitHub file page.
+function addressKey(address: string): string | null {
+  try {
+    const url = parseSourceUrl(address)
+    return `${url.hostname.replace(/^www\./, '')}${url.port && `:${url.port}`}${url.pathname}${url.search}`
+  } catch {
+    return null
+  }
+}
+
+// The glossary a person already has for this address, if any.
+export function findExistingSource(sources: GlossarySource[], address: string): GlossarySource | undefined {
+  const wanted = addressKey(address)
+  if (!wanted) return undefined
+  const bundled = DEFAULT_GLOSSARIES.find(g => addressKey(BUNDLED_BASE + g.file) === wanted)
+  return sources.find(s => s.url ? addressKey(s.url) === wanted : s.name === bundled?.name)
 }

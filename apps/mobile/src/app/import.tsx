@@ -1,4 +1,4 @@
-import { decodeLinkSource, LinkError, parseSourceUrl } from '@termbox/core/link'
+import { decodeLinkSource, findExistingSource, LinkError, parseSourceUrl } from '@termbox/core/link'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useRef, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput } from 'react-native'
@@ -19,7 +19,7 @@ export default function ImportScreen() {
 function ImportForm({ linked }: { linked?: string }) {
   const { t } = useSettings()
   const { s, theme } = useFormStyles()
-  const { library, add } = useLibrary()
+  const { library, add, select, isLocked } = useLibrary()
   const [typed, setTyped] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -32,7 +32,20 @@ function ImportForm({ linked }: { linked?: string }) {
   } catch {}
   const invalid = linked !== undefined && !target
 
+  // not while adding: the new glossary would match itself
+  const existing = target && library && !busy ? findExistingSource(library.sources, target.href) : undefined
+
   const leave = () => router.dismissTo('/')
+
+  async function openExisting(id: string) {
+    if (isLocked(id)) return router.replace({ pathname: '/pin', params: { sourceId: id, mode: 'unlock' } })
+    try {
+      await select(id)
+      leave()
+    } catch (e) {
+      setError((e as Error).message)
+    }
+  }
 
   async function submit() {
     if (!target || !library || busy) return
@@ -61,19 +74,36 @@ function ImportForm({ linked }: { linked?: string }) {
           <TextInput style={s.input} value={typed} onChangeText={setTyped} autoFocus editable={!busy}
             placeholder="https://…/glossary.csv" accessibilityLabel={t('import.title')} placeholderTextColor={theme.muted}
             autoCapitalize="none" autoCorrect={false} keyboardType="url"
-            returnKeyType="done" onSubmitEditing={() => { void submit() }} />
+            returnKeyType="done" onSubmitEditing={() => { if (!existing) void submit() }} />
         ) : (
           <>
-            <Text style={s.title} accessibilityRole="header">{t('import.confirm')}</Text>
+            {!existing && <Text style={s.title} accessibilityRole="header">{t('import.confirm')}</Text>}
             {target && <Text style={s.title}>{target.hostname}</Text>}
             <Text style={s.input} selectable>{target?.href ?? linked}</Text>
           </>
         )}
-        <Text style={s.note}>{t('import.warning')}</Text>
-        <Pressable style={[s.button, (!target || !library || busy) && s.disabled]} disabled={!target || !library || busy}
-          onPress={() => { void submit() }} accessibilityRole="button">
-          {busy ? <ActivityIndicator color="#fff" /> : <Text style={s.buttonText}>{t('import.add')}</Text>}
-        </Pressable>
+        {existing ? (
+          <>
+            <Text style={s.note} accessibilityLiveRegion="polite">{t('import.exists', { name: existing.name })}</Text>
+            <Pressable style={s.button} onPress={() => { void openExisting(existing.id) }} accessibilityRole="button">
+              <Text style={s.buttonText}>{t('import.open')}</Text>
+            </Pressable>
+            {existing.url && !isLocked(existing.id) && (
+              <Pressable style={s.secondary} accessibilityRole="button"
+                onPress={() => router.replace({ pathname: '/source/[id]', params: { id: existing.id, check: '1' } })}>
+                <Text style={s.secondaryText}>{t('update.check')}</Text>
+              </Pressable>
+            )}
+          </>
+        ) : (
+          <>
+            <Text style={s.note}>{t('import.warning')}</Text>
+            <Pressable style={[s.button, (!target || !library || busy) && s.disabled]} disabled={!target || !library || busy}
+              onPress={() => { void submit() }} accessibilityRole="button">
+              {busy ? <ActivityIndicator color="#fff" /> : <Text style={s.buttonText}>{t('import.add')}</Text>}
+            </Pressable>
+          </>
+        )}
         <Pressable style={s.secondary} accessibilityRole="button"
           onPress={() => { cancelled.current = true; leave() }}>
           <Text style={s.secondaryText}>{t('sources.delete.cancel')}</Text>

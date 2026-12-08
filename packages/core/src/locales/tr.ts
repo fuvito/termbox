@@ -176,6 +176,8 @@ const tr: Record<string, string> = {
   'import.error.tooLarge': 'Dosya 5 MB’den büyük.',
   'import.error.download': 'Dosya indirilemedi.',
   'import.error.notGlossary': 'Bu bağlantı bir CSV veya JSON sözlüğü değil.',
+  'import.exists': 'Bu sözlük zaten ekli: {name}',
+  'import.open': 'Aç',
 
   'update.check': 'Güncellemeleri denetle',
   'update.title': 'Güncelleme var',

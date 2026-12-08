@@ -176,6 +176,8 @@ const rw: Record<string, string> = {
   'import.error.tooLarge': 'Dosiye irengeje 5 MB.',
   'import.error.download': 'Ntibyashobotse kumanura dosiye.',
   'import.error.notGlossary': 'Iyi link si inkoranyamagambo ya CSV cyangwa JSON.',
+  'import.exists': 'Usanzwe ufite iyi nkoranyamagambo: {name}',
+  'import.open': 'Fungura',
 
   'update.check': 'Reba ibishya',
   'update.title': 'Hari ibishya',

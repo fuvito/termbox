@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildShareLink, checkContent, decodeLinkSource, LinkError, rewriteImportLink, parseSourceUrl, sourceFileName } from './link'
+import { buildShareLink, checkContent, decodeLinkSource, findExistingSource, LinkError, rewriteImportLink, parseSourceUrl, sourceFileName } from './link'
+import type { GlossarySource } from './types'
 
 describe('parseSourceUrl', () => {
   it('accepts https addresses', () => {
@@ -75,5 +76,33 @@ describe('rewriteImportLink', () => {
 
   it('ignores a malformed source value', () => {
     expect(decodeLinkSource('zz')).toBe('')
+  })
+})
+
+describe('findExistingSource', () => {
+  const source = (name: string, url: string | null): GlossarySource => ({
+    id: name, name, url, type: url ? 'url' : 'file', termCount: 1, lastLoaded: '2026-01-01T00:00:00Z',
+    autoRefresh: false, secured: false, author: null, authorUrl: null,
+  })
+  const sources = [source('Cybersecurity', null), source('Lab', 'https://www.example.com/lab.csv?v=1')]
+
+  it('matches the address a glossary was added from, with or without www', () => {
+    expect(findExistingSource(sources, 'https://example.com/lab.csv?v=1')?.name).toBe('Lab')
+    expect(findExistingSource(sources, 'https://example.com/lab.csv?v=2')).toBeUndefined()
+    expect(findExistingSource(sources, 'https://other.test/lab.csv?v=1')).toBeUndefined()
+  })
+
+  it('recognizes a bundled glossary by its published address', () => {
+    for (const address of ['https://raw.githubusercontent.com/fuvito/termbox/main/samples/cybersecurity.csv',
+      'https://github.com/fuvito/termbox/blob/main/samples/cybersecurity.csv']) {
+      expect(findExistingSource(sources, address)?.name, address).toBe('Cybersecurity')
+    }
+    // someone else's file with the same name is a different glossary
+    expect(findExistingSource(sources, 'https://example.com/cybersecurity.csv')).toBeUndefined()
+  })
+
+  it('finds nothing once it was deleted, or for a bad address', () => {
+    expect(findExistingSource([], 'https://example.com/lab.csv?v=1')).toBeUndefined()
+    expect(findExistingSource(sources, 'nope')).toBeUndefined()
   })
 })

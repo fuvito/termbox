@@ -1,185 +1,174 @@
 # TermBox — User Guide
 
-TermBox is a browser extension that turns any CSV file into a fast, searchable glossary — available instantly from your Chrome toolbar.
+TermBox turns any CSV or JSON file into a fast, searchable glossary that works offline. It comes as a browser extension for computers, and an iPhone app is on the way.
+
+Most of this guide applies everywhere. Where the extension and the iPhone app differ, you will see **On a computer** and **On iPhone**.
 
 ---
 
 ## Table of Contents
 
-1. [Opening TermBox](#1-opening-termbox)
+1. [Get TermBox](#1-get-termbox)
 2. [Searching for a term](#2-searching-for-a-term)
 3. [Browsing all terms A–Z](#3-browsing-all-terms-az)
-4. [Loading a glossary from a CSV file](#4-loading-a-glossary-from-a-csv-file)
-5. [Loading a glossary from a JSON file](#5-loading-a-glossary-from-a-json-file)
-6. [Creating a glossary from scratch](#6-creating-a-glossary-from-scratch)
-7. [Adding terms manually](#7-adding-terms-manually)
-8. [Managing multiple sources](#8-managing-multiple-sources)
-9. [PIN protection](#9-pin-protection)
-10. [Exporting a glossary to CSV](#10-exporting-a-glossary-to-csv)
-11. [CSV file format](#11-csv-file-format)
-12. [JSON source pack format](#12-json-source-pack-format)
-13. [Sample glossaries](#13-sample-glossaries)
-14. [Language settings](#14-language-settings)
-15. [Display settings](#15-display-settings)
-16. [Tips and shortcuts](#16-tips-and-shortcuts)
-17. [TermBox mobile app (in development)](#17-termbox-mobile-app-in-development)
+4. [Adding a glossary from a file](#4-adding-a-glossary-from-a-file)
+5. [Adding a glossary from a web address (iPhone)](#5-adding-a-glossary-from-a-web-address-iphone)
+6. [Creating a glossary and adding terms](#6-creating-a-glossary-and-adding-terms)
+7. [Managing glossaries](#7-managing-glossaries)
+8. [PIN protection](#8-pin-protection)
+9. [Exporting and backing up](#9-exporting-and-backing-up)
+10. [CSV file format](#10-csv-file-format)
+11. [JSON source pack format](#11-json-source-pack-format)
+12. [Sample glossaries](#12-sample-glossaries)
+13. [Language settings](#13-language-settings)
+14. [Display settings and buttons](#14-display-settings-and-buttons)
+15. [Tips](#15-tips)
 
 ---
 
-## 1. Opening TermBox
+## 1. Get TermBox
 
-Click the **TermBox icon** in your Chrome toolbar to open the popup. If you don't see the icon, click the puzzle piece (Extensions) icon in Chrome and pin TermBox.
+| Where | Status | How to get it |
+|---|---|---|
+| Chrome | Available | Search for **TermBox** in the [Chrome Web Store](https://chromewebstore.google.com/detail/termbox/bndfkegghmcioegllklbmcnbiaogiknb) and choose **Add to Chrome** |
+| Microsoft Edge | Available | Install from the same Chrome Web Store link; Edge may first ask you to allow extensions from other stores |
+| Firefox | Available | Search for **TermBox** on [Firefox Add-ons](https://addons.mozilla.org/firefox/search/?q=termbox) and choose **Add to Firefox** |
+| Safari (Mac) | Coming soon | |
+| iPhone | Coming soon | |
+| Android | Later | |
 
-TermBox comes with two built-in glossaries pre-loaded: **Biotest Diagnostics** and **AI / ML**. You can start searching immediately after installation.
+Stores update at different times. If your buttons look different from this guide, you may have an older version.
+
+### Opening TermBox
+
+**On a computer:** click the **TermBox icon** in the browser toolbar. If you don't see it, open the **Extensions** button (a puzzle piece) in the toolbar and pin TermBox. In Safari, the extension is turned on under **Safari → Settings → Extensions**.
+
+**On iPhone:** tap the TermBox app.
+
+Five glossaries are already loaded: **AI / ML** (selected at first), **Biotest Diagnostics**, **Cybersecurity**, **Software Engineering & DevOps** and **Finance & Business Intelligence**. You can search straight away.
 
 ---
 
 ## 2. Searching for a term
 
-1. Start typing in the search box. Results appear as you type, and change straight away when you switch between **Term** and **Definition**
-2. Show more results with **Show more** at the bottom of the list (10 at a time)
-3. Click any result to **copy the definition to your clipboard** — a yellow highlight confirms the copy
+1. Type in the search box. Results appear as you type
+2. Choose **Term** (matches the name and its aliases) or **Definition** (searches inside the definition text)
+3. Use **Show more** at the bottom of the list for more results (10 at a time)
 
-**Matching:** capital letters, accents, spaces and a few special letters do not matter (`cafe` finds `Café`, `istanbul` finds `İstanbul`, `strasse` finds `Straße`). A single letter finds only a term or alias that is exactly that letter, such as `R` or `C`; Definition mode needs at least 2 characters.
+**Matching:** capital letters, accents, spaces and a few special letters do not matter (`cafe` finds `Café`, `istanbul` finds `İstanbul`, `strasse` finds `Straße`). A single letter finds only a term or alias that is exactly that letter, such as `R` or `C`. Definition mode needs at least 2 characters.
 
-**Highlighting:** the part of a result that matches your search is marked. If a term was found through one of its aliases, a line under the definition says which.
+**Ranking** (best first): exact match, term starts with your search, alias starts with it, term contains it, alias contains it.
 
-**Search modes** — use the **Term / Definition** toggle below the search box:
-- **Term** — matches the term name and its aliases
-- **Definition** — searches inside definition text
+**Highlighting:** the matching part of a result is marked. If a term was found through an alias, a line under the definition says which.
 
-**Result ranking** (best match first):
-- Exact match
-- Prefix match (term starts with your query)
-- Alias prefix match
-- Substring match
-- Alias substring match
+**Opening a result** shows more detail with **Copy**, **Edit** and **Delete** (Delete asks first).
 
-**Open a result** to see **Copy**, **Edit** and **Delete** buttons under it (Delete asks first). Right-clicking a result still opens the same Edit and Delete menu.
+- **On a computer:** clicking a result also copies its definition. Right-click a result for Edit and Delete.
+- **On iPhone:** tap **Copy** to copy the definition.
 
 ---
 
 ## 3. Browsing all terms A–Z
 
-Click the **list** button in the header to open the Browse view — a full alphabetical list of every term in the active glossary.
+Open the **list** button in the header for an alphabetical list of every term in the selected glossary.
 
-- Terms are grouped by first letter with sticky section headers
-- Click any term to **copy its definition** and expand aliases and source reference
-- Click the term again to collapse it
-- Click **←** to return to the search view
+- Terms are grouped by first letter
+- Choose a term to **copy its definition** and see its aliases and source reference
+- Choose it again to close it
+- Go **back** to return to search
 
-> **Tip:** Browse is useful when you can't remember exactly what a term is called — scan the list to find it, then search for more detail.
-
----
-
-## 4. Loading a glossary from a CSV file
-
-1. Open TermBox and click the **book** button (or the glossary name under the header) to open Glossary Sources
-2. Click **+ Add from file**
-3. Select a `.csv` file from your computer
-4. The glossary is parsed and saved locally — it will be available offline from now on
-
-If a glossary with the same name is already loaded, TermBox automatically appends a number to keep names unique (e.g. "Medical Terms", "Medical Terms - 2").
-
-> **Tip:** See [section 11](#11-csv-file-format) for the expected column format, and [section 13](#13-sample-glossaries) for ready-made files you can download and load.
+> **Tip:** Browse helps when you can't remember what a term is called.
 
 ---
 
-## 5. Loading a glossary from a JSON file
+## 4. Adding a glossary from a file
 
-TermBox also accepts glossary source packs in `.json` format. The format mirrors the CSV columns but uses a structured object.
+TermBox reads `.csv` files and `.json` source packs ([formats below](#10-csv-file-format)).
 
-1. Open TermBox and click the **book** button to open Glossary Sources
-2. Click **+ Add from file**
-3. Select a `.json` source pack file
+1. Open **Glossary Sources** with the **book** button, or the glossary name near the search box
+2. Choose **+ Add from file**
+3. Pick the file
 
-See [section 12](#12-json-source-pack-format) for the full JSON format specification.
+The glossary is saved on your device and works offline. If a glossary with the same name exists, a number is added (for example "Medical Terms - 2").
 
----
-
-## 6. Creating a glossary from scratch
-
-You don't need a CSV file to get started — you can build a glossary directly inside TermBox.
-
-1. Open **book button → Glossary Sources**
-2. Click **+ New glossary**
-3. Type a name (e.g. "My Project Terms") and press **Enter** or click **Create**
-4. An empty glossary is created and set as the active source
-5. Use the **+** button on the source row to start adding terms (see section 7)
+- **On a computer:** in Firefox, a small separate window opens to pick the file.
+- **On iPhone:** you can pick files from the Files app, including iCloud Drive.
 
 ---
 
-## 7. Adding terms manually
+## 5. Adding a glossary from a web address (iPhone)
 
-1. In Glossary Sources, click the **+** button on any source row
-2. Fill in the form at the bottom of the panel:
-   - **Term** *(required)* — the word or acronym
-   - **Full form** *(optional)* — the expanded form of an acronym (e.g. "Application Programming Interface" for "API")
-   - **Definition** *(required)* — the explanation
-3. Click **Add term** to save — the form stays open so you can keep adding
-4. Click **Done** or press **Escape** when finished
+This is in the iPhone app only. In a browser, download the file and use **+ Add from file**.
 
----
+1. Open **Glossary Sources → + Add from URL**, or tap a `termbox://import?url=…` link
+2. Check the address the app shows, then confirm. Only `https` addresses, up to 5 MB
 
-## 8. Managing multiple sources
+For a glossary added this way, open its **⋯** button and choose **Check for updates**. The app shows how many terms are new, changed or removed and updates only after you confirm. Terms you edited or added yourself in that glossary are replaced.
 
-You can load as many glossaries as you like and switch between them.
-
-- **Select a source** — open the **book** button and click anywhere on a source row (the name, term count, or radio button)
-- **Search all sources at once** — if you have more than one source, select **All sources** at the top of the list
-- **Delete a source** — click **✕** on the source row, then confirm in the inline panel that appears
-
-When searching across multiple sources, each result shows a small badge with the source name.
+If you publish glossaries for others, see [Share links](docs/SHARE-LINKS.md).
 
 ---
 
-## 9. PIN protection
+## 6. Creating a glossary and adding terms
 
-You can protect any glossary source with a PIN. When locked, the terms are encrypted with AES-256-GCM and cannot be read, searched, or exported without the correct PIN.
+1. Open **Glossary Sources → + New glossary**
+2. Type a name and choose **Create**
 
-### Setting up a PIN
+To add a term:
 
-1. Open **book button → Glossary Sources**
-2. Click the **🔒** icon on the source row you want to protect
-3. Enter a PIN (minimum 4 characters) and confirm it
-4. Click **Next** — a **recovery key** is displayed
-5. **Save the recovery key somewhere safe** — it is shown only once
-6. Check "I've saved this recovery key" and click **Set up PIN protection**
+- **On a computer:** use the **+** button on the glossary's row. The form stays open so you can add several; choose **Done** or press **Escape** when finished.
+- **On iPhone:** use the glossary's **⋯** button, then **+ Add term**.
 
-The source is now locked. Its terms are encrypted and stored on your device.
+**Term** and **Definition** are required. **Full form** is optional (for example "Application Programming Interface" for "API").
 
-### Unlocking a source
+---
 
-- Select the source in Glossary Sources — a PIN prompt appears
-- Or open the search view — a locked source shows an "Enter PIN" screen
-- Enter your PIN to unlock for the current browser session
+## 7. Managing glossaries
 
-Once unlocked, the source stays accessible until the browser is closed. You do not need to re-enter the PIN every time you open the popup.
+- **Select:** open **Glossary Sources** and choose a glossary
+- **Search everything:** with more than one glossary, choose **All sources**. Each result then shows which glossary it came from
+- **Delete a glossary:** on a computer, use **✕** on its row; on iPhone, its **⋯** button, then **Delete source**. You are asked to confirm
 
-### Locking and managing a protected source
+---
 
-Click the **🔓** icon on an unlocked source row to see these options:
+## 8. PIN protection
 
-| Action | Effect |
-|---|---|
-| **Lock now** | Immediately locks the source until the next PIN entry |
-| **Remove PIN protection** | Decrypts the source permanently and removes the PIN |
+A glossary can be protected with a PIN. While locked, its terms are encrypted (AES-256-GCM) and cannot be read, searched or exported.
+
+### Setting a PIN
+
+1. In **Glossary Sources**, use the **lock** button on the row (computer), or **⋯ → Add PIN protection** (iPhone)
+2. Enter a PIN of at least 4 characters, twice
+3. A **recovery key** is shown **once**. Save it somewhere safe
+4. Confirm that you saved it and finish
+
+### Unlocking and locking
+
+Select the locked glossary and enter the PIN.
+
+- **On a computer:** it stays unlocked until you close the browser, or choose **Lock now**.
+- **On iPhone:** unlocking can take several seconds. It locks again when the app is closed, or after it has been in the background for the time chosen in **Settings** (immediately, 1, 5 or 15 minutes, or never; 5 by default). **Lock now** is also available.
+
+**Remove PIN protection** decrypts the glossary permanently.
 
 ### Forgotten PIN
 
-If you forget your PIN, click **Forgot PIN?** on the PIN entry screen, then enter the recovery key you saved during setup. You will be prompted to choose a new PIN — your data is not lost.
+Choose **Forgot PIN?**, enter your recovery key and set a new PIN.
 
-> **Warning:** If you lose both your PIN and recovery key, the encrypted data cannot be recovered by anyone, including the author. Store the recovery key somewhere safe when it is shown.
+> **Warning:** If you lose both the PIN and the recovery key, nobody can recover the data, including the author.
 
 ---
 
-## 9. Exporting a glossary to CSV
+## 9. Exporting and backing up
 
-1. Open **book button → Glossary Sources**
-2. Click the **↓** button on a source row (a PIN prompt appears if the source is locked)
-3. A CSV file is downloaded to your computer
+**Export one glossary** as CSV or JSON (unlock it first):
 
-The exported file uses the standard TermBox column format (`term, full_form, definition, domain, source_reference, aliases`) and can be re-imported or shared with others.
+- **On a computer:** use the **download** button on its row. A file is downloaded.
+- **On iPhone:** use its **⋯** button, then **CSV** or **JSON**, and choose where to send it from the share sheet.
+
+**Back up everything (iPhone):** **Settings → Back up library** saves one file. **Restore from backup** adds glossaries that are not already there and never overwrites. Glossaries without a PIN are readable text in the backup, so keep it somewhere safe; protected ones stay encrypted.
+
+Your data is not synced between devices. To move a glossary, export it on one and add it on the other.
 
 ---
 
@@ -216,9 +205,7 @@ PCR,Polymerase Chain Reaction,A technique used to amplify DNA,Molecular Biology,
 API,Application Programming Interface,A set of rules for software communication,Software,,
 ```
 
----
-
-## 11. CSV file format — author credits
+### Author credits
 
 You can embed author credit information at the top of a CSV file using `#`-prefixed comment lines before the header row:
 
@@ -240,7 +227,7 @@ When a CSV with these credits is loaded, the author information is stored with t
 
 ---
 
-## 12. JSON source pack format
+## 11. JSON source pack format
 
 TermBox accepts glossary source packs as `.json` files with the following structure:
 
@@ -277,104 +264,69 @@ TermBox accepts glossary source packs as `.json` files with the following struct
 
 ---
 
-## 13. Sample glossaries
-
-The following ready-made CSV files are available to download and load into TermBox:
+## 12. Sample glossaries
 
 | File | Description |
 |---|---|
 | [biotest-diagnostics.csv](https://github.com/fuvito/termbox/blob/main/samples/biotest-diagnostics.csv) | IVD / medical device acronyms with expanded forms |
-| [artificial-intelligence-and-machine-learning.csv](https://github.com/fuvito/termbox/blob/main/samples/artificial-intelligence-and-machine-learning.csv) | Expanded AI / ML glossary with richer definitions |
-| [cybersecurity.csv](https://github.com/fuvito/termbox/blob/main/samples/cybersecurity.csv) | 674-term cybersecurity acronym glossary |
-| [software-engineering-cloud-devops.csv](https://github.com/fuvito/termbox/blob/main/samples/software-engineering-cloud-devops.csv) | 528-term software engineering, cloud, and DevOps glossary |
-| [finance-business-intelligence.csv](https://github.com/fuvito/termbox/blob/main/samples/finance-business-intelligence.csv) | 715-term finance and business intelligence glossary |
+| [artificial-intelligence-and-machine-learning.csv](https://github.com/fuvito/termbox/blob/main/samples/artificial-intelligence-and-machine-learning.csv) | AI / ML terms |
+| [cybersecurity.csv](https://github.com/fuvito/termbox/blob/main/samples/cybersecurity.csv) | Cybersecurity acronyms |
+| [software-engineering-cloud-devops.csv](https://github.com/fuvito/termbox/blob/main/samples/software-engineering-cloud-devops.csv) | Software engineering, cloud and DevOps |
+| [finance-business-intelligence.csv](https://github.com/fuvito/termbox/blob/main/samples/finance-business-intelligence.csv) | Finance and business intelligence |
 
-Download any file and load it via **book button → Add from file**.
+These five come with TermBox. You only need the files if you deleted one. More are at [fuatyazar.com/termbox/glossaries](https://fuatyazar.com/termbox/glossaries).
 
 ---
 
-## 14. Language settings
+## 13. Language settings
 
-TermBox ships with 12 built-in languages. To switch language:
+TermBox has 12 built-in languages. Open the language list:
 
-1. Open **⋯ → Language** in the header
-2. Select your language from the list
+- **On a computer:** **⋯ → Language**
+- **On iPhone:** **Settings**, under Language
 
-### Installing a custom language pack
+### Custom language packs
 
-If your language is not in the list, you can install a language pack from a `.json` file:
-
-1. Open **⋯ → Language** → **Install from file…**
-2. Select a `.json` language pack file
-3. Enter a 1–3 character code for the pack (e.g. `pl` for Polish) — shorter codes are padded with `#`
-4. Click **Install**
-
-**Language pack format:**
+Choose **Install from file…**, pick a `.json` pack, and give it a code of 1–3 characters (for example `pl`).
 
 ```json
 {
   "_name": "PL",
   "_author": "Pack Author Name",
   "search.placeholder": "Szukaj terminów…",
-  "about.title": "O programie",
-  ...
+  "about.title": "O programie"
 }
 ```
 
-The `_name` field is used to pre-fill the code input. The `_author` field is displayed in **⋯ → About → Credits**. All other keys are translation strings. Missing keys fall back to English.
-
-To remove a custom language pack: open **⋯ → Language**, then click **✕** next to the pack and confirm.
+`_name` pre-fills the code and `_author` is shown in About → Credits. Missing keys fall back to English. Remove a pack with **✕** next to it.
 
 ---
 
-## 15. Display settings
+## 14. Display settings and buttons
 
-The header has three buttons, and the glossary name below it opens Glossary Sources too:
+**On a computer**, the header has:
 
 | Button | Action |
 |---|---|
-| **List icon** | Browse all terms A–Z |
-| **Book icon** | Open Glossary Sources |
-| **⋯ (More)** | Opens a menu with **Text size** (A− / A+), **Dark / Light mode**, **Language** and **About TermBox** |
+| **List** | Browse A–Z |
+| **Book** | Glossary Sources |
+| **⋯** | Text size (A− / A+), dark / light mode, Language, About |
 
-Dark mode starts from your system setting until you choose one in the menu.
+You can resize the window by dragging its edges.
 
-The popup can be **resized** by dragging any edge or corner.
+**On iPhone**, **About** and **Settings** are at the top left, **Browse A–Z** and **Glossaries** at the top right. Theme, text size, language, auto-lock and backup are in **Settings**.
 
-All display preferences are saved automatically and persist across sessions.
-
----
-
-## 16. Tips and shortcuts
-
-- **Keyboard:** Press **Escape** in any form to cancel
-- **Copy on click:** Click any search result to instantly copy its definition to the clipboard
-- **Edit / delete:** Open a search result and use its **Edit** or **Delete** button (or right-click it)
-- **Browse:** Use the **Az** button when you can't find a term by search — scroll the full list to spot it
-- **Restore search:** If you close the popup mid-search, the last query and results are restored when you reopen it — use ✕ to clear
-- **Resize:** Drag the bottom, left, or right edge of the popup to resize it — the size is remembered
-- **Offline:** Once a glossary is loaded, TermBox works with no internet connection
-- **Font size:** If text feels too small or large, use **A−** / **A+** in the **⋯** menu
-- **PIN session:** An unlocked source stays unlocked until the browser closes — you don't need to re-enter the PIN every time you open the popup
-- **Language:** Switch language from **⋯ → Language** — all UI text updates instantly
+Both follow your system's dark mode until you choose otherwise.
 
 ---
 
-## 17. TermBox mobile app (in development)
+## 15. Tips
 
-TermBox is also being built for iOS and Android. It is not released yet. This section describes how it differs from the browser extension; everything else in this guide (CSV and JSON formats, sample glossaries, language packs) applies to both.
-
-- **Same glossaries:** CSV files, JSON source packs and PIN-protected glossaries use the same formats, and the bundled glossaries are included.
-- **Add from a web address:** **Sources → + Add from URL**, or tap a `termbox://import?url=…` link. The app shows the address and asks before downloading. Only `https` addresses, up to 5 MB. See [docs/SHARE-LINKS.md](docs/SHARE-LINKS.md) if you create glossaries for others.
-- **Check for updates:** for a glossary added from a web address, open **Sources → ⋯ → Check for updates**. The app shows how many terms are new, changed or removed, and updates only after you confirm. Terms you edited or added yourself in that glossary are replaced.
-- **PIN protection:** unlocking takes several seconds on a phone, with a progress indicator. A protected glossary locks again after the app has been in the background for the time you choose in **Settings** (immediately, 1, 5 or 15 minutes, or never; the default is 5), and when the app is closed. **Lock now** is also available.
-- **Backup and restore:** **Settings → Back up library** saves everything to one file through the share sheet. **Restore from backup** adds glossaries that are not already in the app and never overwrites anything. Glossaries without a PIN are readable text in the backup, so keep it somewhere safe. Protected glossaries stay encrypted and still need their PIN.
-- **Settings:** theme, text size, language and custom language packs work as in the extension.
-- **Actions:** open a result to **Copy** its definition, **Edit** it or **Delete** it.
-- **Layout:** the header has icon buttons for About and Settings on the left and Browse A–Z and Glossaries on the right; the active glossary is the button above the search field.
+- **Offline:** once a glossary is added, searching needs no internet connection
+- **On a computer:** your last search is restored when you reopen TermBox (✕ clears it), and **Escape** cancels a form
 
 ---
 
 ## Disclaimer
 
-TermBox is not a substitute for a dedicated password manager or security tool. Do not use it to store passwords, credentials, API keys, or authentication tokens. While PIN-protected sources encrypt your glossary data using AES-256-GCM, this feature is designed to protect terminology content from casual access — not to provide the security guarantees of a purpose-built security application. See [Terms & Conditions](https://github.com/fuvito/termbox/blob/main/TERMS.md) for full details.
+TermBox is not a password manager or security tool. Do not use it to store passwords, credentials, API keys or authentication tokens. PIN protection is meant to protect terminology from casual access. See [Terms & Conditions](TERMS.md) and the [Privacy Policy](PRIVACY.md).

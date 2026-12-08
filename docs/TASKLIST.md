@@ -20,6 +20,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [ ] App Store listing and submission (A4), with the screenshots in `docs/store/iphone-6.9/`
 - [x] Repo checked for secrets (2026-12-07): no keys, certificates, passwords or Team ID in tracked files or history; `.gitignore` covers `.env`, `.p8`, `.p12`, `.jks`, `.mobileprovision`, `.pem`
 - [ ] Decide whether to rewrite git history so older commits use one author email (two personal emails appear in public commit metadata; optional)
+- [ ] Make the user guide, privacy policy and other public documents (and the landing page) correct for all platforms: Chrome, Edge, Firefox, Safari, iPhone (Android later); they were written for Chrome only (2026-12-08). Plan first
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

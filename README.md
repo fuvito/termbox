@@ -2,13 +2,13 @@
 
 **Build your own glossary or acronym finder — from any CSV, in seconds.**
 
-Load your terminology list once and search it instantly from the browser toolbar. TermBox is designed for anyone who works with domain-specific language: look up acronyms, expand abbreviations, browse technical terms, or reference any jargon you deal with daily.
+Load your terminology list once and search it instantly from your browser toolbar. An iPhone app is on the way. TermBox is designed for anyone who works with domain-specific language: look up acronyms, expand abbreviations, browse technical terms, or reference any jargon you deal with daily.
 
 No accounts. No backend. No subscription. Works fully offline.
 
 **Homepage:** [fuatyazar.com/termbox](https://fuatyazar.com/termbox)
 
-> **Official source notice** — The only official, secure, and verified distribution of TermBox is the listing on the [Chrome Web Store](https://chrome.google.com/webstore). Installing this extension from any other source, store, or website is unauthorized, unverified, and entirely at your own risk.
+> **Official source notice** — The only official distributions of TermBox are the author's listings on the [Chrome Web Store](https://chromewebstore.google.com/detail/termbox/bndfkegghmcioegllklbmcnbiaogiknb) (also used by Edge) and [Firefox Add-ons](https://addons.mozilla.org/firefox/search/?q=termbox). Installing it from any other source is unauthorized, unverified, and at your own risk.
 
 | Search | Sources | Browse A–Z |
 |---|---|---|
@@ -26,8 +26,8 @@ No accounts. No backend. No subscription. Works fully offline.
 - **Build your own glossary** — bring any CSV or JSON and TermBox turns it into a searchable tool
 - **Create a glossary from scratch** — use the in-app editor to build a glossary without a file
 - **Add terms manually** — add term, full form, and definition directly from the Sources panel
-- **Edit and delete terms** — right-click any search result to modify or remove it
-- **Browse A–Z** — flip to a full alphabetical term list with sticky letter headers from the **Az** button
+- **Edit and delete terms** — open a search result to change or remove it
+- **Browse A–Z** — flip to a full alphabetical term list with sticky letter headers from the list button
 - **PIN protection** — encrypt any source with AES-256-GCM; unlock once per browser session
 - **Acronym lookup** — expand abbreviations instantly; supports `full_form` and `aliases` columns
 - Load from a **local CSV file** or **JSON source pack**
@@ -42,14 +42,18 @@ No accounts. No backend. No subscription. Works fully offline.
 - Dark mode, font size controls, resizable popup
 - No tracking, no external requests
 
-## Browser support
+## Platforms
 
-| Browser | Status |
+| Platform | Status |
 |---|---|
-| Chrome | v1 — available on the Chrome Web Store |
-| Edge | v1 — works without changes (Chromium-based) |
-| Firefox | v1 — publish via `npm run package:firefox` |
-| Safari | macOS — generate the Xcode project with `npm run package:safari` (see below) |
+| Chrome | Available on the Chrome Web Store |
+| Edge | Available, from the Chrome Web Store |
+| Firefox | Available on Firefox Add-ons |
+| Safari (macOS) | Coming soon; can be built from source (see below) |
+| iPhone | Coming soon |
+| Android | Later |
+
+How to use TermBox on each: [USER-GUIDE.md](USER-GUIDE.md).
 
 ---
 
@@ -196,7 +200,7 @@ Per-browser pre-submission checklists:
 
 | Document | For |
 |---|---|
-| [USER-GUIDE.md](USER-GUIDE.md) | Using TermBox, including a mobile section |
+| [USER-GUIDE.md](USER-GUIDE.md) | Using TermBox on every platform |
 | [docs/TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md) | How it is built, extension and mobile |
 | [docs/SHARE-LINKS.md](docs/SHARE-LINKS.md) | Glossary creators and affiliates |
 | [docs/MOBILE-STORE-REQUIREMENTS.md](docs/MOBILE-STORE-REQUIREMENTS.md) | App Store and Google Play requirements |
@@ -228,9 +232,9 @@ See [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) for planned improvements and id
 
 ## Installation (Chrome)
 
-### From the Chrome Web Store _(coming soon)_
+### From the Chrome Web Store
 
-Search for **TermBox** in the [Chrome Web Store](https://chrome.google.com/webstore) and click **Add to Chrome**.
+Open the [TermBox listing](https://chromewebstore.google.com/detail/termbox/bndfkegghmcioegllklbmcnbiaogiknb) and click **Add to Chrome**. Firefox users can get TermBox from [Firefox Add-ons](https://addons.mozilla.org/firefox/search/?q=termbox).
 
 ### From source (manual)
 
@@ -394,7 +398,7 @@ termbox/
 
 TermBox is designed for glossaries, acronym lists, and terminology only. It is **not** a substitute for a password manager or dedicated security tool. Do not use it to store passwords, credentials, API keys, or authentication tokens.
 
-While PIN-protected sources encrypt glossary data using AES-256-GCM (Web Crypto API), this feature is designed to protect terminology content from casual access — not to provide the security guarantees of a purpose-built security application. The user assumes full responsibility for the content they load into the extension.
+While PIN-protected sources encrypt glossary data using AES-256-GCM, this feature is designed to protect terminology content from casual access — not to provide the security guarantees of a purpose-built security application. The user assumes full responsibility for the content they load into TermBox.
 
 ---
 

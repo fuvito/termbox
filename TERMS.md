@@ -1,10 +1,10 @@
 # TermBox — Terms & Conditions
 
-_Last updated: 2026-10-22_
+_Last updated: 2026-12-08_
 
 ## Acceptance
 
-By installing or using TermBox you agree to these terms. If you do not agree, do not install or use the extension.
+These terms apply to TermBox as a browser extension and as a mobile app ("TermBox"). By installing or using it you agree to them. If you do not agree, do not install or use it. If you get TermBox from an app or extension store, that store's terms apply too.
 
 ---
 
@@ -18,9 +18,9 @@ TermBox is a glossary and terminology lookup tool. It is designed solely for sto
 
 Do not use TermBox to store passwords, credentials, API keys, authentication tokens, or any sensitive, confidential, or personally identifiable information.
 
-While TermBox offers optional PIN protection that encrypts glossary content using AES-256-GCM (Web Crypto API), this feature is designed to protect terminology and glossary data from casual access — for example, when a device is shared or left unattended. It is not designed or audited to meet the security requirements of a password manager, secrets vault, or any other security-critical application.
+While TermBox offers optional PIN protection that encrypts glossary content using AES-256-GCM, this feature is designed to protect terminology and glossary data from casual access — for example, when a device is shared or left unattended. It is not designed or audited to meet the security requirements of a password manager, secrets vault, or any other security-critical application.
 
-The user assumes full responsibility for the content they load into the extension. The author accepts no liability for any loss or damage arising from misuse of the extension for purposes it was not designed for.
+The user assumes full responsibility for the content they load into TermBox. The author accepts no liability for any loss or damage arising from misuse of TermBox for purposes it was not designed for.
 
 ---
 
@@ -28,7 +28,7 @@ The user assumes full responsibility for the content they load into the extensio
 
 TermBox is provided **"as is"**, without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.
 
-In no event shall the author be liable for any claim, damages, or other liability arising from the use of the extension.
+In no event shall the author be liable for any claim, damages, or other liability arising from the use of TermBox.
 
 ---
 

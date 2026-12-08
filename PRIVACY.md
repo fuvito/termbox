@@ -1,45 +1,46 @@
 # TermBox — Privacy Policy
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-08_
 
 ## Summary
 
-TermBox does not collect, transmit, or share any personal data. Everything stays on your device. This policy covers the browser extension and the TermBox mobile apps for iOS and Android; where they differ, the mobile section below says so.
+TermBox does not collect, transmit, or share any personal data. Everything stays on your device. This policy covers the TermBox browser extensions (Chrome, Edge, Firefox and Safari) and the TermBox mobile apps (iOS and Android).
 
 ---
 
-## Data storage
+## What applies everywhere
 
-TermBox stores the following data **locally on your device only**, using `chrome.storage.local`:
+- Your glossaries, settings and PIN security data stay on your device. There is no TermBox server and no account.
+- Protected glossaries are stored encrypted (AES-256-GCM). The PIN and recovery key are never stored.
+- No analytics, telemetry, ads or tracking, and no third-party SDK for any of these.
+
+## Browser extensions (Chrome, Edge, Firefox, Safari)
+
+### Data stored on your device
 
 | Data | Where | How stored |
 |---|---|---|
-| Glossary terms (plain sources) | Your device — `chrome.storage.local` | Plain JSON |
-| Glossary terms (PIN-protected sources) | Your device — `chrome.storage.local` | AES-256-GCM encrypted blob; readable only with the correct PIN |
-| Source metadata (name, term count, last loaded) | Your device — `chrome.storage.local` | Plain JSON |
-| PIN security metadata (salt, encrypted DEK, recovery key hash) | Your device — `chrome.storage.local` | No plaintext PIN or key is ever stored |
-| Session unlock key (cleared on browser close) | Your device — `chrome.storage.session` | Held in memory for the browser session only |
-| Active source selection | Your device — `chrome.storage.local` | Plain JSON |
-| UI preferences (dark mode, font size, popup size) | Your device — `localStorage` | Plain JSON |
+| Glossary terms (unprotected) | The browser's extension storage | Plain JSON |
+| Glossary terms (PIN-protected) | The browser's extension storage | AES-256-GCM encrypted |
+| Glossary names, term counts, load dates, the selected glossary | The browser's extension storage | Plain JSON |
+| PIN security data (salt, encrypted data key, recovery key hash) | The browser's extension storage | No plain PIN or key is stored |
+| Unlock key | The browser's session storage | Cleared when the browser closes |
+| Preferences (theme, text size, window size, language packs) and your last search | The extension's local storage | Plain text |
 
-None of this data ever leaves your device.
+### Network requests
 
-## Network requests
+The extension makes **no network requests** during normal use. Glossaries are loaded from files you choose. Links you click, such as an author's page in About, open in your browser as ordinary web pages.
 
-TermBox makes **no network requests** during normal use. All glossary data is loaded from local files on your device.
+### Clipboard
 
-TermBox does **not**:
-- Send analytics or telemetry
-- Contact any TermBox or third-party server
-- Track usage or behavior
-- Embed any ad or tracking SDK
+Choosing a result copies its definition to your clipboard. The extension never reads the clipboard.
 
-## Permissions
+### Permissions
 
 | Permission | Reason |
 |---|---|
-| `storage` | Save glossary data and preferences locally on your device |
-| `optional_host_permissions: <all_urls>` | Reserved for a future URL-loading feature. Not used at runtime in the current version — no permission is ever requested or granted at install time. |
+| `storage` | Save glossaries and preferences on your device |
+| Optional access to websites (`<all_urls>`, Chrome and Edge) | Reserved for a future feature that adds a glossary from a web address. Not requested when you install, and not used by the current version |
 
 ## Mobile apps (iOS and Android)
 
@@ -48,7 +49,6 @@ TermBox does **not**:
 - **Files you share.** Exports and backups are written to a temporary file and handed to the system share sheet. Where they go from there is your choice. Unprotected glossaries in a backup are readable text; protected ones stay encrypted. Temporary files are removed when you lock a glossary and when the app starts.
 - **Clipboard.** The **Copy** button puts a term's definition on your clipboard when you tap it. The apps never read the clipboard.
 - **Permissions.** The apps ask for no device permissions such as location, contacts, camera or microphone.
-- **No analytics, ads, accounts or tracking.** The same as the extension.
 
 ## Changes
 

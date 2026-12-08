@@ -10,7 +10,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] iPhone prep that needs no account (2026-12-06): splash screen added, five iPhone screenshots in `docs/store/iphone-6.9/`, privacy policy re-read and updated
 - [x] Apple Developer enrolment approved and Expo project linked (2026-12-07)
 - [x] First iOS production build with EAS finished (2026-12-07); Apple sign-in failed at first ("first argument must be of type string…"), then worked
-- [ ] Apple emailed about a problem with the delivery of build 5 (version 1.0.0); the issue list was cut off in the message, so get the full text, fix it, and upload a new build (2026-12-07)
+- [x] (resolved: ITMS-90592, fixed below; app is on TestFlight) Apple emailed about a problem with the delivery of build 5 (version 1.0.0); the issue list was cut off in the message, so get the full text, fix it, and upload a new build (2026-12-07)
 - [x] (B chosen, `usesNonExemptEncryption` set to `false`; rebuild and submit still to do) Apple rejected build 5 with ITMS-90592 (Invalid Export Compliance Code: `app.json` says non-exempt encryption but the Info.plist has no code matching the documentation in App Store Connect). Choose: A) add the code from App Information → App Encryption Documentation as `ios.infoPlist.ITSEncryptionExportComplianceCode`, or B) declare the app exempt (`usesNonExemptEncryption: false`). Then rebuild and submit (build 6) (2026-12-07)
 - [x] App Store Connect app record exists; Apple ID `6844037538` added to `eas.json` as `ascAppId` (2026-12-07)
 - [x] (old line) Create the App Store Connect app record (Apps → New App, bundle ID `com.fuatyazar.termbox.mobile`, SKU `termbox-mobile`) and note its Apple ID for `ascAppId` in `eas.json`
@@ -24,7 +24,6 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] Pushed `termbox` and `fuat-landing` (2026-12-08)
 - [x] Live landing page checked after the deploy (2026-12-08)
 - [x] (2026-12-08) Put the exact Firefox Add-ons listing address in place of the search link (user guide, README, landing page `STORES`)
-- [ ] Upload extension 1.1.0 to Chrome and Firefox soon: the guide and screenshots show the new look
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs
@@ -35,7 +34,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 
 ## Open to-do
 
-- [ ] Push the local commits (`git push origin main`)
+- [x] (2026-12-08) Push the local commits (`git push origin main`)
 - [x] Version bumped to 1.1.0 and store zip built (2026-12-06)
 - [x] Store screenshots and promo images retaken with the new look (2026-12-06; the promo scripts now use real popup screenshots)
 - [ ] Upload 1.1.0 to the Chrome Web Store and Firefox (AMO), and build and submit Safari; then tag the release and create the GitHub release

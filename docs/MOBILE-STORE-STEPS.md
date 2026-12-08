@@ -59,9 +59,9 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 
 ## A3 — Build, install through TestFlight, and test on your iPhone
 
-- [ ] `eas build --profile production --platform ios` completes (the build number increases automatically; EAS signs the app with certificates it creates for you, asking for your Apple sign-in)
-- [ ] Create the **app record** first (see "App record" in A4), then `eas submit --platform ios` uploads the build (select it; sign in to Apple when asked)
-- [ ] The build appears in **TestFlight** (usually within 10–15 minutes) and its status is not "Missing Compliance"; if it is, answer the export-compliance questions (the app uses standard encryption to protect data on the device; it is not sent anywhere). Note your answers in this file for next time (G1)
+- [x] `eas build --profile production --platform ios` completes (the build number increases automatically; EAS signs the app with certificates it creates for you, asking for your Apple sign-in)
+- [x] Create the **app record** first (see "App record" in A4), then `eas submit --platform ios` uploads the build (select it; sign in to Apple when asked)
+- [x] (done 2026-12-07, build 6) The build appears in **TestFlight** (usually within 10–15 minutes) and its status is not "Missing Compliance"; if it is, answer the export-compliance questions (the app uses standard encryption to protect data on the device; it is not sent anywhere). Note your answers in this file for next time (G1)
 - [ ] Install the **TestFlight** app on your iPhone, accept the invitation (add yourself as an internal tester), install TermBox
 
 Walk through on the iPhone:

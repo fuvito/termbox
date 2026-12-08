@@ -21,7 +21,8 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] Repo checked for secrets (2026-12-07): no keys, certificates, passwords or Team ID in tracked files or history; `.gitignore` covers `.env`, `.p8`, `.p12`, `.jks`, `.mobileprovision`, `.pem`
 - [ ] Decide whether to rewrite git history so older commits use one author email (two personal emails appear in public commit metadata; optional)
 - [x] (done 2026-12-08: guide, privacy, terms, README, landing page; both repos still to be pushed) Make the user guide, privacy policy and other public documents (and the landing page) correct for all platforms: Chrome, Edge, Firefox, Safari, iPhone (Android later); they were written for Chrome only (2026-12-08). Plan first
-- [ ] Push `termbox` and `fuat-landing`, then check the live landing page (it deploys from the push)
+- [x] Pushed `termbox` and `fuat-landing` (2026-12-08)
+- [ ] Check the live landing page once the deploy finishes
 - [ ] Put the exact Firefox Add-ons listing address in place of the search link (user guide, README, landing page `STORES`)
 - [ ] Upload extension 1.1.0 to Chrome and Firefox soon: the guide and screenshots show the new look
 - [ ] _(new assignments go here, newest first)_

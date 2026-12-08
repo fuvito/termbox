@@ -8,7 +8,7 @@ No accounts. No backend. No subscription. Works fully offline.
 
 **Homepage:** [fuatyazar.com/termbox](https://fuatyazar.com/termbox)
 
-> **Official source notice** — The only official distributions of TermBox are the author's listings on the [Chrome Web Store](https://chromewebstore.google.com/detail/termbox/bndfkegghmcioegllklbmcnbiaogiknb) (also used by Edge) and [Firefox Add-ons](https://addons.mozilla.org/firefox/search/?q=termbox). Installing it from any other source is unauthorized, unverified, and at your own risk.
+> **Official source notice** — The only official distributions of TermBox are the author's listings on the [Chrome Web Store](https://chromewebstore.google.com/detail/termbox/bndfkegghmcioegllklbmcnbiaogiknb) (also used by Edge) and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/termbox/). Installing it from any other source is unauthorized, unverified, and at your own risk.
 
 | Search | Sources | Browse A–Z |
 |---|---|---|
@@ -234,7 +234,7 @@ See [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) for planned improvements and id
 
 ### From the Chrome Web Store
 
-Open the [TermBox listing](https://chromewebstore.google.com/detail/termbox/bndfkegghmcioegllklbmcnbiaogiknb) and click **Add to Chrome**. Firefox users can get TermBox from [Firefox Add-ons](https://addons.mozilla.org/firefox/search/?q=termbox).
+Open the [TermBox listing](https://chromewebstore.google.com/detail/termbox/bndfkegghmcioegllklbmcnbiaogiknb) and click **Add to Chrome**. Firefox users can get TermBox from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/termbox/).
 
 ### From source (manual)
 

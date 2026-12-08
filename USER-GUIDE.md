@@ -32,7 +32,7 @@ Most of this guide applies everywhere. Where the extension and the iPhone app di
 |---|---|---|
 | Chrome | Available | Search for **TermBox** in the [Chrome Web Store](https://chromewebstore.google.com/detail/termbox/bndfkegghmcioegllklbmcnbiaogiknb) and choose **Add to Chrome** |
 | Microsoft Edge | Available | Install from the same Chrome Web Store link; Edge may first ask you to allow extensions from other stores |
-| Firefox | Available | Search for **TermBox** on [Firefox Add-ons](https://addons.mozilla.org/firefox/search/?q=termbox) and choose **Add to Firefox** |
+| Firefox | Available | Open the [TermBox page on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/termbox/) and choose **Add to Firefox** |
 | Safari (Mac) | Coming soon | |
 | iPhone | Coming soon | |
 | Android | Later | |

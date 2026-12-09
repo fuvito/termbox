@@ -165,6 +165,62 @@ Do this while testing; it does not need a finished build except for the closed t
   - [ ] Category and contact details (email, website `https://fuatyazar.com/termbox`)
 - [ ] **Play App Signing:** accept it at the first upload (a Google-generated app signing key is the safest)
 
+
+### Listing text (plain ASCII; App Store Connect rejects check marks, arrows and long dashes)
+
+**Promotional text** (up to 170 characters, can be changed any time):
+```
+Look up any term or acronym in seconds, offline. Five glossaries included, or bring your own CSV.
+```
+
+**Description** (up to 4000 characters):
+```
+TermBox is a fast, private glossary and acronym lookup for your iPhone. Type a few letters and see the meaning right away, with no internet connection and no account.
+
+Five glossaries are built in so you can start at once: AI / ML, cybersecurity, and more. Add your own from a CSV or JSON file, or from a web address, and keep them all in one place.
+
+PERFECT FOR
+- Acronym lookup and abbreviation expansion
+- Technical glossaries (medical, legal, engineering, AI/ML, finance)
+- Team or company terminology
+- Study notes and exam preparation
+- Any jargon you need close at hand
+
+HOW IT WORKS
+1. Pick a glossary or add your own (CSV, JSON, or a link to a file)
+2. Type in the search box
+3. Tap a result to read it, copy it, or edit it
+
+KEY FEATURES
+- Search as you type, by term name or inside definitions; accents and capital letters do not matter
+- Browse all terms A-Z
+- Five built-in glossaries, ready on first launch
+- Add glossaries from a file or from a web address, and check a web glossary for updates
+- Open a termbox:// link from a web page to add a glossary in one tap
+- Create your own glossary from scratch: add, edit and delete terms
+- Aliases: one entry can match several names (for example "PCR", "qPCR")
+- Acronym expander: show the full form next to each abbreviation
+- Optional PIN protection: encrypt a glossary with AES-256-GCM; auto-lock after the time you choose
+- Back up and restore your glossaries, or export any of them to CSV or JSON
+- 12 languages: English, German, Spanish, French, Japanese, Korean, Portuguese, Kinyarwanda, Kiswahili, Turkish, Vietnamese, Chinese (Simplified)
+- Dark mode and adjustable text size
+- Works with VoiceOver
+
+PRIVACY
+Your glossaries stay on your device. TermBox has no account, no analytics, no tracking and no ads. It only connects to the internet when you ask it to load a glossary from a web address.
+
+TermBox is free and open source (MIT licence). Source code and sample glossaries: github.com/fuvito/termbox
+```
+
+**Review notes:**
+```
+No login is needed. Five glossaries are bundled and the app works offline.
+PIN protection is optional (Glossary Sources, then the ... menu on a glossary, then Add PIN protection).
+To test "add from a web address", use: https://raw.githubusercontent.com/fuvito/termbox/main/samples/cybersecurity.csv
+The termbox:// link scheme opens the import screen, for example termbox://import?url=https://raw.githubusercontent.com/fuvito/termbox/main/samples/cybersecurity.csv
+Encryption: standard algorithms only (AES-256-GCM, PBKDF2) to protect the user's own data on the device; nothing is sent anywhere.
+```
+
 ### Google service account (for `eas submit`; or skip and upload by hand)
 
 - [ ] In Google Cloud, create a project (or use one), then create a **service account** and download its **JSON key**

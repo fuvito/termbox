@@ -27,7 +27,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-08) Put the exact Firefox Add-ons listing address in place of the search link (user guide, README, landing page `STORES`)
 - [x] (submitted 2026-12-08, awaiting review) Update the Chrome extension to 1.1.0 in the Chrome Web Store (zip, new screenshots and promo images, store text, review) (2026-12-08)
 - [x] (submitted 2026-12-08) Update the Firefox extension to 1.1.0 on addons.mozilla.org
-- [ ] Publish the Safari extension (Mac App Store; 2026-12-08: Xcode project refreshed to 1.1.0, version 1.1.0, exempt encryption and Productivity category set, test build succeeds; Safari shows 1.1.0 after removing stale builds (2026-12-09); still to do: App Store Connect app record, archive and upload, listing, submit): archive in Xcode, app record, listing, export compliance, submit (2026-12-08)
+- [ ] Publish the Safari extension (Mac App Store; 2026-12-08: Xcode project refreshed to 1.1.0, version 1.1.0, exempt encryption and Productivity category set, test build succeeds; Safari shows 1.1.0 after removing stale builds (2026-12-09); bundle IDs `com.fuatyazar.termbox` and `.Extension` registered 2026-12-09; still to do: App Store Connect app record, archive and upload, listing, submit): archive in Xcode, app record, listing, export compliance, submit (2026-12-08)
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

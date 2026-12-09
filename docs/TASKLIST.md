@@ -16,7 +16,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (old line) Create the App Store Connect app record (Apps → New App, bundle ID `com.fuatyazar.termbox.mobile`, SKU `termbox-mobile`) and note its Apple ID for `ascAppId` in `eas.json`
 - [x] Rebuilt with the exempt declaration and submitted; the app is on TestFlight (2026-12-07). Command was: `npx eas-cli@latest submit --platform ios --latest` from `apps/mobile`; answer the export-compliance questions and keep a note of the answers
 - [ ] Check `eas credentials -p ios` for a stale App Store Connect API key (the first `eas submit` said Apple rejected the API credentials; the second attempt was waiting, 2026-12-07); remove or replace it if the message returns
-- [ ] TestFlight check on a real iPhone (A3): splash screen, `termbox://import?url=…` with the app closed and open, PIN unlock speed, VoiceOver
+- [x] (user reported TestFlight works, 2026-12-09; detailed checks not itemised) TestFlight check on a real iPhone (A3): splash screen, `termbox://import?url=…` with the app closed and open, PIN unlock speed, VoiceOver
 - [ ] When the iPhone app is public: set `mobileAppReleased` to `true` in `fuat-landing/src/content/termbox-glossaries.json` (until then the Add to TermBox buttons show only at `/termbox/glossaries?app=preview`), add the App Store link to the landing page, and change "iPhone coming soon" in the guide, README and landing page
 - [ ] App Store listing and submission (A4), with the screenshots in `docs/store/iphone-6.9/`
 - [x] Repo checked for secrets (2026-12-07): no keys, certificates, passwords or Team ID in tracked files or history; `.gitignore` covers `.env`, `.p8`, `.p12`, `.jks`, `.mobileprovision`, `.pem`

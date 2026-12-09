@@ -109,13 +109,13 @@ HOW IT WORKS
 KEY FEATURES
 ✓ Build your own custom glossary — bring any CSV or JSON source pack
 ✓ Create a glossary from scratch — no CSV needed, add terms directly in the app
-✓ Edit and delete individual terms — right-click any result to modify or remove it
-✓ Browse all terms A–Z — flip to a full alphabetical list with one tap
+✓ Edit and delete individual terms — open any result to change or remove it
+✓ Browse all terms A–Z — see a full alphabetical list with one click
 ✓ PIN protection — encrypt any source with AES-256-GCM; unlock once per session
 ✓ Acronym expander — add a full_form column to expand abbreviations
 ✓ Aliases — one entry can match multiple names (e.g. "PCR", "qPCR", "rt-PCR")
 ✓ Multiple glossaries — load several sources and search across all of them
-✓ Search by term name or search inside definitions
+✓ Search as you type, by term name or inside definitions; accents and capital letters do not matter
 ✓ Smart ranking: exact match → prefix → alias → substring
 ✓ Export any glossary back to CSV or JSON
 ✓ 12 built-in languages — English, German, Spanish, French, Japanese, Korean, Portuguese, Kinyarwanda, Kiswahili, Turkish, Vietnamese, Chinese (Simplified)

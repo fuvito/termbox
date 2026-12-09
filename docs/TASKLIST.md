@@ -25,6 +25,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] Pushed `termbox` and `fuat-landing` (2026-12-08)
 - [x] Live landing page checked after the deploy (2026-12-08)
 - [x] (2026-12-08) Put the exact Firefox Add-ons listing address in place of the search link (user guide, README, landing page `STORES`)
+- [ ] Update the Chrome extension to 1.1.0 in the Chrome Web Store (zip, new screenshots and promo images, store text, review) (2026-12-08)
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

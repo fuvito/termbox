@@ -102,9 +102,44 @@ Glossary & Acronym Lookup
 ```
 
 ### Promotional text / Description
-Reuse the CWS description in `docs/CWS-CHECKLIST.md` (plain-text block), and add a first line explaining how to enable it:
+Paste this into the **Description** field. It is plain ASCII on purpose: App Store Connect rejects check marks, arrows and similar symbols ("one or more invalid characters"), so do not paste the Chrome text from `docs/CWS-CHECKLIST.md`.
 ```
-After installing, open Safari → Settings → Extensions and enable TermBox.
+After installing, open Safari > Settings > Extensions and enable TermBox.
+
+TermBox turns any CSV file into a fast, searchable glossary, available instantly from your Safari toolbar.
+
+Perfect for:
+- Acronym lookup and abbreviation expansion
+- Technical glossaries (medical, legal, engineering, AI/ML, finance)
+- Team or company-specific terminology
+- Any domain jargon you need close at hand
+
+HOW IT WORKS
+1. Prepare a CSV with a "term" and "definition" column (plus optional full_form, aliases, domain)
+2. Load it into TermBox from a local file
+3. Search instantly, no internet connection needed
+
+KEY FEATURES
+- Build your own custom glossary: bring any CSV or JSON source pack
+- Create a glossary from scratch: no CSV needed, add terms directly in the app
+- Edit and delete individual terms: open any result to change or remove it
+- Browse all terms A-Z: a full alphabetical list with one click
+- PIN protection: encrypt any source with AES-256-GCM; unlock once per session
+- Acronym expander: add a full_form column to expand abbreviations
+- Aliases: one entry can match multiple names (e.g. "PCR", "qPCR", "rt-PCR")
+- Multiple glossaries: load several sources and search across all of them
+- Search as you type, by term name or inside definitions; accents and capital letters do not matter
+- Smart ranking: exact match, then prefix, alias and substring
+- Export any glossary back to CSV or JSON
+- 12 built-in languages: English, German, Spanish, French, Japanese, Korean, Portuguese, Kinyarwanda, Kiswahili, Turkish, Vietnamese, Chinese (Simplified)
+- Install custom language packs from a JSON file
+- Author credits: CSV and JSON glossaries can embed author name and URL
+- Fully offline after first load: no server, no account, no subscription
+- Dark mode, adjustable font size, resizable popup
+- Open source: MIT licence, code on GitHub
+
+PRIVACY
+Stores data only on your device. No analytics, no tracking, no external connections.
 ```
 
 ### Keywords (up to 100 chars)

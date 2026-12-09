@@ -73,10 +73,10 @@ Walk through these flows:
 In **App Store Connect → Apps → New App**:
 
 - Platform: **macOS**
-- Name: `TermBox` (if taken, use `TermBox — Glossary & Acronym Lookup`)
+- Name: `TermBox for Safari` (max 32 characters; `TermBox` is the iPhone app's name)
 - Primary language: English
 - Bundle ID: the one from Xcode
-- SKU: any unique string, e.g. `termbox-mac`
+- SKU: any unique string, used: `termbox-safari`
 
 ---
 

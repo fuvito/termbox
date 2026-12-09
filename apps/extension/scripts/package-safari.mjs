@@ -26,12 +26,15 @@ cpSync(distDir, outDir, { recursive: true })
 
 // Safari patches:
 // - background.service_worker -> background.scripts (event page)
+// - shorten description to Safari's 112-character limit
 // - drop minimum_chrome_version (Chrome-only)
 // - drop optional_host_permissions (not used at runtime; avoids converter warnings)
 const manifest = JSON.parse(readFileSync(join(distDir, 'manifest.json'), 'utf8'))
 const { optional_host_permissions: _o, minimum_chrome_version: _c, ...base } = manifest
 const safariManifest = {
   ...base,
+  // Safari (App Store Connect) allows at most 112 characters here; Chrome allows 132.
+  description: 'Build your own glossary from any CSV. Built-in glossaries, PIN protection, 12 languages. Fully offline.',
   background: { scripts: [manifest.background.service_worker], type: 'module' },
 }
 writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(safariManifest, null, 2))

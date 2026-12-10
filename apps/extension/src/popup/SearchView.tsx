@@ -406,10 +406,10 @@ export function SearchView({
                     }}
                     onMouseEnter={() => { if (editingId !== r.id) setHoveredId(r.id) }}
                     onMouseLeave={() => setHoveredId(null)}
-                    onClick={() => { if (editingId === r.id) return; copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) }}
+                    onClick={() => { if (editingId === r.id) return; if (prefs.copyOnOpen) copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) }}
                     onContextMenu={e => openContextMenu(e, r)}
                     tabIndex={editingId === r.id ? -1 : 0}
-                    onKeyDown={(e) => { if (editingId === r.id || e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) } }}>
+                    onKeyDown={(e) => { if (editingId === r.id || e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (prefs.copyOnOpen) copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) } }}>
 
                     {editingId === r.id ? (
                       /* ── Inline edit form ── */

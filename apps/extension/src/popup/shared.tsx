@@ -16,7 +16,13 @@ export interface Prefs {
   setDark: (v: boolean) => void
   fontSize: number
   setFontSize: (v: number) => void
+  copyOnOpen: boolean            // tapping a result copies its definition
+  setCopyOnOpen: (v: boolean) => void
+  autoLock: number               // minutes without use before protected glossaries lock; -1 never
+  setAutoLock: (v: number) => void
 }
+
+export const AUTO_LOCK_CHOICES = [1, 5, 15, 30, -1] as const
 
 // ─── Hooks ────────────────────────────────────────────────────────────────────
 

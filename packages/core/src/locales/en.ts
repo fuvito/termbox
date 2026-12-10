@@ -171,6 +171,11 @@ const en: Record<string, string> = {
   'settings.title': 'Settings',
   'settings.system': 'System',
   'settings.textSize': 'Text size',
+  'settings.on': 'On',
+  'settings.off': 'Off',
+  'settings.copyOnOpen': 'Copy when opening a result',
+  'settings.autoLockIdle': 'Lock after no use',
+  'settings.autoLockIdle.never': 'Never',
 
   'import.title': 'Add from URL',
   'import.addFromUrl': '+ Add from URL',

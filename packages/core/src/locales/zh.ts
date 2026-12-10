@@ -166,6 +166,11 @@ const zh: Record<string, string> = {
   'settings.title': '设置',
   'settings.system': '跟随系统',
   'settings.textSize': '文字大小',
+  'settings.on': '开',
+  'settings.off': '关',
+  'settings.copyOnOpen': '打开结果时复制',
+  'settings.autoLockIdle': '闲置后锁定',
+  'settings.autoLockIdle.never': '从不',
 
   'import.title': '从网址添加',
   'import.addFromUrl': '+ 从网址添加',

@@ -166,6 +166,11 @@ const ja: Record<string, string> = {
   'settings.title': '設定',
   'settings.system': 'システム',
   'settings.textSize': '文字サイズ',
+  'settings.on': 'オン',
+  'settings.off': 'オフ',
+  'settings.copyOnOpen': '結果を開いたときにコピー',
+  'settings.autoLockIdle': '未使用時にロック',
+  'settings.autoLockIdle.never': 'しない',
 
   'import.title': 'URLから追加',
   'import.addFromUrl': '+ URLから追加',

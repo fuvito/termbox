@@ -206,3 +206,53 @@ test('a glossary saved by an older version as a web address has no Refresh, and 
   expect(manifest.host_permissions).toBeUndefined()
   expect(manifest.permissions).toEqual(['storage'])
 })
+
+test.describe('copy when opening a result (setting)', () => {
+  const readClip = (page: Page) => page.evaluate(() => navigator.clipboard.readText())
+
+  test('is on by default: opening a result copies it', async ({ page }) => {
+    await open(page)
+    await page.evaluate(() => navigator.clipboard.writeText('before'))
+    await box(page).fill('api')
+    await page.locator('li').first().click()
+    await expect.poll(() => readClip(page)).toBe('API means something')
+  })
+
+  test('turned off in the menu: opening a result does not copy, the Copy button still does', async ({ page }) => {
+    await open(page)
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    const sw = page.getByRole('switch', { name: /Copy when opening a result/ })
+    await expect(sw).toHaveAttribute('aria-checked', 'true')
+    await sw.click()
+    await expect(sw).toHaveAttribute('aria-checked', 'false')
+    await page.keyboard.press('Escape')
+    await page.evaluate(() => navigator.clipboard.writeText('before'))
+    await box(page).fill('api')
+    await page.locator('li').first().click()
+    await expect(page.getByRole('button', { name: /^Copy/ })).toBeVisible()
+    expect(await readClip(page)).toBe('before')
+    await page.getByRole('button', { name: /^Copy/ }).click()
+    await expect.poll(() => readClip(page)).toBe('API means something')
+  })
+
+  test('the choice is remembered', async ({ page }) => {
+    await open(page)
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    await page.getByRole('switch', { name: /Copy when opening a result/ }).click()
+    await page.reload()
+    await page.getByRole('button', { name: 'More', exact: true }).click()
+    await expect(page.getByRole('switch', { name: /Copy when opening a result/ })).toHaveAttribute('aria-checked', 'false')
+  })
+})
+
+test('the lock time can be chosen in the menu and is remembered', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'More', exact: true }).click()
+  const pick = page.getByLabel('Lock after no use')
+  await expect(pick).toHaveValue('15')
+  await expect(pick.locator('option')).toHaveText(['1 min', '5 min', '15 min', '30 min', 'Never'])
+  await pick.selectOption('5')
+  await page.reload()
+  await page.getByRole('button', { name: 'More', exact: true }).click()
+  await expect(page.getByLabel('Lock after no use')).toHaveValue('5')
+})

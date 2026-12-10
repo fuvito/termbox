@@ -166,6 +166,11 @@ const rw: Record<string, string> = {
   'settings.title': 'Igenamiterere',
   'settings.system': 'Sisitemu',
   'settings.textSize': 'Ingano y’inyandiko',
+  'settings.on': 'Bifunguye',
+  'settings.off': 'Bifunze',
+  'settings.copyOnOpen': 'Gukoporora iyo ufunguye igisubizo',
+  'settings.autoLockIdle': 'Gufunga nyuma yo kudakoresha',
+  'settings.autoLockIdle.never': 'Ntibigire',
 
   'import.title': 'Ongera uvuye kuri URL',
   'import.addFromUrl': '+ Ongera uvuye kuri URL',

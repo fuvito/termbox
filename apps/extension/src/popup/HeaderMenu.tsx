@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Icon, type Prefs, type Theme } from './shared'
+import { AUTO_LOCK_CHOICES, Icon, type Prefs, type Theme } from './shared'
 
 // The header's "more" menu: text size, theme, language and About.
 export function HeaderMenu({ prefs, onOpenAbout, onOpenLanguage, language, t, theme, button }: {
   prefs: Prefs; onOpenAbout: () => void; onOpenLanguage: () => void; language: string
-  t: (key: string) => string; theme: Theme; button: React.CSSProperties
+  t: (key: string, params?: Record<string, string | number>) => string; theme: Theme; button: React.CSSProperties
 }) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -48,6 +48,20 @@ export function HeaderMenu({ prefs, onOpenAbout, onOpenLanguage, language, t, th
                 onClick={() => prefs.setFontSize(Math.min(17, prefs.fontSize + 1))}>A+</button>
             </span>
           </div>
+          <button type="button" style={row} role="switch" aria-checked={prefs.copyOnOpen}
+            onClick={() => prefs.setCopyOnOpen(!prefs.copyOnOpen)}>
+            <Icon name="copy" size={16} />{t('settings.copyOnOpen')}
+            <span style={{ marginLeft: 'auto', color: prefs.copyOnOpen ? theme.primary : theme.muted, fontSize: 12, fontWeight: 600 }}>{prefs.copyOnOpen ? t('settings.on') : t('settings.off')}</span>
+          </button>
+          <label style={{ ...row, cursor: 'default' }}>
+            <Icon name="lock" size={16} />{t('settings.autoLockIdle')}
+            <select value={prefs.autoLock} onChange={e => prefs.setAutoLock(Number(e.target.value))}
+              style={{ marginLeft: 'auto', fontSize: 12, fontFamily: 'inherit', background: theme.bg, color: theme.text, border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '2px 4px' }}>
+              {AUTO_LOCK_CHOICES.map(m => (
+                <option key={m} value={m}>{m < 0 ? t('settings.autoLockIdle.never') : t('settings.autoLock.minutes', { count: m })}</option>
+              ))}
+            </select>
+          </label>
           <button type="button" style={row} title={prefs.dark ? t('header.lightMode') : t('header.darkMode')}
             onClick={choose(() => prefs.setDark(!prefs.dark))}>
             <Icon name={prefs.dark ? 'sun' : 'moon'} size={16} />{prefs.dark ? t('header.lightMode') : t('header.darkMode')}

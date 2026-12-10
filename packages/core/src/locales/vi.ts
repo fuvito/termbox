@@ -166,6 +166,11 @@ const vi: Record<string, string> = {
   'settings.title': 'Cài đặt',
   'settings.system': 'Hệ thống',
   'settings.textSize': 'Cỡ chữ',
+  'settings.on': 'Bật',
+  'settings.off': 'Tắt',
+  'settings.copyOnOpen': 'Sao chép khi mở kết quả',
+  'settings.autoLockIdle': 'Khóa sau khi không dùng',
+  'settings.autoLockIdle.never': 'Không bao giờ',
 
   'import.title': 'Thêm từ URL',
   'import.addFromUrl': '+ Thêm từ URL',

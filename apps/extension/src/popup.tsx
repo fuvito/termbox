@@ -11,7 +11,7 @@ import { PinModal, type PinModalMode } from './popup/PinModal'
 import { SearchView } from './popup/SearchView'
 import { SourcesView } from './popup/SourcesView'
 import { type Prefs, prefersDark, useStoredPref } from './popup/shared'
-import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, getActiveSourceId, getSecureTerms, getSessionDek, getSources, loadGlossary, setSessionDek, setSources, setTerms, StorageError } from './storage'
+import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, getActiveSourceId, getLastActivity, getSecureTerms, getSessionDek, getSources, loadGlossary, setSessionDek, setSources, setTerms, StorageError, touchActivity } from './storage'
 
 type Screen = 'search' | 'sources' | 'about' | 'browse'
 
@@ -25,8 +25,10 @@ function App() {
   const [dark, setDark] = useStoredPref('pref_dark', prefersDark())
   const [fontSize, setFontSize] = useStoredPref('pref_fontSize', 13)
   const [locale, setLocale] = useStoredPref<Locale>('pref_locale', 'en')
+  const [copyOnOpen, setCopyOnOpen] = useStoredPref('pref_copyOnOpen', true)
+  const [autoLock, setAutoLock] = useStoredPref('pref_autoLock', 15)
   const theme = dark ? DARK : LIGHT
-  const prefs: Prefs = { dark, setDark, fontSize, setFontSize }
+  const prefs: Prefs = { dark, setDark, fontSize, setFontSize, copyOnOpen, setCopyOnOpen, autoLock, setAutoLock }
 
   const [rawSize, setSize] = useStoredPref<{ w: number; h: number }>('pref_size', { w: 360, h: 420 })
   // Clamp stored value to safe bounds — prevents clips when an old value exceeds Chrome's popup cap
@@ -57,10 +59,18 @@ function App() {
     setAppData({ sources: srcs, activeSourceId: effectiveId, glossary })
   }, [])
 
-  // Restore unlocked sources from session storage on mount
+  // Restore unlocked sources from session storage on mount, unless they have been unused for longer
+  // than the person chose: then the keys are removed and the PIN is asked again.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs once when the popup opens, with the setting as it is then
   useEffect(() => {
     void (async () => {
       const srcs = await getSources()
+      const last = await getLastActivity()
+      if (autoLock >= 0 && last !== null && Date.now() - last >= autoLock * 60_000) {
+        await Promise.all(srcs.filter(s => s.secured).map(s => clearSessionDek(s.id)))
+        await reload()
+      }
+      await touchActivity()
       const ids = await Promise.all(
         srcs.filter(s => s.secured).map(async s => {
           const dek = await getSessionDek(s.id)
@@ -71,6 +81,33 @@ function App() {
       if (unlocked.size > 0) setUnlockedSources(unlocked)
     })()
   }, [])
+
+  // While the popup is open: remember the last use, and lock when nothing was done for the chosen time.
+  const lastUse = useRef(Date.now())
+  useEffect(() => {
+    let lastSaved = 0
+    const note = () => {
+      lastUse.current = Date.now()
+      if (lastUse.current - lastSaved > 10_000) { lastSaved = lastUse.current; void touchActivity() }
+    }
+    document.addEventListener('pointerdown', note)
+    document.addEventListener('keydown', note)
+    return () => { document.removeEventListener('pointerdown', note); document.removeEventListener('keydown', note) }
+  }, [])
+  const unlockedRef = useRef(unlockedSources)
+  unlockedRef.current = unlockedSources
+  useEffect(() => {
+    if (autoLock < 0) return
+    const timer = setInterval(() => {
+      if (unlockedRef.current.size === 0 || Date.now() - lastUse.current < autoLock * 60_000) return
+      void (async () => {
+        await Promise.all([...unlockedRef.current].map(id => clearSessionDek(id)))
+        setUnlockedSources(new Set())
+        await reload()
+      })()
+    }, 15_000)
+    return () => clearInterval(timer)
+  }, [autoLock, reload])
 
   async function handlePinSuccess(sourceId: string, dekHex: string) {
     await setSessionDek(sourceId, dekHex)

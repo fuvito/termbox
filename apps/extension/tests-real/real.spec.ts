@@ -108,3 +108,46 @@ test('the manifest gives TermBox a keyboard shortcut to open the popup, and Abou
   await expect(page.getByText('Open with')).toBeVisible()
   await page.close()
 })
+
+test.describe('protected glossaries lock after the chosen time without use', () => {
+  const keyIsKept = (page: Page) => page.evaluate(() => new Promise<boolean>(r => chrome.storage.session.get('termbox_dek_lock-a', v => r(!!v['termbox_dek_lock-a']))))
+
+  async function setUp(page: Page, minutesAgo: number, setting: number) {
+    await page.evaluate(async ({ minutesAgo, setting }) => {
+      const id = 'lock-a'
+      localStorage.setItem('pref_autoLock', JSON.stringify(setting))
+      await chrome.storage.local.set({
+        termbox_sources: [{ id, name: 'Private', type: 'file', url: null, termCount: 1, lastLoaded: new Date().toISOString(), autoRefresh: false, secured: true, author: null, authorUrl: null }],
+        termbox_prefs: { activeSourceId: id },
+      })
+      await chrome.storage.session.set({ [`termbox_dek_${id}`]: '00'.repeat(32), termbox_last_used: Date.now() - minutesAgo * 60_000 })
+    }, { minutesAgo, setting })
+  }
+
+  test('unused for longer than the setting: the key is removed and the PIN is asked again', async () => {
+    const page = await popup()
+    await setUp(page, 20, 15)
+    await page.reload()
+    await expect(page.getByText(/Enter PIN|locked/i).first()).toBeVisible()
+    await expect.poll(() => keyIsKept(page)).toBe(false)
+    await page.close()
+  })
+
+  test('used a moment ago: still unlocked', async () => {
+    const page = await popup()
+    await setUp(page, 2, 15)
+    await page.reload()
+    await expect(page.getByPlaceholder('Search terms…')).toBeVisible()
+    expect(await keyIsKept(page)).toBe(true)
+    await page.close()
+  })
+
+  test('Never: stays unlocked however long it was unused', async () => {
+    const page = await popup()
+    await setUp(page, 600, -1)
+    await page.reload()
+    await expect(page.getByPlaceholder('Search terms…')).toBeVisible()
+    expect(await keyIsKept(page)).toBe(true)
+    await page.close()
+  })
+})

@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
+- Browser extension: protected glossaries lock again after a time without use (choose 1, 5, 15, 30 minutes or never in the **⋯** menu; default 15)
+- Browser extension: a setting to stop copying the definition when you open a result (**⋯** menu)
 - Browser extension: a keyboard shortcut opens TermBox (Ctrl+Shift+K, Command+Shift+K on Mac; change it at chrome://extensions/shortcuts); About shows the key
 - TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
 

@@ -136,6 +136,17 @@ export async function clearSessionDek(sourceId: string): Promise<void> {
   await sessionRemove(`termbox_dek_${sourceId}`)
 }
 
+// ── Last use (for locking after a while without use) ──────────────────────────
+// Kept in session storage next to the keys, so it ends together with them.
+
+export async function touchActivity(): Promise<void> {
+  await sessionSet('termbox_last_used', Date.now())
+}
+
+export async function getLastActivity(): Promise<number | null> {
+  return (await sessionGet<number>('termbox_last_used')) ?? null
+}
+
 // Loads terms for the active source, or merges all sources if activeId === 'all'.
 // Falls back to the first source if activeId is null.
 async function termsForSource(s: GlossarySource): Promise<TermEntry[]> {

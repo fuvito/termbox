@@ -11,7 +11,7 @@ import {
   getTerms, 
   loadGlossary,setActiveSourceId,setSecureMeta, 
   setSecureTerms,
-  setSessionDek,setSources,setTerms, 
+  getLastActivity, setSessionDek,setSources,setTerms, touchActivity, 
   StorageError,
 } from './storage'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
@@ -332,5 +332,16 @@ describe('a failed write', () => {
 
   it('still resolves when there is no error', async () => {
     await expect(setTerms('s', [])).resolves.toBeUndefined()
+  })
+})
+
+describe('last use (for locking after a while)', () => {
+  it('is empty until something is used, then holds the time of the last use', async () => {
+    expect(await getLastActivity()).toBeNull()
+    const before = Date.now()
+    await touchActivity()
+    const at = await getLastActivity()
+    expect(at).toBeGreaterThanOrEqual(before)
+    expect(at).toBeLessThanOrEqual(Date.now())
   })
 })

@@ -228,8 +228,11 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 ## Owner decisions of 2026-12-10 (extension evaluation 8.5), to do in this order
 - [x] 1. Extension: remove Add from URL (dead code, `optional_host_permissions`). Mobile keeps it. Later idea: bring it back with auto sync (backlog)
 - [ ] 2. Keep the 10 MB storage limit (no `unlimitedStorage`): nothing to build
-- [ ] 3. "Copy when a result is opened" becomes a setting (default on) in the extension, web and iPhone
+- [x] 3a. "Copy when a result is opened" is a setting (default on) in the EXTENSION (header menu)
+- [ ] 3b. Same setting in the web and the iPhone app (backlog, do together with the idle lock)
 - [ ] 4. Look up selected text (right-click): NOT now, backlog
 - [ ] 5. Extension: backup and restore as a JSON file (reuse the web's code)
 - [ ] 6. Add term in a dialog with an optional "More fields" part (aliases, domain, source reference) in the extension, web and iPhone
 - [ ] 7. Extension release: version bump, store notes, then manual checks (Chrome, Edge, Firefox, Safari, VoiceOver, NVDA)
+- [x] 8a. Extension: protected glossaries lock after N minutes without use (1, 5, 15, 30, never; default 15; header menu): checked on open and every 15 s while open; the keys are removed from session storage, so the PIN is asked again. No new permission (a background alarm would need `alarms`)
+- [ ] 8b. Same idle lock in the web (page timer, also when the tab was hidden) and the iPhone app (idle while open, besides the existing "after leaving the app"; keep 5 min default there) — backlog

@@ -166,6 +166,11 @@ const tr: Record<string, string> = {
   'settings.title': 'Ayarlar',
   'settings.system': 'Sistem',
   'settings.textSize': 'Yazı boyutu',
+  'settings.on': 'Açık',
+  'settings.off': 'Kapalı',
+  'settings.copyOnOpen': 'Sonucu açınca kopyala',
+  'settings.autoLockIdle': 'Kullanılmayınca kilitle',
+  'settings.autoLockIdle.never': 'Asla',
 
   'import.title': 'URL’den ekle',
   'import.addFromUrl': '+ URL’den ekle',

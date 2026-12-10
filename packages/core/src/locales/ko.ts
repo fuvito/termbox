@@ -166,6 +166,11 @@ const ko: Record<string, string> = {
   'settings.title': '설정',
   'settings.system': '시스템',
   'settings.textSize': '글자 크기',
+  'settings.on': '켬',
+  'settings.off': '끔',
+  'settings.copyOnOpen': '결과를 열 때 복사',
+  'settings.autoLockIdle': '미사용 시 잠금',
+  'settings.autoLockIdle.never': '안 함',
 
   'import.title': 'URL에서 추가',
   'import.addFromUrl': '+ URL에서 추가',

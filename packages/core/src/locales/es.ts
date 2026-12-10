@@ -166,6 +166,11 @@ const es: Record<string, string> = {
   'settings.title': 'Ajustes',
   'settings.system': 'Sistema',
   'settings.textSize': 'Tamaño del texto',
+  'settings.on': 'Sí',
+  'settings.off': 'No',
+  'settings.copyOnOpen': 'Copiar al abrir un resultado',
+  'settings.autoLockIdle': 'Bloquear tras no usar',
+  'settings.autoLockIdle.never': 'Nunca',
 
   'import.title': 'Añadir desde URL',
   'import.addFromUrl': '+ Añadir desde URL',

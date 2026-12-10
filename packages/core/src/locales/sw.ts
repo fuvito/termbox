@@ -166,6 +166,11 @@ const sw: Record<string, string> = {
   'settings.title': 'Mipangilio',
   'settings.system': 'Mfumo',
   'settings.textSize': 'Ukubwa wa maandishi',
+  'settings.on': 'Imewashwa',
+  'settings.off': 'Imezimwa',
+  'settings.copyOnOpen': 'Nakili unapofungua matokeo',
+  'settings.autoLockIdle': 'Funga baada ya kutotumia',
+  'settings.autoLockIdle.never': 'Kamwe',
 
   'import.title': 'Ongeza kutoka URL',
   'import.addFromUrl': '+ Ongeza kutoka URL',

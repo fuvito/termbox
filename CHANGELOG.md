@@ -7,7 +7,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
-- Web and iPhone: **More fields** when adding or editing a term: other names (aliases), domain and source reference
+- iPhone: **More fields** when adding or editing a term: other names (aliases), domain and source reference
 - TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
 
 ### Changed
@@ -36,6 +36,14 @@ All notable changes to this project are documented here.
 - Browser extension: each glossary in the Glossaries screen has one **Actions** menu (Add term, CSV, JSON, Delete in red, last) instead of four small icons; the definition of a new term can have several lines
 - Browser extension: the glossary button above the search box is now a list: pick a glossary or **All glossaries** without leaving the search, or choose **Manage glossaries…**
 - Browser extension and iPhone: "sources" is now "glossaries" everywhere you see or hear it (for example **Glossaries**, **Manage glossaries**, **All glossaries**, **Delete glossary**); the Kinyarwanda and Kiswahili wording needs a native check
+
+## [Web 1.3.0] — 2026-12-10
+
+### Added
+- **More fields** when adding or editing a term: other names (aliases, separated by `;`), domain and source reference; a search for an other name finds the term. The section opens by itself when you edit a term that has them
+
+### Changed
+- The outline of text fields is a little darker, so the fields are easier to see
 
 ## [Web 1.2.1] — 2026-12-10
 

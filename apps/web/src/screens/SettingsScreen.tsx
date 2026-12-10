@@ -2,6 +2,7 @@ import { BackupError } from '@termbox/core/backup'
 import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack } from '@termbox/core/i18n'
 import { useId, useRef, useState } from 'react'
 import { useT } from '../i18n'
+import type { InstallState } from '../pwa'
 import type { TextSize, ThemePref } from '../settings'
 import { Button, Card, Dialog, Segmented, TextField, useToast } from '../ui'
 import type { GlossaryActions } from '../useLibrary'
@@ -15,11 +16,13 @@ export function SettingsScreen({
   actions,
   library,
   ready,
+  app,
 }: {
   prefs: PrefsState
   actions: PrefsActions
   library: Pick<GlossaryActions, 'backup' | 'restore'>
   ready: boolean // the glossaries have finished loading
+  app: InstallState
 }) {
   const t = useT()
   const toast = useToast()
@@ -167,6 +170,24 @@ export function SettingsScreen({
                 </li>
               ))}
             </ul>
+          )}
+        </div>
+      </Card>
+
+      <Card>
+        <div className="tb-stack">
+          <h2 className="tb-h2">{t('app.installTitle')}</h2>
+          <p className="tb-small tb-muted">{t('app.installBody')}</p>
+          {app.installed ? (
+            <p>{t('app.installed')}</p>
+          ) : app.canInstall ? (
+            <div>
+              <Button variant="primary" icon="download" onClick={() => void app.install()}>
+                {t('app.installButton')}
+              </Button>
+            </div>
+          ) : (
+            <p className="tb-small">{t('app.installSafari')}</p>
           )}
         </div>
       </Card>

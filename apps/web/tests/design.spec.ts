@@ -143,3 +143,19 @@ test('wide screens show two columns, phones show one', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
+
+test('the header shows the TermBox icon before the name, and the whole brand is one link to search', async ({ page }) => {
+  await page.goto('#/about')
+  const brand = page.getByRole('link', { name: /TermBox\s*on the web/ })
+  await expect(brand.locator('svg.tb-header__logo')).toBeVisible()
+  const logo = await brand.locator('svg.tb-header__logo').boundingBox()
+  const text = await brand.locator('span').first().boundingBox()
+  expect((logo?.x ?? 0) + (logo?.width ?? 0)).toBeLessThanOrEqual(text?.x ?? 0) // the icon sits before the words
+  await brand.click()
+  await expect(page).toHaveURL(/#\/$/)
+  // it reacts to the pointer, so it reads as clickable
+  await brand.hover()
+  await page.waitForTimeout(250)
+  const bg = await brand.evaluate(el => getComputedStyle(el).backgroundColor)
+  expect(bg).not.toBe('rgba(0, 0, 0, 0)')
+})

@@ -1,0 +1,16 @@
+{
+  "name": "TermBox",
+  "short_name": "TermBox",
+  "description": "Fast glossary and acronym lookup that stays on your device.",
+  "id": "/termbox/web/",
+  "start_url": "/termbox/web/",
+  "scope": "/termbox/web/",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#3B4BC8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DesignGallery } from './DesignGallery'
 import { I18nProvider, useT } from './i18n'
+import { useAppUpdate, useInstall } from './pwa'
 import { parseHash, type Route } from './route'
 import { Shell } from './Shell'
 import { AboutScreen } from './screens/AboutScreen'
@@ -32,6 +33,8 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
   const t = useT()
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash))
   const { library, terms, unlocked, failed, actions, pin } = useLibrary()
+  const applyUpdate = useAppUpdate()
+  const install = useInstall()
 
   useEffect(() => {
     const onChange = () => setRoute(parseHash(window.location.hash))
@@ -42,6 +45,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
   const dark = resolveTheme(prefs.theme, systemTheme() === 'dark') === 'dark'
   return (
     <Shell
+      onUpdate={applyUpdate}
       menuItems={[
         {
           label: dark ? t('header.lightMode') : t('header.darkMode'),
@@ -98,7 +102,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
       ) : route.name === 'help' ? (
         <HelpScreen onShowWelcome={() => { prefActions.setWelcomeSeen(false); window.location.hash = '#/' }} />
       ) : route.name === 'settings' ? (
-        <SettingsScreen prefs={prefs} actions={prefActions} library={actions} ready={library !== null} />
+        <SettingsScreen prefs={prefs} actions={prefActions} library={actions} ready={library !== null} app={install} />
       ) : route.name === 'glossaries' && library ? (
         <GlossariesScreen sources={library.sources} activeId={library.activeId} actions={actions} unlocked={unlocked} pin={pin} />
       ) : (

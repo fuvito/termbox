@@ -7,9 +7,11 @@ import { IconButton, Menu, type MenuItem } from './ui'
 export function Shell({
   children,
   menuItems,
+  onUpdate,
 }: {
   children: ReactNode
   menuItems: MenuItem[]
+  onUpdate?: (() => void) | null
 }) {
   const t = useT()
   return (
@@ -17,13 +19,29 @@ export function Shell({
       <header className="tb-header">
         <div className="tb-header__inner">
           <a className="tb-header__brand" href={buildHash('search')}>
-            TermBox<span className="tb-header__sub">on the web</span>
+            <svg className="tb-header__logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="rgb(255 255 255 / 18%)" />
+              <rect x="12" y="12" width="40" height="40" fill="none" stroke="#fff" strokeWidth="3" />
+              <rect x="17.5" y="21" width="29" height="7" fill="#fff" />
+              <rect x="28" y="28" width="8" height="18" fill="#fff" />
+            </svg>
+            <span>
+              TermBox<span className="tb-header__sub">on the web</span>
+            </span>
           </a>
           <IconButton icon="list" label={t('header.browseAZ')} tone="onBrand" onClick={() => { window.location.hash = buildHash('browse') }} />
           <IconButton icon="book" label={t('header.manageSources')} tone="onBrand" onClick={() => { window.location.hash = buildHash('glossaries') }} />
           <Menu label={t('header.more')} icon="more" tone="onBrand" items={menuItems} />
         </div>
       </header>
+      {onUpdate && (
+        <div className="tb-updatebar" role="status">
+          <span>{t('app.updateReady')}</span>
+          <button type="button" className="tb-btn tb-btn--primary" onClick={onUpdate}>
+            {t('app.reload')}
+          </button>
+        </div>
+      )}
       <main className="tb-page">{children}</main>
     </>
   )

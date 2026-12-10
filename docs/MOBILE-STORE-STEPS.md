@@ -25,7 +25,7 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 - [x] **First public version number:** `1.0.0` (decided 2026-12-06)
 - [x] **Encryption declaration:** declared exempt (`ITSAppUsesNonExemptEncryption = false`), decided 2026-12-07. First decided `true` on 2026-12-06, but build 5 was rejected with ITMS-90592 because a non-exempt declaration needs an export-compliance code and documentation in App Store Connect. Reason for exempt: the app uses only standard algorithms (AES-256-GCM, PBKDF2) to protect the user's own data on the device; it does not send anything or provide encryption as a service. Answer Apple's questions the same way if asked
 - [x] **Bundle ID** confirmed: `com.fuatyazar.termbox.mobile` (2026-12-06; cannot change after the first upload)
-- [ ] App name `TermBox` is available on the App Store (you find out when you create the app record)
+- [x] App name `TermBox` is available on the App Store (you find out when you create the app record)
 
 ---
 
@@ -43,15 +43,15 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 
 ## A2 — Prepare the project
 
-- [ ] `npm install` at the repository root, then `npm run check` passes (lint, typecheck, tests)
+- [x] `npm install` at the repository root, then `npm run check` passes (lint, typecheck, tests) (passed 2026-12-09)
 - [x] In `apps/mobile/app.json`: **version** set to `1.0.0` (G3)
 - [x] In `apps/mobile/app.json`: `expo.ios.config.usesNonExemptEncryption` set to `false` (G1; was `true` until 2026-12-07)
 - [x] In `apps/mobile/app.json`: `ios.supportsTablet` set to `false` (G2)
 - [x] `apps/mobile/assets/icon.png` is 1024 × 1024 with **no transparency** (checked 2026-12-06: RGB, no alpha)
-- [ ] `CHANGELOG.md` has a section for this release
+- [x] `CHANGELOG.md` has a section for this release (Unreleased, 2026-12-09)
 - [x] `PRIVACY.md` covers the mobile apps (re-read 2026-12-06 against the app; clipboard line added). Still to do: push it so the public link works
-- [ ] The duplicate-ID fix for the extension is released first or together (G9). Extension 1.1.0 contains it; upload it to the extension stores first
-- [ ] Commit and push, so the store links work
+- [x] The duplicate-ID fix for the extension is released first or together (G9). Extension 1.1.0 contains it; upload it to the extension stores first (1.1.0 submitted to Chrome, Firefox and Safari 2026-12-09; approvals pending)
+- [x] Commit and push, so the store links work (pushed 2026-12-09)
 - [x] **iPhone screenshots** taken (2026-12-06) in `docs/store/iphone-6.9/`: search with an opened term, Browse A–Z, Sources, dark mode, Settings. 1320 × 2868 JPEG (iPhone 18 Pro Max simulator, status bar 9:41), no alpha. Check Apple's current size list when you start the listing; retake after any visible change and add a PIN screen if you like
 - [x] Splash screen added (2026-12-06): the app icon on white, dark grey in dark mode (`expo-splash-screen` in `app.json`). Not yet seen on a device; check it in the TestFlight build
 
@@ -62,21 +62,23 @@ Commands run from `apps/mobile` unless stated. Replace `eas` with `npx eas-cli` 
 - [x] `eas build --profile production --platform ios` completes (the build number increases automatically; EAS signs the app with certificates it creates for you, asking for your Apple sign-in)
 - [x] Create the **app record** first (see "App record" in A4), then `eas submit --platform ios` uploads the build (select it; sign in to Apple when asked)
 - [x] (done 2026-12-07, build 6) The build appears in **TestFlight** (usually within 10–15 minutes) and its status is not "Missing Compliance"; if it is, answer the export-compliance questions (the app uses standard encryption to protect data on the device; it is not sent anywhere). Note your answers in this file for next time (G1)
-- [ ] Install the **TestFlight** app on your iPhone, accept the invitation (add yourself as an internal tester), install TermBox
+- [x] Install the **TestFlight** app on your iPhone, accept the invitation (add yourself as an internal tester), install TermBox (done; works, 2026-12-09)
 
 Walk through on the iPhone:
 
-- [ ] First launch loads the five bundled glossaries; AI / ML is active
-- [ ] Search (Term and Definition), browse A–Z, open a result, copy, edit and delete a term
-- [ ] Add from a CSV file, from a JSON pack, and from a web address; check for updates on a URL glossary
-- [ ] `termbox://import?url=…` opens the import screen with the app **closed** and with it **already running**
-- [ ] PIN: set, lock, unlock; check how long unlocking takes on a real iPhone (the native build should be much faster than Expo Go)
-- [ ] Auto-lock after the chosen time in the background
-- [ ] Backup and restore round trip
-- [ ] Change language (including Kinyarwanda and Swahili), dark mode, text size
-- [ ] **Splash screen** looks acceptable (never seen outside Expo Go)
-- [ ] Screen reader pass with **VoiceOver**
-- [ ] No crashes or red error screens
+- [x] First launch loads the five bundled glossaries; AI / ML is active
+- [x] Search (Term and Definition), browse A–Z, open a result, copy, edit and delete a term
+- [x] Add from a CSV file, from a JSON pack, and from a web address; check for updates on a URL glossary
+- [x] `termbox://import?url=…` opens the import screen with the app **closed** and with it **already running**
+- [x] PIN: set, lock, unlock; check how long unlocking takes on a real iPhone (the native build should be much faster than Expo Go)
+- [x] Auto-lock after the chosen time in the background
+- [x] Backup and restore round trip
+- [x] Change language (including Kinyarwanda and Swahili), dark mode, text size
+- [x] **Splash screen** looks acceptable (never seen outside Expo Go)
+- [x] Screen reader pass with **VoiceOver**
+- [x] No crashes or red error screens
+
+(Walk-through reported as working on the TestFlight build by the owner, 2026-12-09; individual results were not itemised.)
 
 If something needs fixing: change the code, bump nothing (build numbers increase on their own), and run the build and submit again.
 
@@ -86,13 +88,13 @@ If something needs fixing: change the code, bump nothing (build numbers increase
 
 ### App record
 
-- [ ] In App Store Connect → **Apps → New App**: platform **iOS**, name `TermBox`, primary language, bundle ID `com.fuatyazar.termbox.mobile`, SKU (any unique string, for example `termbox-mobile`)
+- [x] In App Store Connect → **Apps → New App**: platform **iOS**, name `TermBox`, primary language, bundle ID `com.fuatyazar.termbox.mobile`, SKU (any unique string, for example `termbox-mobile`) (done)
   - Or let `eas submit` create it the first time you sign in with your Apple ID
-- [ ] Note the **Apple ID** of the app (App Information → General); this is `ascAppId` for `eas.json` (G4)
+- [x] Note the **Apple ID** of the app (App Information → General); this is `ascAppId` for `eas.json` (G4) (6844037538, already in `eas.json`)
 
 ### Build and upload (already done in A3)
 
-- [ ] The TestFlight build you tested in A3 is the one to submit
+- [x] The TestFlight build you tested in A3 is the one to submit
 
 ### Listing
 
@@ -297,4 +299,4 @@ eas build --profile preview --platform ios
 eas credentials --platform android                        # service account key for submits
 ```
 
-`eas.json` has a `preview` profile (internal distribution) and a `production` profile (automatic build numbers). Its `submit.production` section is empty today; see G4 in the requirements document.
+`eas.json` has a `preview` profile (internal distribution) and a `production` profile (automatic build numbers). Its `submit.production.ios.ascAppId` is set (6844037538).

@@ -1,7 +1,7 @@
-import { LinkError } from '@termbox/core/link'
 import { timeAgo } from '@termbox/core/time'
 import type { GlossarySource } from '@termbox/core/types'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { describeImportError } from '../errors'
 import { plain, useT } from '../i18n'
 import { Button, Card, Dialog, EmptyState, Icon, IconButton, Menu, Tag, TextField, useToast } from '../ui'
 import { AlreadyHaveError, type GlossaryActions, type PendingUpdate, type PinActions } from '../useLibrary'
@@ -43,13 +43,7 @@ export function GlossariesScreen({
     window.location.hash = '#/'
   }
 
-  function describe(e: unknown, fileName?: string): string {
-    if (e instanceof LinkError) {
-      if (fileName && e.key === 'import.error.notGlossary') return t('import.error.file', { name: fileName })
-      return t(e.key === 'import.error.download' ? 'import.error.downloadWeb' : e.key)
-    }
-    return fileName ? t('import.error.file', { name: fileName }) : t('import.error.download')
-  }
+  const describe = (e: unknown, fileName?: string) => describeImportError(t, e, fileName)
 
   async function run(what: string, work: () => Promise<void>) {
     setBusy(what)

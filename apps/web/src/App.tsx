@@ -7,6 +7,7 @@ import { AboutScreen } from './screens/AboutScreen'
 import { BrowseScreen } from './screens/BrowseScreen'
 import { GlossariesScreen } from './screens/GlossariesScreen'
 import { HelpScreen } from './screens/HelpScreen'
+import { ImportScreen } from './screens/ImportScreen'
 import { SearchScreen } from './screens/SearchScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { Welcome } from './screens/Welcome'
@@ -90,6 +91,8 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           }}
           onDeleteTerm={actions.deleteTerm}
         />
+      ) : route.name === 'import' ? (
+        <ImportScreen url={route.params.url} sources={library?.sources ?? []} loading={library === null} actions={actions} />
       ) : route.name === 'about' ? (
         <AboutScreen sources={library?.sources ?? []} packs={prefs.packs} />
       ) : route.name === 'help' ? (

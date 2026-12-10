@@ -273,3 +273,6 @@ select.tb-field__input { appearance: auto; }
 .tb-steps li { display: flex; gap: var(--tb-space-3); align-items: flex-start; }
 .tb-steps__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--tb-tag); color: var(--tb-tag-text); display: flex; align-items: center; justify-content: center; }
 .tb-secondary { color: var(--tb-secondary); }
+
+.tb-import { max-width: 640px; }
+.tb-importaddress { display: grid; gap: var(--tb-space-1); overflow-wrap: anywhere; padding: var(--tb-space-3); background: var(--tb-bg); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md); }

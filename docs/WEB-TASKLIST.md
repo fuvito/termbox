@@ -69,7 +69,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-10) **Display settings:** appearance System/Light/Dark (System follows the computer live), text size; the More menu's dark mode entry uses the same choice
 - [x] (2026-12-10) **About:** version, licence, website and source links, privacy and terms links, credits for glossaries with an author and language packs; outside links open in a new tab
 - [ ] (done 2026-12-09: `/` focuses search, arrow keys, Home and End move through results, Enter opens, ArrowUp from the first result returns to the box; dialogs and menus close with Esc) Keyboard: `/` focuses search, arrow keys move through results, Enter opens, Esc closes dialogs; all documented in Help (documented in the Help page, 2026-12-10)
-- [ ] **Import by link:** `#/import?url=...` opens the import screen (the web equivalent of `termbox://import`), so the landing site's glossary buttons can offer "Open in TermBox on the web"
+- [x] (2026-12-10) **Import by link:** `#/import?url=...` opens the import screen (the web equivalent of `termbox://import`), so the landing site's glossary buttons can offer "Open in TermBox on the web". It shows the address that will be requested (a GitHub file page becomes the file) and downloads only after the person chooses; refuses non-https, credentials and non-glossary pages; already-have check; blocked sites point to Add from file. The link to put on a button is `https://fuatyazar.com/termbox/web/#/import?url=` + the address with `encodeURIComponent`
 
 ## 5. Web-specific work
 
@@ -91,7 +91,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 128 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 144 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small

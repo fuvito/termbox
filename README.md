@@ -2,7 +2,7 @@
 
 **Build your own glossary or acronym finder — from any CSV, in seconds.**
 
-Load your terminology list once and search it instantly from your browser toolbar. An iPhone app is on the way. TermBox is designed for anyone who works with domain-specific language: look up acronyms, expand abbreviations, browse technical terms, or reference any jargon you deal with daily.
+Load your terminology list once and search it instantly from your browser toolbar. It also runs in any current browser at fuatyazar.com/termbox/web, and an iPhone app is on the way. TermBox is designed for anyone who works with domain-specific language: look up acronyms, expand abbreviations, browse technical terms, or reference any jargon you deal with daily.
 
 No accounts. No backend. No subscription. Works fully offline.
 
@@ -50,7 +50,7 @@ No accounts. No backend. No subscription. Works fully offline.
 | Edge | Available, from the Chrome Web Store |
 | Firefox | Available on Firefox Add-ons |
 | Safari (macOS) | Coming soon; can be built from source (see below) |
-| Web | Coming soon at fuatyazar.com/termbox/web: the same lookup in any current browser, works offline and can be installed as an app |
+| Web | Available at [fuatyazar.com/termbox/web](https://fuatyazar.com/termbox/web): the same lookup in any current browser, works offline and can be installed as an app |
 | iPhone | Coming soon |
 | Android | Later |
 

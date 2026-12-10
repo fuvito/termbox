@@ -36,7 +36,7 @@ Most of this guide applies everywhere. Where the extension and the iPhone app di
 | Microsoft Edge | Available | Install from the same Chrome Web Store link; Edge may first ask you to allow extensions from other stores |
 | Firefox | Available | Open the [TermBox page on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/termbox/) and choose **Add to Firefox** |
 | Safari (Mac) | Coming soon | |
-| Web | Coming soon | Open <https://fuatyazar.com/termbox/web> in any current browser. Nothing to install; you can add it to your home screen or desktop from the page's **Install** button in Settings |
+| Web | Available | Open <https://fuatyazar.com/termbox/web> in any current browser. Nothing to install; you can add it to your home screen or desktop from the page's **Install** button in Settings |
 | iPhone | Coming soon | |
 | Android | Later | |
 
@@ -345,7 +345,7 @@ Both follow your system's dark mode until you choose otherwise.
 
 ## 16. Embedding a glossary search on your website
 
-_Available when TermBox on the web launches._ You can put a TermBox search for one of your glossaries on any web page. Visitors can search it and copy a definition; they cannot change anything.
+You can put a TermBox search for one of your glossaries on any web page. Visitors can search it and copy a definition; they cannot change anything.
 
 **With the `<termbox-glossary>` tag** (easiest). Add the script once and then use the tag wherever you want the search:
 

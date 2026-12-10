@@ -7,13 +7,17 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
-- `<termbox-glossary>`, a web component for the embeddable glossary search: one script and one tag instead of an iframe snippet, with `theme`, `lang`, `view`, `height` and `label` options
-- `@termbox/search` 0.1.0 on npm, with the TermBox search, import and ranking code, without encryption, backups or storage
-- TermBox on the web (fuatyazar.com/termbox/web, coming soon): the same lookup in any current browser, with the five built-in glossaries, add from file or web address, create and edit terms, Browse A–Z, PIN protection, backup and restore, 12 languages, dark mode, offline use and install as an app. Your data stays in the browser; a backup reminder and storage status help keep it safe
 - TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
 
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
+
+## [Web 1.0.0] — 2026-12-10
+
+### Added
+- `<termbox-glossary>`, a web component for the embeddable glossary search: one script and one tag instead of an iframe snippet, with `theme`, `lang`, `view`, `height` and `label` options
+- `@termbox/search` 0.1.0 on npm, with the TermBox search, import and ranking code, without encryption, backups or storage
+- TermBox on the web (fuatyazar.com/termbox/web): the same lookup in any current browser, with the five built-in glossaries, add from file or web address, create and edit terms, Browse A–Z, PIN protection, backup and restore, 12 languages, dark mode, offline use and install as an app. Your data stays in the browser; a backup reminder and storage status help keep it safe
 
 ## [1.1.0] — 2026-12-06
 

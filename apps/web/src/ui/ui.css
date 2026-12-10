@@ -42,15 +42,17 @@ a { color: var(--tb-primary); }
 .tb-iconbtn--onBrand:hover, .tb-iconbtn--onBrand[aria-expanded='true'] { background: rgb(255 255 255 / 30%); }
 .tb-iconbtn--plain { background: transparent; color: var(--tb-secondary); }
 .tb-iconbtn--plain:hover { background: var(--tb-tag); }
-/* Tooltip: shown on hover and keyboard focus. The accessible name comes from aria-label. */
+/* Tooltip: shown on hover and keyboard focus. The accessible name comes from aria-label.
+   Hidden with display:none so it takes no room (an invisible tooltip at the screen edge made the
+   page scroll sideways); its right edge lines up with the button so it stays on screen. */
 .tb-iconbtn::after {
-  content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+  content: attr(data-tip); display: none; position: absolute; top: calc(100% + 6px); right: 0;
   background: var(--tb-text); color: var(--tb-bg); padding: 4px 8px; border-radius: 6px;
-  font-size: 0.75rem; font-weight: 500; white-space: nowrap; pointer-events: none;
-  opacity: 0; transition: opacity 0.12s; z-index: 30;
+  font-size: 0.75rem; font-weight: 500; width: max-content; max-width: min(260px, 70vw); text-align: right;
+  pointer-events: none; z-index: 30;
 }
-.tb-iconbtn:hover::after, .tb-iconbtn:focus-visible::after { opacity: 1; }
-.tb-iconbtn[aria-expanded='true']::after { opacity: 0; }
+.tb-iconbtn:hover::after, .tb-iconbtn:focus-visible::after { display: block; }
+.tb-iconbtn[aria-expanded='true']::after { display: none; }
 
 /* ── Fields ──────────────────────────────────────────────── */
 .tb-search {
@@ -138,7 +140,8 @@ a { color: var(--tb-primary); }
 .tb-toast-region { position: fixed; left: 0; right: 0; bottom: var(--tb-space-5); display: flex; justify-content: center; pointer-events: none; z-index: 50; }
 .tb-toast {
   display: inline-flex; align-items: center; gap: var(--tb-space-2); padding: var(--tb-space-3) var(--tb-space-4);
-  background: var(--tb-text); color: var(--tb-bg); border-radius: 999px; font-weight: 500; box-shadow: var(--tb-shadow);
+  background: var(--tb-text); color: var(--tb-bg); border-radius: var(--tb-radius-lg); font-weight: 500; box-shadow: var(--tb-shadow);
+  max-width: calc(100vw - 32px); overflow-wrap: anywhere;
 }
 
 /* ── Page layout ─────────────────────────────────────────── */
@@ -159,7 +162,7 @@ a { color: var(--tb-primary); }
 @media (max-width: 719px) {
   .tb-header__inner, .tb-page { padding-left: var(--tb-space-4); padding-right: var(--tb-space-4); }
 }
-@media (prefers-reduced-motion: reduce) { .tb-btn, .tb-iconbtn, .tb-iconbtn::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tb-btn, .tb-iconbtn { transition: none; } }
 
 /* ── Search screen ───────────────────────────────────────── */
 .tb-picker {
@@ -199,3 +202,29 @@ a { color: var(--tb-primary); }
 
 /* The field and the picker draw their own focus ring around the whole control. */
 .tb-search__input:focus-visible, .tb-picker select:focus-visible { outline: none; }
+
+/* ── Glossaries screen ───────────────────────────────────── */
+.tb-pagetitle { font-size: 1.75rem; font-weight: 700; line-height: 1.2; margin-bottom: var(--tb-space-2); }
+.tb-sectiontitle { font-size: 1.25rem; font-weight: 700; }
+.tb-subtitle { font-size: 1rem; font-weight: 600; }
+.tb-glossaries { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tb-space-6); }
+@media (min-width: 900px) { .tb-glossaries { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; } .tb-addpanel { position: sticky; top: var(--tb-space-4); } }
+.tb-sourcelist { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tb-space-3); }
+.tb-source { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tb-space-3) var(--tb-space-4); padding: var(--tb-space-4); }
+.tb-source__main { min-width: 0; flex: 1 1 220px; }
+.tb-source__name { font-weight: 600; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.tb-source__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tb-space-2); }
+.tb-field { display: grid; gap: var(--tb-space-1); }
+.tb-field__label { font-size: 0.875rem; font-weight: 600; color: var(--tb-secondary); }
+.tb-field__input {
+  min-height: 44px; padding: 0 var(--tb-space-3); font: inherit; color: var(--tb-text); background: var(--tb-surface);
+  border: 1.5px solid var(--tb-input-border); border-radius: var(--tb-radius-sm); width: 100%;
+}
+.tb-field__input:focus-visible { outline: none; border-color: var(--tb-brand); box-shadow: 0 0 0 3px var(--tb-focus); }
+.tb-field__input:disabled { opacity: 0.6; }
+.tb-alert { border: 1px solid var(--tb-error); color: var(--tb-error); border-radius: var(--tb-radius-md); padding: var(--tb-space-3) var(--tb-space-4); background: var(--tb-surface); }
+.tb-alert--info { border-color: var(--tb-border); color: var(--tb-text); }
+.tb-drop {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: var(--tb-space-3);
+  background: rgb(59 75 200 / 90%); color: #fff; font-size: 1.25rem; font-weight: 600; pointer-events: none;
+}

@@ -1,7 +1,7 @@
 export { Button, IconButton } from './Button'
 export { Card, EmptyState, Tag } from './Display'
 export { Dialog } from './Dialog'
-export { SearchField, Segmented } from './Fields'
+export { SearchField, Segmented, TextField } from './Fields'
 export { Icon } from './Icon'
 export { Menu, type MenuItem } from './Menu'
 export { ToastProvider, useToast } from './Toast'

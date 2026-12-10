@@ -59,10 +59,10 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-09) **Result and term detail:** term, full form, definition, domain tag, aliases and the alias that matched, source reference, glossary, author credit; Copy puts the definition on the clipboard and shows "Copied to clipboard". Two columns from 720 px, full-width view with Back on phones
 - [ ] **Browse A-Z** with letter headers and quick jump
 - [ ] **Add, edit and delete a term**; duplicate-ID safety as fixed in 1.1.0
-- [ ] **Glossaries screen:** list, active glossary, "All glossaries", term counts, last loaded time
-- [ ] **Add a glossary:** from a CSV or JSON file (button and drag and drop), from a source pack, from a web address, create an empty glossary
-- [ ] **Check for updates** on a glossary loaded from a web address
-- [ ] **Export** any glossary to CSV or JSON
+- [x] (2026-12-09) **Glossaries screen:** list, active glossary marked "Searching", "Search all glossaries", term counts, last loaded time, author; opens from the header
+- [x] (2026-12-09) **Add a glossary:** from a CSV or JSON file (button and drag and drop anywhere on the page), from a TermBox JSON pack, from a web address (https only, 5 MB, 20 s, already-have-it check), create an empty glossary
+- [x] (2026-12-09) **Check for updates** on a glossary loaded from a web address: counts new, changed and removed terms, asks before replacing
+- [x] (2026-12-09) **Export** any glossary to CSV or JSON (Download menu on each glossary; the JSON keeps the author)
 - [ ] **PIN protection:** set, lock, unlock, remove; auto-lock; forgotten-PIN wording as in the user guide
 - [ ] **Backup and restore** of the whole library (same file as the iPhone app where possible)
 - [ ] **Languages:** the 12 built-in languages and installing a language pack from a JSON file
@@ -73,7 +73,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 
 ## 5. Web-specific work
 
-- [ ] **Web address import and CORS:** a web page can only fetch addresses that allow it (the extension could fetch any). Raw GitHub files work. Show a clear message when a site blocks it, and offer "download the file and add it from your device"
+- [x] (2026-12-09) **Web address import and CORS:** a web page can only fetch addresses that allow it (the extension could fetch any). Raw GitHub files work. A blocked site gives a clear message pointing to Add from file (tested with a blocked request)
 - [ ] Installable web app (PWA): manifest, icons, service worker with scope `/termbox/web/`, works offline after the first load
 - [ ] Offline test: airplane mode after first load, reload, search works
 - [ ] Update flow: when a new version is available, tell the user (no silent breakage)
@@ -91,8 +91,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 37 browser tests so far, 18 on the design gallery and 19 on search, in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
-- [ ] (gallery, dialog, menu and the search screen pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
+- [ ] (2026-12-09: 61 browser tests so far: design gallery 18, search 19, glossaries 24; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (gallery, dialog, menu, search and glossaries screens pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small
 - [ ] Storage test: fill to the browser limit and check the error message; clear data and check the app recovers cleanly

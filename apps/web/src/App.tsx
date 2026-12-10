@@ -1,19 +1,13 @@
-import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useEffect, useState } from 'react'
 import { DesignGallery } from './DesignGallery'
 import { Shell } from './Shell'
-import { boot } from './boot'
 import { I18nProvider, useT } from './i18n'
 import { type Route, parseHash } from './route'
+import { GlossariesScreen } from './screens/GlossariesScreen'
 import { SearchScreen } from './screens/SearchScreen'
-import { store } from './storage/browser'
 import { type ThemeMode, applyTheme, systemTheme } from './theme'
 import { Card, ToastProvider } from './ui'
-
-interface Library {
-  sources: GlossarySource[]
-  activeId: string | 'all' | null
-}
+import { useLibrary } from './useLibrary'
 
 export function App() {
   return (
@@ -29,9 +23,7 @@ function Screens() {
   const t = useT()
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash))
   const [theme, setTheme] = useState<ThemeMode>(systemTheme)
-  const [library, setLibrary] = useState<Library | null>(null)
-  const [terms, setTerms] = useState<TermEntry[]>([])
-  const [failed, setFailed] = useState(false)
+  const { library, terms, failed, actions } = useLibrary()
 
   useEffect(() => {
     const onChange = () => setRoute(parseHash(window.location.hash))
@@ -39,25 +31,6 @@ function Screens() {
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
   useEffect(() => applyTheme(theme), [theme])
-  useEffect(() => {
-    boot().then(setLibrary, () => setFailed(true))
-  }, [])
-  // The terms of the active glossary (or all of them), reloaded when the choice changes.
-  useEffect(() => {
-    if (!library) return
-    let stale = false
-    store.loadGlossary(library.sources, library.activeId).then(loaded => {
-      if (!stale) setTerms(loaded)
-    })
-    return () => {
-      stale = true
-    }
-  }, [library])
-
-  function selectSource(id: string | 'all') {
-    void store.setActiveSourceId(id)
-    setLibrary(l => (l ? { ...l, activeId: id } : l))
-  }
 
   const dark = theme === 'dark'
   return (
@@ -83,8 +56,10 @@ function Screens() {
           activeId={library?.activeId ?? null}
           terms={terms}
           loading={library === null}
-          onSelectSource={selectSource}
+          onSelectSource={actions.select}
         />
+      ) : route.name === 'glossaries' && library ? (
+        <GlossariesScreen sources={library.sources} activeId={library.activeId} actions={actions} />
       ) : (
         // The other screens are built in the next steps of docs/WEB-TASKLIST.md, section 4.
         <Card>

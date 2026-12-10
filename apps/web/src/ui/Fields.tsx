@@ -76,3 +76,54 @@ export function Segmented<T extends string>({
     </fieldset>
   )
 }
+
+// A labelled text field with an optional hint. The label is always visible: placeholders disappear
+// while typing and are not a label.
+export function TextField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  hint,
+  type = 'text',
+  inputMode,
+  disabled,
+}: {
+  label: string
+  value: string
+  onChange: (v: string) => void
+  placeholder?: string
+  hint?: string
+  type?: 'text' | 'url'
+  inputMode?: 'url' | 'text'
+  disabled?: boolean
+}) {
+  const id = useId()
+  const hintId = `${id}-hint`
+  return (
+    <div className="tb-field">
+      <label htmlFor={id} className="tb-field__label">
+        {label}
+      </label>
+      <input
+        id={id}
+        type={type}
+        inputMode={inputMode}
+        className="tb-field__input"
+        value={value}
+        placeholder={placeholder}
+        disabled={disabled}
+        aria-describedby={hint ? hintId : undefined}
+        onChange={e => onChange(e.target.value)}
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck={false}
+      />
+      {hint && (
+        <p id={hintId} className="tb-small tb-muted">
+          {hint}
+        </p>
+      )}
+    </div>
+  )
+}

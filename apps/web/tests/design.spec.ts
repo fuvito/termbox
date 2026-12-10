@@ -63,10 +63,11 @@ test('a tooltip shows on keyboard focus', async ({ page }) => {
   await page.keyboard.press('Shift+Tab') // move away and back with the keyboard, so focus-visible applies
   await page.keyboard.press('Tab')
   await expect(download).toBeFocused()
-  // The tooltip fades in over a fraction of a second.
-  await expect
-    .poll(() => download.evaluate(el => getComputedStyle(el, '::after').opacity))
-    .toBe('1')
+  expect(await download.evaluate(el => getComputedStyle(el, '::after').display)).toBe('block')
+  // and takes no room while hidden
+  await page.getByRole('button', { name: 'Switch to light mode' }).focus()
+  await page.getByRole('heading', { name: 'Design gallery' }).click()
+  expect(await download.evaluate(el => getComputedStyle(el, '::after').display)).toBe('none')
 })
 
 test('the menu works with the keyboard and gives focus back', async ({ page }) => {

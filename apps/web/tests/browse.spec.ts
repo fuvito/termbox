@@ -1,0 +1,119 @@
+import AxeBuilder from '@axe-core/playwright'
+import { type Page, expect, test } from '@playwright/test'
+
+const toast = (page: Page) => page.locator('.tb-toast-region')
+const detail = (page: Page) => page.locator('.tb-split__detail')
+const items = (page: Page) => page.locator('.tb-result')
+
+async function open(page: Page) {
+  await page.goto('#/browse')
+  await expect(page.getByRole('heading', { name: 'Browse', level: 1 })).toBeVisible()
+  await expect(items(page).first()).toBeVisible()
+}
+
+test('lists every term of the glossary, grouped A to Z with a letter header each', async ({ page }) => {
+  await open(page)
+  await expect(page.getByText('410 terms', { exact: true })).toBeVisible()
+  expect(await items(page).count()).toBe(410)
+  const letters = await page.locator('.tb-letter').allTextContents()
+  expect(letters).toEqual([...letters].sort((a, b) => (a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b))))
+  // every term sits under the header of its own first letter
+  const wrong = await page.evaluate(() =>
+    [...document.querySelectorAll('.tb-letter-group')].filter(g => {
+      const letter = g.querySelector('.tb-letter')?.textContent ?? ''
+      return [...g.querySelectorAll('.tb-term')].some(t => {
+        const c = (t.textContent ?? '')[0] ?? ''
+        return (/[a-z]/i.test(c) ? c.toUpperCase() : '#') !== letter
+      })
+    }).length,
+  )
+  expect(wrong).toBe(0)
+})
+
+test('a term is shown on the right from the start, and clicking another opens it', async ({ page }) => {
+  await open(page)
+  const first = await items(page).first().locator('.tb-term').textContent()
+  await expect(detail(page).locator('h2, h3').first()).toContainText(first ?? '')
+  await items(page).nth(3).click()
+  await expect(items(page).nth(3)).toHaveAttribute('aria-current', 'true')
+  const third = (await items(page).nth(3).locator('.tb-term').textContent()) ?? ''
+  await expect(detail(page)).toContainText(third)
+})
+
+test('jumping to a letter scrolls to it', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'Jump to M' }).click()
+  await expect(page.locator('.tb-letter', { hasText: /^M$/ })).toBeInViewport()
+})
+
+test('choosing another glossary or all of them changes the list', async ({ page }) => {
+  await open(page)
+  await page.getByRole('combobox').selectOption({ label: 'Cybersecurity' })
+  await expect(page.getByText('674 terms', { exact: true })).toBeVisible()
+  await page.getByRole('combobox').selectOption('all')
+  await expect(page.getByText('3,326 terms', { exact: true })).toBeVisible()
+  await expect(items(page).first().locator('.tb-tag--source')).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('combobox')).toHaveValue('all')
+})
+
+test('a new term appears in its place in the list; edit and delete work from here', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'Add term' }).click()
+  await page.getByRole('dialog').getByLabel('Term *').fill('Aaardvark')
+  await page.getByRole('dialog').getByLabel('Definition *').fill('An animal')
+  await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+  await expect(page.getByText('411 terms', { exact: true })).toBeVisible()
+  const mine = items(page).filter({ hasText: 'Aaardvark' })
+  await expect(mine).toHaveCount(1)
+  await mine.click()
+  await detail(page).getByRole('button', { name: 'Edit' }).click()
+  await page.getByRole('dialog').getByLabel('Definition *').fill('A burrowing animal')
+  await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click()
+  await expect(mine).toContainText('A burrowing animal')
+  await detail(page).getByRole('button', { name: 'Delete' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(toast(page)).toContainText('Deleted “Aaardvark”')
+  await expect(page.getByText('410 terms', { exact: true })).toBeVisible()
+})
+
+test('an empty glossary says so and offers Add term', async ({ page }) => {
+  await page.goto('#/glossaries')
+  await page.getByLabel('Glossary name').fill('Empty')
+  await page.getByRole('button', { name: 'Create' }).click()
+  await page.goto('#/browse')
+  await expect(page.getByText('No terms loaded.')).toBeVisible()
+  await page.getByRole('button', { name: 'Add term' }).first().click()
+  await expect(page.getByRole('dialog')).toContainText('Adding to: Empty')
+})
+
+test('the header button opens Browse', async ({ page }) => {
+  await page.goto('')
+  await page.getByRole('button', { name: 'Browse all terms A–Z' }).click()
+  await expect(page).toHaveURL(/#\/browse$/)
+})
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 800 } })
+  test('open a term, go back to the same list, nothing scrolls sideways', async ({ page }) => {
+    await open(page)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    const name = (await items(page).nth(2).locator('.tb-term').textContent()) ?? ''
+    await items(page).nth(2).click()
+    await expect(page.getByText(name).first()).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Delete' })).toBeVisible()
+    await page.getByRole('button', { name: 'Back' }).click()
+    await expect(items(page).first()).toBeVisible()
+  })
+})
+
+for (const scheme of ['light', 'dark'] as const) {
+  test(`accessibility, ${scheme} mode`, async ({ browser }) => {
+    const ctx = await browser.newContext({ colorScheme: scheme, baseURL: 'http://localhost:5174/termbox/web/' })
+    const page = await ctx.newPage()
+    await open(page)
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    await ctx.close()
+  })
+}

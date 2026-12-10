@@ -28,6 +28,7 @@ export const WEB_STRINGS: Record<string, string> = {
   'glossaries.allSources': 'Search all glossaries',
   'import.error.downloadWeb': 'Could not download the file. The address may be wrong, or the site does not let other websites read it. Download the file and use Add from file instead.',
   'import.error.file': 'Could not read {name}. Use a CSV file with "term" and "definition" columns, or a TermBox JSON pack.',
+  'browse.jump': 'Jump to {letter}',
   'term.added': 'Added “{term}” to {name}',
   'term.saved': 'Saved “{term}”',
   'term.deleted': 'Deleted “{term}”',

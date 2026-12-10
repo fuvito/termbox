@@ -1,0 +1,161 @@
+import { groupByLetter } from '@termbox/core/browse'
+import type { TermDraft } from '@termbox/core/edit'
+import type { GlossarySource, TermEntry } from '@termbox/core/types'
+import { useMemo, useState } from 'react'
+import { useT } from '../i18n'
+import { Card, EmptyState } from '../ui'
+import { useWide } from '../useWide'
+import { GlossaryPicker } from './GlossaryPicker'
+import { ResultItem } from './ResultItem'
+import { TermDetail } from './TermDetail'
+import { useTermEditing } from './useTermEditing'
+
+interface BrowseProps {
+  sources: GlossarySource[]
+  activeId: string | 'all' | null
+  terms: TermEntry[]
+  loading: boolean
+  onSelectSource: (id: string | 'all') => void
+  onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
+  onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
+}
+
+const letterId = (letter: string) => `tb-letter-${letter === '#' ? 'other' : letter}`
+
+// Every term of the chosen glossary, A to Z, grouped by first letter with a row of letters to jump to.
+// Like the search screen it gets the library as input and never touches storage itself.
+export function BrowseScreen({ sources, activeId, terms, loading, onSelectSource, onSaveTerm, onDeleteTerm }: BrowseProps) {
+  const t = useT()
+  const wide = useWide()
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+
+  const active = activeId === 'all' ? undefined : (sources.find(s => s.id === activeId) ?? sources[0])
+  const locked = !!active?.secured && activeId !== 'all' && terms.length === 0
+  const target = activeId !== 'all' && active && !active.secured ? active : undefined
+  const groups = useMemo(() => groupByLetter(terms), [terms])
+  const { sourceById, canEdit, add, edit, remove, dialogs } = useTermEditing({
+    sources,
+    target,
+    onSaveTerm,
+    onDeleteTerm,
+    onDeleted: () => setSelectedId(null),
+  })
+
+  const selected = terms.find(x => x.id === selectedId) ?? (wide ? groups[0]?.terms[0] : undefined)
+  const detailOnly = !wide && selectedId !== null && selected !== undefined
+
+  if (loading) {
+    return (
+      <p className="tb-muted" role="status">
+        {t('search.loading')}
+      </p>
+    )
+  }
+  if (sources.length === 0) {
+    return (
+      <Card>
+        <EmptyState
+          icon="book"
+          title={t('search.empty.body')}
+          action={
+            <a className="tb-btn tb-btn--primary" href="#/glossaries">
+              {t('search.empty.addGlossary')}
+            </a>
+          }
+        />
+      </Card>
+    )
+  }
+
+  const detail = selected && (
+    <TermDetail
+      term={selected}
+      source={sourceById.get(selected.sourceId)}
+      query=""
+      mode="term"
+      onBack={detailOnly ? () => setSelectedId(null) : undefined}
+      onEdit={canEdit(selected) ? () => edit(selected) : undefined}
+      onDelete={canEdit(selected) ? () => remove(selected) : undefined}
+    />
+  )
+
+  if (detailOnly) {
+    return (
+      <>
+        {detail}
+        {dialogs}
+      </>
+    )
+  }
+
+  return (
+    <div className="tb-split">
+      <div className="tb-stack tb-split__list">
+        <div className="tb-stack">
+          <h1 className="tb-h1">{t('browse.title')}</h1>
+          <GlossaryPicker
+            sources={sources}
+            value={activeId === 'all' ? 'all' : (active?.id ?? '')}
+            onChange={id => {
+              onSelectSource(id)
+              setSelectedId(null)
+            }}
+            onAddTerm={target ? () => add() : undefined}
+          />
+          {!locked && terms.length > 0 && <p className="tb-small tb-muted">{t('browse.termCount', { count: terms.length.toLocaleString() })}</p>}
+        </div>
+
+        {locked ? (
+          <Card>
+            <EmptyState icon="lock" title={t('browse.lockedTitle', { name: active?.name ?? '' })}>
+              {t('browse.lockedBody')}
+            </EmptyState>
+          </Card>
+        ) : terms.length === 0 ? (
+          <Card>
+            <EmptyState icon="book" title={t('browse.noTerms')}>
+              {target && <button type="button" className="tb-btn" onClick={() => add()}>{t('sources.addTerm.title')}</button>}
+            </EmptyState>
+          </Card>
+        ) : (
+          <>
+            <nav className="tb-letters" aria-label={t('browse.title')}>
+              {groups.map(g => (
+                <button
+                  key={g.letter}
+                  type="button"
+                  className="tb-letters__btn"
+                  aria-label={t('browse.jump', { letter: g.letter === '#' ? '0–9 / #' : g.letter })}
+                  onClick={() => document.getElementById(letterId(g.letter))?.scrollIntoView({ block: 'start' })}
+                >
+                  {g.letter}
+                </button>
+              ))}
+            </nav>
+            {groups.map(g => (
+              <section key={g.letter} className="tb-letter-group">
+                <h2 id={letterId(g.letter)} className="tb-letter">
+                  {g.letter}
+                </h2>
+                <ul className="tb-results">
+                  {g.terms.map(r => (
+                    <li key={r.id}>
+                      <ResultItem
+                        r={r}
+                        selected={wide && selected?.id === r.id}
+                        sourceName={activeId === 'all' ? sourceById.get(r.sourceId)?.name : undefined}
+                        onOpen={() => setSelectedId(r.id)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </>
+        )}
+      </div>
+      {dialogs}
+      {wide && <div className="tb-split__detail">{detail}</div>}
+    </div>
+  )
+}

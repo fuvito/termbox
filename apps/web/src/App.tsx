@@ -3,6 +3,7 @@ import { DesignGallery } from './DesignGallery'
 import { Shell } from './Shell'
 import { I18nProvider, useT } from './i18n'
 import { type Route, parseHash } from './route'
+import { BrowseScreen } from './screens/BrowseScreen'
 import { GlossariesScreen } from './screens/GlossariesScreen'
 import { SearchScreen } from './screens/SearchScreen'
 import { type ThemeMode, applyTheme, systemTheme } from './theme'
@@ -52,6 +53,18 @@ function Screens() {
         <DesignGallery />
       ) : route.name === 'search' ? (
         <SearchScreen
+          sources={library?.sources ?? []}
+          activeId={library?.activeId ?? null}
+          terms={terms}
+          loading={library === null}
+          onSelectSource={actions.select}
+          onSaveTerm={async (sourceId, draft, termId) => {
+            await actions.saveTerm(sourceId, draft, termId)
+          }}
+          onDeleteTerm={actions.deleteTerm}
+        />
+      ) : route.name === 'browse' ? (
+        <BrowseScreen
           sources={library?.sources ?? []}
           activeId={library?.activeId ?? null}
           terms={terms}

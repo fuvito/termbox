@@ -1,10 +1,9 @@
-import type { GlossarySource } from '@termbox/core/types'
-import type { SearchResult } from '@termbox/core/search'
+import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { Button, Card, Tag, useToast } from '../ui'
 import { plain, useT } from '../i18n'
 import { Marked } from './Marked'
 
-// One opened term: everything about it, and Copy. (Edit and delete come in the next steps.)
+// One opened term: everything about it, with Copy, Edit and Delete.
 export function TermDetail({
   term,
   source,
@@ -14,7 +13,7 @@ export function TermDetail({
   onEdit,
   onDelete,
 }: {
-  term: SearchResult
+  term: TermEntry
   source: GlossarySource | undefined
   query: string
   mode: 'term' | 'definition'

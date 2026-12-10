@@ -5,14 +5,14 @@ import { DARK, LIGHT } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { StrictMode, useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { type Locale, LocaleCtx, makeT } from './locale'
+import { type Locale, LocaleCtx, makeT, BUILTIN_LOCALES } from './locale'
 import { AboutView } from './popup/AboutView'
 import { BrowseView } from './popup/BrowseView'
 import { PinModal, type PinModalMode } from './popup/PinModal'
 import { SearchView } from './popup/SearchView'
 import { SourcesView } from './popup/SourcesView'
 import { hasOriginPermission, loadFromUrl, type Prefs, prefersDark, useStoredPref } from './popup/shared'
-import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, getActiveSourceId, getSecureTerms, getSessionDek, getSources, loadGlossary, setSessionDek, setSources, setTerms } from './storage'
+import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, getActiveSourceId, getSecureTerms, getSessionDek, getSources, loadGlossary, setSessionDek, setSources, setTerms, StorageError } from './storage'
 
 type Screen = 'search' | 'sources' | 'about' | 'browse'
 
@@ -125,6 +125,25 @@ function App() {
     })
   }, [reload])
 
+  // any failed save shows a message, wherever it started
+  const [saveProblem, setSaveProblem] = useState<StorageError | null>(null)
+  useEffect(() => {
+    const onRejected = (e: PromiseRejectionEvent) => {
+      if (e.reason instanceof StorageError) {
+        e.preventDefault()
+        setSaveProblem(e.reason)
+      }
+    }
+    window.addEventListener('unhandledrejection', onRejected)
+    return () => window.removeEventListener('unhandledrejection', onRejected)
+  }, [])
+
+  // the page language follows the chosen language, so screen readers use the right voice
+  useEffect(() => {
+    if (BUILTIN_LOCALES.includes(locale)) document.documentElement.lang = locale
+    else document.documentElement.removeAttribute('lang') // a custom pack: let the browser decide
+  }, [locale])
+
   const localeCtxValue = { locale, setLocale, t: makeT(locale) }
 
   return (
@@ -138,6 +157,13 @@ function App() {
       flexDirection: 'column',
       borderRadius: 12,
     }}>
+      {saveProblem && (
+        <div role="alert" style={{ background: '#fef2f2', color: '#991b1b', padding: '8px 12px', fontSize: 13, display: 'flex', gap: 8, alignItems: 'center' }}>
+          <span style={{ flex: 1 }}>{localeCtxValue.t(saveProblem.quota ? 'sources.error.storageFull' : 'sources.error.saveFailed')}</span>
+          <button type="button" onClick={() => setSaveProblem(null)} aria-label={localeCtxValue.t('sources.url.dismiss')}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: 16 }}>×</button>
+        </div>
+      )}
       {screen === 'search' && (
         <SearchView
           sources={appData.sources}

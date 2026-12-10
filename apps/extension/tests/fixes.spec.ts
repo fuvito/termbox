@@ -1,0 +1,108 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, type Page, test } from '@playwright/test'
+
+// Focus when the popup opens, failed saves, long words, page language and colour contrast.
+
+const A = 'fix-a'
+const B = 'fix-b'
+const src = (id: string, name: string, extra: object = {}) => ({ id, name, type: 'file', url: null, termCount: 1, lastLoaded: new Date().toISOString(), autoRefresh: false, secured: false, author: null, authorUrl: null, ...extra })
+const term = (id: string, t: string) => ({ id: `${id}_0`, term: t, fullForm: null, definition: `${t} means something`, domain: null, sourceReference: null, aliases: [], sourceId: id })
+
+async function open(page: Page, opts: { second?: boolean; locked?: boolean; extra?: Record<string, string>; active?: string; dark?: boolean } = {}) {
+  await page.emulateMedia({ colorScheme: opts.dark ? 'dark' : 'light' })
+  await page.addInitScript(({ opts, A, B, sources, terms }) => {
+    const P = '__termbox_'
+    const list = opts.second ? sources : [sources[0]]
+    if (opts.locked) list[1] = { ...list[1], secured: true }
+    localStorage.setItem(`${P}termbox_sources`, JSON.stringify(list))
+    for (const [id, t] of Object.entries(terms)) localStorage.setItem(`${P}termbox_terms_${id}`, JSON.stringify(t))
+    localStorage.setItem(`${P}termbox_prefs`, JSON.stringify({ activeSourceId: opts.active ?? A }))
+    for (const [k, v] of Object.entries(opts.extra ?? {})) localStorage.setItem(k, v)
+    void B
+  }, { opts, A, B, sources: [src(A, 'Alpha'), src(B, 'Beta')], terms: { [A]: [term(A, 'API')], [B]: [term(B, 'APIX')] } })
+  await page.goto('/popup.html?noinit')
+}
+
+const box = (page: Page) => page.getByPlaceholder('Search terms…')
+
+test('the search box has focus when the popup opens, so typing goes straight into it', async ({ page }) => {
+  await open(page)
+  await expect(box(page)).toBeFocused()
+  await page.keyboard.type('api')
+  await expect(box(page)).toHaveValue('api')
+})
+
+test('a remembered search is selected, so typing replaces it', async ({ page }) => {
+  await open(page, { extra: { lastQuery: 'ci' } })
+  await expect(box(page)).toHaveValue('ci')
+  await expect(box(page)).toBeFocused()
+  await page.keyboard.type('api')
+  await expect(box(page)).toHaveValue('api')
+})
+
+test('a long word with no spaces stays inside the popup in "No results"', async ({ page }) => {
+  await open(page)
+  await box(page).fill('x'.repeat(120))
+  const msg = page.getByRole('status').filter({ hasText: 'No results' })
+  await expect(msg).toBeVisible()
+  const [scroll, client] = await msg.evaluate(e => [e.scrollWidth, e.clientWidth])
+  expect(scroll).toBeLessThanOrEqual(client)
+})
+
+test('the page language follows the chosen language', async ({ page }) => {
+  await open(page)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await page.evaluate(() => localStorage.setItem('pref_locale', JSON.stringify('de')))
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+})
+
+test.describe('when the storage is full', () => {
+  const full = (page: Page) => page.evaluate(() => localStorage.setItem('__termbox_fail_writes', '1'))
+
+  test('adding a term says so and does not pretend it worked', async ({ page }) => {
+    await open(page)
+    await box(page).waitFor()
+    await page.getByTitle(/Manage glossaries/).click()
+    await page.getByTitle('Add term').first().click()
+    await page.getByPlaceholder(/Term/).first().fill('NEWTERM')
+    await page.getByPlaceholder(/Definition/).first().fill('should not be saved')
+    await full(page)
+    await page.getByRole('button', { name: 'Add term', exact: true }).last().click()
+    await expect(page.getByRole('alert')).toContainText('Not enough storage space')
+  })
+
+  test('importing a file shows the message and leaves no empty glossary behind', async ({ page }) => {
+    await open(page)
+    await box(page).waitFor()
+    await page.getByTitle(/Manage glossaries/).click()
+    const before = await page.evaluate(() => JSON.parse(localStorage.getItem('__termbox_termbox_sources') ?? '[]').length)
+    await full(page)
+    await page.locator('input[type=file]').setInputFiles({ name: 'big.csv', mimeType: 'text/csv', buffer: Buffer.from('term,definition\nABC,Alphabet\n') })
+    await expect(page.getByText('Not enough storage space').first()).toBeVisible()
+    const after = await page.evaluate(() => JSON.parse(localStorage.getItem('__termbox_termbox_sources') ?? '[]').length)
+    expect(after).toBe(before)
+  })
+})
+
+for (const dark of [false, true]) {
+  test.describe(dark ? 'dark, two glossaries and one locked' : 'light, two glossaries and one locked', () => {
+    const axe = async (page: Page) =>
+      (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations.map(v => `${v.id}: ${v.nodes.map(n => `${n.target.join(' ')} ${n.any[0]?.message ?? ''}`).slice(0, 2).join(' | ')}`)
+
+    test('search results with a glossary badge have no violations', async ({ page }) => {
+      await open(page, { second: true, active: 'all', dark })
+      await box(page).fill('api')
+      await expect(page.locator('li').nth(1)).toBeVisible()
+      expect(await axe(page)).toEqual([])
+    })
+
+    test('the glossaries list with a locked glossary has no violations', async ({ page }) => {
+      await open(page, { second: true, locked: true, dark })
+      await box(page).waitFor()
+      await page.getByTitle(/Manage glossaries/).click()
+      await expect(page.getByTitle('Locked — click to unlock')).toBeVisible()
+      expect(await axe(page)).toEqual([])
+    })
+  })
+}

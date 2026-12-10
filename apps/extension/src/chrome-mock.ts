@@ -31,6 +31,13 @@ if (!g.chrome?.storage) {
         return Promise.resolve(result)
       },
       set(items: Record<string, unknown>, cb?: () => void) {
+        // tests set this switch to behave like a full storage quota
+        const full = localStorage.getItem('__termbox_fail_writes') !== null
+        if (full) {
+          g.chrome.runtime.lastError = { message: 'QUOTA_BYTES quota exceeded' }
+          try { cb?.() } finally { g.chrome.runtime.lastError = undefined }
+          return Promise.resolve()
+        }
         for (const [k, v] of Object.entries(items)) {
           try { localStorage.setItem(PFX + k, JSON.stringify(v)) } catch {}
         }

@@ -13,12 +13,31 @@ function storageGet<T>(key: string): Promise<T | undefined> {
   })
 }
 
+// A failed write (most often: the storage quota is full). The browser reports it through
+// chrome.runtime.lastError inside the callback; ignoring it made a failed save look like a success.
+export class StorageError extends Error {
+  readonly quota: boolean
+  constructor(message: string) {
+    super(message)
+    this.name = 'StorageError'
+    this.quota = /quota/i.test(message)
+  }
+}
+
+function done(resolve: () => void, reject: (e: Error) => void) {
+  return () => {
+    const err = chrome.runtime?.lastError
+    if (err) reject(new StorageError(err.message ?? 'Could not save'))
+    else resolve()
+  }
+}
+
 function storageSet(key: string, value: unknown): Promise<void> {
-  return new Promise(resolve => chrome.storage.local.set({ [key]: value }, resolve))
+  return new Promise((resolve, reject) => chrome.storage.local.set({ [key]: value }, done(resolve, reject)))
 }
 
 function storageRemove(key: string): Promise<void> {
-  return new Promise(resolve => chrome.storage.local.remove(key, resolve))
+  return new Promise((resolve, reject) => chrome.storage.local.remove(key, done(resolve, reject)))
 }
 
 // chrome.storage.session — persists across popup open/close, cleared on browser restart

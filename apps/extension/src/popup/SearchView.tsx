@@ -123,7 +123,6 @@ export function SearchView({
   const fs = prefs.fontSize
   const { t, locale } = useLocale()
 
-  useEffect(() => { inputRef.current?.focus() }, [])
 
   // remembered for the next time the popup opens, once typing pauses
   useEffect(() => {
@@ -162,6 +161,20 @@ export function SearchView({
     : null
   const activeIsLocked = activeSrc?.secured && !unlockedSources.has(activeSrc.id)
   const canSearch = query.trim().length >= 1 && !noSources && !activeIsLocked
+
+  // The box does not exist until the glossaries have loaded, so focus it when it appears (and again
+  // after an unlock). The first time, select a remembered search so typing replaces it.
+  const firstFocus = useRef(true)
+  const boxShown = !noSources && !activeIsLocked
+  useEffect(() => {
+    const box = inputRef.current
+    if (!boxShown || !box) return
+    box.focus()
+    if (firstFocus.current) {
+      box.select()
+      firstFocus.current = false
+    }
+  }, [boxShown])
   // results follow the query, mode and glossary, so nothing goes stale when one changes
   const { results, hasMore } = useMemo(
     () => canSearch ? rankTerms(glossary, query, searchMode, limit) : { results: [] as SearchResult[], hasMore: false },
@@ -359,7 +372,7 @@ export function SearchView({
             </div>
 
             {hasSearched && results.length === 0 && (
-              <p role="status" style={{ fontSize: fs, color: theme.muted, padding: '14px 16px' }}>
+              <p role="status" style={{ fontSize: fs, color: theme.muted, padding: '14px 16px', overflowWrap: 'anywhere' }}>
                 {t('search.noResults', { query })}
               </p>
             )}
@@ -428,7 +441,7 @@ export function SearchView({
                             </span>
                           )}
                           {showSourceBadge && sourceMap[r.sourceId] && (
-                            <span style={{ fontSize: fs - 2, color: theme.muted, background: theme.border, borderRadius: 4, padding: '1px 6px', marginLeft: 'auto' }}>
+                            <span style={{ fontSize: fs - 2, color: theme.secondary, background: theme.border, borderRadius: 4, padding: '1px 6px', marginLeft: 'auto' }}>
                               {sourceMap[r.sourceId]}
                             </span>
                           )}

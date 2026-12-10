@@ -116,7 +116,7 @@ export function BrowseView({
                         </span>
                       )}
                       {showSourceBadge && sourceMap[term.sourceId] && (
-                        <span style={{ fontSize: fs - 2, color: theme.muted, background: theme.border, borderRadius: 4, padding: '1px 6px', marginLeft: 'auto' }}>
+                        <span style={{ fontSize: fs - 2, color: theme.secondary, background: theme.border, borderRadius: 4, padding: '1px 6px', marginLeft: 'auto' }}>
                           {sourceMap[term.sourceId]}
                         </span>
                       )}

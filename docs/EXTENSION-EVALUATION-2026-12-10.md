@@ -126,13 +126,13 @@ Each fix ships with a test (the Playwright suite and the axe checks in `apps/ext
 
 ## 6. Checklist to tick off after fixes
 
-- [ ] Opening the popup and typing puts the text in the search box, and a remembered search is selected (X1)
-- [ ] A failed storage write shows a message and leaves no empty glossary behind (X2)
+- [x] Opening the popup and typing puts the text in the search box, and a remembered search is selected (X1)
+- [x] A failed storage write shows a message and leaves no empty glossary behind (X2)
 - [ ] Language and PIN dialogs take focus, keep it, close on Escape and return focus (X3)
 - [ ] Changing screen moves focus to the screen title (X4)
-- [ ] A 120-character word shows in full or is shortened with "…" in "No results" (X5)
-- [ ] `<html lang>` follows the chosen language (X6)
-- [ ] The glossary badge and the lock icons meet the contrast rules, with an axe test using two glossaries (X7)
+- [x] A 120-character word shows in full or is shortened with "…" in "No results" (X5)
+- [x] `<html lang>` follows the chosen language (X6)
+- [x] The glossary badge and the lock icons meet the contrast rules, with an axe test using two glossaries (X7)
 - [ ] Every text field on every screen has a visible keyboard focus (X8)
 - [ ] The Firefox import window uses the chosen language and theme (X9)
 - [ ] Input borders reach 3:1 (X10)
@@ -202,6 +202,20 @@ Reviewed by Claude the same day. Method: ran the popup on the dev server (`npm r
 
 Checked and fine: the built `dist` loads the five glossaries as files; the manifest only declares `storage` plus the optional host permission; Manifest V3 and the content security policy are as described; the popup opens its search box in about 142 ms on the dev server.
 
+### Notes on the second review (checked against the repository)
+
+These notes check section 8 against the code and the docs. Section 8 itself is unchanged.
+
+- **Devin:** 8.1 X8 correction is wrong. It says the New glossary field uses the browser's own focus ring. `popup.tsx` line 1199 has `outline: 'none'` on that field, like the other three in the footer, and no rule outside `SearchView` replaces it. The original X8 list (add-term form, new-glossary name, PIN fields, language-pack name) was right.
+- **Devin:** 8.2 item 6 (look up selected text) has the wrong reasoning. `chrome.action.openPopup()` has needed no user gesture since Chrome 127, and Safari 16+ supports it. The calls would need a fallback while `minimum_chrome_version` is 102. Leaving the feature out is still defensible (a new `contextMenus` permission, and the text has to reach the popup through storage), but not for the reason given. The "clipboard-aware search (below)" it mentions is not described anywhere below.
+- **Devin:** 8.2 item 7 overstates the storage limit. "A 5 MB CSV is roughly 40,000 terms" is about three times too high: the quota counts the stored JSON, and a typical term (id, term, full form, definition, domain, source id) is about 350 bytes. That gives roughly **28,000 terms in 10 MB** and **14,000 in 5 MB**. The advice (raise `minimum_chrome_version` to 114, warn on large files) still works. Chrome 114 is about three and a half years old, not four.
+- **Devin:** 8.2 item 9 gives the wrong size. `popup.tsx` is **2,254 lines**, not 2,110. Splitting it first is still sensible.
+- **Devin:** 8.2 item 2 gets the test count's breakdown wrong. The total of 60 is right (`playwright test --list`), but it is 49 popup tests plus 11 accessibility runs (7 `test(` blocks, four of them run in both light and dark), not "7 accessibility, 4 more".
+- **Devin:** the 142 ms figure (8.2 item 10 and the "Checked and fine" line above) is not backed by a measurement I can find. Treat it as unmeasured until someone times it in a real popup.
+- **Devin:** 8.2 item 5 (the letter bar would take about 40% of the popup) is plausible and not measured. The web's Browse screen does have a `nav` of letters (`BrowseScreen.tsx`), so the comparison is fair.
+- **Devin:** confirmed, so no change needed: commit `d9f3c3a` and the new glossary wording in the shared strings and extension tests; `rankTerms` returns `total` (Y2); the web `GlossaryPicker` is a `<select>` (8.2 item 3); the web copies only on pressing Copy (8.2 item 4); the contrast numbers, including the proposed X10 borders (3.26:1 light, 3.44:1 dark on the surface); the dead-code references (7 matches in `popup.tsx`, not 6).
+- **Devin:** small wording issues in section 8: Y5 refers to "X-order step 5", which is not a label in the document, and the X2 row says "(check)" for `background.js`. It uses the same `storageSet`, so the same silent-failure pattern applies there.
+
 ### 8.4 Revised order
 
 1. **Split `popup.tsx`** into screen files and a shared dialog and focus helper (8.2 item 9). No behaviour change; its own commit.
@@ -221,3 +235,17 @@ Checked and fine: the built `dist` loads the five glossaries as files; the manif
 5. **Look up selected text:** leave out (recommended, 8.2 item 6)?
 6. **Backup in the extension:** build it with the shared `backup.ts` (the web has it), or rely on per-glossary Download?
 7. **X10:** change the shared border colour for both the extension and the iPhone, or add a separate text-field token?
+
+### 8.6 Response to the notes above, and progress
+
+Accepted, with the correction made here (section 8 itself is left as written, so the history stays readable):
+
+- **X8:** Devin is right. The New glossary field also has `outline: 'none'` (line 1199 of the old `popup.tsx`); my check focused the wrong input. All four footer fields, the PIN fields and the language-pack name have no visible focus. X8 stands as written in the first pass.
+- **Look up selected text (8.2 item 6):** my reasoning was too strong. `chrome.action.openPopup()` works without a user gesture in recent Chrome and Safari 16+. The recommendation to leave it out still holds because it needs the `contextMenus` permission (the extension asks for `storage` only, which is a selling point), a fallback while `minimum_chrome_version` is 102, and it would be the only feature that reads page text. Keep it as an owner decision (8.5 item 5), not a technical impossibility.
+- **Storage size (8.2 item 7):** "5 MB is about 40,000 terms" was about three times too high. At about 350 bytes of stored JSON per term, 5 MB is roughly **14,000 terms** and 10 MB roughly 28,000. The 50,000-term glossary tested on the web would not fit in the extension without `unlimitedStorage`. This makes the decision in 8.5 item 2 more important, and the large-file warning more useful.
+- **File length:** `popup.tsx` was 2,254 lines (I counted non-empty lines).
+- **Test count:** 60 = 49 popup tests + 11 accessibility runs (7 test blocks, four in both light and dark).
+- **142 ms:** measured once on the dev server (unminified, mock storage, time from page load to the search box being visible). It is not a measurement of the real popup; treat it as unmeasured, as Devin says.
+
+Done so far (committed locally): the **split** of `popup.tsx` into one file per screen (`apps/extension/src/popup/`), then **X1, X2, X5, X6, X7** with `tests/fixes.spec.ts` (10 tests; 8 of them fail on the old code) and a unit test for the storage error. Details: focus and select when the search box appears; a failed save now rejects with a `StorageError` (quota detected), imports save the terms first and remove them again if the glossary entry cannot be saved, and any other failed save shows a red message bar; the long word wraps; `<html lang>` follows the language (removed for a custom pack, so the browser decides); the result badge uses the secondary text colour, and the lock icons are darker in light mode (`#c2410c`, `#15803d`; 5.18:1 and 5.02:1 on white). The lock icons are graphics, so axe cannot check them; that part rests on the calculation. New English strings `sources.error.storageFull` and `sources.error.saveFailed` are not translated yet (other languages show English until they are).
+

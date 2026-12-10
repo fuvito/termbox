@@ -12,6 +12,7 @@ import {
   loadGlossary,setActiveSourceId,setSecureMeta, 
   setSecureTerms,
   setSessionDek,setSources,setTerms, 
+  StorageError,
 } from './storage'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
@@ -307,5 +308,29 @@ describe('loadGlossary', () => {
     await setSecureTerms('sec', terms, dek)
     await setSessionDek('sec', dek)
     expect(await loadGlossary([makeSource('sec', true)], 'sec')).toEqual(terms)
+  })
+})
+
+describe('a failed write', () => {
+  it('rejects with a StorageError that says the quota is full, instead of pretending it worked', async () => {
+    const lastError: { message?: string } = {}
+    const area = {
+      get(_k: string, cb: (r: Record<string, unknown>) => void) { cb({}) },
+      set(_i: Record<string, unknown>, cb: () => void) {
+        const runtime = (globalThis as unknown as { chrome: { runtime: { lastError?: { message: string } } } }).chrome.runtime
+        runtime.lastError = { message: 'QUOTA_BYTES quota exceeded' }
+        try { cb() } finally { runtime.lastError = undefined }
+        void lastError
+      },
+      remove(_k: string, cb: () => void) { cb() },
+    }
+    vi.stubGlobal('chrome', { storage: { local: area, session: area }, runtime: {} })
+    const err = await setTerms('s', []).catch(e => e)
+    expect(err).toBeInstanceOf(StorageError)
+    expect((err as StorageError).quota).toBe(true)
+  })
+
+  it('still resolves when there is no error', async () => {
+    await expect(setTerms('s', [])).resolves.toBeUndefined()
   })
 })

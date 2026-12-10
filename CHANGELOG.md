@@ -9,6 +9,11 @@ All notable changes to this project are documented here.
 ### Added
 - TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
 
+### Fixed
+- Browser extension: the search box now has focus when the popup opens, and a remembered search is selected so typing replaces it
+- Browser extension: a full storage no longer fails silently; importing a file or adding a term now says "Not enough storage space" and no empty glossary is left behind (English only for now)
+- Browser extension: a long word with no spaces is wrapped in "No results", the page language follows the chosen language for screen readers, and the glossary badge and the lock icons are easier to see
+
 ### Changed
 - Browser extension and iPhone: "sources" is now "glossaries" everywhere you see or hear it (for example **Glossaries**, **Manage glossaries**, **All glossaries**, **Delete glossary**); the Kinyarwanda and Kiswahili wording needs a native check
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy

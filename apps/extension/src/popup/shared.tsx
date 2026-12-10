@@ -1,3 +1,4 @@
+import type { StorageError } from '../storage'
 import { matchRange, splitMatch } from '@termbox/core/highlight'
 import { ICONS, type IconName } from '@termbox/core/icons'
 import type { Palette } from '@termbox/core/tokens'
@@ -107,3 +108,8 @@ export function Marked({ text, query, theme }: { text: string; query: string; th
   return <>{before}<mark style={{ background: theme.mark, color: 'inherit', borderRadius: 3, padding: '0 1px' }}>{match}</mark>{after}</>
 }
 
+
+// What to tell the person when a save fails.
+export function describeStorageError(t: (key: string) => string, err: StorageError): string {
+  return t(err.quota ? 'sources.error.storageFull' : 'sources.error.saveFailed')
+}

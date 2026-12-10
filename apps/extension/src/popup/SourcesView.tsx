@@ -2,12 +2,12 @@ import { csvToTermEntries, parseCsv, termEntriesToCsv, termEntriesToSourcePackJs
 import { addTerm as appendTerm, isCompleteDraft } from '@termbox/core/edit'
 import { importGlossary, uniqueName } from '@termbox/core/import'
 import { timeAgo } from '@termbox/core/time'
-import { BRAND } from '@termbox/core/tokens'
+import { BRAND, DARK } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../locale'
-import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, deleteTerms, getSecureTerms, getSessionDek, getSources, getTerms, setActiveSourceId, setSecureTerms, setSources, setTerms } from '../storage'
-import { BackButton, Icon, loadFromFile, loadFromUrl, type Prefs, requestOriginPermission, type Theme } from './shared'
+import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, deleteTerms, getSecureTerms, getSessionDek, getSources, getTerms, setActiveSourceId, setSecureTerms, setSources, setTerms, StorageError } from '../storage'
+import { BackButton, describeStorageError, Icon, loadFromFile, loadFromUrl, type Prefs, requestOriginPermission, type Theme } from './shared'
 
 export function SourcesView({
   sources,
@@ -62,12 +62,19 @@ export function SourcesView({
       const { source, terms } = importGlossary(content, filename, {
         id, existing: currentSources, fallbackName: t('autoName.default'),
       })
-      await setSources([...currentSources, source])
+      // the terms first: if the storage is full the list of glossaries never mentions a glossary
+      // that has no terms
       await setTerms(id, terms)
+      try {
+        await setSources([...currentSources, source])
+      } catch (err) {
+        await deleteTerms(id).catch(() => {})
+        throw err
+      }
       await setActiveSourceId(id)
       await onReload()
     } catch (err) {
-      setError((err as Error).message || t('sources.error.failedToLoad'))
+      setError(err instanceof StorageError ? describeStorageError(t, err) : (err as Error).message || t('sources.error.failedToLoad'))
     } finally {
       setLoadingId(null)
     }
@@ -323,7 +330,8 @@ export function SourcesView({
               {(() => {
                 const secured = source.secured
                 const unlocked = unlockedSources.has(source.id)
-                const color = secured ? (unlocked ? '#16a34a' : '#f97316') : theme.muted
+                const dark = theme.bg === DARK.bg // the brighter colours need a dark page; on white they are below 3:1
+                const color = secured ? (unlocked ? (dark ? '#16a34a' : '#15803d') : (dark ? '#f97316' : '#c2410c')) : theme.muted
                 const label = secured
                   ? (unlocked ? t('sources.lock.securedUnlocked') : t('sources.lock.locked'))
                   : t('sources.lock.addPin')

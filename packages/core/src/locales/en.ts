@@ -85,6 +85,8 @@ const en: Record<string, string> = {
   'sources.error.permissionNotGranted': 'Permission not granted — allow access to refresh this glossary.',
   'sources.error.failedToRefresh': 'Failed to refresh',
   'sources.error.failedToLoad': 'Failed to load file',
+  'sources.error.storageFull': 'Not enough storage space. Remove a glossary you no longer need, or use a smaller file. Nothing was saved.',
+  'sources.error.saveFailed': 'Could not save. Nothing was changed.',
   'sources.addTerm.addingTo': 'Adding to: {name}',
   'sources.addTerm.termPlaceholder': 'Term *',
   'sources.addTerm.fullFormPlaceholder': 'Full form (optional)',

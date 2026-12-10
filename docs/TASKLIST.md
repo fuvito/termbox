@@ -34,6 +34,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [ ] **Next phase: web version of TermBox** (accounts, glossaries users create, maintain and export, collection of ideas and glossary suggestions). Idea stage; notes and open questions in `docs/WEB-VERSION.md`. Next step: write the product brief
 - [x] (2026-12-09) Record the next phase (web version) in `docs/WEB-VERSION.md`
 - [x] (2026-12-09) Note that the Safari resubmission (video, reply, Notes) is the owner's to do later, when there is time
+- [x] (2026-12-09) Add "Where the code lives" to `docs/WEB-VERSION.md`: free web version in `apps/web`, anything private in a separate repository
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

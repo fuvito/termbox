@@ -27,11 +27,21 @@ A web version of TermBox that runs in any browser, with no install. It keeps wha
 - Public gallery of glossaries people choose to publish (the extension and app already have a "Browse glossaries" page on the landing site)
 - Import a web glossary into the extension or the iPhone app with one tap (the `termbox://import?url=` link already exists)
 
+## Where the code lives
+
+Proposal, recorded 2026-12-09. Not final until the product brief is written.
+
+- **Free web version: `apps/web` in this repository.** It fits the existing npm workspaces layout (`apps/extension`, `apps/mobile`, `packages/core`) and reuses `packages/core` for CSV and JSON parsing, search and source packs. A fix in `packages/core` then reaches the extension, the iPhone app and the web version together. Everything here is public and open source (MIT)
+- **Things that are not public: a separate private repository.** This repository is public on GitHub and anything committed to it stays in its history, so anything that should stay private must never be committed here. The public app has to work on its own, without the private repository
+- **Server side:** accounts and stored glossaries need a server and a database. Decide whether that code is public (in `apps/web`) or private (in the private repository, with `apps/web` calling it through an API)
+- **Hosting:** either part of the landing site (`fuat-landing`, Next.js on AWS Amplify) or its own deployment from `apps/web`. A separate deployment keeps the landing site simple and lets each one be released on its own
+- **Keep `packages/core` free of browser and server code**, so it can run in the extension, the app and the web version
+
 ## Questions to answer before building
 
 - **Principles:** the extensions and the app have no backend and no accounts, and `PRIVACY.md` says so. The web version changes this for the web only. Decide how to explain it, and what is stored on a server.
 - **Privacy and terms:** `PRIVACY.md` and `TERMS.md` need a web section (account data, what is stored, deletion). Apple and Google also ask for account deletion if the apps ever offer sign-in.
-- **Where it lives:** its own site, or part of the landing site (`fuat-landing`, Next.js on AWS Amplify), and which backend and database
+- **Backend and database:** which ones, and whether the server code is public (see "Where the code lives")
 - **Shared code:** `packages/core` (CSV and JSON parsing, search, source packs) is meant to be reused here; keep it free of browser and server code
 - **Content rules:** what can be published or suggested, and how it is moderated (see the glossary content checks in `docs/IMPROVEMENTS.md`)
 - **Sync with the apps:** whether the extension and the iPhone app can later sign in and sync, or only import and export

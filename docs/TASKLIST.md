@@ -70,6 +70,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) npm package `@termbox/search` (packages/search): search, import and ranking only (no encryption, backup, storage), built from the shared core source; README, test on the built output, dry-run pack 6.9 kB. Published by the owner as 0.1.0; clean install and import checked in Node and under node16 module resolution; library section added to USER-GUIDE (17) and README
 - [x] (2026-12-10) Embed loads only the chosen language: shared script 107 kB to 80 kB gzipped (about 3 kB per language), test that only one language file is fetched
 - [x] (2026-12-10) Embed: A–Z browse (Search / A–Z switch, letter buttons, `view=browse` option), tests in Chrome and Safari's engine incl. accessibility in light and dark
+- [x] (2026-12-10) Landing: channel cards on /termbox (extension, web, iPhone, developers; states follow the release flags) and a new /termbox/developers page (live embed preview with theme, start view and language options and a copy-paste snippet, npm `@termbox/search` section). Committed in the landing repo; push and sync of the prod fork waits for the owner's go-ahead. Still to do: a /termbox/extension page, an /termbox/iphone page when the App Store link exists
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

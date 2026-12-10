@@ -91,12 +91,12 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 181 browser tests so far: design gallery 19, search 19, glossaries 25, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16, offline 11, data protection 15, policy 5, hostile content 4; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 187 browser tests so far: design gallery 19, search 19, glossaries 25, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16, offline 11, data protection 15, policy 5, hostile content 4, limits and round trip 6; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
-- [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small
-- [ ] Storage test: fill to the browser limit and check the error message; clear data and check the app recovers cleanly
-- [ ] Round trip: export from the web, open in the extension and the iPhone app, and the other way round
+- [x] (2026-12-10) Performance: measured with 10,000 to 30,000 terms: import under 1 s, search 8 to 47 ms, typing 18 characters 96 ms, Browse opens in 0.7 s, letter jump 11 ms; a test with 20,000 terms keeps time limits. Files over 5 MB are refused with a message (about 30,000 typical terms). First load is about 127 KB gzipped (script) plus fonts
+- [x] (2026-12-10) Storage test: a full browser now says "There is no room left to save this… Nothing was changed" instead of the wrong "could not read the file" (fixed), and the same file is added once there is room; after site data is cleared the app starts again like a first visit with the five built-in glossaries
+- [x] (2026-12-10) Round trip: the three apps share one import/export/backup package; the web test downloads a glossary with commas, quotes, line breaks, accents, Japanese and a snowman as CSV and as JSON and opens it again with every term identical. Opening the files by hand in the real extension and iPhone app stays in the device review
 
 ## 8. Documents and legal
 

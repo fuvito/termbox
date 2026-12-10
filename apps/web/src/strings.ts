@@ -94,6 +94,7 @@ export const WEB_STRINGS: Record<string, string> = {
   'storage.used': 'Used: {used} of {quota} available',
   'storage.ask': 'Ask the browser to keep it',
   'storage.askDenied': 'The browser did not agree. Installing TermBox as an app, or using it often, usually helps.',
+  'storage.full': 'There is no room left to save this. Free some space on the device, or remove a glossary you no longer need, and try again. Nothing was changed.',
   'storage.safari': 'Safari may delete the data of websites you have not opened for about a week. Installing TermBox to your Home Screen (Share, then Add to Home Screen), or keeping a recent backup, protects your glossaries.',
   'browse.jump': 'Jump to {letter}',
   'term.added': 'Added “{term}” to {name}',

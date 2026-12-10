@@ -1,7 +1,7 @@
 import { BUILTIN_STRINGS, createT } from '@termbox/core/i18n'
 import { LinkError } from '@termbox/core/link'
 import { describe, expect, it } from 'vitest'
-import { describeImportError } from './errors'
+import { describeImportError, isStorageFull } from './errors'
 import { WEB_STRINGS } from './strings'
 
 const t = createT({ ...WEB_STRINGS, ...BUILTIN_STRINGS.en })
@@ -21,5 +21,14 @@ describe('describeImportError', () => {
   it('says something sensible for any other failure', () => {
     expect(describeImportError(t, new Error('boom'), 'a.csv')).toContain('a.csv')
     expect(describeImportError(t, new Error('boom'))).toBe('Could not download the file.')
+  })
+
+  it('says plainly when the storage is full, not that the file is unreadable', () => {
+    const full = Object.assign(new Error('x'), { name: 'QuotaExceededError' })
+    expect(describeImportError(t, full, 'a.csv')).toContain('no room left')
+    expect(describeImportError(t, full)).toContain('no room left')
+    expect(isStorageFull(full)).toBe(true)
+    expect(isStorageFull(new Error('x'))).toBe(false)
+    expect(isStorageFull(null)).toBe(false)
   })
 })

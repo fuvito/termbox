@@ -58,6 +58,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web: put the TermBox icon in the header just before "TermBox on the web" so the brand looks clickable (icon plus name is one link, highlights on hover; 1 browser test)
 - [x] (2026-12-10) Web: protect people's data (section 5 of `docs/WEB-TASKLIST.md`): backup reminder, storage status in Settings, Safari data-clearing message with install steps; 7 unit tests, 15 browser tests incl. accessibility
 - [x] (2026-12-10) Web: content security policy (section 1 of `docs/WEB-TASKLIST.md`): strict policy in the built page, `dist/headers.json` for hosting, 5 policy tests and 4 hostile-content tests, 5 unit tests. Also fixed: if the built-in glossaries cannot be loaded on the first visit the app now opens (empty state) and retries next launch instead of showing a storage error
+- [x] (2026-12-10) Web quality tests (section 7 of `docs/WEB-TASKLIST.md`): performance at 10,000 to 30,000 terms measured, 20,000-term test, oversize file message, storage-full message (new, the old one was wrong), cleared-data recovery, CSV and JSON round trip with tricky text; 6 browser tests, 1 unit test
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

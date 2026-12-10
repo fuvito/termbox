@@ -3,7 +3,7 @@ import { join, relative, resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import react from '@vitejs/plugin-react'
 import { type Plugin, defineConfig } from 'vitest/config'
-import { cspForPage, securityHeaders } from './security'
+import { cspForPage, securityHeaders } from './security.ts'
 
 const { version } = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf-8')) as {
   version: string

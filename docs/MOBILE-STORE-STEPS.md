@@ -98,18 +98,21 @@ If something needs fixing: change the code, bump nothing (build numbers increase
 
 ### Listing
 
-- [ ] **Screenshots:** at least one for iPhone with Dynamic Island, and one for **iPad 13-inch** only if iPad is supported; PNG or JPEG, **no alpha**
-- [ ] **Subtitle** (up to 30 characters; the draft is `Offline glossary & acronyms`), **description**, **keywords** (up to 100 characters), **promotional text** (optional)
-- [ ] **Support URL** `https://fuatyazar.com/termbox`; **Marketing URL** (optional); **Privacy Policy URL**
-- [ ] **Category** (Reference), **copyright** (`© Fuat Yazar`)
-- [ ] **App Privacy:** **Data Not Collected**
-- [ ] **Age rating:** complete the questionnaire
-- [ ] **Export compliance:** matches the declaration you set in `app.json`
-- [ ] **Pricing and availability:** Free; choose countries
-- [ ] **Select the build** for the version
-- [ ] **Notes for review:** no login; five glossaries are bundled; PIN protection optional; how to test "add from address" (give a link to a sample CSV in the repository such as `https://github.com/fuvito/termbox/blob/main/samples/cybersecurity.csv`)
-- [ ] **Version release:** manual, automatic, or phased
-- [ ] **Add for review** → **Submit to App Review**
+- [x] **Screenshots:** at least one for iPhone with Dynamic Island, and one for **iPad 13-inch** only if iPad is supported; PNG or JPEG, **no alpha**
+- [x] **Subtitle** (up to 30 characters; the draft is `Offline glossary & acronyms`), **description**, **keywords** (up to 100 characters), **promotional text** (optional)
+- [x] **Support URL** `https://fuatyazar.com/termbox`; **Marketing URL** (optional); **Privacy Policy URL**
+- [x] **Category** (Reference), **copyright** (`© Fuat Yazar`)
+- [x] **App Privacy:** **Data Not Collected**
+- [x] **Age rating:** complete the questionnaire
+- [x] **Export compliance:** matches the declaration you set in `app.json`
+- [x] **Pricing and availability:** Free; choose countries
+- [x] **Select the build** for the version
+- [x] **Notes for review:** no login; five glossaries are bundled; PIN protection optional; how to test "add from address" (give a link to a sample CSV in the repository such as `https://github.com/fuvito/termbox/blob/main/samples/cybersecurity.csv`)
+- [x] **Version release:** manual, automatic, or phased
+- [x] **Add for review** → **Submit to App Review**
+
+(Listing filled in and submitted to App Review by the owner on 2026-12-09. Screenshots went into the 6.1\"/6.3\" slot as 1206 x 2622 PNG copies; the 6.9\" files are 1320 x 2868.)
+
 - [ ] Respond to any reviewer message in App Store Connect; resubmit if rejected
 
 ---

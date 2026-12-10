@@ -201,6 +201,7 @@ export function GlossariesScreen({
                             {t('glossaries.search')}
                           </Button>
                         )}
+                        <div className="tb-source__icons">
                         {!locked && (
                           <Menu
                             label={`${t('glossaries.download')}: ${s.name}`}
@@ -246,6 +247,7 @@ export function GlossariesScreen({
                           />
                         )}
                         <IconButton icon="trash" label={`${t('sources.delete.title')}: ${s.name}`} onClick={() => setDeleting(s)} />
+                        </div>
                       </div>
                     </Card>
                   </li>

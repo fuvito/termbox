@@ -66,6 +66,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web: suggestions by email: "Send a suggestion" card on Help (Write an email, Copy the address) to termbox365@gmail.com; 3 unit tests, 8 browser tests incl. accessibility, phone width and that nothing leaves the page
 - [x] (2026-12-10) Web: embeddable version, first part (section 11 of `docs/WEB-TASKLIST.md`): iframe page `embed.html` (search and copy, theme and language options, in-memory), framing allowed for that page only, guide and privacy text, 5 unit tests, 17 browser tests plus 3 on the built app. Still to do: browse in the embed, web component, load one language only, live preview page on the landing site
 - [ ] Landing: refresh the copied web app, push `fuat-landing` and sync the production fork to deploy (you asked for it 2026-12-10)
+- [x] (2026-12-10) Web design review (section 7 of `docs/WEB-TASKLIST.md`): screenshots at three widths in light and dark reviewed; polish: grouped row buttons on phones, welcome card gap, two-column Settings on wide screens, link buttons not underlined. Owner: desktop and phone look good
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

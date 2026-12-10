@@ -27,6 +27,7 @@ a { color: var(--tb-primary); }
 .tb-btn:hover { background: var(--tb-bg); border-color: var(--tb-muted); }
 .tb-btn:active { transform: translateY(1px); }
 .tb-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.tb-btn { text-decoration: none; } /* buttons that are links (such as Write an email) */
 .tb-btn--primary { background: var(--tb-brand); border-color: var(--tb-brand); color: #fff; }
 .tb-btn--primary:hover { background: var(--tb-brand); filter: brightness(1.12); border-color: var(--tb-brand); }
 .tb-btn--danger { color: var(--tb-error); border-color: var(--tb-error); }
@@ -216,6 +217,8 @@ a { color: var(--tb-primary); }
 .tb-source__main { min-width: 0; flex: 1 1 220px; }
 .tb-source__name { font-weight: 600; font-size: 1.0625rem; overflow-wrap: anywhere; }
 .tb-source__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tb-space-2); }
+/* the icon buttons stay together, so on a narrow screen they wrap as one group under the main button */
+.tb-source__icons { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--tb-space-2); }
 .tb-field { display: grid; gap: var(--tb-space-1); }
 .tb-field__label { font-size: 0.875rem; font-weight: 600; color: var(--tb-secondary); }
 .tb-field__input {
@@ -249,6 +252,12 @@ a { color: var(--tb-primary); }
 .tb-h3 { font-size: 0.9375rem; font-weight: 700; color: var(--tb-secondary); }
 .tb-packs { list-style: none; display: grid; gap: var(--tb-space-2); }
 .tb-settings { max-width: 640px; }
+/* wide screens: two columns instead of one narrow column beside an empty page */
+@media (min-width: 1000px) {
+  .tb-settings { display: block; max-width: none; column-count: 2; column-gap: var(--tb-space-4); }
+  .tb-settings > h1 { column-span: all; margin-bottom: var(--tb-space-4); }
+  .tb-settings > * { break-inside: avoid; margin-bottom: var(--tb-space-4); }
+}
 select.tb-field__input { appearance: auto; }
 
 .tb-recovery { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.125rem; font-weight: 700; letter-spacing: 0.04em; padding: var(--tb-space-3) var(--tb-space-4); background: var(--tb-bg); border: 1px dashed var(--tb-input-border); border-radius: var(--tb-radius-md); overflow-wrap: anywhere; user-select: all; }
@@ -270,7 +279,7 @@ select.tb-field__input { appearance: auto; }
 .tb-table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
 .tb-table th, .tb-table td { text-align: left; padding: var(--tb-space-2) var(--tb-space-3); border-bottom: 1px solid var(--tb-border); vertical-align: top; }
 .tb-list { padding-left: var(--tb-space-5); display: grid; gap: var(--tb-space-2); }
-.tb-welcome { border-color: var(--tb-brand); }
+.tb-welcome { border-color: var(--tb-brand); margin-bottom: var(--tb-space-4); }
 .tb-steps { list-style: none; display: grid; gap: var(--tb-space-3); }
 .tb-steps li { display: flex; gap: var(--tb-space-3); align-items: flex-start; }
 .tb-steps__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--tb-tag); color: var(--tb-tag-text); display: flex; align-items: center; justify-content: center; }

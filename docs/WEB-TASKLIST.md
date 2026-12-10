@@ -51,7 +51,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-09) Dark mode that starts from the system setting, with a choice in the More menu (as in the extension); remembering the choice comes with Settings
 - [x] (2026-12-10) Text size setting (Small, Normal, Large, Largest), and a layout that still works at the largest size on a 320 px wide screen (tested on search, browse, glossaries and settings)
 - [x] (2026-12-09) Motion kept small and respectful of "reduce motion" (transitions under 0.15 s, switched off when the user asks)
-- [ ] Design review on real phone, tablet and laptop, light and dark
+- [ ] (2026-12-10: screenshots of every screen at 390, 820 and 1280 px wide in light and dark reviewed, and the owner found desktop and phone good; polish done: Glossaries row buttons stay grouped on a phone, a gap under the welcome card, Settings in two columns on wide screens, no underline on link buttons. Still to do: a pass on a real phone and tablet) Design review on real phone, tablet and laptop, light and dark
 
 ## 4. Features (same functions as the extension)
 

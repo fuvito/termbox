@@ -2,6 +2,8 @@
 
 Recorded 2026-12-09. This is the **next phase** of the project, after the browser extensions (Chrome, Edge, Firefox, Safari) and the iPhone app (Android later). It is at the **idea stage**: nothing is designed or decided yet. Items here are proposals, not commitments.
 
+> **Update 2026-12-09:** the first version is **local-first**: data stays in the browser and there is no server or accounts. The accounts, sharing and inbox ideas below are a later stage. See `docs/WEB-BRIEF.md`.
+
 ## What it is
 
 A web version of TermBox that runs in any browser, with no install. It keeps what people like about TermBox (fast search, glossaries, acronym lookup) and adds things the extension and the app cannot do on their own.

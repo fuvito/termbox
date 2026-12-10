@@ -31,6 +31,9 @@ describe('content security policy', () => {
     expect(app?.headers.map(h => h.key)).toEqual(
       expect.arrayContaining(['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']),
     )
-    expect(rules.find(r => r.source === '/termbox/web/sw.js')?.headers).toEqual([{ key: 'Cache-Control', value: 'no-cache' }])
+    expect(rules.find(r => r.source === '/termbox/web/sw.js')?.headers).toEqual([
+      { key: 'Cache-Control', value: 'no-cache' },
+      { key: 'Service-Worker-Allowed', value: '/termbox/web' },
+    ])
   })
 })

@@ -91,7 +91,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 187 browser tests so far: design gallery 19, search 19, glossaries 25, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16, offline 11, data protection 15, policy 5, hostile content 4, limits and round trip 6; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 188 browser tests so far: design gallery 19, search 19, glossaries 25, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16, offline 12, data protection 15, policy 5, hostile content 4, limits and round trip 6; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [x] (2026-12-10) Performance: measured with 10,000 to 30,000 terms: import under 1 s, search 8 to 47 ms, typing 18 characters 96 ms, Browse opens in 0.7 s, letter jump 11 ms; a test with 20,000 terms keeps time limits. Files over 5 MB are refused with a message (about 30,000 typical terms). First load is about 127 KB gzipped (script) plus fonts
@@ -109,9 +109,9 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 
 ## 9. Hosting at fuatyazar.com/termbox/web
 
-- [ ] Script in this repository: build `apps/web` and copy to `fuat-landing/public/termbox/web/`
-- [ ] Landing repository: rewrite `/termbox/web` to `/termbox/web/index.html` in `next.config.mjs`
-- [ ] Check the page, the service worker scope, the manifest and the icons at the real address
+- [x] (2026-12-10) Script in this repository: `npm run deploy:web` (scripts/deploy-web.mjs) builds `apps/web`, replaces `fuat-landing/public/termbox/web/` and writes `fuat-landing/termbox-web-headers.json`; it commits and pushes nothing
+- [x] (2026-12-10, change is in the landing working folder, not committed there) Landing repository: rewrites for `/termbox/web` and `/termbox/web/`, and the app's headers read from `termbox-web-headers.json` after the site-wide ones. The landing server removes a trailing slash, so the app's service worker, manifest and scope now cover `/termbox/web` with or without it (header `Service-Worker-Allowed`)
+- [x] (2026-12-10, through the landing server on this computer; repeat once after the real deploy) Check the page, the service worker scope, the manifest and the icons: page 200, worker takes control with scope `/termbox/web`, icons load, app opens offline at `/termbox/web`, `/termbox/web/` and with a `#` screen, headers and `no-cache` for `sw.js` as intended. The Vietnamese font is not kept offline by design
 - [ ] Later: let the landing build fetch and build `apps/web` itself, so built files are not committed
 
 ## 10. Release

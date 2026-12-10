@@ -60,6 +60,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web: content security policy (section 1 of `docs/WEB-TASKLIST.md`): strict policy in the built page, `dist/headers.json` for hosting, 5 policy tests and 4 hostile-content tests, 5 unit tests. Also fixed: if the built-in glossaries cannot be loaded on the first visit the app now opens (empty state) and retries next launch instead of showing a storage error
 - [x] (2026-12-10) Web quality tests (section 7 of `docs/WEB-TASKLIST.md`): performance at 10,000 to 30,000 terms measured, 20,000-term test, oversize file message, storage-full message (new, the old one was wrong), cleared-data recovery, CSV and JSON round trip with tricky text; 6 browser tests, 1 unit test
 - [x] (2026-12-10) Web documents (section 8 of `docs/WEB-TASKLIST.md`): PRIVACY.md, TERMS.md, USER-GUIDE.md, README.md and the changelog entry (under Unreleased) now cover the web version. Still open: the suggestions-by-email button, which needs the address
+- [x] (2026-12-10) Web hosting (section 9 of `docs/WEB-TASKLIST.md`): `npm run deploy:web` copies the build into the landing repo; landing `next.config.mjs` has the rewrite and headers (uncommitted in `fuat-landing`, waiting for your review); service worker, manifest and scope fixed to work with and without the trailing slash the landing server enforces; checked through the landing server
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

@@ -28,7 +28,7 @@ test('the manifest names the app, its scope and its icons, and every icon exists
   const res = await request.get('manifest.webmanifest')
   expect(res.ok()).toBe(true)
   const m = await res.json()
-  expect(m).toMatchObject({ name: 'TermBox', display: 'standalone', scope: '/termbox/web/', start_url: '/termbox/web/', theme_color: '#3B4BC8' })
+  expect(m).toMatchObject({ name: 'TermBox', display: 'standalone', scope: '/termbox/web', start_url: '/termbox/web', theme_color: '#3B4BC8' })
   expect(m.icons.some((i: { sizes: string }) => i.sizes === '192x192')).toBe(true)
   expect(m.icons.some((i: { sizes: string; purpose?: string }) => i.sizes === '512x512' && i.purpose === 'maskable')).toBe(true)
   for (const icon of m.icons as { src: string }[]) expect((await request.get(icon.src)).ok(), icon.src).toBe(true)
@@ -42,7 +42,7 @@ test('the service worker is scoped to the app and takes control after the first 
     const r = await navigator.serviceWorker.getRegistration()
     return { scope: r?.scope, script: r?.active?.scriptURL, controlled: !!navigator.serviceWorker.controller }
   })
-  expect(info.scope).toMatch(/\/termbox\/web\/$/)
+  expect(info.scope).toMatch(/\/termbox\/web$/)
   expect(info.script).toMatch(/\/termbox\/web\/sw\.js$/)
   expect(info.controlled).toBe(true)
 })
@@ -157,4 +157,20 @@ test('Settings explains how to install when the browser offers no prompt', async
   await page.goto('#/settings')
   await expect(page.getByRole('heading', { name: 'Use TermBox as an app' })).toBeVisible()
   await expect(page.getByText('Share, then Add to Home Screen')).toBeVisible()
+})
+
+test('the app opens offline at /termbox/web without the trailing slash, which is how the site serves it', async ({ page, context }) => {
+  await page.goto('')
+  await expect(page.getByRole('combobox')).toBeVisible()
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+    if (!navigator.serviceWorker.controller) await new Promise<void>(r => navigator.serviceWorker.addEventListener('controllerchange', () => r(), { once: true }))
+  })
+  await context.setOffline(true)
+  const origin = new URL(page.url()).origin
+  for (const path of ['/termbox/web', '/termbox/web/', '/termbox/web#/browse']) {
+    await page.goto(origin + path)
+    await expect(page.getByRole('heading', { level: 1 }).or(page.getByRole('combobox')).first(), path).toBeVisible()
+  }
+  await expect(page.getByRole('heading', { name: 'Browse', level: 1 })).toBeVisible()
 })

@@ -12,6 +12,7 @@
     "web": "npm run dev -w @termbox/web --",
     "build": "npm run build -w @termbox/extension --",
     "build:web": "npm run build -w @termbox/web --",
+    "deploy:web": "node scripts/deploy-web.mjs",
     "test:e2e": "npm run test:e2e -w @termbox/extension -- && npm run test:e2e -w @termbox/web --",
     "icons": "npm run icons -w @termbox/extension --",
     "screenshots": "npm run screenshots -w @termbox/extension --",

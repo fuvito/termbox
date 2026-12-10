@@ -51,7 +51,15 @@ export function securityHeaders(base: string): { source: string; headers: { key:
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
       ],
     },
-    // The service worker must be re-checked every time, or a new version is not noticed.
-    { source: `${base}sw.js`, headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+    {
+      source: `${base}sw.js`,
+      headers: [
+        // The service worker must be re-checked every time, or a new version is not noticed.
+        { key: 'Cache-Control', value: 'no-cache' },
+        // The page can be opened as /termbox/web and as /termbox/web/ (a host may remove the slash),
+        // so the worker covers both. A worker may only cover its own folder unless the host says more.
+        { key: 'Service-Worker-Allowed', value: base.replace(/\/$/, '') },
+      ],
+    },
   ]
 }

@@ -8,11 +8,14 @@
 
 const VERSION = '__VERSION__'
 const CACHE = `termbox-web-${VERSION}`
-const SCOPE = self.registration.scope // https://…/termbox/web/
+// The scope has no trailing slash (https://…/termbox/web) so the app is covered when opened with or
+// without one; DIR is the same with the slash, for resolving file names.
+const SCOPE = self.registration.scope.replace(/\/$/, '')
+const DIR = `${SCOPE}/`
 const FILES = __FILES__ // relative to the scope
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(f => new URL(f, SCOPE).href))))
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(f => new URL(f, DIR).href))))
 })
 
 self.addEventListener('activate', event => {
@@ -34,10 +37,11 @@ self.addEventListener('fetch', event => {
   const request = event.request
   if (request.method !== 'GET') return
   const url = new URL(request.url)
-  if (url.origin !== self.location.origin || !url.href.startsWith(SCOPE)) return
+  const path = url.origin + url.pathname // not the #hash: screens are addressed with it
+  if (path !== SCOPE && !path.startsWith(DIR)) return
   // Every address inside the app (screens are in the #hash) is the same page.
   if (request.mode === 'navigate') {
-    event.respondWith(caches.match(new URL('index.html', SCOPE).href).then(hit => hit || fetch(request)))
+    event.respondWith(caches.match(new URL('index.html', DIR).href).then(hit => hit || fetch(request)))
     return
   }
   event.respondWith(

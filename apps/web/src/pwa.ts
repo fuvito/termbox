@@ -10,6 +10,8 @@ const HOUR = 60 * 60 * 1000
 export function registerServiceWorker(onUpdate: (apply: () => void) => void): void {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
   const base = import.meta.env.BASE_URL
+  // without the trailing slash, so the app is also covered when opened as /termbox/web
+  const scope = base.replace(/\/$/, '')
   let applying = false
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -17,7 +19,7 @@ export function registerServiceWorker(onUpdate: (apply: () => void) => void): vo
   })
 
   navigator.serviceWorker
-    .register(`${base}sw.js`, { scope: base })
+    .register(`${base}sw.js`, { scope })
     .then(registration => {
       const offer = () => {
         const waiting = registration.waiting

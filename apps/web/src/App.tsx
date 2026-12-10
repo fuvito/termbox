@@ -79,7 +79,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           onDeleteTerm={actions.deleteTerm}
         />
       ) : route.name === 'settings' ? (
-        <SettingsScreen prefs={prefs} actions={prefActions} />
+        <SettingsScreen prefs={prefs} actions={prefActions} library={actions} ready={library !== null} />
       ) : route.name === 'glossaries' && library ? (
         <GlossariesScreen sources={library.sources} activeId={library.activeId} actions={actions} />
       ) : (

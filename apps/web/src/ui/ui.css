@@ -240,7 +240,7 @@ a { color: var(--tb-primary); }
 .tb-letters { display: flex; flex-wrap: wrap; gap: var(--tb-space-1); position: sticky; top: 0; z-index: 2; padding: var(--tb-space-2) 0; background: var(--tb-bg); }
 .tb-letters__btn { min-width: 36px; height: 36px; border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md); background: var(--tb-surface); color: var(--tb-text); font: inherit; font-weight: 600; cursor: pointer; }
 .tb-letters__btn:hover { border-color: var(--tb-brand); color: var(--tb-brand); }
-.tb-letter-group { content-visibility: auto; contain-intrinsic-size: auto 400px; scroll-margin-top: 56px; }
+.tb-letter-group { scroll-margin-top: 56px; }
 .tb-letter { font-size: 1.25rem; font-weight: 700; color: var(--tb-brand); padding: var(--tb-space-3) 0 var(--tb-space-2); scroll-margin-top: 56px; }
 
 .tb-h2 { font-size: 1.125rem; font-weight: 700; }

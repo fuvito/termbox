@@ -1,4 +1,5 @@
 import { decryptStr, encryptStr, importDekHex } from '@termbox/core/crypto'
+import type { SealedBlob } from '@termbox/core/secure'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 import type { KeyValueStore } from './kv'
 
@@ -21,6 +22,7 @@ export interface Prefs {
   theme?: 'system' | 'light' | 'dark'
   textSize?: 'small' | 'normal' | 'large' | 'xlarge'
   locale?: string
+  lastBackup?: string // when the last backup file was made (ISO time)
 }
 
 export type LangPacks = Record<string, Record<string, string>>
@@ -89,6 +91,10 @@ export function createStore(local: KeyValueStore, session: KeyValueStore) {
       const dek = await importDekHex(dekHex)
       await local.set(encTermsKey(sourceId), await encryptStr(dek, JSON.stringify(terms)))
     },
+    // The encrypted terms exactly as stored (for backups); they are never opened here.
+    getSecureBlob: async (sourceId: string): Promise<SealedBlob | null> =>
+      (await local.get<SealedBlob>(encTermsKey(sourceId))) ?? null,
+    setSecureBlob: (sourceId: string, blob: SealedBlob) => local.set(encTermsKey(sourceId), blob),
     deleteEncryptedBlob: (sourceId: string) => local.remove(encTermsKey(sourceId)),
 
     getSessionDek,

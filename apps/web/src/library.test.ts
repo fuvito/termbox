@@ -1,7 +1,8 @@
+import { BackupError } from '@termbox/core/backup'
 import { LinkError } from '@termbox/core/link'
 import type { GlossarySource } from '@termbox/core/types'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { addFromText, applyUpdate, compareWithDownload, createEmpty, deleteTerm, exportFile, type Library, removeSource, saveTerm } from './library'
+import { addFromText, applyUpdate, compareWithDownload, createEmpty, deleteTerm, exportFile, type Library, makeBackup, removeSource, restoreFromBackup, saveTerm } from './library'
 import { memoryKv } from './storage/kv'
 import { createStore, type Store } from './storage/store'
 
@@ -207,5 +208,71 @@ describe('saveTerm and deleteTerm', () => {
     const after = await deleteTerm(store, b.library, id, a.term.id)
     expect(after.sources[0]?.termCount).toBe(1)
     expect((await store.getTerms(id)).map(t => t.term)).toEqual(['B'])
+  })
+})
+
+describe('backup and restore', () => {
+  async function twoGlossaries() {
+    const a = await addFromText(store, empty, CSV, 'first.csv', { fallbackName: 'G' })
+    const b = await addFromText(store, a.library, 'term,definition\nGPU,Graphics\n', 'second.csv', { fallbackName: 'G' })
+    return { library: b.library, a: a.source, b: b.source }
+  }
+  const fresh = () => createStore(memoryKv(), memoryKv())
+
+  it('names the file after the date and holds every glossary with its terms', async () => {
+    const { library } = await twoGlossaries()
+    const b = await makeBackup(store, library, new Date('2026-12-10T08:00:00Z'))
+    expect(b.filename).toBe('termbox-backup-2026-12-10.json')
+    const data = JSON.parse(b.text)
+    expect(data.format).toBe('termbox-backup')
+    expect(data.sources).toHaveLength(2)
+    expect(Object.values(data.terms).flat()).toHaveLength(3)
+  })
+  it('restores a backup into an empty library, terms and all', async () => {
+    const { library } = await twoGlossaries()
+    const { text } = await makeBackup(store, library)
+    const other = fresh()
+    const r = await restoreFromBackup(other, empty, text)
+    expect(r).toMatchObject({ added: 2, skipped: 0 })
+    expect(r.library.sources.map(s => s.name)).toEqual(['First', 'Second'])
+    expect(await other.getSources()).toEqual(r.library.sources)
+    for (const s of r.library.sources) expect((await other.getTerms(s.id)).length).toBe(s.termCount)
+  })
+  it('adds only what is missing and changes nothing that is already there', async () => {
+    const { library, a } = await twoGlossaries()
+    const { text } = await makeBackup(store, library)
+    const withoutSecond = await removeSource(store, library, library.sources[1]?.id ?? '')
+    const edited = await saveTerm(store, withoutSecond, a.id, { term: 'New', fullForm: '', definition: 'Added after backup' }, null)
+    const r = await restoreFromBackup(store, edited.library, text)
+    expect(r).toMatchObject({ added: 1, skipped: 1 })
+    expect(r.library.sources).toHaveLength(2)
+    expect((await store.getTerms(a.id)).map(t => t.term)).toContain('New') // the edit survived
+  })
+  it('restoring the same file twice adds nothing the second time', async () => {
+    const { library } = await twoGlossaries()
+    const { text } = await makeBackup(store, library)
+    const r = await restoreFromBackup(store, library, text)
+    expect(r).toMatchObject({ added: 0, skipped: 2 })
+    expect(r.library.sources).toHaveLength(2)
+  })
+  it('carries a protected glossary over still encrypted', async () => {
+    const { library, a } = await twoGlossaries()
+    const meta = { sourceId: a.id, pinSalt: 's', pinEncDek: { iv: 'i', ct: 'c' }, recoverySalt: 'r', recoveryEncDek: { iv: 'i', ct: 'c' }, recoveryKeyHash: 'h' }
+    await store.setSecureMeta(meta)
+    await store.setSecureBlob(a.id, { iv: 'iv1', ct: 'ct1' })
+    const locked = { ...library, sources: library.sources.map(s => (s.id === a.id ? { ...s, secured: true } : s)) }
+    const { text } = await makeBackup(store, locked)
+    expect(text).not.toContain('Application Programming Interface')
+    const other = fresh()
+    const r = await restoreFromBackup(other, empty, text)
+    expect(r.added).toBe(2)
+    expect(await other.getSecureMeta(a.id)).toEqual(meta)
+    expect(await other.getSecureBlob(a.id)).toEqual({ iv: 'iv1', ct: 'ct1' })
+    expect(await other.getTerms(a.id)).toEqual([])
+  })
+  it('refuses a file that is not a backup and saves nothing', async () => {
+    await expect(restoreFromBackup(store, empty, 'nope')).rejects.toThrow(BackupError)
+    await expect(restoreFromBackup(store, empty, '{"terms": []}')).rejects.toThrow(BackupError)
+    expect(await store.getSources()).toEqual([])
   })
 })

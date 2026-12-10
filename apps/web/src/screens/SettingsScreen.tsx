@@ -1,18 +1,32 @@
+import { BackupError } from '@termbox/core/backup'
 import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack } from '@termbox/core/i18n'
 import { useId, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import type { TextSize, ThemePref } from '../settings'
 import { Button, Card, Dialog, Segmented, TextField, useToast } from '../ui'
+import type { GlossaryActions } from '../useLibrary'
 import type { PrefsActions, PrefsState } from '../usePrefs'
 
 const SIZES: TextSize[] = ['small', 'normal', 'large', 'xlarge']
 
 // Display and language. Gets the choices and the actions as props, so it never touches storage.
-export function SettingsScreen({ prefs, actions }: { prefs: PrefsState; actions: PrefsActions }) {
+export function SettingsScreen({
+  prefs,
+  actions,
+  library,
+  ready,
+}: {
+  prefs: PrefsState
+  actions: PrefsActions
+  library: Pick<GlossaryActions, 'backup' | 'restore'>
+  ready: boolean // the glossaries have finished loading
+}) {
   const t = useT()
   const toast = useToast()
   const selectId = useId()
   const fileRef = useRef<HTMLInputElement>(null)
+  const backupRef = useRef<HTMLInputElement>(null)
+  const [backupError, setBackupError] = useState<string | null>(null)
   const [pending, setPending] = useState<{ strings: Record<string, string>; code: string } | null>(null)
   const [replace, setReplace] = useState(false)
   const [removing, setRemoving] = useState<string | null>(null)
@@ -36,6 +50,28 @@ export function SettingsScreen({ prefs, actions }: { prefs: PrefsState; actions:
       setPending({ strings, code: suggestedCode.replace(/#/g, '') })
     } catch {
       setError(t('lang.error.notPack'))
+    }
+  }
+
+  async function makeBackup() {
+    setBackupError(null)
+    try {
+      await library.backup()
+      actions.markBackup()
+      toast(t('backup.saved'))
+    } catch {
+      setBackupError(t('backup.failed'))
+    }
+  }
+
+  async function restore(file: File | undefined) {
+    if (!file) return
+    setBackupError(null)
+    try {
+      const { added, skipped } = await library.restore(file)
+      toast(t('backup.done', { added, skipped }))
+    } catch (e) {
+      setBackupError(e instanceof BackupError ? t('backup.error') : t('backup.failed'))
     }
   }
 
@@ -131,6 +167,46 @@ export function SettingsScreen({ prefs, actions }: { prefs: PrefsState; actions:
                 </li>
               ))}
             </ul>
+          )}
+        </div>
+      </Card>
+
+      <Card>
+        <div className="tb-stack">
+          <h2 className="tb-h2">{t('backup.title')}</h2>
+          <p className="tb-small tb-muted">{t('backup.why')}</p>
+          <p className="tb-small" data-testid="last-backup">
+            {prefs.lastBackup
+              ? t('backup.last', { date: new Date(prefs.lastBackup).toLocaleString() })
+              : t('backup.never')}
+          </p>
+          <div>
+            <Button variant="primary" icon="download" disabled={!ready} onClick={() => void makeBackup()}>
+              {t('backup.create')}
+            </Button>
+          </div>
+          <p className="tb-small tb-muted">{t('backup.warning')}</p>
+          <p className="tb-small tb-muted">{t('backup.restoreHint')}</p>
+          <div>
+            <Button icon="refresh" disabled={!ready} onClick={() => backupRef.current?.click()}>
+              {t('backup.restore')}
+            </Button>
+            <input
+              ref={backupRef}
+              type="file"
+              accept=".json,application/json"
+              hidden
+              data-testid="backup-file"
+              onChange={e => {
+                void restore(e.target.files?.[0])
+                e.target.value = ''
+              }}
+            />
+          </div>
+          {backupError && (
+            <p role="alert" className="tb-alert">
+              {backupError}
+            </p>
           )}
         </div>
       </Card>

@@ -27,7 +27,7 @@ const pack = (name: string, extra: Record<string, string> = {}) =>
 
 async function installPack(page: Page, json: string, code: string, name = 'pack.json') {
   await page.getByRole('button', { name: 'Install from file…' }).click()
-  await page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(json) })
+  await page.locator('input[type=file]:not([data-testid])').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(json) })
   await page.getByRole('dialog').getByLabel('Language code').fill(code)
   await page.getByRole('dialog').getByRole('button', { name: 'Install' }).click()
 }
@@ -112,9 +112,9 @@ test('installing a language pack from a file adds it and switches to it', async 
 
 test('a pack that is not valid is refused with a message and nothing is installed', async ({ page }) => {
   await page.getByRole('button', { name: 'Install from file…' }).click()
-  await page.locator('input[type=file]').setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from('nope') })
+  await page.locator('input[type=file]:not([data-testid])').setInputFiles({ name: 'a.json', mimeType: 'application/json', buffer: Buffer.from('nope') })
   await expect(page.getByRole('alert')).toContainText('not valid JSON')
-  await page.locator('input[type=file]').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from('{"terms": []}') })
+  await page.locator('input[type=file]:not([data-testid])').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from('{"terms": []}') })
   await expect(page.getByRole('alert')).toContainText('not a language pack')
   await expect(page.getByText('No language packs installed.')).toBeVisible()
 })
@@ -124,7 +124,7 @@ test('installing a pack with a code already used asks before replacing', async (
   await expect(toast(page)).toContainText('ABC')
   await installPack(page, pack('Two', { 'settings.title': 'Ajustes-Y' }), 'abc')
   await expect(page.getByRole('dialog', { name: 'Replace ABC?' })).toBeVisible()
-  await page.getByRole('button', { name: 'Back' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Back' }).click()
   // back to choosing the code; nothing was replaced
   await expect(page.getByRole('dialog').getByLabel('Language code')).toHaveValue('abc')
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
@@ -161,7 +161,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.getByLabel('Idioma-X', { exact: true }).selectOption('en')
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     await page.getByRole('button', { name: 'Install from file…' }).click()
-    await page.locator('input[type=file]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(pack('Z')) })
+    await page.locator('input[type=file]:not([data-testid])').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(pack('Z')) })
     await expect(page.getByRole('dialog')).toBeVisible()
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })

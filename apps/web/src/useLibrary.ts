@@ -13,7 +13,9 @@ import {
   deleteTerm,
   exportFile,
   type Library,
+  makeBackup,
   removeSource,
+  restoreFromBackup,
   saveTerm,
 } from './library'
 import { store } from './storage/browser'
@@ -39,6 +41,8 @@ export interface GlossaryActions {
   download: (id: string, format: 'csv' | 'json') => Promise<void>
   saveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<TermEntry>
   deleteTerm: (sourceId: string, termId: string) => Promise<void>
+  backup: () => Promise<void>
+  restore: (file: File) => Promise<{ added: number; skipped: number }>
 }
 
 // Hands the user a file to save. The link is removed right away; the browser keeps the data.
@@ -128,6 +132,15 @@ export function useLibrary() {
     },
     async deleteTerm(sourceId, termId) {
       setLibrary(await deleteTerm(store, current(), sourceId, termId))
+    },
+    async backup() {
+      const b = await makeBackup(store, current())
+      saveFile(b.filename, 'application/json', b.text)
+    },
+    async restore(file) {
+      const r = await restoreFromBackup(store, current(), await file.text())
+      setLibrary(r.library)
+      return { added: r.added, skipped: r.skipped }
     },
     async download(id, format) {
       const source = current().sources.find(s => s.id === id)

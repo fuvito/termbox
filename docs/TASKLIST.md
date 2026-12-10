@@ -50,6 +50,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-09) Web: Browse A-Z screen (section 4 of `docs/WEB-TASKLIST.md`): letter groups, quick jump, open a term, same actions as search; 10 browser tests incl. accessibility. Search and Browse now share the picker, result row and term dialogs
 - [x] (2026-12-10) Web: Settings screen with display (theme: system/light/dark, text size) and languages (12 built-in, install and remove language packs from a JSON file); remembered between visits; 12 browser tests incl. accessibility. Also fixed: quick preference changes could overwrite each other; a dialog's close handler ran when the page closed it (broke Replace pack)
 - [ ] Xcode Cloud builds on every commit and fails (the Safari project is not in git): the workflow is set up in App Store Connect and has to be deleted or disabled there (reported 2026-12-10)
+- [x] (2026-12-10) Web: Backup and restore of the whole library from Settings (same backup file as the iPhone app; restore adds what is missing, changes nothing existing; shows when the last backup was made); 6 unit tests, 7 browser tests incl. accessibility. Also fixed: jumping to a letter in Browse could land in the wrong place (removed the lazy rendering that moved sections as they loaded)
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

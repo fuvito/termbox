@@ -9,6 +9,7 @@ export interface PrefsState {
   textSize: TextSize
   locale: string
   packs: LangPacks
+  lastBackup: string | null
 }
 
 export interface PrefsActions {
@@ -17,9 +18,10 @@ export interface PrefsActions {
   setLocale: (locale: string) => void
   installPack: (code: string, strings: Record<string, string>) => void
   removePack: (code: string) => void
+  markBackup: () => void
 }
 
-const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {} }
+const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null }
 
 // Display and language choices: loaded once, applied to the page as they change, and saved.
 // Needs a browser, so it is covered by the browser tests rather than unit tests.
@@ -37,6 +39,7 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
         textSize: p.textSize ?? 'normal',
         locale: knownLocale(p.locale, packs),
         packs,
+        lastBackup: p.lastBackup ?? null,
       })
     })
     return () => {
@@ -82,6 +85,11 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
       setPrefs(p => ({ ...p, packs, locale }))
       void store.setLangPacks(packs)
       void store.setPrefs({ locale })
+    }, []),
+    markBackup: useCallback(() => {
+      const lastBackup = new Date().toISOString()
+      setPrefs(p => ({ ...p, lastBackup }))
+      void store.setPrefs({ lastBackup })
     }, []),
   }
   return { prefs, actions }

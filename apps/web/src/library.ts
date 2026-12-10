@@ -1,3 +1,4 @@
+import { type BackupLibrary, backupFileName, createBackup, mergeBackup, parseBackup } from '@termbox/core/backup'
 import { termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
 import { addTerm, emptySource, exportFileName, isCompleteDraft, removeTerm, type TermDraft, updateTerm } from '@termbox/core/edit'
 import { importGlossary } from '@termbox/core/import'
@@ -136,4 +137,47 @@ export async function deleteTerm(store: Store, library: Library, sourceId: strin
   const sources = library.sources.map(s => (s.id === sourceId ? { ...s, termCount: next.length } : s))
   await store.setSources(sources)
   return { ...library, sources }
+}
+
+// Everything in the library as a backup holds it. Protected glossaries stay encrypted, as stored.
+async function gather(store: Store, library: Library): Promise<BackupLibrary> {
+  const terms: BackupLibrary['terms'] = {}
+  const secure: NonNullable<BackupLibrary['secure']> = {}
+  for (const s of library.sources) {
+    if (s.secured) {
+      const [meta, blob] = await Promise.all([store.getSecureMeta(s.id), store.getSecureBlob(s.id)])
+      if (meta && blob) secure[s.id] = { meta, blob }
+    } else {
+      terms[s.id] = await store.getTerms(s.id)
+    }
+  }
+  return { sources: library.sources, terms, secure }
+}
+
+export async function makeBackup(store: Store, library: Library, now = new Date()): Promise<{ filename: string; text: string }> {
+  return { filename: backupFileName(now), text: createBackup(await gather(store, library), now) }
+}
+
+// Adds the glossaries of a backup file that the library does not have. Nothing existing changes.
+// Throws BackupError when the file is not a backup.
+export async function restoreFromBackup(
+  store: Store,
+  library: Library,
+  content: string,
+): Promise<{ library: Library; added: number; skipped: number }> {
+  const incoming = parseBackup(content)
+  const merged = mergeBackup(await gather(store, library), incoming)
+  const known = new Set(library.sources.map(s => s.id))
+  for (const s of merged.library.sources) {
+    if (known.has(s.id)) continue
+    const sealed = merged.library.secure?.[s.id]
+    if (s.secured && sealed) {
+      await store.setSecureMeta(sealed.meta)
+      await store.setSecureBlob(s.id, sealed.blob)
+    } else {
+      await store.setTerms(s.id, merged.library.terms[s.id] ?? [])
+    }
+  }
+  await store.setSources(merged.library.sources)
+  return { library: { ...library, sources: merged.library.sources }, added: merged.added, skipped: merged.skipped }
 }

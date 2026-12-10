@@ -64,7 +64,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-09) **Check for updates** on a glossary loaded from a web address: counts new, changed and removed terms, asks before replacing
 - [x] (2026-12-09) **Export** any glossary to CSV or JSON (Download menu on each glossary; the JSON keeps the author)
 - [ ] **PIN protection:** set, lock, unlock, remove; auto-lock; forgotten-PIN wording as in the user guide
-- [ ] **Backup and restore** of the whole library (same file as the iPhone app where possible)
+- [x] (2026-12-10) **Backup and restore** of the whole library (same file format as the iPhone app, shared code in `packages/core/src/backup.ts`): Settings, Backup; restore adds what is missing and changes nothing; protected glossaries stay encrypted in the file; shows when the last backup was made
 - [x] (2026-12-10) **Languages:** the 12 built-in languages and installing a language pack from a JSON file (code naming, replace asking first, remove, falls back to English); kept between visits
 - [x] (2026-12-10) **Display settings:** appearance System/Light/Dark (System follows the computer live), text size; the More menu's dark mode entry uses the same choice
 - [ ] **About:** version, licence, privacy link, author credits
@@ -91,7 +91,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 96 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 103 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small

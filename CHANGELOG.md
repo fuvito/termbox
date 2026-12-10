@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
+- Browser extension: back up all glossaries to one file and restore from it (Glossaries screen); the file is the same as the web and iPhone backup, and protected glossaries stay encrypted
 - Browser extension: protected glossaries lock again after a time without use (choose 1, 5, 15, 30 minutes or never in the **⋯** menu; default 15)
 - Browser extension: a setting to stop copying the definition when you open a result (**⋯** menu)
 - Browser extension: a keyboard shortcut opens TermBox (Ctrl+Shift+K, Command+Shift+K on Mac; change it at chrome://extensions/shortcuts); About shows the key

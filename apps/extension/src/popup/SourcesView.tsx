@@ -6,6 +6,8 @@ import { BRAND, DARK } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../locale'
+import { BackupError } from '@termbox/core/backup'
+import { looksLikeBackup, makeBackup, restoreFromBackup } from '../backup'
 import { RowMenu } from './RowMenu'
 import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, deleteTerms, getSecureTerms, getSessionDek, getSources, getTerms, setActiveSourceId, setSecureTerms, setSources, setTerms, StorageError } from '../storage'
 import { BackButton, describeStorageError, Icon, loadFromFile, type Prefs, type Theme } from './shared'
@@ -37,6 +39,7 @@ export function SourcesView({
 }) {
   const [loadingId, setLoadingId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
   const [newGlossaryMode, setNewGlossaryMode] = useState(false)
   const [newGlossaryName, setNewGlossaryName] = useState('')
   const [addTermSourceId, setAddTermSourceId] = useState<string | null>(null)
@@ -54,7 +57,47 @@ export function SourcesView({
     return sources.find(s => s.id === sourceId)?.secured && !unlockedSources.has(sourceId)
   }
 
+  async function restoreBackupContent(content: string) {
+    setLoadingId('backup')
+    try {
+      const { added, skipped } = await restoreFromBackup(content)
+      setNotice(t('backup.done', { added, skipped }))
+      await onReload()
+    } catch (err) {
+      setError(err instanceof StorageError ? describeStorageError(t, err) : err instanceof BackupError ? t('backup.error') : (err as Error).message || t('sources.error.failedToLoad'))
+    } finally {
+      setLoadingId(null)
+    }
+  }
+
+  async function handleBackup() {
+    setError(null)
+    setNotice(null)
+    try {
+      const { filename, text } = await makeBackup()
+      const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8;' }))
+      const a = document.createElement('a')
+      a.href = url
+      a.download = filename
+      a.click()
+      URL.revokeObjectURL(url)
+      setNotice(`${t('backup.create')}: ${filename}`)
+    } catch (err) {
+      setError((err as Error).message || t('sources.error.failedToLoad'))
+    }
+  }
+
+  // A file chosen with "Add from file" or "Restore from backup": a backup file is restored, anything else is imported.
+  function openFilePicker() {
+    if (isFirefox) {
+      void chrome.windows.create({ url: chrome.runtime.getURL('importer.html'), type: 'popup', width: 380, height: 200 })
+    } else {
+      fileInputRef.current?.click()
+    }
+  }
+
   async function importFileContent(content: string, filename: string, currentSources: GlossarySource[] = sources) {
+    if (looksLikeBackup(content)) { await restoreBackupContent(content); return }
     const id = crypto.randomUUID()
     setLoadingId(id)
     try {
@@ -371,6 +414,23 @@ export function SourcesView({
           </div>
         })}
 
+        {/* Backup */}
+        <section aria-labelledby="backup-title" style={{ margin: '14px', padding: '12px', border: `1px solid ${theme.border}`, borderRadius: 8, background: theme.surface }}>
+          <h2 id="backup-title" style={{ fontSize: fs, fontWeight: 700, color: theme.text, margin: '0 0 6px' }}>{t('backup.title')}</h2>
+          <p style={{ fontSize: fs - 2, color: theme.secondary, lineHeight: 1.5, margin: '0 0 10px' }}>{t('backup.warning')}</p>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button type="button" onClick={() => { void handleBackup() }} disabled={isBusy || sources.length === 0}
+              style={{ flex: 1, background: 'none', border: `1px solid ${theme.border}`, borderRadius: 6, padding: '7px 6px', fontSize: fs - 1, cursor: 'pointer', color: theme.text, fontFamily: 'inherit', opacity: isBusy || sources.length === 0 ? 0.5 : 1 }}>
+              {t('backup.create')}
+            </button>
+            <button type="button" onClick={openFilePicker} disabled={isBusy}
+              style={{ flex: 1, background: 'none', border: `1px solid ${theme.border}`, borderRadius: 6, padding: '7px 6px', fontSize: fs - 1, cursor: 'pointer', color: theme.text, fontFamily: 'inherit', opacity: isBusy ? 0.5 : 1 }}>
+              {t('backup.restore')}
+            </button>
+          </div>
+          <p role="status" style={{ fontSize: fs - 2, color: theme.secondary, margin: notice ? '8px 0 0' : 0 }}>{notice}</p>
+        </section>
+
         {/* Error */}
         {error && (
           <div style={{ margin: '12px 14px', padding: '10px 12px', background: `${theme.error}18`, borderRadius: 6, border: `1px solid ${theme.error}55` }}>
@@ -452,13 +512,7 @@ export function SourcesView({
           /* ── Default buttons ── */
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button"
-              onClick={() => {
-                if (isFirefox) {
-                  void chrome.windows.create({ url: chrome.runtime.getURL('importer.html'), type: 'popup', width: 380, height: 200 })
-                } else {
-                  fileInputRef.current?.click()
-                }
-              }}
+              onClick={openFilePicker}
               disabled={isBusy}
               style={{ flex: 1, background: 'none', border: `1px solid ${theme.border}`, borderRadius: 6, padding: '8px 0', fontSize: fs, cursor: isBusy ? 'not-allowed' : 'pointer', color: theme.text, opacity: isBusy ? 0.5 : 1 }}>
               {t('sources.btn.addFromFile')}

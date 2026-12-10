@@ -1,4 +1,5 @@
 import { decryptStr, encryptStr, importDekHex } from '@termbox/core/crypto'
+import type { SealedBlob } from '@termbox/core/secure'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
 const SOURCES_KEY = 'termbox_sources'
@@ -115,6 +116,15 @@ export async function getSecureTerms(sourceId: string, dekHex: string): Promise<
 export async function setSecureTerms(sourceId: string, terms: TermEntry[], dekHex: string): Promise<void> {
   const dek = await importDekHex(dekHex)
   const blob = await encryptStr(dek, JSON.stringify(terms))
+  await storageSet(encTermsKey(sourceId), blob)
+}
+
+// The sealed blob as stored, for backups: the backup never sees the key or the readable terms.
+export async function getSecureBlob(sourceId: string): Promise<SealedBlob | null> {
+  return (await storageGet<SealedBlob>(encTermsKey(sourceId))) ?? null
+}
+
+export async function setSecureBlob(sourceId: string, blob: SealedBlob): Promise<void> {
   await storageSet(encTermsKey(sourceId), blob)
 }
 

@@ -256,3 +256,42 @@ test('the lock time can be chosen in the menu and is remembered', async ({ page 
   await page.getByRole('button', { name: 'More', exact: true }).click()
   await expect(page.getByLabel('Lock after no use')).toHaveValue('5')
 })
+
+test.describe('backup and restore on the Glossaries screen', () => {
+  async function backup(page: Page) {
+    const download = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Back up library' }).click()
+    const file = await download
+    expect(file.suggestedFilename()).toMatch(/^termbox-backup-\d{4}-\d{2}-\d{2}\.json$/)
+    return (await import('node:fs')).readFileSync((await file.path()) as string, 'utf8')
+  }
+
+  test('a backup file restores a deleted glossary, with its terms, and says what it did', async ({ page }) => {
+    await open(page, { second: true })
+    await page.getByTitle(/Manage glossaries/).click()
+    const text = await backup(page)
+    expect(text).toContain('APIX')
+    await page.getByRole('button', { name: 'Actions' }).nth(1).click()
+    await page.getByRole('menuitem', { name: 'Delete glossary' }).click()
+    await page.getByRole('button', { name: 'Delete', exact: true }).click()
+    await expect(page.getByText('Beta')).toHaveCount(0)
+    await page.locator('input[type=file]').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(text) })
+    await expect(page.getByRole('status').filter({ hasText: 'Added: 1 · Already here: 1' })).toBeVisible()
+    await expect(page.getByText('Beta')).toBeVisible()
+  })
+
+  test('"Restore from backup" with a file that is not a backup says so', async ({ page }) => {
+    await open(page)
+    await page.getByTitle(/Manage glossaries/).click()
+    await page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"format":"termbox-backup","version":9}') })
+    await expect(page.getByText('This is not a TermBox backup.')).toBeVisible()
+  })
+
+  test('the Backup section is reachable by keyboard and has a heading', async ({ page }) => {
+    await open(page)
+    await page.getByTitle(/Manage glossaries/).click()
+    await expect(page.getByRole('heading', { level: 2, name: 'Backup' })).toBeVisible()
+    await page.getByRole('button', { name: 'Back up library' }).focus()
+    await expect(page.getByRole('button', { name: 'Back up library' })).toBeFocused()
+  })
+})

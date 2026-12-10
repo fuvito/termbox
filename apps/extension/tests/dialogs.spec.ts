@@ -81,7 +81,8 @@ const ring = (el: import('@playwright/test').Locator) =>
 test('every text field shows a visible ring when it has keyboard focus', async ({ page }) => {
   await open(page)
   await page.getByTitle(/Manage glossaries/).click()
-  await page.getByTitle('Add term').first().click()
+  await page.getByRole('button', { name: 'Actions' }).first().click()
+    await page.getByRole('menuitem', { name: 'Add term' }).click()
   for (const field of [page.getByPlaceholder(/Term/).first(), page.getByPlaceholder(/Definition/).first()]) {
     await field.focus()
     await page.keyboard.press('Shift+Tab')

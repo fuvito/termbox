@@ -137,8 +137,8 @@ Each fix ships with a test (the Playwright suite and the axe checks in `apps/ext
 - [ ] The Firefox import window uses the chosen language and theme (X9)
 - [x] Input borders reach 3:1 (X10)
 - [x] The glossary button opens a list of glossaries (U1)
-- [ ] Glossary rows are labelled and Delete is clearly separate (U5)
-- [ ] Add-term form has a multi-line definition and does not hide the list (U6)
+- [x] Glossary rows are labelled and Delete is clearly separate (U5)
+- [x] Add-term form has a multi-line definition (U6; the form still sits in the footer, aliases/domain/reference fields not added)
 - [ ] Backup and restore exist in the extension, or the owner decided against it
 - [ ] Add from URL is built, or its leftover code and the unused permission are removed
 - [ ] Installed and checked in Chrome, Edge, Firefox and Safari; screen readers checked
@@ -256,3 +256,5 @@ Done after X3/X4: **X8**. The focus style moved out of `SearchView` into one `<s
 Done: **X10**, with a **separate token** (owner decision 7 not needed): `fieldBorder` (light `#878f9c`, dark `#727b8a`; 3.12 to 4.15:1 against the page and card colours) is used only for the edge of text fields, in the extension (all 10 field styles), the web (search box and text fields) and the iPhone app (the search field and the shared `input` style, plus settings). `inputBorder` and `border` are unchanged, so buttons, chips and cards look the same as before. A contrast test in `packages/core/src/tokens.test.ts` and one on the real search field in `apps/extension/tests/dialogs.spec.ts`. The iPhone app was not run (typecheck only): look at the search, add-term, PIN and language-code screens in the simulator before release; the change is a darker grey outline on those fields.
 
 Done: **U1**. The pill above the search box is now a real `select` (accessible name "Glossary"): All glossaries with the term count (only when there are two or more), each glossary (a lock shows on protected ones), and **Manage glossaries…** as the last entry, which opens the full screen. Choosing a glossary searches it at once and keeps the typed query. Same pattern as the web's glossary picker. Five tests in `tests/fixes.spec.ts`, all failing on the old code. Next: U5 + U6 + Y3 (row menu and the add-term form).
+
+Done: **U5 + Y3** (new `RowMenu`): each glossary row now has the radio and name, the PIN lock, and one **Actions** button (accessible name "Actions") with Add term, Refresh from URL (URL glossaries only), ↓ CSV, ↓ JSON and **Delete glossary** last and red, the same order as the web. Arrow keys, Home/End, Escape (focus returns to the button) and click-away work. **U6 (part)**: the definition is a multi-line field (Enter adds a line, Ctrl/Cmd+Enter adds the term). Not done: the footer form still takes space, and aliases, domain and source reference fields are still missing; both depend on your decision in 8.5 (dialog or footer, and whether to add the extra fields). Tests: three menu tests in `popup.spec.ts` and one in `fixes.spec.ts`. Next: Y2 (use the result total), then Y1 (real-extension Playwright project).

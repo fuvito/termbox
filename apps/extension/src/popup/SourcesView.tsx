@@ -6,6 +6,7 @@ import { BRAND, DARK } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../locale'
+import { RowMenu } from './RowMenu'
 import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, deleteTerms, getSecureTerms, getSessionDek, getSources, getTerms, setActiveSourceId, setSecureTerms, setSources, setTerms, StorageError } from '../storage'
 import { BackButton, describeStorageError, Icon, loadFromFile, loadFromUrl, type Prefs, requestOriginPermission, type Theme } from './shared'
 
@@ -39,7 +40,6 @@ export function SourcesView({
   const [error, setError] = useState<string | null>(null)
   const [newGlossaryMode, setNewGlossaryMode] = useState(false)
   const [newGlossaryName, setNewGlossaryName] = useState('')
-  const [downloadMenuId, setDownloadMenuId] = useState<string | null>(null)
   const [addTermSourceId, setAddTermSourceId] = useState<string | null>(null)
   const [newTerm, setNewTerm] = useState({ term: '', fullForm: '', definition: '' })
   const [managingSourceId, setManagingSourceId] = useState<string | null>(null)
@@ -234,7 +234,6 @@ export function SourcesView({
     a.download = `${source.name.toLowerCase().replace(/\s+/g, '-')}.csv`
     a.click()
     URL.revokeObjectURL(url)
-    setDownloadMenuId(null)
   }
 
   async function handleDownloadJson(source: GlossarySource) {
@@ -258,7 +257,6 @@ export function SourcesView({
     a.download = `${source.name.toLowerCase().replace(/\s+/g, '-')}.json`
     a.click()
     URL.revokeObjectURL(url)
-    setDownloadMenuId(null)
   }
 
   const iconBtn: React.CSSProperties = {
@@ -347,62 +345,17 @@ export function SourcesView({
                   </button>
                 )
               })()}
-              {source.type === 'url' && (
-                <button type="button"
-                  onClick={() => { void handleRefresh(source) }}
-                  disabled={isBusy}
-                  title={t('sources.refresh.title')}
-                  style={{ ...iconBtn, opacity: isBusy ? 0.4 : 1 }}>
-                  {loadingId === source.id ? '…' : <Icon name="refresh" size={17} />}
-                </button>
-              )}
-              <button type="button"
-                onClick={() => {
-                  if (isLocked(source.id)) { onRequestUnlock(source.id, () => { resetFooter(); setAddTermSourceId(source.id) }); return }
-                  resetFooter(); setAddTermSourceId(source.id)
-                }}
-                disabled={isBusy}
-                title={t('sources.addTerm.title')}
-                style={{ ...iconBtn, opacity: isBusy ? 0.4 : 1 }}>
-                <Icon name="plus" size={17} />
-              </button>
-              <div style={{ position: 'relative' }}>
-                <button type="button"
-                  onClick={() => setDownloadMenuId(downloadMenuId === source.id ? null : source.id)}
-                  disabled={isBusy}
-                  title={t('sources.download.title')}
-                  style={{ ...iconBtn, opacity: isBusy ? 0.4 : 1 }}>
-                  <Icon name="download" size={17} />
-                </button>
-                {downloadMenuId === source.id && (<>
-                  {/* biome-ignore lint/a11y/noStaticElementInteractions: dismiss overlay */}
-                  <div role="presentation"
-                    style={{ position: 'fixed', inset: 0, zIndex: 10 }}
-                    onClick={() => setDownloadMenuId(null)}
-                    onKeyDown={e => { if (e.key === 'Escape') setDownloadMenuId(null) }}
-                  />
-                  <div role="menu"
-                    style={{ position: 'absolute', top: '100%', right: 0, background: theme.surface, border: `1px solid ${theme.border}`, borderRadius: 6, boxShadow: '0 4px 12px rgba(0,0,0,0.15)', zIndex: 11, minWidth: 90, overflow: 'hidden' }}>
-                    <button type="button" role="menuitem"
-                      onClick={() => { void handleDownload(source) }}
-                      style={{ display: 'block', width: '100%', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', fontSize: prefs.fontSize - 1, color: theme.text, fontFamily: 'inherit' }}>
-                      {t('sources.download.csv')}
-                    </button>
-                    <button type="button" role="menuitem"
-                      onClick={() => { void handleDownloadJson(source) }}
-                      style={{ display: 'block', width: '100%', padding: '8px 12px', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', fontSize: prefs.fontSize - 1, color: theme.text, fontFamily: 'inherit' }}>
-                      {t('sources.download.json')}
-                    </button>
-                  </div>
-                </>)}
-              </div>
-              <button type="button"
-                onClick={() => setConfirmDeleteSourceId(source.id)}
-                disabled={isBusy}
-                title={t('sources.delete.title')}
-                style={{ ...iconBtn, color: theme.error, opacity: isBusy ? 0.4 : 1 }}>
-                <Icon name="trash" size={17} />
-              </button>
+              <RowMenu label={t('sources.actions')} theme={theme} fs={fs} disabled={isBusy} button={iconBtn}
+                actions={[
+                  { label: t('sources.addTerm.title'), onSelect: () => {
+                    if (isLocked(source.id)) { onRequestUnlock(source.id, () => { resetFooter(); setAddTermSourceId(source.id) }); return }
+                    resetFooter(); setAddTermSourceId(source.id)
+                  } },
+                  { label: t('sources.refresh.title'), hidden: source.type !== 'url', onSelect: () => { void handleRefresh(source) } },
+                  { label: t('sources.download.csv'), onSelect: () => { void handleDownload(source) } },
+                  { label: t('sources.download.json'), onSelect: () => { void handleDownloadJson(source) } },
+                  { label: t('sources.delete.title'), danger: true, onSelect: () => setConfirmDeleteSourceId(source.id) },
+                ]} />
             </div>
             {/* Lock-manage dropdown for secured+unlocked sources */}
             {managingSourceId === source.id && (
@@ -475,11 +428,11 @@ export function SourcesView({
               onKeyDown={e => { if (e.key === 'Escape') resetFooter() }}
               style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
             />
-            <input
-              type="text" placeholder={t('sources.addTerm.definitionPlaceholder')} value={newTerm.definition}
+            <textarea
+              placeholder={t('sources.addTerm.definitionPlaceholder')} value={newTerm.definition} rows={3}
               onChange={e => setNewTerm(prev => ({ ...prev, definition: e.target.value }))}
-              onKeyDown={e => { if (e.key === 'Enter' && newTerm.term.trim() && newTerm.definition.trim()) { void handleAddTerm() } else if (e.key === 'Escape') resetFooter() }}
-              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
+              onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && newTerm.term.trim() && newTerm.definition.trim()) { e.preventDefault(); void handleAddTerm() } else if (e.key === 'Escape') resetFooter() }}
+              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text, fontFamily: 'inherit', resize: 'vertical', maxHeight: 120 }}
             />
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button"

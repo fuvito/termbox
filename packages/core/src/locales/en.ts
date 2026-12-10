@@ -73,6 +73,7 @@ const en: Record<string, string> = {
   'sources.lock.addPin': 'Add PIN protection',
   'sources.lock.lockNow': '🔒 Lock now',
   'sources.lock.removePin': 'Remove PIN protection',
+  'sources.actions': 'Actions',
   'sources.refresh.title': 'Refresh from URL',
   'sources.addTerm.title': 'Add term',
   'sources.download.title': 'Download',

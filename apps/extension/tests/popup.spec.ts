@@ -167,7 +167,8 @@ test.describe('sources view', () => {
   test('adds a term and it becomes searchable', async ({ page }) => {
     // Open add-term form for the seeded source
     const sourceRow = page.locator('div').filter({ hasText: /^Test Glossary/ }).first()
-    await sourceRow.getByTitle('Add term').click()
+    await sourceRow.getByRole('button', { name: 'Actions' }).click()
+    await page.getByRole('menuitem', { name: 'Add term' }).click()
     await page.getByPlaceholder('Term *').fill('LLM')
     await page.getByPlaceholder('Full form (optional)').fill('Large Language Model')
     await page.getByPlaceholder('Definition *').fill('A neural network trained on vast text data')
@@ -480,7 +481,7 @@ test.describe('PIN protection', () => {
 
 // ─── Download dropdown ────────────────────────────────────────────────────────
 
-test.describe('download dropdown', () => {
+test.describe('glossary Actions menu', () => {
   test.beforeEach(async ({ page }) => {
     await seedGlossary(page)
     await gotoPopup(page)
@@ -488,18 +489,26 @@ test.describe('download dropdown', () => {
     await expect(page.getByText('Glossaries', { exact: true })).toBeVisible()
   })
 
-  test('clicking ↓ opens dropdown with CSV and JSON options', async ({ page }) => {
-    await page.getByTitle('Download').click()
-    await expect(page.getByRole('menuitem', { name: /CSV/ })).toBeVisible()
-    await expect(page.getByRole('menuitem', { name: /JSON/ })).toBeVisible()
+  test('the Actions menu lists the glossary actions, with Delete last', async ({ page }) => {
+    await page.getByRole('button', { name: 'Actions' }).click()
+    await expect(page.getByRole('menuitem')).toHaveText(['Add term', '↓ CSV', '↓ JSON', 'Delete glossary'])
   })
 
-  test('clicking the overlay closes the dropdown', async ({ page }) => {
-    await page.getByTitle('Download').click()
-    await expect(page.getByRole('menuitem', { name: /CSV/ })).toBeVisible()
-    // Click top-left corner which hits the fixed dismiss overlay (not the menu)
+  test('arrow keys move through the menu and Escape closes it and returns focus', async ({ page }) => {
+    const opener = page.getByRole('button', { name: 'Actions' })
+    await opener.click()
+    await expect(page.getByRole('menuitem', { name: 'Add term' })).toBeFocused()
+    await page.keyboard.press('ArrowUp')
+    await expect(page.getByRole('menuitem', { name: 'Delete glossary' })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('menu')).toHaveCount(0)
+    await expect(opener).toBeFocused()
+  })
+
+  test('clicking elsewhere closes the menu', async ({ page }) => {
+    await page.getByRole('button', { name: 'Actions' }).click()
     await page.mouse.click(5, 5)
-    await expect(page.getByRole('menuitem', { name: /CSV/ })).not.toBeVisible()
+    await expect(page.getByRole('menu')).toHaveCount(0)
   })
 })
 
@@ -563,7 +572,8 @@ test.describe('term ids', () => {
 
     await page.getByTitle('Manage glossaries').click()
     const sourceRow = page.locator('div').filter({ hasText: /^Test Glossary/ }).first()
-    await sourceRow.getByTitle('Add term').click()
+    await sourceRow.getByRole('button', { name: 'Actions' }).click()
+    await page.getByRole('menuitem', { name: 'Add term' }).click()
     await page.getByPlaceholder('Term *').fill('LLM')
     await page.getByPlaceholder('Definition *').fill('A language model')
     await page.getByRole('button', { name: 'Add term' }).last().click()

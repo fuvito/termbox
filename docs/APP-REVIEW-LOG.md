@@ -10,7 +10,7 @@ Status values: **Open** (needs a reply or a new build), **Replied** (answer sent
 
 - **Store:** Mac App Store (App Store Connect app record `TermBox for Safari`, bundle ID `com.fuatyazar.termbox`, SKU `termbox-safari`)
 - **Submitted:** 2026-12-09. **Rejected the same day** as "New App Submission"
-- **Status:** Open
+- **Status:** Open. The owner will record the video and reply later, when there is time (noted 2026-12-09); the reply and Notes texts below are ready
 - **Type:** Not a code defect. Apple asked for more information about the app before it can complete the review
 
 ### What Apple asked for

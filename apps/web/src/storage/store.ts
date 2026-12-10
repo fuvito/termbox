@@ -22,6 +22,7 @@ export interface Prefs {
   theme?: 'system' | 'light' | 'dark'
   textSize?: 'small' | 'normal' | 'large' | 'xlarge'
   locale?: string
+  welcomeSeen?: boolean // the first-visit welcome was dismissed
   lastBackup?: string // when the last backup file was made (ISO time)
 }
 

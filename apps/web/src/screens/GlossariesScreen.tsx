@@ -285,6 +285,9 @@ export function GlossariesScreen({
           <div className="tb-stack">
             <h3 className="tb-subtitle">{t('glossaries.add.file')}</h3>
             <p className="tb-small tb-muted">{t('glossaries.add.fileHint')}</p>
+            <p className="tb-small tb-muted">
+              {t('glossaries.fileHint')} <a href="#/help">{t('header.help')}</a>
+            </p>
             <input
               ref={fileInput}
               type="file"

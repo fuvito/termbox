@@ -52,6 +52,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [ ] Xcode Cloud builds on every commit and fails (the Safari project is not in git): the workflow is set up in App Store Connect and has to be deleted or disabled there (reported 2026-12-10)
 - [x] (2026-12-10) Web: Backup and restore of the whole library from Settings (same backup file as the iPhone app; restore adds what is missing, changes nothing existing; shows when the last backup was made); 6 unit tests, 7 browser tests incl. accessibility. Also fixed: jumping to a letter in Browse could land in the wrong place (removed the lazy rendering that moved sections as they loaded)
 - [x] (2026-12-10) Web: PIN protection (section 4 of `docs/WEB-TASKLIST.md`): add a PIN with a recovery key, unlock, lock now, forgot PIN (recovery key, new PIN), remove protection; protected glossaries open from search, browse and the glossary list; stays unlocked until the tab or browser is closed; 7 unit tests, 13 browser tests incl. accessibility
+- [x] (2026-12-10) Web: About, Help and first-visit welcome (section 3 and 4 of `docs/WEB-TASKLIST.md`): About screen (version, licence, links, credits), Help page (user guide content, keyboard, CSV columns), three-step welcome that can be dismissed and reopened, inline help for PIN and CSV columns, About and Help in the More menu; 12 browser tests incl. accessibility
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

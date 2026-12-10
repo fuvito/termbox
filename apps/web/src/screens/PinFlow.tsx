@@ -158,6 +158,8 @@ export function PinFlow({
           </>
         )}
 
+        {step === 'pin' && mode === 'set' && <p className="tb-small tb-muted">{t('pin.hint')}</p>}
+
         {step === 'pin' && (
           <>
             <TextField

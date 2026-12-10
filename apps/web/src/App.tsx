@@ -3,10 +3,13 @@ import { DesignGallery } from './DesignGallery'
 import { I18nProvider, useT } from './i18n'
 import { parseHash, type Route } from './route'
 import { Shell } from './Shell'
+import { AboutScreen } from './screens/AboutScreen'
 import { BrowseScreen } from './screens/BrowseScreen'
 import { GlossariesScreen } from './screens/GlossariesScreen'
+import { HelpScreen } from './screens/HelpScreen'
 import { SearchScreen } from './screens/SearchScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
+import { Welcome } from './screens/Welcome'
 import { resolveTheme } from './settings'
 import { systemTheme } from './theme'
 import { Card, ToastProvider } from './ui'
@@ -45,6 +48,8 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           onSelect: () => prefActions.setTheme(dark ? 'light' : 'dark'),
         },
         { label: t('settings.title'), icon: 'sliders', onSelect: () => { window.location.hash = '#/settings' } },
+        { label: t('header.help'), icon: 'book', onSelect: () => { window.location.hash = '#/help' } },
+        { label: t('header.about'), icon: 'info', onSelect: () => { window.location.hash = '#/about' } },
         { label: 'Design gallery', icon: 'sliders', onSelect: () => { window.location.hash = '#/design' } },
       ]}
     >
@@ -55,7 +60,9 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
       ) : route.name === 'design' ? (
         <DesignGallery />
       ) : route.name === 'search' ? (
-        <SearchScreen
+        <>
+          {prefs.ready && !prefs.welcomeSeen && <Welcome onDismiss={() => prefActions.setWelcomeSeen(true)} />}
+          <SearchScreen
           sources={library?.sources ?? []}
           activeId={library?.activeId ?? null}
           terms={terms}
@@ -68,6 +75,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           }}
           onDeleteTerm={actions.deleteTerm}
         />
+        </>
       ) : route.name === 'browse' ? (
         <BrowseScreen
           sources={library?.sources ?? []}
@@ -82,6 +90,10 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           }}
           onDeleteTerm={actions.deleteTerm}
         />
+      ) : route.name === 'about' ? (
+        <AboutScreen sources={library?.sources ?? []} packs={prefs.packs} />
+      ) : route.name === 'help' ? (
+        <HelpScreen onShowWelcome={() => { prefActions.setWelcomeSeen(false); window.location.hash = '#/' }} />
       ) : route.name === 'settings' ? (
         <SettingsScreen prefs={prefs} actions={prefActions} library={actions} ready={library !== null} />
       ) : route.name === 'glossaries' && library ? (

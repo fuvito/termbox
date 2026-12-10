@@ -46,8 +46,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-09) One set of components (button, icon button, search field, segmented switch, tag, card, dialog, toast, menu, empty state) in `apps/web/src/ui/`, live gallery at `#/design`; use them for every screen, no one-off styles
 - [x] (2026-12-09) Every icon-only button has a visible tooltip (hover and keyboard focus) and an accessible name (`IconButton` requires a `label`; tested)
 - [ ] (search screen done 2026-12-09: no glossaries, nothing typed yet, no results) Empty states say what to do next ("No glossary yet: add one or use a built-in one") (the `EmptyState` component is built; each screen needs its own text)
-- [ ] First-visit welcome: three short steps (search, add your own, back up), easy to dismiss and to reopen from Help
-- [ ] Inline help text where a choice is not obvious (PIN, "check for updates", CSV columns); a Help page with the user guide content
+- [x] (2026-12-10) First-visit welcome: three short steps (search, add your own, back up), shown above the search without blocking it, dismissed with Got it (remembered) and brought back from Help
+- [x] (2026-12-10) Inline help text where a choice is not obvious (PIN setup explains itself and says it is not a password manager; the add-a-glossary card names the CSV columns and links to Help); a Help page with the user guide content (searching, browsing, adding, CSV format, updates, PIN, data and backups, languages and display, keyboard). The Help text is English only for now
 - [x] (2026-12-09) Dark mode that starts from the system setting, with a choice in the More menu (as in the extension); remembering the choice comes with Settings
 - [x] (2026-12-10) Text size setting (Small, Normal, Large, Largest), and a layout that still works at the largest size on a 320 px wide screen (tested on search, browse, glossaries and settings)
 - [x] (2026-12-09) Motion kept small and respectful of "reduce motion" (transitions under 0.15 s, switched off when the user asks)
@@ -67,8 +67,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-10) **Backup and restore** of the whole library (same file format as the iPhone app, shared code in `packages/core/src/backup.ts`): Settings, Backup; restore adds what is missing and changes nothing; protected glossaries stay encrypted in the file; shows when the last backup was made
 - [x] (2026-12-10) **Languages:** the 12 built-in languages and installing a language pack from a JSON file (code naming, replace asking first, remove, falls back to English); kept between visits
 - [x] (2026-12-10) **Display settings:** appearance System/Light/Dark (System follows the computer live), text size; the More menu's dark mode entry uses the same choice
-- [ ] **About:** version, licence, privacy link, author credits
-- [ ] (done 2026-12-09: `/` focuses search, arrow keys, Home and End move through results, Enter opens, ArrowUp from the first result returns to the box; dialogs and menus close with Esc) Keyboard: `/` focuses search, arrow keys move through results, Enter opens, Esc closes dialogs; all documented in Help (the Help page is still to do)
+- [x] (2026-12-10) **About:** version, licence, website and source links, privacy and terms links, credits for glossaries with an author and language packs; outside links open in a new tab
+- [ ] (done 2026-12-09: `/` focuses search, arrow keys, Home and End move through results, Enter opens, ArrowUp from the first result returns to the box; dialogs and menus close with Esc) Keyboard: `/` focuses search, arrow keys move through results, Enter opens, Esc closes dialogs; all documented in Help (documented in the Help page, 2026-12-10)
 - [ ] **Import by link:** `#/import?url=...` opens the import screen (the web equivalent of `termbox://import`), so the landing site's glossary buttons can offer "Open in TermBox on the web"
 
 ## 5. Web-specific work
@@ -91,7 +91,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 116 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7, PIN 13; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 128 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small

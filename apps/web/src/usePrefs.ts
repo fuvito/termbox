@@ -10,6 +10,8 @@ export interface PrefsState {
   locale: string
   packs: LangPacks
   lastBackup: string | null
+  welcomeSeen: boolean
+  ready: boolean // the saved choices have been read
 }
 
 export interface PrefsActions {
@@ -19,9 +21,10 @@ export interface PrefsActions {
   installPack: (code: string, strings: Record<string, string>) => void
   removePack: (code: string) => void
   markBackup: () => void
+  setWelcomeSeen: (seen: boolean) => void
 }
 
-const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null }
+const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null, welcomeSeen: true, ready: false }
 
 // Display and language choices: loaded once, applied to the page as they change, and saved.
 // Needs a browser, so it is covered by the browser tests rather than unit tests.
@@ -40,6 +43,8 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
         locale: knownLocale(p.locale, packs),
         packs,
         lastBackup: p.lastBackup ?? null,
+        welcomeSeen: p.welcomeSeen ?? false,
+        ready: true,
       })
     })
     return () => {
@@ -85,6 +90,10 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
       setPrefs(p => ({ ...p, packs, locale }))
       void store.setLangPacks(packs)
       void store.setPrefs({ locale })
+    }, []),
+    setWelcomeSeen: useCallback(welcomeSeen => {
+      setPrefs(p => ({ ...p, welcomeSeen }))
+      void store.setPrefs({ welcomeSeen })
     }, []),
     markBackup: useCallback(() => {
       const lastBackup = new Date().toISOString()

@@ -27,7 +27,7 @@ export function App() {
 function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: PrefsActions }) {
   const t = useT()
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash))
-  const { library, terms, failed, actions } = useLibrary()
+  const { library, terms, unlocked, failed, actions, pin } = useLibrary()
 
   useEffect(() => {
     const onChange = () => setRoute(parseHash(window.location.hash))
@@ -60,6 +60,8 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           activeId={library?.activeId ?? null}
           terms={terms}
           loading={library === null}
+          unlocked={unlocked}
+          pin={pin}
           onSelectSource={actions.select}
           onSaveTerm={async (sourceId, draft, termId) => {
             await actions.saveTerm(sourceId, draft, termId)
@@ -72,6 +74,8 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           activeId={library?.activeId ?? null}
           terms={terms}
           loading={library === null}
+          unlocked={unlocked}
+          pin={pin}
           onSelectSource={actions.select}
           onSaveTerm={async (sourceId, draft, termId) => {
             await actions.saveTerm(sourceId, draft, termId)
@@ -81,7 +85,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
       ) : route.name === 'settings' ? (
         <SettingsScreen prefs={prefs} actions={prefActions} library={actions} ready={library !== null} />
       ) : route.name === 'glossaries' && library ? (
-        <GlossariesScreen sources={library.sources} activeId={library.activeId} actions={actions} />
+        <GlossariesScreen sources={library.sources} activeId={library.activeId} actions={actions} unlocked={unlocked} pin={pin} />
       ) : (
         // The other screens are built in the next steps of docs/WEB-TASKLIST.md, section 4.
         <Card>

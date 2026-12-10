@@ -14,16 +14,35 @@ import {
   exportFile,
   type Library,
   makeBackup,
+  readTerms,
   removeSource,
   restoreFromBackup,
   saveTerm,
 } from './library'
+import {
+  addProtection,
+  checkRecoveryKey,
+  lockNow,
+  removeProtection,
+  resetPin,
+  unlock,
+  unlockedIds,
+} from './protection'
 import { store } from './storage/browser'
 
 export class AlreadyHaveError extends Error {
   constructor(readonly source: GlossarySource) {
     super('already have this glossary')
   }
+}
+
+export interface PinActions {
+  add: (id: string, pin: string, recoveryKey: string) => Promise<void>
+  unlock: (id: string, pin: string) => Promise<boolean>
+  checkRecovery: (id: string, recoveryKey: string) => Promise<boolean>
+  resetPin: (id: string, recoveryKey: string, newPin: string) => Promise<void>
+  lock: (id: string) => Promise<void>
+  remove: (id: string) => Promise<void>
 }
 
 export interface PendingUpdate {
@@ -61,12 +80,16 @@ function saveFile(filename: string, mime: string, text: string) {
 export function useLibrary() {
   const [library, setLibrary] = useState<Library | null>(null)
   const [terms, setTerms] = useState<TermEntry[]>([])
+  const [unlocked, setUnlocked] = useState<string[]>([])
   const [failed, setFailed] = useState(false)
   const latest: RefObject<Library | null> = useRef(null)
   latest.current = library
 
   useEffect(() => {
-    boot().then(setLibrary, () => setFailed(true))
+    boot().then(async lib => {
+      setUnlocked(await unlockedIds(store, lib))
+      setLibrary(lib)
+    }, () => setFailed(true))
   }, [])
 
   // The terms of the active glossary (or all of them), reloaded when the library changes.
@@ -145,10 +168,38 @@ export function useLibrary() {
     async download(id, format) {
       const source = current().sources.find(s => s.id === id)
       if (!source) return
-      const f = exportFile(source, await store.getTerms(id), format)
+      const f = exportFile(source, await readTerms(store, source), format)
       saveFile(f.filename, f.mime, f.text)
     },
   }
 
-  return { library, terms, failed, actions }
+  // Changing the lock state reloads the terms, because they are only readable while unlocked.
+  const refresh = async (next: Library) => {
+    setUnlocked(await unlockedIds(store, next))
+    setLibrary({ ...next })
+  }
+  const pin: PinActions = {
+    async add(id, pinValue, recoveryKey) {
+      await refresh(await addProtection(store, current(), id, pinValue, recoveryKey))
+    },
+    async unlock(id, pinValue) {
+      const ok = await unlock(store, id, pinValue)
+      if (ok) await refresh(current())
+      return ok
+    },
+    checkRecovery: (id, recoveryKey) => checkRecoveryKey(store, id, recoveryKey),
+    async resetPin(id, recoveryKey, newPin) {
+      await resetPin(store, id, recoveryKey, newPin)
+      await refresh(current())
+    },
+    async lock(id) {
+      await lockNow(store, id)
+      await refresh(current())
+    },
+    async remove(id) {
+      await refresh(await removeProtection(store, current(), id))
+    },
+  }
+
+  return { library, terms, unlocked, failed, actions, pin }
 }

@@ -195,11 +195,11 @@ describe('saveTerm and deleteTerm', () => {
     await expect(saveTerm(store, library, 'missing', draft('A'), null)).rejects.toThrow('cannot be edited')
     await expect(deleteTerm(store, library, 'missing', 'x')).rejects.toThrow('cannot be edited')
   })
-  it('refuses to edit a glossary protected with a PIN', async () => {
+  it('refuses to edit a protected glossary while it is locked', async () => {
     const { library, id } = await mine()
     const locked = { ...library, sources: library.sources.map(s => ({ ...s, secured: true })) }
-    await expect(saveTerm(store, locked, id, draft('A'), null)).rejects.toThrow('cannot be edited')
-    await expect(deleteTerm(store, locked, id, 'x')).rejects.toThrow('cannot be edited')
+    await expect(saveTerm(store, locked, id, draft('A'), null)).rejects.toThrow('locked')
+    await expect(deleteTerm(store, locked, id, 'x')).rejects.toThrow('locked')
   })
   it('deletes a term and updates the count', async () => {
     const { library, id } = await mine()

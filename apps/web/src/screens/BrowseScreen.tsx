@@ -4,8 +4,10 @@ import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useMemo, useState } from 'react'
 import { useT } from '../i18n'
 import { Card, EmptyState } from '../ui'
+import type { PinActions } from '../useLibrary'
 import { useWide } from '../useWide'
 import { GlossaryPicker } from './GlossaryPicker'
+import { LockedNotice } from './LockedNotice'
 import { ResultItem } from './ResultItem'
 import { TermDetail } from './TermDetail'
 import { useTermEditing } from './useTermEditing'
@@ -15,6 +17,8 @@ interface BrowseProps {
   activeId: string | 'all' | null
   terms: TermEntry[]
   loading: boolean
+  unlocked: string[]
+  pin: PinActions
   onSelectSource: (id: string | 'all') => void
   onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
   onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
@@ -24,17 +28,18 @@ const letterId = (letter: string) => `tb-letter-${letter === '#' ? 'other' : let
 
 // Every term of the chosen glossary, A to Z, grouped by first letter with a row of letters to jump to.
 // Like the search screen it gets the library as input and never touches storage itself.
-export function BrowseScreen({ sources, activeId, terms, loading, onSelectSource, onSaveTerm, onDeleteTerm }: BrowseProps) {
+export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin, onSelectSource, onSaveTerm, onDeleteTerm }: BrowseProps) {
   const t = useT()
   const wide = useWide()
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
   const active = activeId === 'all' ? undefined : (sources.find(s => s.id === activeId) ?? sources[0])
-  const locked = !!active?.secured && activeId !== 'all' && terms.length === 0
-  const target = activeId !== 'all' && active && !active.secured ? active : undefined
+  const locked = !!active?.secured && activeId !== 'all' && !unlocked.includes(active.id)
+  const target = activeId !== 'all' && active && !locked ? active : undefined
   const groups = useMemo(() => groupByLetter(terms), [terms])
   const { sourceById, canEdit, add, edit, remove, dialogs } = useTermEditing({
     sources,
+    unlocked,
     target,
     onSaveTerm,
     onDeleteTerm,
@@ -105,12 +110,14 @@ export function BrowseScreen({ sources, activeId, terms, loading, onSelectSource
           {!locked && terms.length > 0 && <p className="tb-small tb-muted">{t('browse.termCount', { count: terms.length.toLocaleString() })}</p>}
         </div>
 
-        {locked ? (
-          <Card>
-            <EmptyState icon="lock" title={t('browse.lockedTitle', { name: active?.name ?? '' })}>
-              {t('browse.lockedBody')}
-            </EmptyState>
-          </Card>
+        {locked && active ? (
+          <LockedNotice
+            source={active}
+            title={t('browse.lockedTitle', { name: active.name })}
+            body={t('browse.lockedBody')}
+            buttonLabel={t('pin.unlockButton')}
+            pin={pin}
+          />
         ) : terms.length === 0 ? (
           <Card>
             <EmptyState icon="book" title={t('browse.noTerms')}>

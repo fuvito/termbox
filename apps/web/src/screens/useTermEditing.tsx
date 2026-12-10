@@ -11,12 +11,14 @@ type Form = { mode: 'add'; prefill: string } | { mode: 'edit'; term: TermEntry }
 // `target` is the glossary new terms go to (none when several are shown or it is locked).
 export function useTermEditing({
   sources,
+  unlocked,
   target,
   onSaveTerm,
   onDeleteTerm,
   onDeleted,
 }: {
   sources: GlossarySource[]
+  unlocked: string[]
   target: GlossarySource | undefined
   onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
   onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
@@ -82,7 +84,11 @@ export function useTermEditing({
 
   return {
     sourceById,
-    canEdit: (term: TermEntry) => !sourceById.get(term.sourceId)?.secured,
+    // a protected glossary can be changed once it is unlocked
+    canEdit: (term: TermEntry) => {
+      const source = sourceById.get(term.sourceId)
+      return !source?.secured || unlocked.includes(source.id)
+    },
     add: (prefill = '') => setForm({ mode: 'add', prefill }),
     edit: (term: TermEntry) => setForm({ mode: 'edit', term }),
     remove: (term: TermEntry) => setDeleting(term),

@@ -63,7 +63,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-09) **Add a glossary:** from a CSV or JSON file (button and drag and drop anywhere on the page), from a TermBox JSON pack, from a web address (https only, 5 MB, 20 s, already-have-it check), create an empty glossary
 - [x] (2026-12-09) **Check for updates** on a glossary loaded from a web address: counts new, changed and removed terms, asks before replacing
 - [x] (2026-12-09) **Export** any glossary to CSV or JSON (Download menu on each glossary; the JSON keeps the author)
-- [ ] **PIN protection:** set, lock, unlock, remove; auto-lock; forgotten-PIN wording as in the user guide
+- [x] (2026-12-10) **PIN protection:** set (PIN twice, then a recovery key shown once that must be confirmed saved), lock now, unlock, forgot PIN (recovery key, then a new PIN), remove; same encryption as the extension and the iPhone app (`packages/core/src/secure.ts`). A protected glossary can be edited while unlocked and stays encrypted; locked it shows a notice with an Unlock button in search, browse and the list. It stays unlocked in the tab and locks when the tab or browser is closed, so there is no timer setting on the web
 - [x] (2026-12-10) **Backup and restore** of the whole library (same file format as the iPhone app, shared code in `packages/core/src/backup.ts`): Settings, Backup; restore adds what is missing and changes nothing; protected glossaries stay encrypted in the file; shows when the last backup was made
 - [x] (2026-12-10) **Languages:** the 12 built-in languages and installing a language pack from a JSON file (code naming, replace asking first, remove, falls back to English); kept between visits
 - [x] (2026-12-10) **Display settings:** appearance System/Light/Dark (System follows the computer live), text size; the More menu's dark mode entry uses the same choice
@@ -91,7 +91,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 103 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 116 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7, PIN 13; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small

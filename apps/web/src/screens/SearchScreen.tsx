@@ -4,8 +4,10 @@ import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import { Button, Card, EmptyState, SearchField, Segmented } from '../ui'
+import type { PinActions } from '../useLibrary'
 import { useWide } from '../useWide'
 import { GlossaryPicker } from './GlossaryPicker'
+import { LockedNotice } from './LockedNotice'
 import { ResultItem } from './ResultItem'
 import { nextIndex, pickExamples, RESULT_PAGE } from './searchHelpers'
 import { TermDetail } from './TermDetail'
@@ -30,6 +32,8 @@ interface SearchProps {
   activeId: string | 'all' | null
   terms: TermEntry[]
   loading: boolean
+  unlocked: string[]
+  pin: PinActions
   onSelectSource: (id: string | 'all') => void
   onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
   onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
@@ -40,6 +44,8 @@ function SearchBody({
   activeId,
   terms,
   loading,
+  unlocked,
+  pin,
   onSelectSource,
   onSaveTerm,
   onDeleteTerm,
@@ -55,7 +61,7 @@ function SearchBody({
 
   const active = activeId === 'all' ? undefined : (sources.find(s => s.id === activeId) ?? sources[0])
   const pickerValue = activeId === 'all' ? 'all' : (active?.id ?? '')
-  const locked = !!active?.secured && activeId !== 'all' && terms.length === 0
+  const locked = !!active?.secured && activeId !== 'all' && !unlocked.includes(active.id)
 
   const { results, hasMore } = useMemo(() => rankTerms(terms, query, mode, limit), [terms, query, mode, limit])
   const hasQuery = query.trim() !== ''
@@ -63,9 +69,10 @@ function SearchBody({
   const selected = results.find(r => r.id === selectedId) ?? (wide ? results[0] : undefined)
   const showDetailOnly = !wide && selectedId !== null && selected !== undefined
   const examples = useMemo(() => pickExamples(terms), [terms])
-  const target = activeId !== 'all' && active && !active.secured ? active : undefined // where a new term goes
+  const target = activeId !== 'all' && active && !locked ? active : undefined // where a new term goes
   const { sourceById, canEdit, add, edit, remove, dialogs } = useTermEditing({
     sources,
+    unlocked,
     target,
     onSaveTerm,
     onDeleteTerm,
@@ -186,13 +193,17 @@ function SearchBody({
     </div>
   )
 
-  const hint = (
-    <Card>
-      {locked ? (
-        <EmptyState icon="lock" title={t('search.lockedTitle', { name: active?.name ?? '' })}>
-          {t('search.lockedBody')}
-        </EmptyState>
-      ) : (
+  const hint =
+    locked && active ? (
+      <LockedNotice
+        source={active}
+        title={t('search.lockedTitle', { name: active.name })}
+        body={t('search.lockedBody')}
+        buttonLabel={t('pin.unlockButton')}
+        pin={pin}
+      />
+    ) : (
+      <Card>
         <EmptyState icon="search" title={t('search.idle')}>
           {examples.length > 0 && (
             <span className="tb-examples">
@@ -205,11 +216,10 @@ function SearchBody({
             </span>
           )}
         </EmptyState>
-      )}
-    </Card>
-  )
+      </Card>
+    )
 
-  const list = hasQuery && (
+  const list = hasQuery && !locked && (
     <>
       <p className="tb-sr" role="status">
         {results.length === 0 ? t('search.noResults', { query }) : t('search.resultCount', { count: results.length })}
@@ -256,7 +266,7 @@ function SearchBody({
     <div className="tb-split">
       <div className="tb-stack tb-split__list">
         {controls}
-        {!wide && !hasQuery && hint}
+        {!wide && (locked || !hasQuery) && hint}
         {list}
       </div>
       {dialogs}

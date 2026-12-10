@@ -15,6 +15,21 @@ export interface Library {
   activeId: string | 'all' | null
 }
 
+// The terms of a glossary, whether or not it is protected. A protected one has to be unlocked.
+export async function readTerms(store: Store, source: GlossarySource): Promise<TermEntry[]> {
+  if (!source.secured) return store.getTerms(source.id)
+  const dek = await store.getSessionDek(source.id)
+  if (!dek) throw new Error('This glossary is locked')
+  return store.getSecureTerms(source.id, dek)
+}
+
+async function writeTerms(store: Store, source: GlossarySource, terms: TermEntry[]): Promise<void> {
+  if (!source.secured) return store.setTerms(source.id, terms)
+  const dek = await store.getSessionDek(source.id)
+  if (!dek) throw new Error('This glossary is locked')
+  await store.setSecureTerms(source.id, terms, dek)
+}
+
 // Adds a glossary from the text of a CSV file or JSON pack. It becomes the active glossary.
 export async function addFromText(
   store: Store,
@@ -107,7 +122,7 @@ export function exportFile(
 }
 
 // Adds a term to a glossary, or changes an existing one (termId). The glossary's term count is kept
-// in step. A glossary protected with a PIN cannot be edited here until it is unlocked.
+// in step. A glossary protected with a PIN can be edited once it is unlocked.
 export async function saveTerm(
   store: Store,
   library: Library,
@@ -116,14 +131,14 @@ export async function saveTerm(
   termId: string | null,
 ): Promise<{ library: Library; term: TermEntry }> {
   const source = library.sources.find(s => s.id === sourceId)
-  if (!source || source.secured) throw new Error('This glossary cannot be edited')
+  if (!source) throw new Error('This glossary cannot be edited')
   if (!isCompleteDraft(draft)) throw new Error('A term and a definition are needed')
-  const terms = await store.getTerms(sourceId)
+  const terms = await readTerms(store, source)
   if (termId !== null && !terms.some(t => t.id === termId)) throw new Error('This term no longer exists')
   const next = termId === null ? addTerm(terms, draft, sourceId) : updateTerm(terms, termId, draft)
   const term = termId === null ? next[next.length - 1] : next.find(t => t.id === termId)
   if (!term) throw new Error('This term no longer exists')
-  await store.setTerms(sourceId, next)
+  await writeTerms(store, source, next)
   const sources = library.sources.map(s => (s.id === sourceId ? { ...s, termCount: next.length } : s))
   await store.setSources(sources)
   return { library: { ...library, sources }, term }
@@ -131,9 +146,9 @@ export async function saveTerm(
 
 export async function deleteTerm(store: Store, library: Library, sourceId: string, termId: string): Promise<Library> {
   const source = library.sources.find(s => s.id === sourceId)
-  if (!source || source.secured) throw new Error('This glossary cannot be edited')
-  const next = removeTerm(await store.getTerms(sourceId), termId)
-  await store.setTerms(sourceId, next)
+  if (!source) throw new Error('This glossary cannot be edited')
+  const next = removeTerm(await readTerms(store, source), termId)
+  await writeTerms(store, source, next)
   const sources = library.sources.map(s => (s.id === sourceId ? { ...s, termCount: next.length } : s))
   await store.setSources(sources)
   return { ...library, sources }

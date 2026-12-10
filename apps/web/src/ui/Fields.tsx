@@ -96,7 +96,7 @@ export function TextField({
   onChange: (v: string) => void
   placeholder?: string
   hint?: string
-  type?: 'text' | 'url'
+  type?: 'text' | 'url' | 'password'
   inputMode?: 'url' | 'text'
   disabled?: boolean
   multiline?: boolean

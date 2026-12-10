@@ -44,9 +44,55 @@ Apple's reminders for next time:
 | 6. Regulated / third-party material | None. The five built-in glossaries are written for TermBox. Glossaries users add are their own |
 | 7. In-App Purchase | None. Free, no purchases |
 
+### Reply text (paste into the Resolution Center; attach the screen recording)
+
+Plain ASCII on purpose, like the store description fields.
+
+```
+Hello,
+
+Thank you for the review. Here is the information you asked for. A screen recording made on a physical Mac running the latest macOS is attached. It starts with launching the app and shows enabling the extension in Safari, searching, browsing, adding a glossary from a CSV file and setting a PIN.
+
+1. Screen recording: attached. TermBox has no account, no login, no account deletion, no user-generated content shared with other people (so no reporting or blocking), and no paid content or features.
+
+2. Purpose and audience: TermBox is a Safari extension for looking up terms and acronyms. It is for students, professionals and teams who meet jargon (medical, legal, engineering, AI/ML, finance, company terminology). The problem it solves: the meaning of an unfamiliar term is one click away, without leaving the page and without a web search. Users can also load their own glossaries from CSV or JSON files.
+
+3. Setup: open the TermBox app once, then open Safari > Settings > Extensions and tick TermBox. Click the TermBox button in the Safari toolbar. Five glossaries are built in and ready to search. To try importing, download https://raw.githubusercontent.com/fuvito/termbox/main/samples/cybersecurity.csv, then in the extension choose the glossaries screen and Add from file. No login or credentials are needed.
+
+4. External services: none. TermBox has no backend, no analytics, no authentication service, no payment processor and no AI service. The extension makes no network requests. All data stays on the device in the extension's local storage. The source code is public at https://github.com/fuvito/termbox
+
+5. Regional differences: none. The features and content are the same in every region. The interface is available in 12 languages that the user chooses.
+
+6. Regulated industry or third-party material: none. The five built-in glossaries were written for TermBox. Glossaries a user adds are their own files.
+
+7. In-App Purchase: none. The app is free and has no purchases.
+
+Please let me know if you need anything else.
+```
+
+### App Review Information > Notes (paste; keep it for every future submission)
+
+```
+No login or account is needed. TermBox is a Safari extension with a small container app.
+
+HOW TO SEE IT: open the TermBox app once, then Safari > Settings > Extensions, tick TermBox, and click the TermBox button in the Safari toolbar. Five glossaries are built in and ready to search offline.
+
+TO TEST IMPORT: download https://raw.githubusercontent.com/fuvito/termbox/main/samples/cybersecurity.csv and use Add from file in the extension (glossaries screen). Optional PIN protection: the ... menu on a glossary, then Add PIN protection.
+
+PURPOSE: fast offline lookup of terms and acronyms for students, professionals and teams, with the option to load their own CSV or JSON glossaries.
+
+EXTERNAL SERVICES: none. No backend, analytics, authentication, payments or AI services. No network requests; data stays on the device.
+REGIONS: identical in all regions (12 interface languages).
+REGULATED OR THIRD-PARTY CONTENT: none.
+IN-APP PURCHASE: none; the app is free.
+ENCRYPTION: only standard algorithms (AES-256-GCM, PBKDF2) to protect the user's own data on the device; nothing is sent anywhere.
+A screen recording was provided in the Resolution Center reply.
+```
+
 ### Plan to resolve
 
 - [ ] Record the screen video on a real Mac (macOS latest): app launch, enabling the extension in Safari, search, browse A-Z, add a CSV, PIN set and unlock. Keep it under a few minutes
+- [x] Reply text and Notes text written (2026-12-09, above)
 - [ ] Reply in App Store Connect (Resolution Center) with answers 1-7 above and attach or link the video
 - [ ] Paste the same answers (2-7 in short form, plus the setup steps) into **App Review Information > Notes**
 - [ ] Check the screenshots show the real extension popup in use (guideline 2.3.3) and retake if any shows only the container app window

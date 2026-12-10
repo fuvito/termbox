@@ -176,8 +176,8 @@ export function SearchView({
     }
   }, [boxShown])
   // results follow the query, mode and glossary, so nothing goes stale when one changes
-  const { results, hasMore } = useMemo(
-    () => canSearch ? rankTerms(glossary, query, searchMode, limit) : { results: [] as SearchResult[], hasMore: false },
+  const { results, hasMore, total } = useMemo(
+    () => canSearch ? rankTerms(glossary, query, searchMode, limit) : { results: [] as SearchResult[], hasMore: false, total: 0 },
     [canSearch, glossary, query, searchMode, limit],
   )
   const hasSearched = canSearch && (searchMode === 'term' || query.trim().length >= 2)
@@ -384,7 +384,7 @@ export function SearchView({
 
             {/* read out by screen readers whenever the results change */}
             <div role="status" aria-live="polite" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
-              {hasSearched && results.length > 0 ? t('search.resultCount', { count: `${results.length}${hasMore ? '+' : ''}` }) : ''}
+              {hasSearched && results.length > 0 ? t('search.resultCount', { count: hasMore ? `${results.length} / ${total}` : `${results.length}` }) : ''}
             </div>
 
             {hasSearched && results.length === 0 && (

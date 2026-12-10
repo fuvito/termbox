@@ -163,3 +163,19 @@ test('the definition of a new term can have several lines', async ({ page }) => 
   await page.keyboard.press('Control+Enter')
   await expect(page.getByPlaceholder(/Term/).first()).toHaveValue('')
 })
+
+test('with more matches than shown, the result line says how many exist', async ({ page }) => {
+  await page.addInitScript(() => {
+    const many = Array.from({ length: 25 }, (_, i) => ({ id: `fix-a_${i}`, term: `Widget ${i}`, fullForm: null, definition: `thing ${i}`, domain: null, sourceReference: null, aliases: [], sourceId: 'fix-a' }))
+    localStorage.setItem('__termbox_termbox_sources', JSON.stringify([{ id: 'fix-a', name: 'Alpha', type: 'file', url: null, termCount: 25, lastLoaded: new Date().toISOString(), autoRefresh: false, secured: false, author: null, authorUrl: null }]))
+    localStorage.setItem('__termbox_termbox_terms_fix-a', JSON.stringify(many))
+    localStorage.setItem('__termbox_termbox_prefs', JSON.stringify({ activeSourceId: 'fix-a' }))
+  })
+  await page.goto('/popup.html?noinit')
+  await box(page).fill('widget')
+  await expect(page.getByRole('status').filter({ hasText: 'Results: 10 / 25' })).toBeVisible()
+  await page.getByRole('button', { name: 'Show more' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Results: 20 / 25' })).toBeVisible()
+  await page.getByRole('button', { name: 'Show more' }).click()
+  await expect(page.getByRole('status').filter({ hasText: /^Results: 25$/ })).toBeVisible()
+})

@@ -19,6 +19,7 @@ All notable changes to this project are documented here.
 - Browser extension: a long word with no spaces is wrapped in "No results", the page language follows the chosen language for screen readers, and the glossary badge and the lock icons are easier to see
 
 ### Changed
+- Browser extension: the unused "load from a web address" code and the website-access permission it declared are removed; the extension now asks only for `storage`
 - Browser extension: when more results exist, the result line shows "Results: 10 / 42" instead of "10+"
 - Browser extension: each glossary in the Glossaries screen has one **Actions** menu (Add term, Refresh, CSV, JSON, Delete in red, last) instead of four small icons; the definition of a new term can have several lines
 - Browser extension: the glossary button above the search box is now a list: pick a glossary or **All glossaries** without leaving the search, or choose **Manage glossaries…**

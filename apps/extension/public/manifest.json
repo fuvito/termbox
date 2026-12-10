@@ -6,7 +6,6 @@
   "homepage_url": "https://fuatyazar.com/termbox",
   "minimum_chrome_version": "102",
   "permissions": ["storage"],
-  "optional_host_permissions": ["<all_urls>"],
   "icons": {
     "16": "icon16.png",
     "48": "icon48.png",

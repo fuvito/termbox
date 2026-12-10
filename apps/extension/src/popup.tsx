@@ -1,6 +1,5 @@
 import { devInitReady } from './chrome-mock'
 import '@fontsource-variable/inter'
-import { csvToTermEntries, parseCsv } from '@termbox/core/csv'
 import { DARK, LIGHT } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
@@ -11,7 +10,7 @@ import { BrowseView } from './popup/BrowseView'
 import { PinModal, type PinModalMode } from './popup/PinModal'
 import { SearchView } from './popup/SearchView'
 import { SourcesView } from './popup/SourcesView'
-import { hasOriginPermission, loadFromUrl, type Prefs, prefersDark, useStoredPref } from './popup/shared'
+import { type Prefs, prefersDark, useStoredPref } from './popup/shared'
 import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, getActiveSourceId, getSecureTerms, getSessionDek, getSources, loadGlossary, setSessionDek, setSources, setTerms, StorageError } from './storage'
 
 type Screen = 'search' | 'sources' | 'about' | 'browse'
@@ -103,26 +102,7 @@ function App() {
   }
 
   useEffect(() => {
-    void devInitReady.then(() => reload()).then(async () => {
-      const srcs = await getSources()
-      for (const src of srcs) {
-        if (src.type === 'url' && src.autoRefresh && src.url) {
-          void (async () => {
-            try {
-              if (!await hasOriginPermission(src.url as string)) return
-              const text = await loadFromUrl(src.url as string)
-              const rows = parseCsv(text)
-              const terms = csvToTermEntries(rows, src.id)
-              const updated: GlossarySource = { ...src, termCount: terms.length, lastLoaded: new Date().toISOString() }
-              const latest = await getSources()
-              await setSources(latest.map(s => s.id === src.id ? updated : s))
-              await setTerms(src.id, terms)
-              await reload()
-            } catch {}
-          })()
-        }
-      }
-    })
+    void devInitReady.then(() => reload())
   }, [reload])
 
   // Changing screen moves focus to the new screen's title, so a screen reader announces where you

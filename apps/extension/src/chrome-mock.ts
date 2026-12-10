@@ -85,10 +85,6 @@ if (!g.chrome?.storage) {
     commands: {
       getAll(cb: (all: { name: string; shortcut: string }[]) => void) { cb([{ name: '_execute_action', shortcut: 'Ctrl+Shift+K' }]) },
     },
-    permissions: {
-      request(_perms: object, cb: (granted: boolean) => void) { cb(true) },
-      contains(_perms: object, cb: (result: boolean) => void) { cb(true) },
-    },
   }
 
   // Mirrors background.ts onInstalled logic: load default glossaries on first visit.

@@ -82,7 +82,6 @@ TermBox lets users load CSV files as searchable glossaries and look up terms, ac
 | Permission | Justification |
 |---|---|
 | `storage` | Persists glossary sources, term data, and user preferences (dark mode, font size, popup size) locally on the user's device via `chrome.storage.local`. No data ever leaves the device. |
-| `optional_host_permissions: <all_urls>` | Reserved for a future URL-loading feature. Not used at runtime in the current version — no permission is ever requested or granted. Declared so the capability can be enabled in a future update without a manifest change. |
 
 ### Remote code
 

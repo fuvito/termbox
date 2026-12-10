@@ -42,7 +42,6 @@ Open `apps/extension/public/manifest.json` and verify:
 - [ ] `"description"` is ≤ 132 characters
 - [ ] Icons listed: `"16"`, `"48"`, `"128"` — all files present in `apps/extension/dist/`
 - [ ] Permissions: only `"storage"` declared as required
-- [ ] `optional_host_permissions`: `"<all_urls>"` (reserved for future URL loading — not used at runtime)
 - [ ] No `"content_scripts"` with broad match patterns
 - [ ] No remote URLs in `"content_security_policy"`
 
@@ -129,7 +128,6 @@ TermBox lets users load CSV files as searchable glossaries and look up terms, ac
 | Permission | Justification |
 |---|---|
 | `storage` | Persists glossary sources, term data, and user preferences (dark mode, font size, popup size) locally on the user's device via `chrome.storage.local`. No data ever leaves the device. |
-| `optional_host_permissions: <all_urls>` | Reserved for a future URL-loading feature. Not used at runtime in the current version — no permission is ever requested or granted. Declared so the capability can be enabled in a future update without a manifest change. |
 
 ### Remote code
 **Answer: No.**

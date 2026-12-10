@@ -224,3 +224,12 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 | Fuzzy / typo-tolerant search | Levenshtein distance fallback when no ranked results found |
 | Drag-to-reorder sources | Change source priority in the Sources list |
 | Sync across devices | Optional `chrome.storage.sync` for source metadata (not term data — too large) |
+
+## Owner decisions of 2026-12-10 (extension evaluation 8.5), to do in this order
+- [x] 1. Extension: remove Add from URL (dead code, `optional_host_permissions`). Mobile keeps it. Later idea: bring it back with auto sync (backlog)
+- [ ] 2. Keep the 10 MB storage limit (no `unlimitedStorage`): nothing to build
+- [ ] 3. "Copy when a result is opened" becomes a setting (default on) in the extension, web and iPhone
+- [ ] 4. Look up selected text (right-click): NOT now, backlog
+- [ ] 5. Extension: backup and restore as a JSON file (reuse the web's code)
+- [ ] 6. Add term in a dialog with an optional "More fields" part (aliases, domain, source reference) in the extension, web and iPhone
+- [ ] 7. Extension release: version bump, store notes, then manual checks (Chrome, Edge, Firefox, Safari, VoiceOver, NVDA)

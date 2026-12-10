@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
@@ -186,4 +187,22 @@ test('About shows the key that opens TermBox', async ({ page }) => {
   await page.getByRole('button', { name: 'About' }).click()
   await expect(page.getByText('Open with')).toBeVisible()
   await expect(page.getByText('Ctrl+Shift+K')).toBeVisible()
+})
+
+test('a glossary saved by an older version as a web address has no Refresh, and the extension asks for no website access', async ({ page }) => {
+  await open(page, { second: true })
+  await page.evaluate(() => {
+    const k = '__termbox_termbox_sources'
+    const list = JSON.parse(localStorage.getItem(k) ?? '[]')
+    list[0] = { ...list[0], type: 'url', url: 'https://example.com/g.csv', autoRefresh: true }
+    localStorage.setItem(k, JSON.stringify(list))
+  })
+  await page.reload()
+  await page.getByTitle(/Manage glossaries/).click()
+  await page.getByRole('button', { name: 'Actions' }).first().click()
+  await expect(page.getByRole('menuitem')).toHaveText(['Add term', '↓ CSV', '↓ JSON', 'Delete glossary'])
+  const manifest = JSON.parse(readFileSync(new URL('../public/manifest.json', import.meta.url), 'utf8'))
+  expect(manifest.optional_host_permissions).toBeUndefined()
+  expect(manifest.host_permissions).toBeUndefined()
+  expect(manifest.permissions).toEqual(['storage'])
 })

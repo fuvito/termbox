@@ -1,4 +1,4 @@
-import { csvToTermEntries, parseCsv, termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
+import { termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
 import { addTerm as appendTerm, isCompleteDraft } from '@termbox/core/edit'
 import { importGlossary, uniqueName } from '@termbox/core/import'
 import { timeAgo } from '@termbox/core/time'
@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../locale'
 import { RowMenu } from './RowMenu'
 import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, deleteTerms, getSecureTerms, getSessionDek, getSources, getTerms, setActiveSourceId, setSecureTerms, setSources, setTerms, StorageError } from '../storage'
-import { BackButton, describeStorageError, Icon, loadFromFile, loadFromUrl, type Prefs, requestOriginPermission, type Theme } from './shared'
+import { BackButton, describeStorageError, Icon, loadFromFile, type Prefs, type Theme } from './shared'
 
 export function SourcesView({
   sources,
@@ -35,7 +35,6 @@ export function SourcesView({
   theme: Theme
   prefs: Prefs
 }) {
-  const [showUrlInput, setShowUrlInput] = useState(false)
   const [loadingId, setLoadingId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [newGlossaryMode, setNewGlossaryMode] = useState(false)
@@ -102,7 +101,6 @@ export function SourcesView({
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   function resetFooter() {
-    setShowUrlInput(false)
     setNewGlossaryMode(false)
     setAddTermSourceId(null)
     setNewTerm({ term: '', fullForm: '', definition: '' })
@@ -155,30 +153,6 @@ export function SourcesView({
     setError(null)
     const text = await loadFromFile(file)
     await importFileContent(text, file.name)
-  }
-
-  async function handleRefresh(source: GlossarySource) {
-    if (!source.url) return
-    setError(null)
-    const granted = await requestOriginPermission(source.url)
-    if (!granted) {
-      setError(t('sources.error.permissionNotGranted'))
-      return
-    }
-    setLoadingId(source.id)
-    try {
-      const text = await loadFromUrl(source.url)
-      const { rows, meta } = parseCsv(text, true)
-      const terms = csvToTermEntries(rows, source.id)
-      const updated: GlossarySource = { ...source, termCount: terms.length, lastLoaded: new Date().toISOString(), author: meta.author ?? source.author, authorUrl: meta.url ?? source.authorUrl }
-      await setSources(sources.map(s => s.id === source.id ? updated : s))
-      await setTerms(source.id, terms)
-      await onReload()
-    } catch (err) {
-      setError((err as Error).message || t('sources.error.failedToRefresh'))
-    } finally {
-      setLoadingId(null)
-    }
   }
 
   async function handleDelete(sourceId: string) {
@@ -351,7 +325,6 @@ export function SourcesView({
                     if (isLocked(source.id)) { onRequestUnlock(source.id, () => { resetFooter(); setAddTermSourceId(source.id) }); return }
                     resetFooter(); setAddTermSourceId(source.id)
                   } },
-                  { label: t('sources.refresh.title'), hidden: source.type !== 'url', onSelect: () => { void handleRefresh(source) } },
                   { label: t('sources.download.csv'), onSelect: () => { void handleDownload(source) } },
                   { label: t('sources.download.json'), onSelect: () => { void handleDownloadJson(source) } },
                   { label: t('sources.delete.title'), danger: true, onSelect: () => setConfirmDeleteSourceId(source.id) },
@@ -473,23 +446,6 @@ export function SourcesView({
                 {t('sources.newGlossary.cancel')}
               </button>
             </div>
-          </div>
-
-        ) : showUrlInput ? (
-          /* ── URL not available notice ── */
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ padding: '10px 12px', background: theme.bg, borderRadius: 6, border: `1px solid ${theme.border}` }}>
-              <p style={{ fontSize: fs - 1, color: theme.text, margin: '0 0 4px', fontWeight: 600 }}>
-                {t('sources.url.notAvailableTitle')}
-              </p>
-              <p style={{ fontSize: fs - 1, color: theme.secondary, margin: 0, lineHeight: 1.55 }}>
-                {t('sources.url.notAvailableBody')}
-              </p>
-            </div>
-            <button type="button" onClick={resetFooter}
-              style={{ background: 'none', border: `1px solid ${theme.border}`, borderRadius: 6, padding: '8px 12px', fontSize: fs, cursor: 'pointer', color: theme.secondary, alignSelf: 'flex-end' }}>
-              {t('sources.url.dismiss')}
-            </button>
           </div>
 
         ) : (

@@ -46,32 +46,6 @@ export function loadFromFile(file: File): Promise<string> {
   })
 }
 
-export async function loadFromUrl(url: string): Promise<string> {
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  return res.text()
-}
-
-export function requestOriginPermission(url: string): Promise<boolean> {
-  return new Promise(resolve => {
-    try {
-      if (!chrome.permissions?.request) { resolve(false); return }
-      const origin = new URL(url).origin
-      chrome.permissions.request({ origins: [`${origin}/*`] }, resolve)
-    } catch { resolve(false) }
-  })
-}
-
-export function hasOriginPermission(url: string): Promise<boolean> {
-  return new Promise(resolve => {
-    try {
-      const origin = new URL(url).origin
-      chrome.permissions.contains({ origins: [`${origin}/*`] }, resolve)
-    } catch { resolve(false) }
-  })
-}
-
-
 // ─── AboutView ────────────────────────────────────────────────────────────────
 
 // The back button in the header of every screen except search.

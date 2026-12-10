@@ -116,6 +116,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 
 ## 10. Release
 
+- [ ] (2026-12-10: the `/termbox` page already says "Web version … coming soon" and switches to "Also on the web" with the buttons when the flag is set) At launch in `fuat-landing`: set `webAppReleased` to true in `src/content/termbox-glossaries.json`; update the static summary of TermBox in `src/content/projects.json` (line ~93, still says extension and iPhone only); remove `noindex` from the app (`apps/web/index.html`) and redeploy with `npm run deploy:web`; add `/termbox/web` to `src/app/sitemap.ts`; flip the Web rows in README and USER-GUIDE from "Coming soon"; push the landing repo and sync the prod fork (see memory: landing deploy)
 - [ ] Remove `noindex`, add the site to the sitemap and the landing page
 - [ ] Final check on every browser in section 7
 - [ ] Tag the release and write the changelog entry

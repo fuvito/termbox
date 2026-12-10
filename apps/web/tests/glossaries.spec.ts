@@ -277,3 +277,16 @@ for (const scheme of ['light', 'dark'] as const) {
     })
   })
 }
+
+test('if the built-in glossaries cannot be loaded on the first visit, the app still opens and tries again next time', async ({ page }) => {
+  await page.route(/\.csv$/, r => r.abort())
+  await page.goto('')
+  // not an error screen: the empty state with a way to add a glossary
+  await expect(page.getByText('Could not open the glossary storage')).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Add a glossary' })).toBeVisible()
+  await page.unroute(/\.csv$/)
+  await page.reload()
+  await expect(page.getByRole('combobox')).toBeVisible()
+  await page.goto('#/glossaries')
+  await expect(page.getByRole('list', { name: 'Your glossaries' }).getByRole('listitem')).toHaveCount(5)
+})

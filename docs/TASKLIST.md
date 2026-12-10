@@ -57,6 +57,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web: installable and offline (section 5 of `docs/WEB-TASKLIST.md`): manifest and icons, service worker scoped to `/termbox/web/`, offline after the first load, update notice, install button; 11 browser tests on the built app
 - [x] (2026-12-10) Web: put the TermBox icon in the header just before "TermBox on the web" so the brand looks clickable (icon plus name is one link, highlights on hover; 1 browser test)
 - [x] (2026-12-10) Web: protect people's data (section 5 of `docs/WEB-TASKLIST.md`): backup reminder, storage status in Settings, Safari data-clearing message with install steps; 7 unit tests, 15 browser tests incl. accessibility
+- [x] (2026-12-10) Web: content security policy (section 1 of `docs/WEB-TASKLIST.md`): strict policy in the built page, `dist/headers.json` for hosting, 5 policy tests and 4 hostile-content tests, 5 unit tests. Also fixed: if the built-in glossaries cannot be loaded on the first visit the app now opens (empty state) and retries next launch instead of showing a storage error
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

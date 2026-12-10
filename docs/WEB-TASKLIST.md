@@ -24,7 +24,7 @@ Started 2026-12-09: the app shell builds and runs (placeholder page, hash router
 - [x] (2026-12-09) Vite `base` set to `/termbox/web/`; build output is plain static files (checked: preview serves `/termbox/web/` with assets under that path)
 - [x] (2026-12-09) Root scripts: `npm run web` (dev server on port 5174), `npm run build:web`; the web app is in `npm run check` for lint, typecheck and unit tests (end-to-end tests for the web come with the first real screens)
 - [x] (2026-12-09) `index.html` has `noindex` while testing (remove at launch)
-- [ ] Content-security rules suitable for a static page (no inline scripts if avoidable)
+- [x] (2026-12-10) Content-security rules suitable for a static page: `apps/web/security.ts` (own scripts and styles only, no inline code, no eval, https only for glossary downloads, no frames, no plugins) is put into the built page as a `<meta>` policy with a no-referrer rule, and written to `dist/headers.json` as real headers for the host (adds `frame-ancestors 'none'`, nosniff, a locked-down Permissions-Policy, and `Cache-Control: no-cache` for `sw.js`). Tested on the built app: the whole app runs with zero violations; inline script, eval, outside scripts, plain http, inline handlers and form posts to other sites are blocked. Glossary text with markup and bad links is only ever shown as text (`tests/hostile.spec.ts`)
 
 ## 2. Storage and shared code
 
@@ -91,7 +91,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 171 browser tests so far: design gallery 19, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16, offline 11, data protection 15; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 181 browser tests so far: design gallery 19, search 19, glossaries 25, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16, offline 11, data protection 15, policy 5, hostile content 4; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small

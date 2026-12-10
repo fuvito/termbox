@@ -88,6 +88,8 @@ export function TextField({
   type = 'text',
   inputMode,
   disabled,
+  multiline,
+  required,
 }: {
   label: string
   value: string
@@ -97,6 +99,8 @@ export function TextField({
   type?: 'text' | 'url'
   inputMode?: 'url' | 'text'
   disabled?: boolean
+  multiline?: boolean
+  required?: boolean
 }) {
   const id = useId()
   const hintId = `${id}-hint`
@@ -105,20 +109,35 @@ export function TextField({
       <label htmlFor={id} className="tb-field__label">
         {label}
       </label>
-      <input
-        id={id}
-        type={type}
-        inputMode={inputMode}
-        className="tb-field__input"
-        value={value}
-        placeholder={placeholder}
-        disabled={disabled}
-        aria-describedby={hint ? hintId : undefined}
-        onChange={e => onChange(e.target.value)}
-        autoComplete="off"
-        autoCapitalize="off"
-        spellCheck={false}
-      />
+      {multiline ? (
+        <textarea
+          id={id}
+          className="tb-field__input tb-field__textarea"
+          rows={4}
+          value={value}
+          placeholder={placeholder}
+          disabled={disabled}
+          required={required}
+          aria-describedby={hint ? hintId : undefined}
+          onChange={e => onChange(e.target.value)}
+        />
+      ) : (
+        <input
+          id={id}
+          type={type}
+          inputMode={inputMode}
+          className="tb-field__input"
+          value={value}
+          placeholder={placeholder}
+          disabled={disabled}
+          required={required}
+          aria-describedby={hint ? hintId : undefined}
+          onChange={e => onChange(e.target.value)}
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+        />
+      )}
       {hint && (
         <p id={hintId} className="tb-small tb-muted">
           {hint}

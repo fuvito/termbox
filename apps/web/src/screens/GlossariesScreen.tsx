@@ -5,6 +5,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { plain, useT } from '../i18n'
 import { type GlossaryActions, AlreadyHaveError, type PendingUpdate } from '../useLibrary'
 import { Button, Card, Dialog, EmptyState, Icon, IconButton, Menu, Tag, TextField, useToast } from '../ui'
+import { TermFormDialog } from './TermFormDialog'
 
 // The list of glossaries on this device, and ways to add more. It gets the library and the actions
 // as input and never touches storage itself.
@@ -28,6 +29,7 @@ export function GlossariesScreen({
   const [deleting, setDeleting] = useState<GlossarySource | null>(null)
   const [update, setUpdate] = useState<{ source: GlossarySource; pending: PendingUpdate } | null>(null)
   const [dragging, setDragging] = useState(false)
+  const [adding, setAdding] = useState<GlossarySource | null>(null)
 
   const goSearch = (id: string | 'all') => {
     actions.select(id)
@@ -200,6 +202,9 @@ export function GlossariesScreen({
                           onClick={() => void check(s)}
                         />
                       )}
+                      {!s.secured && (
+                        <IconButton icon="plus" label={t('term.addTo', { name: s.name })} onClick={() => setAdding(s)} />
+                      )}
                       <IconButton icon="trash" label={`${t('sources.delete.title')}: ${s.name}`} onClick={() => setDeleting(s)} />
                     </div>
                   </Card>
@@ -301,6 +306,18 @@ export function GlossariesScreen({
           <p>{t('glossaries.drop')}</p>
         </div>
       )}
+
+      <TermFormDialog
+        open={adding !== null}
+        onClose={() => setAdding(null)}
+        glossaryName={adding?.name ?? ''}
+        initial={null}
+        onSave={async draft => {
+          if (!adding) return
+          await actions.saveTerm(adding.id, draft, null)
+          toast(t('term.added', { term: draft.term.trim(), name: adding.name }))
+        }}
+      />
 
       <Dialog
         open={deleting !== null}

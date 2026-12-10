@@ -46,6 +46,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-09, first part) Web design system (section 3 of `docs/WEB-TASKLIST.md`): design guide `docs/WEB-DESIGN.md`, shared components, header shell, gallery at `#/design`, Playwright and axe tests. Still open in section 3: welcome screen, inline help and Help page, text size and 200% zoom, review on real devices
 - [x] (2026-12-09) Web search screen (section 4 of `docs/WEB-TASKLIST.md`): search box, Term/Definition, ranked results with highlights, opened term panel, Copy with toast, glossary picker, keyboard use; 19 browser tests including accessibility in light and dark
 - [x] (2026-12-09) Web Glossaries screen (section 4 of `docs/WEB-TASKLIST.md`): list, choose active, add from file (button and drop), from a web address, create empty, export CSV/JSON, delete, check for updates; 24 browser tests incl. accessibility. Also fixed: hidden tooltips made pages scroll sideways on phones; long toasts now wrap
+- [x] (2026-12-09) Web: add, edit and delete terms (section 4 of `docs/WEB-TASKLIST.md`): term form dialog, Edit and Delete on an opened term, Add term from the Glossaries list, the search screen and a no-results search; 13 browser tests incl. accessibility. Also fixed: stacked layouts could not shrink below their widest content (sideways scroll on phones)
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

@@ -58,7 +58,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-09) **Search** as you type, Term and Definition modes, same ranking (shared `rankTerms`), accent- and case-insensitive, highlighted matches, result count announced, clear button, "Show more", glossary picker with "All sources" (remembered), "Try" examples on the empty screen
 - [x] (2026-12-09) **Result and term detail:** term, full form, definition, domain tag, aliases and the alias that matched, source reference, glossary, author credit; Copy puts the definition on the clipboard and shows "Copied to clipboard". Two columns from 720 px, full-width view with Back on phones
 - [ ] **Browse A-Z** with letter headers and quick jump
-- [ ] **Add, edit and delete a term**; duplicate-ID safety as fixed in 1.1.0
+- [x] (2026-12-09) **Add, edit and delete a term**; duplicate-ID safety as fixed in 1.1.0 (unit-tested: ids are never reused after a deletion). Add from the glossary list, from the search screen, and from a no-results search (term pre-filled); Edit and Delete on the opened term, with a confirmation for delete; editing keeps domain, aliases and source reference; PIN-protected glossaries cannot be edited until unlocked
 - [x] (2026-12-09) **Glossaries screen:** list, active glossary marked "Searching", "Search all glossaries", term counts, last loaded time, author; opens from the header
 - [x] (2026-12-09) **Add a glossary:** from a CSV or JSON file (button and drag and drop anywhere on the page), from a TermBox JSON pack, from a web address (https only, 5 MB, 20 s, already-have-it check), create an empty glossary
 - [x] (2026-12-09) **Check for updates** on a glossary loaded from a web address: counts new, changed and removed terms, asks before replacing
@@ -91,8 +91,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 61 browser tests so far: design gallery 18, search 19, glossaries 24; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
-- [ ] (gallery, dialog, menu, search and glossaries screens pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
+- [ ] (2026-12-09: 74 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small
 - [ ] Storage test: fill to the browser limit and check the error message; clear data and check the app recovers cleanly

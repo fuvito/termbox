@@ -57,6 +57,10 @@ function Screens() {
           terms={terms}
           loading={library === null}
           onSelectSource={actions.select}
+          onSaveTerm={async (sourceId, draft, termId) => {
+            await actions.saveTerm(sourceId, draft, termId)
+          }}
+          onDeleteTerm={actions.deleteTerm}
         />
       ) : route.name === 'glossaries' && library ? (
         <GlossariesScreen sources={library.sources} activeId={library.activeId} actions={actions} />

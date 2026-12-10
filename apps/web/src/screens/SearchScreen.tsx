@@ -1,12 +1,14 @@
 import { matchedAlias } from '@termbox/core/highlight'
 import { rankTerms, type SearchResult } from '@termbox/core/search'
+import type { TermDraft } from '@termbox/core/edit'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { plain, useT } from '../i18n'
-import { Button, Card, EmptyState, Icon, Segmented, SearchField, Tag } from '../ui'
+import { Button, Card, Dialog, EmptyState, Icon, Segmented, SearchField, Tag, useToast } from '../ui'
 import { useWide } from '../useWide'
 import { Marked } from './Marked'
 import { TermDetail } from './TermDetail'
+import { TermFormDialog } from './TermFormDialog'
 import { RESULT_PAGE, nextIndex, pickExamples } from './searchHelpers'
 
 type Mode = 'term' | 'definition'
@@ -29,6 +31,8 @@ interface SearchProps {
   terms: TermEntry[]
   loading: boolean
   onSelectSource: (id: string | 'all') => void
+  onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
+  onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
 }
 
 function SearchBody({
@@ -37,13 +41,18 @@ function SearchBody({
   terms,
   loading,
   onSelectSource,
+  onSaveTerm,
+  onDeleteTerm,
 }: SearchProps) {
   const t = useT()
+  const toast = useToast()
   const wide = useWide()
   const [query, setQuery] = useState('')
   const [mode, setMode] = useState<Mode>('term')
   const [limit, setLimit] = useState(RESULT_PAGE)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [form, setForm] = useState<{ mode: 'add'; prefill: string } | { mode: 'edit'; term: SearchResult } | null>(null)
+  const [deleting, setDeleting] = useState<SearchResult | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
 
@@ -58,6 +67,57 @@ function SearchBody({
   const selected = results.find(r => r.id === selectedId) ?? (wide ? results[0] : undefined)
   const showDetailOnly = !wide && selectedId !== null && selected !== undefined
   const examples = useMemo(() => pickExamples(terms), [terms])
+  const target = activeId !== 'all' && active && !active.secured ? active : undefined // where a new term goes
+  const formInitial = useMemo<TermDraft | null>(
+    () => (form?.mode === 'edit' ? { term: form.term.term, fullForm: form.term.fullForm ?? '', definition: form.term.definition } : null),
+    [form],
+  )
+  const formSource = form?.mode === 'edit' ? sourceById.get(form.term.sourceId) : target
+  const canEdit = (r: SearchResult) => !sourceById.get(r.sourceId)?.secured
+
+  async function save(draft: TermDraft) {
+    if (!form || !formSource) return
+    await onSaveTerm(formSource.id, draft, form.mode === 'edit' ? form.term.id : null)
+    toast(t(form.mode === 'edit' ? 'term.saved' : 'term.added', { term: draft.term.trim(), name: formSource.name }))
+  }
+  async function confirmDelete() {
+    const gone = deleting
+    setDeleting(null)
+    if (!gone) return
+    await onDeleteTerm(gone.sourceId, gone.id)
+    setSelectedId(null)
+    toast(t('term.deleted', { term: gone.term }))
+  }
+
+  const dialogs = (
+    <>
+      <TermFormDialog
+        open={form !== null}
+        onClose={() => setForm(null)}
+        glossaryName={formSource?.name ?? ''}
+        initial={formInitial}
+        prefillTerm={form?.mode === 'add' ? form.prefill : ''}
+        onSave={save}
+      />
+      <Dialog
+        open={deleting !== null}
+        onClose={() => setDeleting(null)}
+        title={t('search.context.deleteThisTerm')}
+        actions={
+          <>
+            <Button onClick={() => setDeleting(null)}>{t('search.context.confirm.cancel')}</Button>
+            <Button variant="danger" onClick={() => void confirmDelete()}>
+              {t('search.context.confirm.delete')}
+            </Button>
+          </>
+        }
+      >
+        <p>
+          {deleting ? t('term.deleteBody', { term: deleting.term, name: sourceById.get(deleting.sourceId)?.name ?? '' }) : ''}
+        </p>
+      </Dialog>
+    </>
+  )
 
   // "/" jumps to the search box, as on many sites.
   useEffect(() => {
@@ -117,22 +177,28 @@ function SearchBody({
 
   if (showDetailOnly && selected) {
     return (
-      <TermDetail
-        term={selected}
-        source={sourceById.get(selected.sourceId)}
-        query={query}
-        mode={mode}
-        onBack={() => {
-          setSelectedId(null)
-          // give focus back to the search box so the keyboard user can continue
-          setTimeout(() => inputRef.current?.focus(), 0)
-        }}
-      />
+      <>
+        <TermDetail
+          term={selected}
+          source={sourceById.get(selected.sourceId)}
+          query={query}
+          mode={mode}
+          onBack={() => {
+            setSelectedId(null)
+            // give focus back to the search box so the keyboard user can continue
+            setTimeout(() => inputRef.current?.focus(), 0)
+          }}
+          onEdit={canEdit(selected) ? () => setForm({ mode: 'edit', term: selected }) : undefined}
+          onDelete={canEdit(selected) ? () => setDeleting(selected) : undefined}
+        />
+        {dialogs}
+      </>
     )
   }
 
   const controls = (
     <div className="tb-stack">
+      <div className="tb-row tb-row--spread">
       <label className="tb-picker">
         <Icon name="book" size={18} />
         <span className="tb-sr">{t('header.manageSources')}</span>
@@ -148,6 +214,12 @@ function SearchBody({
           <Icon name="chevronDown" size={16} />
         </span>
       </label>
+      {target && (
+        <Button variant="ghost" icon="plus" onClick={() => setForm({ mode: 'add', prefill: '' })}>
+          {t('sources.addTerm.title')}
+        </Button>
+      )}
+      </div>
       <SearchField
         value={query}
         onChange={change}
@@ -203,7 +275,16 @@ function SearchBody({
         {results.length === 0 ? t('search.noResults', { query }) : t('search.resultCount', { count: results.length })}
       </p>
       {results.length === 0 ? (
-        <p className="tb-noresults">{t('search.noResults', { query })}</p>
+        <div className="tb-stack">
+          <p className="tb-noresults">{t('search.noResults', { query })}</p>
+          {target && (
+            <div>
+              <Button icon="plus" onClick={() => setForm({ mode: 'add', prefill: query.trim() })}>
+                {t('term.addNew', { query: query.trim(), name: target.name })}
+              </Button>
+            </div>
+          )}
+        </div>
       ) : (
         <>
           <ul className="tb-results" ref={listRef} onKeyDown={onListKey}>
@@ -238,10 +319,18 @@ function SearchBody({
         {!wide && !hasQuery && hint}
         {list}
       </div>
+      {dialogs}
       {wide && (
         <div className="tb-split__detail">
           {selected ? (
-            <TermDetail term={selected} source={sourceById.get(selected.sourceId)} query={query} mode={mode} />
+            <TermDetail
+              term={selected}
+              source={sourceById.get(selected.sourceId)}
+              query={query}
+              mode={mode}
+              onEdit={canEdit(selected) ? () => setForm({ mode: 'edit', term: selected }) : undefined}
+              onDelete={canEdit(selected) ? () => setDeleting(selected) : undefined}
+            />
           ) : (
             hint
           )}

@@ -153,7 +153,7 @@ a { color: var(--tb-primary); }
 .tb-header__brand { font-size: 1.25rem; font-weight: 700; color: #fff; text-decoration: none; margin-right: auto; }
 .tb-header__sub { font-weight: 400; opacity: 0.9; margin-left: var(--tb-space-2); }
 .tb-page { max-width: 1200px; margin: 0 auto; padding: var(--tb-space-5); }
-.tb-stack { display: grid; gap: var(--tb-space-4); }
+.tb-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tb-space-4); }
 .tb-row { display: flex; flex-wrap: wrap; gap: var(--tb-space-2); align-items: center; }
 /* Two columns from 720px: results on the left, the opened term on the right. */
 .tb-split { display: grid; gap: var(--tb-space-5); }
@@ -228,3 +228,10 @@ a { color: var(--tb-primary); }
   position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: var(--tb-space-3);
   background: rgb(59 75 200 / 90%); color: #fff; font-size: 1.25rem; font-weight: 600; pointer-events: none;
 }
+
+.tb-row--spread { justify-content: space-between; }
+.tb-field__textarea { padding: var(--tb-space-3); resize: vertical; min-height: 96px; line-height: 1.5; }
+.tb-row--spread { flex-wrap: nowrap; }
+.tb-row--spread .tb-picker { flex: 0 1 auto; min-width: 0; }
+.tb-row--spread .tb-picker select { min-width: 0; max-width: 100%; }
+.tb-row--spread .tb-btn { flex: none; }

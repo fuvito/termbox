@@ -1,7 +1,7 @@
 import { LinkError } from '@termbox/core/link'
 import type { GlossarySource } from '@termbox/core/types'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { applyUpdate, addFromText, compareWithDownload, createEmpty, exportFile, removeSource, type Library } from './library'
+import { applyUpdate, addFromText, compareWithDownload, createEmpty, deleteTerm, exportFile, removeSource, saveTerm, type Library } from './library'
 import { memoryKv } from './storage/kv'
 import { type Store, createStore } from './storage/store'
 
@@ -144,5 +144,68 @@ describe('exportFile', () => {
     expect(f.filename).toMatch(/\.json$/)
     expect(JSON.parse(f.text).terms).toHaveLength(1)
     expect(f.text).toContain('Me')
+  })
+})
+
+describe('saveTerm and deleteTerm', () => {
+  const draft = (term: string, definition = 'A definition', fullForm = '') => ({ term, fullForm, definition })
+  async function mine() {
+    const { library, source } = await createEmpty(store, empty, 'Mine', 'G')
+    return { library, id: source.id }
+  }
+
+  it('adds a term, saves it and keeps the count in step', async () => {
+    const { library, id } = await mine()
+    const r = await saveTerm(store, library, id, draft(' API ', ' Programs talking ', 'Application Programming Interface'), null)
+    expect(r.term).toMatchObject({ term: 'API', definition: 'Programs talking', fullForm: 'Application Programming Interface', sourceId: id })
+    expect(r.library.sources[0]?.termCount).toBe(1)
+    expect(await store.getTerms(id)).toHaveLength(1)
+    expect((await store.getSources())[0]?.termCount).toBe(1)
+  })
+  it('gives every new term its own id, even after a deletion', async () => {
+    const { library, id } = await mine()
+    const a = await saveTerm(store, library, id, draft('A'), null)
+    const b = await saveTerm(store, a.library, id, draft('B'), null)
+    const afterDelete = await deleteTerm(store, b.library, id, a.term.id)
+    const c = await saveTerm(store, afterDelete, id, draft('C'), null)
+    expect(new Set([a.term.id, b.term.id, c.term.id]).size).toBe(3)
+  })
+  it('changes an existing term and keeps what the form does not show', async () => {
+    const { library, id } = await mine()
+    const csv = 'term,definition,domain,aliases\nPCR,Old,Biology,qPCR;rt-PCR\n'
+    const added = await addFromText(store, library, csv, 'x.csv', { fallbackName: 'G' })
+    const sid = added.source.id
+    const term = (await store.getTerms(sid))[0]
+    if (!term) throw new Error('no term')
+    const r = await saveTerm(store, added.library, sid, draft('PCR', 'New definition'), term.id)
+    expect(r.term).toMatchObject({ definition: 'New definition', domain: 'Biology', aliases: ['qPCR', 'rt-PCR'] })
+    expect(r.library.sources.find(s => s.id === sid)?.termCount).toBe(1)
+    expect(id).toBeTruthy()
+  })
+  it('refuses an incomplete draft and saves nothing', async () => {
+    const { library, id } = await mine()
+    await expect(saveTerm(store, library, id, draft('  ', 'x'), null)).rejects.toThrow('needed')
+    await expect(saveTerm(store, library, id, draft('x', '   '), null)).rejects.toThrow('needed')
+    expect(await store.getTerms(id)).toEqual([])
+  })
+  it('refuses to change a term that is gone, or a glossary that does not exist', async () => {
+    const { library, id } = await mine()
+    await expect(saveTerm(store, library, id, draft('A'), 'nope')).rejects.toThrow('no longer exists')
+    await expect(saveTerm(store, library, 'missing', draft('A'), null)).rejects.toThrow('cannot be edited')
+    await expect(deleteTerm(store, library, 'missing', 'x')).rejects.toThrow('cannot be edited')
+  })
+  it('refuses to edit a glossary protected with a PIN', async () => {
+    const { library, id } = await mine()
+    const locked = { ...library, sources: library.sources.map(s => ({ ...s, secured: true })) }
+    await expect(saveTerm(store, locked, id, draft('A'), null)).rejects.toThrow('cannot be edited')
+    await expect(deleteTerm(store, locked, id, 'x')).rejects.toThrow('cannot be edited')
+  })
+  it('deletes a term and updates the count', async () => {
+    const { library, id } = await mine()
+    const a = await saveTerm(store, library, id, draft('A'), null)
+    const b = await saveTerm(store, a.library, id, draft('B'), null)
+    const after = await deleteTerm(store, b.library, id, a.term.id)
+    expect(after.sources[0]?.termCount).toBe(1)
+    expect((await store.getTerms(id)).map(t => t.term)).toEqual(['B'])
   })
 })

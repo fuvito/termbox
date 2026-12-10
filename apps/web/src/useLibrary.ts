@@ -9,9 +9,12 @@ import {
   compareWithDownload,
   createEmpty,
   exportFile,
+  deleteTerm,
   removeSource,
+  saveTerm,
 } from './library'
 import { findExistingSource, LinkError } from '@termbox/core/link'
+import type { TermDraft } from '@termbox/core/edit'
 import type { TermChanges } from '@termbox/core/refresh'
 import { store } from './storage/browser'
 
@@ -34,6 +37,8 @@ export interface GlossaryActions {
   remove: (id: string) => Promise<void>
   checkUpdate: (id: string) => Promise<PendingUpdate>
   download: (id: string, format: 'csv' | 'json') => Promise<void>
+  saveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<TermEntry>
+  deleteTerm: (sourceId: string, termId: string) => Promise<void>
 }
 
 // Hands the user a file to save. The link is removed right away; the browser keeps the data.
@@ -115,6 +120,14 @@ export function useLibrary() {
           setLibrary(await applyUpdate(store, current(), id, fresh))
         },
       }
+    },
+    async saveTerm(sourceId, draft, termId) {
+      const { library: next, term } = await saveTerm(store, current(), sourceId, draft, termId)
+      setLibrary(next)
+      return term
+    },
+    async deleteTerm(sourceId, termId) {
+      setLibrary(await deleteTerm(store, current(), sourceId, termId))
     },
     async download(id, format) {
       const source = current().sources.find(s => s.id === id)

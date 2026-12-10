@@ -11,12 +11,16 @@ export function TermDetail({
   query,
   mode,
   onBack,
+  onEdit,
+  onDelete,
 }: {
   term: SearchResult
   source: GlossarySource | undefined
   query: string
   mode: 'term' | 'definition'
   onBack?: () => void
+  onEdit?: () => void
+  onDelete?: () => void
 }) {
   const t = useT()
   const toast = useToast()
@@ -73,6 +77,16 @@ export function TermDetail({
           <Button icon="copy" onClick={copy}>
             {plain(t('search.context.copy'))}
           </Button>
+          {onEdit && (
+            <Button icon="pencil" onClick={onEdit}>
+              {plain(t('search.context.edit'))}
+            </Button>
+          )}
+          {onDelete && (
+            <Button icon="trash" variant="danger" onClick={onDelete}>
+              {plain(t('search.context.delete'))}
+            </Button>
+          )}
         </div>
       </div>
     </Card>

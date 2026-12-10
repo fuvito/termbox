@@ -1,6 +1,6 @@
 import type { TFunc } from '@termbox/core/i18n'
 import { LinkError } from '@termbox/core/link'
-import { isQuotaError } from './storage/kv'
+import { isQuotaError } from './storage/quota'
 
 // What to tell the person when adding a glossary fails. A web page cannot read every address (the
 // site has to allow it), so a failed download points to "Add from file".

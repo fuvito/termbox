@@ -78,7 +78,8 @@ export default defineConfig({
   // The extension's dev server uses 5173; keep the web app on its own port.
   server: { port: 5174, strictPort: true },
   preview: { port: 5175, strictPort: true, headers: { 'Service-Worker-Allowed': BASE.replace(/\/$/, '') } },
-  build: { outDir: 'dist', emptyOutDir: true },
+  // two pages: the app and the small embeddable search (embed.html)
+  build: { outDir: 'dist', emptyOutDir: true, rollupOptions: { input: { index: resolve(import.meta.dirname, 'index.html'), embed: resolve(import.meta.dirname, 'embed.html') } } },
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],

@@ -39,9 +39,11 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url)
   const path = url.origin + url.pathname // not the #hash: screens are addressed with it
   if (path !== SCOPE && !path.startsWith(DIR)) return
-  // Every address inside the app (screens are in the #hash) is the same page.
+  // Every address inside the app (screens are in the #hash) is the same page. The embeddable search
+  // (embed.html?src=…) is its own page.
   if (request.mode === 'navigate') {
-    event.respondWith(caches.match(new URL('index.html', DIR).href).then(hit => hit || fetch(request)))
+    const page = path === `${DIR}embed.html` ? 'embed.html' : 'index.html'
+    event.respondWith(caches.match(new URL(page, DIR).href).then(hit => hit || fetch(request)))
     return
   }
   event.respondWith(

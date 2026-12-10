@@ -23,6 +23,7 @@ Most of this guide applies everywhere. Where the extension and the iPhone app di
 13. [Language settings](#13-language-settings)
 14. [Display settings and buttons](#14-display-settings-and-buttons)
 15. [Tips](#15-tips)
+16. [Embedding a glossary search on your website](#16-embedding-a-glossary-search-on-your-website)
 
 ---
 
@@ -338,6 +339,32 @@ Both follow your system's dark mode until you choose otherwise.
 - **Offline:** once a glossary is added, searching needs no internet connection
 - **On the web:** **Help → Send a suggestion** opens your email app with a message to termbox365@gmail.com, or copies the address if you use webmail. Nothing is sent by TermBox itself
 - **On a computer:** your last search is restored when you reopen TermBox (✕ clears it), and **Escape** cancels a form
+
+---
+
+## 16. Embedding a glossary search on your website
+
+_Available when TermBox on the web launches._ You can put a TermBox search for one of your glossaries on any web page. Visitors can search it and copy a definition; they cannot change anything.
+
+```html
+<iframe
+  src="https://fuatyazar.com/termbox/web/embed.html?src=https%3A%2F%2Fexample.com%2Fmy-glossary.csv"
+  title="Glossary search"
+  width="100%" height="520" loading="lazy" style="border:0"></iframe>
+```
+
+Change what comes after `src=` to the address of your glossary. It must be a CSV or [JSON source pack](#11-json-source-pack-format) on `https`, written in the [web address form](https://developer.mozilla.org/docs/Glossary/Percent-encoding) (replace `:` with `%3A` and `/` with `%2F`, or let your tool do it). Options, all optional:
+
+| Option | Values | Default |
+|---|---|---|
+| `theme` | `light`, `dark`, `auto` (follows the visitor's setting) | `auto` |
+| `lang` | a built-in language code such as `en`, `de`, `fr`, `es`, `pt`, `tr`, `ja`, `ko`, `zh`, `vi`, `sw`, `rw` | `en` |
+
+Example: `embed.html?src=…&theme=dark&lang=de`.
+
+**Your glossary file must allow other websites to read it** (CORS: the file's server must send `Access-Control-Allow-Origin: *`). Files on GitHub's `raw.githubusercontent.com` do. If the file cannot be read, the embed says so. Files are limited to 5 MB.
+
+**What visitors' browsers do:** they load the search page from fuatyazar.com and download your glossary file from where you host it. Nothing else is sent anywhere. The embed sets no cookies, keeps no data on the visitor's device, and cannot see the visitor's own TermBox glossaries. A small "Powered by TermBox" link is shown.
 
 ---
 

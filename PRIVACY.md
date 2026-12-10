@@ -70,6 +70,10 @@ There is no TermBox server and no account. Clearing the site's data in your brow
 
 Exports and backups are files your browser saves where you choose. Unprotected glossaries in a backup are readable text; protected ones stay encrypted. Choosing a result copies its definition to your clipboard; the page never reads the clipboard. The page asks for no device permissions such as location, camera or microphone. If you send a suggestion, it is an email from your own mail app to the address shown; TermBox does not send it for you.
 
+### Embedded glossary search
+
+Other websites can show a TermBox glossary search in a frame (`https://fuatyazar.com/termbox/web/embed.html`). In that page your browser loads the page's files from fuatyazar.com and downloads the glossary file named by the embedding website, from wherever that website hosts it; that site receives the usual technical details of a web request, such as your IP address. The embedded page sets no cookies and saves nothing on your device (the glossary is kept in memory only), cannot see glossaries you added in TermBox on the web, and has no analytics or tracking. The website that embeds it is responsible for its own use of your data.
+
 ## Mobile apps (iOS and Android)
 
 - **Storage.** Glossaries, settings and PIN security data are stored in the app's private storage on your device. Protected glossaries are stored encrypted (AES-256-GCM); the PIN and recovery key are never stored. A protected glossary stays readable in the app's memory until you lock it, the app has been in the background for the time you chose in Settings, or the app is closed.

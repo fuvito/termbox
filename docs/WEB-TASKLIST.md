@@ -127,17 +127,17 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 Idea recorded 2026-12-09: other websites embed a TermBox glossary search. Not part of the first release; do the design work so it stays easy.
 
 - [ ] Keep every screen free of direct storage calls: screens take a store and a glossary as input (the `KeyValueStore` interface already allows an in-memory store)
-- [ ] Decide the embed model: **iframe** first (isolated, simplest), then a **web component** `<termbox-glossary src="...csv or json address..." theme="light|dark|auto" lang="en">` using Shadow DOM so the host page's styles cannot break it
-- [ ] Embed mode: search, browse and copy only; no editing, no PIN, no add or import, no backup; no first-launch glossaries; the glossary comes from `src` (or inline JSON/CSV)
-- [ ] The embedded copy keeps its data in memory; it cannot see the visitor's own library, because storage belongs to the host site's origin
-- [ ] Route `#/embed?src=...&theme=...&lang=...` in `apps/web` (the iframe address)
-- [ ] Landing site: allow framing for `/termbox/web/` embed only (currently `X-Frame-Options: DENY` for every path); use `Content-Security-Policy: frame-ancestors` instead; keep DENY elsewhere
-- [ ] `src` must allow cross-site requests (CORS) when it is on another site; document this, and show a clear error when it does not
-- [ ] Small and fast: separate light build for the embed (no settings, backup or editor code)
-- [ ] Theme options through attributes and CSS variables; link back to TermBox ("Powered by TermBox"), switchable off is the publisher's choice to decide later
-- [ ] Accessibility and keyboard checks inside the iframe and the web component
-- [ ] Embed guide page with copy-paste snippets and a live preview; add to the user guide and the landing page
-- [ ] Privacy: the embed makes no requests except fetching the glossary; no cookies, no tracking; say so in `PRIVACY.md`
+- [x] (2026-12-10) Embed model decided: **iframe** first, as a separate page `embed.html?src=…&theme=…&lang=…` (not a `#/embed` route: framing rules and the service worker are per path, and it gets its own small entry). Web component still to do: **iframe** first (isolated, simplest), then a **web component** `<termbox-glossary src="...csv or json address..." theme="light|dark|auto" lang="en">` using Shadow DOM so the host page's styles cannot break it
+- [x] (2026-12-10; search and copy done, browse not yet) Embed mode: search, browse and copy only; no editing, no PIN, no add or import, no backup; no first-launch glossaries; the glossary comes from `src` (or inline JSON/CSV)
+- [x] (2026-12-10, tested: no storage, no cookies, only the glossary request) The embedded copy keeps its data in memory; it cannot see the visitor's own library, because storage belongs to the host site's origin
+- [x] (2026-12-10, as the page `embed.html` with query options) Route `#/embed?src=...&theme=...&lang=...` in `apps/web` (the iframe address)
+- [x] (2026-12-10, checked with a real cross-origin frame: the embed loads, the app and the landing pages are refused) Landing site: allow framing for `/termbox/web/` embed only (currently `X-Frame-Options: DENY` for every path); use `Content-Security-Policy: frame-ancestors` instead; keep DENY elsewhere
+- [x] (2026-12-10, in USER-GUIDE section 16 and the embed's own message) `src` must allow cross-site requests (CORS) when it is on another site; document this, and show a clear error when it does not
+- [ ] (2026-12-10: separate entry without settings, backup, editor, PIN or storage code, tested; 107 KB compressed, mostly React and the texts of all 12 languages: load only the chosen language next) Small and fast: separate light build for the embed (no settings, backup or editor code)
+- [ ] (2026-12-10: `theme` and `lang` options and the Powered by TermBox link are done; CSS variables come with the web component) Theme options through attributes and CSS variables; link back to TermBox ("Powered by TermBox"), switchable off is the publisher's choice to decide later
+- [ ] (2026-12-10: axe in light and dark on search, results and an opened term, phone width, works in an iframe, Chrome and Safari's engine; the web component and a screen reader pass are still to do) Accessibility and keyboard checks inside the iframe and the web component
+- [ ] (2026-12-10: USER-GUIDE section 16 with a snippet; the landing page with a live preview is still to do) Embed guide page with copy-paste snippets and a live preview; add to the user guide and the landing page
+- [x] (2026-12-10) Privacy: the embed makes no requests except fetching the glossary; no cookies, no tracking; say so in `PRIVACY.md`
 
 ---
 

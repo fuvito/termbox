@@ -121,6 +121,23 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [ ] Tag the release and write the changelog entry
 - [ ] Watch for questions about sync or sharing before deciding on stage 2 (accounts and sync, see the brief)
 
+## 11. Embeddable version (idea, later)
+
+Idea recorded 2026-12-09: other websites embed a TermBox glossary search. Not part of the first release; do the design work so it stays easy.
+
+- [ ] Keep every screen free of direct storage calls: screens take a store and a glossary as input (the `KeyValueStore` interface already allows an in-memory store)
+- [ ] Decide the embed model: **iframe** first (isolated, simplest), then a **web component** `<termbox-glossary src="...csv or json address..." theme="light|dark|auto" lang="en">` using Shadow DOM so the host page's styles cannot break it
+- [ ] Embed mode: search, browse and copy only; no editing, no PIN, no add or import, no backup; no first-launch glossaries; the glossary comes from `src` (or inline JSON/CSV)
+- [ ] The embedded copy keeps its data in memory; it cannot see the visitor's own library, because storage belongs to the host site's origin
+- [ ] Route `#/embed?src=...&theme=...&lang=...` in `apps/web` (the iframe address)
+- [ ] Landing site: allow framing for `/termbox/web/` embed only (currently `X-Frame-Options: DENY` for every path); use `Content-Security-Policy: frame-ancestors` instead; keep DENY elsewhere
+- [ ] `src` must allow cross-site requests (CORS) when it is on another site; document this, and show a clear error when it does not
+- [ ] Small and fast: separate light build for the embed (no settings, backup or editor code)
+- [ ] Theme options through attributes and CSS variables; link back to TermBox ("Powered by TermBox"), switchable off is the publisher's choice to decide later
+- [ ] Accessibility and keyboard checks inside the iframe and the web component
+- [ ] Embed guide page with copy-paste snippets and a live preview; add to the user guide and the landing page
+- [ ] Privacy: the embed makes no requests except fetching the glossary; no cookies, no tracking; say so in `PRIVACY.md`
+
 ---
 
 ## Risks to watch

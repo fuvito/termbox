@@ -26,6 +26,7 @@ A web version of TermBox that runs in any browser, with no install. It keeps wha
 - A place to collect product ideas for TermBox itself
 
 ### Other ideas to keep in mind
+- **Embeddable glossary search** (idea 2026-12-09): let other sites put a TermBox search box on their own pages, showing a glossary they provide (a CSV or JSON address, or terms written into the page). Read-only, no accounts. First step an iframe at `/termbox/web/#/embed?src=...`; later a web component (`<termbox-glossary src="...">`) built from the same screens. Needs: the landing site to allow framing for that one path, an in-memory store (the visitor's own library is on another origin and is not shared), theme options, and no PIN or editing. See section 11 of `docs/WEB-TASKLIST.md`
 - Public gallery of glossaries people choose to publish (the extension and app already have a "Browse glossaries" page on the landing site)
 - Import a web glossary into the extension or the iPhone app with one tap (the `termbox://import?url=` link already exists)
 

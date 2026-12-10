@@ -1,9 +1,9 @@
 import { LinkError } from '@termbox/core/link'
 import type { GlossarySource } from '@termbox/core/types'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { applyUpdate, addFromText, compareWithDownload, createEmpty, deleteTerm, exportFile, removeSource, saveTerm, type Library } from './library'
+import { addFromText, applyUpdate, compareWithDownload, createEmpty, deleteTerm, exportFile, type Library, removeSource, saveTerm } from './library'
 import { memoryKv } from './storage/kv'
-import { type Store, createStore } from './storage/store'
+import { createStore, type Store } from './storage/store'
 
 const CSV = 'term,full_form,definition,domain\nAPI,Application Programming Interface,A way programs talk,Software\nCPU,,The processor,Hardware\n'
 const empty: Library = { sources: [], activeId: null }

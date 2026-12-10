@@ -49,7 +49,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [ ] First-visit welcome: three short steps (search, add your own, back up), easy to dismiss and to reopen from Help
 - [ ] Inline help text where a choice is not obvious (PIN, "check for updates", CSV columns); a Help page with the user guide content
 - [x] (2026-12-09) Dark mode that starts from the system setting, with a choice in the More menu (as in the extension); remembering the choice comes with Settings
-- [ ] Text size setting, and a layout that still works at 200% zoom
+- [x] (2026-12-10) Text size setting (Small, Normal, Large, Largest), and a layout that still works at the largest size on a 320 px wide screen (tested on search, browse, glossaries and settings)
 - [x] (2026-12-09) Motion kept small and respectful of "reduce motion" (transitions under 0.15 s, switched off when the user asks)
 - [ ] Design review on real phone, tablet and laptop, light and dark
 
@@ -65,8 +65,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-09) **Export** any glossary to CSV or JSON (Download menu on each glossary; the JSON keeps the author)
 - [ ] **PIN protection:** set, lock, unlock, remove; auto-lock; forgotten-PIN wording as in the user guide
 - [ ] **Backup and restore** of the whole library (same file as the iPhone app where possible)
-- [ ] **Languages:** the 12 built-in languages and installing a language pack from a JSON file
-- [ ] **Display settings:** dark mode, text size
+- [x] (2026-12-10) **Languages:** the 12 built-in languages and installing a language pack from a JSON file (code naming, replace asking first, remove, falls back to English); kept between visits
+- [x] (2026-12-10) **Display settings:** appearance System/Light/Dark (System follows the computer live), text size; the More menu's dark mode entry uses the same choice
 - [ ] **About:** version, licence, privacy link, author credits
 - [ ] (done 2026-12-09: `/` focuses search, arrow keys, Home and End move through results, Enter opens, ArrowUp from the first result returns to the box; dialogs and menus close with Esc) Keyboard: `/` focuses search, arrow keys move through results, Enter opens, Esc closes dialogs; all documented in Help (the Help page is still to do)
 - [ ] **Import by link:** `#/import?url=...` opens the import screen (the web equivalent of `termbox://import`), so the landing site's glossary buttons can offer "Open in TermBox on the web"
@@ -91,7 +91,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 84 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 96 browser tests so far: design gallery 18, search 19, glossaries 24, terms 13, browse 10, settings 12; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small

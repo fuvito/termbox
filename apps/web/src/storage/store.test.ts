@@ -2,7 +2,7 @@ import { generateDekHex } from '@termbox/core/crypto'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { memoryKv } from './kv'
-import { type Store, createStore, newSourceId } from './store'
+import { createStore, newSourceId, type Store } from './store'
 
 let store: Store
 beforeEach(() => {
@@ -148,5 +148,12 @@ describe('newSourceId', () => {
     const ids = new Set(Array.from({ length: 50 }, newSourceId))
     expect(ids.size).toBe(50)
     for (const id of ids) expect(id.startsWith('src-')).toBe(true)
+  })
+})
+
+describe('setPrefs', () => {
+  it('keeps every change when several are saved at once', async () => {
+    await Promise.all([store.setPrefs({ theme: 'dark' }), store.setPrefs({ textSize: 'large' }), store.setPrefs({ locale: 'de' })])
+    expect(await store.getPrefs()).toMatchObject({ theme: 'dark', textSize: 'large', locale: 'de' })
   })
 })

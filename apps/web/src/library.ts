@@ -1,10 +1,10 @@
 import { termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
-import { type TermDraft, addTerm, emptySource, exportFileName, isCompleteDraft, removeTerm, updateTerm } from '@termbox/core/edit'
+import { addTerm, emptySource, exportFileName, isCompleteDraft, removeTerm, type TermDraft, updateTerm } from '@termbox/core/edit'
 import { importGlossary } from '@termbox/core/import'
 import { LinkError, MAX_DOWNLOAD_BYTES } from '@termbox/core/link'
 import { diffTerms, type TermChanges } from '@termbox/core/refresh'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
-import { type Store, newSourceId } from './storage/store'
+import { newSourceId, type Store } from './storage/store'
 
 // What the Glossaries screen changes: the list of glossaries and which one is active.
 // Each function saves to the store and returns the new state, so the screens stay simple.

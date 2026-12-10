@@ -1,6 +1,6 @@
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
-import { Button, Card, Tag, useToast } from '../ui'
 import { plain, useT } from '../i18n'
+import { Button, Card, Tag, useToast } from '../ui'
 import { Marked } from './Marked'
 
 // One opened term: everything about it, with Copy, Edit and Delete.

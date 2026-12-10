@@ -78,7 +78,8 @@ test('the menu works with the keyboard and gives focus back', async ({ page }) =
   await expect(page.getByRole('menuitem').first()).toBeFocused()
   await page.keyboard.press('ArrowDown')
   await expect(page.getByRole('menuitem').nth(1)).toBeFocused()
-  await page.keyboard.press('ArrowDown')
+  const count = await page.getByRole('menuitem').count()
+  for (let i = 2; i < count + 1; i++) await page.keyboard.press('ArrowDown')
   await expect(page.getByRole('menuitem').first()).toBeFocused() // wraps around
   await page.keyboard.press('Escape')
   await expect(page.getByRole('menu')).toHaveCount(0)

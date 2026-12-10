@@ -1,5 +1,5 @@
-import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import type { IconName } from '@termbox/core/icons'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { IconButton } from './Button'
 import { Icon } from './Icon'
 

@@ -11,12 +11,19 @@ const encTermsKey = (sourceId: string) => `termbox_enc_terms_${sourceId}`
 const secMetaKey = (sourceId: string) => `termbox_sec_meta_${sourceId}`
 const dekKey = (sourceId: string) => `termbox_dek_${sourceId}`
 const PREFS_KEY = 'termbox_prefs'
+const LANGPACKS_KEY = 'termbox_langpacks'
 
 export interface Prefs {
   activeSourceId?: string | 'all' | null
   // Set once the bundled glossaries have been added, so ones the user deletes stay deleted.
   hasDefaults?: boolean
+  // Display and language choices, kept between visits (the Settings screen).
+  theme?: 'system' | 'light' | 'dark'
+  textSize?: 'small' | 'normal' | 'large' | 'xlarge'
+  locale?: string
 }
+
+export type LangPacks = Record<string, Record<string, string>>
 
 export const newSourceId = () => `src-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 
@@ -24,8 +31,13 @@ export function createStore(local: KeyValueStore, session: KeyValueStore) {
   async function getPrefs(): Promise<Prefs> {
     return (await local.get<Prefs>(PREFS_KEY)) ?? {}
   }
-  async function setPrefs(patch: Prefs): Promise<void> {
-    await local.set(PREFS_KEY, { ...(await getPrefs()), ...patch })
+  // Each save reads the stored choices, changes some and writes them back. Saves are queued one
+  // after another, so two quick changes (text size, then theme) cannot overwrite each other.
+  let queue: Promise<unknown> = Promise.resolve()
+  function setPrefs(patch: Prefs): Promise<void> {
+    const run = queue.then(async () => local.set(PREFS_KEY, { ...(await getPrefs()), ...patch }))
+    queue = run.catch(() => undefined)
+    return run
   }
 
   async function getSecureTerms(sourceId: string, dekHex: string): Promise<TermEntry[]> {
@@ -54,6 +66,8 @@ export function createStore(local: KeyValueStore, session: KeyValueStore) {
   return {
     getPrefs,
     setPrefs,
+    getLangPacks: async (): Promise<LangPacks> => (await local.get<LangPacks>(LANGPACKS_KEY)) ?? {},
+    setLangPacks: (packs: LangPacks) => local.set(LANGPACKS_KEY, packs),
 
     getSources: async (): Promise<GlossarySource[]> => (await local.get<GlossarySource[]>(SOURCES_KEY)) ?? [],
     setSources: (sources: GlossarySource[]) => local.set(SOURCES_KEY, sources),

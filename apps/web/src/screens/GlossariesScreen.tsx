@@ -1,10 +1,10 @@
 import { LinkError } from '@termbox/core/link'
-import type { GlossarySource } from '@termbox/core/types'
 import { timeAgo } from '@termbox/core/time'
+import type { GlossarySource } from '@termbox/core/types'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { plain, useT } from '../i18n'
-import { type GlossaryActions, AlreadyHaveError, type PendingUpdate } from '../useLibrary'
 import { Button, Card, Dialog, EmptyState, Icon, IconButton, Menu, Tag, TextField, useToast } from '../ui'
+import { AlreadyHaveError, type GlossaryActions, type PendingUpdate } from '../useLibrary'
 import { TermFormDialog } from './TermFormDialog'
 
 // The list of glossaries on this device, and ways to add more. It gets the library and the actions

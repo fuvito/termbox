@@ -4,7 +4,7 @@ import { DEFAULT_GLOSSARIES } from '@termbox/core/defaults'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ensureDefaults } from './defaults'
 import { memoryKv } from './kv'
-import { type Store, createStore } from './store'
+import { createStore, type Store } from './store'
 
 // The real bundled files, read from disk instead of fetched.
 const publicDir = resolve(import.meta.dirname, '../../../extension/public')

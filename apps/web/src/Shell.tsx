@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useT } from './i18n'
 import { buildHash } from './route'
-import { Menu, type MenuItem, IconButton } from './ui'
+import { IconButton, Menu, type MenuItem } from './ui'
 
 // The page frame shared by every screen: brand and the three header actions, same as the extension.
 export function Shell({

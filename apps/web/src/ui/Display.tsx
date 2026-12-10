@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
 import type { IconName } from '@termbox/core/icons'
+import type { ReactNode } from 'react'
 import { Icon } from './Icon'
 
 export function Tag({ children, tone = 'domain' }: { children: ReactNode; tone?: 'domain' | 'source' }) {

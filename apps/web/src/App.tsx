@@ -1,29 +1,32 @@
 import { useEffect, useState } from 'react'
 import { DesignGallery } from './DesignGallery'
-import { Shell } from './Shell'
 import { I18nProvider, useT } from './i18n'
-import { type Route, parseHash } from './route'
+import { parseHash, type Route } from './route'
+import { Shell } from './Shell'
 import { BrowseScreen } from './screens/BrowseScreen'
 import { GlossariesScreen } from './screens/GlossariesScreen'
 import { SearchScreen } from './screens/SearchScreen'
-import { type ThemeMode, applyTheme, systemTheme } from './theme'
+import { SettingsScreen } from './screens/SettingsScreen'
+import { resolveTheme } from './settings'
+import { systemTheme } from './theme'
 import { Card, ToastProvider } from './ui'
 import { useLibrary } from './useLibrary'
+import { type PrefsActions, type PrefsState, usePrefs } from './usePrefs'
 
 export function App() {
+  const { prefs, actions } = usePrefs()
   return (
-    <I18nProvider>
+    <I18nProvider locale={prefs.locale} packs={prefs.packs}>
       <ToastProvider>
-        <Screens />
+        <Screens prefs={prefs} prefActions={actions} />
       </ToastProvider>
     </I18nProvider>
   )
 }
 
-function Screens() {
+function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: PrefsActions }) {
   const t = useT()
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash))
-  const [theme, setTheme] = useState<ThemeMode>(systemTheme)
   const { library, terms, failed, actions } = useLibrary()
 
   useEffect(() => {
@@ -31,17 +34,17 @@ function Screens() {
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
-  useEffect(() => applyTheme(theme), [theme])
 
-  const dark = theme === 'dark'
+  const dark = resolveTheme(prefs.theme, systemTheme() === 'dark') === 'dark'
   return (
     <Shell
       menuItems={[
         {
           label: dark ? t('header.lightMode') : t('header.darkMode'),
           icon: dark ? 'sun' : 'moon',
-          onSelect: () => setTheme(dark ? 'light' : 'dark'),
+          onSelect: () => prefActions.setTheme(dark ? 'light' : 'dark'),
         },
+        { label: t('settings.title'), icon: 'sliders', onSelect: () => { window.location.hash = '#/settings' } },
         { label: 'Design gallery', icon: 'sliders', onSelect: () => { window.location.hash = '#/design' } },
       ]}
     >
@@ -75,6 +78,8 @@ function Screens() {
           }}
           onDeleteTerm={actions.deleteTerm}
         />
+      ) : route.name === 'settings' ? (
+        <SettingsScreen prefs={prefs} actions={prefActions} />
       ) : route.name === 'glossaries' && library ? (
         <GlossariesScreen sources={library.sources} activeId={library.activeId} actions={actions} />
       ) : (

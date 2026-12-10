@@ -242,3 +242,9 @@ a { color: var(--tb-primary); }
 .tb-letters__btn:hover { border-color: var(--tb-brand); color: var(--tb-brand); }
 .tb-letter-group { content-visibility: auto; contain-intrinsic-size: auto 400px; scroll-margin-top: 56px; }
 .tb-letter { font-size: 1.25rem; font-weight: 700; color: var(--tb-brand); padding: var(--tb-space-3) 0 var(--tb-space-2); scroll-margin-top: 56px; }
+
+.tb-h2 { font-size: 1.125rem; font-weight: 700; }
+.tb-h3 { font-size: 0.9375rem; font-weight: 700; color: var(--tb-secondary); }
+.tb-packs { list-style: none; display: grid; gap: var(--tb-space-2); }
+.tb-settings { max-width: 640px; }
+select.tb-field__input { appearance: auto; }

@@ -1,6 +1,6 @@
 import { DEFAULT_GLOSSARIES } from '@termbox/core/defaults'
 import { importGlossary } from '@termbox/core/import'
-import { type Store, newSourceId } from './store'
+import { newSourceId, type Store } from './store'
 
 // Adds the bundled glossaries once, on first launch. Ones the user deletes later stay deleted
 // (the hasDefaults flag), and the first one (AI / ML) becomes the active glossary.

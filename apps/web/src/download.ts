@@ -1,8 +1,8 @@
 import {
+  checkContent,
   DOWNLOAD_TIMEOUT_MS,
   LinkError,
   MAX_DOWNLOAD_BYTES,
-  checkContent,
   parseSourceUrl,
   sourceFileName,
 } from '@termbox/core/link'

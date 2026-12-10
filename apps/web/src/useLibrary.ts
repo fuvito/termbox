@@ -1,21 +1,21 @@
+import type { TermDraft } from '@termbox/core/edit'
+import { findExistingSource, LinkError } from '@termbox/core/link'
+import type { TermChanges } from '@termbox/core/refresh'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { type RefObject, useEffect, useRef, useState } from 'react'
 import { boot } from './boot'
 import { downloadGlossary } from './download'
 import {
-  type Library,
   addFromText,
   applyUpdate,
   compareWithDownload,
   createEmpty,
-  exportFile,
   deleteTerm,
+  exportFile,
+  type Library,
   removeSource,
   saveTerm,
 } from './library'
-import { findExistingSource, LinkError } from '@termbox/core/link'
-import type { TermDraft } from '@termbox/core/edit'
-import type { TermChanges } from '@termbox/core/refresh'
 import { store } from './storage/browser'
 
 export class AlreadyHaveError extends Error {

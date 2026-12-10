@@ -1,5 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import type { IconName } from '@termbox/core/icons'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Icon } from './Icon'
 
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost'

@@ -41,7 +41,7 @@ export function Dialog({
     if (open && !d.open) {
       const active = document.activeElement
       // a focused control is the opener (keyboard); otherwise the one just clicked (Safari)
-      const isControl = active instanceof HTMLElement && active.matches('button, a[href], input, select, textarea, summary, [role=button], [tabindex]')
+      const isControl = active instanceof HTMLElement && active.matches('button, a[href], input, select, textarea, summary, [role=button], [tabindex]:not([tabindex="-1"])')
       opener.current = isControl ? (active as HTMLElement) : lastClicked
       d.showModal()
     }
@@ -63,7 +63,8 @@ export function Dialog({
         const back = opener.current
         const restore = () => {
           const active = document.activeElement
-          const lost = !active || active === document.body || ref.current?.contains(active)
+          // focus on the page itself (the main area takes it when a button is clicked in Safari) counts as lost
+          const lost = !active || active === document.body || active.id === 'tb-main' || ref.current?.contains(active)
           if (lost && back?.isConnected) back.focus()
         }
         setTimeout(restore, 0)

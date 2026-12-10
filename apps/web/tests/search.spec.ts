@@ -100,6 +100,10 @@ test('"/" focuses the search box, and the arrow keys move through the results', 
   await expect(results(page).nth(1)).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('.tb-split__detail').getByRole('heading', { name: 'LLMOps' })).toBeVisible()
+  // Enter moved focus to the opened term; Escape goes back to it in the list
+  await expect(page.locator('.tb-detail__term')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(results(page).nth(1)).toBeFocused()
   await page.keyboard.press('ArrowUp')
   await page.keyboard.press('ArrowUp')
   await expect(box(page)).toBeFocused()

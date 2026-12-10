@@ -13,6 +13,9 @@
 html { font-size: 100%; }
 body { font-size: 0.9375rem; line-height: 1.5; }
 
+.tb-skip { position: absolute; left: var(--tb-space-3); top: -48px; z-index: 50; padding: var(--tb-space-2) var(--tb-space-4); border-radius: var(--tb-radius-md); background: var(--tb-surface); color: var(--tb-text); border: 2px solid var(--tb-brand); font-weight: 600; text-decoration: none; }
+.tb-skip:focus { top: var(--tb-space-3); }
+#tb-main:focus, .tb-detail__term:focus, .tb-h2:focus { outline: none; }
 .tb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 a { color: var(--tb-primary); }
 

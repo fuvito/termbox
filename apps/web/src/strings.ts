@@ -79,6 +79,7 @@ export const WEB_STRINGS: Record<string, string> = {
   'embed.noSrc': 'No glossary was given. Add src=https://… to the address of this page.',
   'embed.loadFailed': 'The glossary could not be loaded. Its address must be correct and the site must allow other websites to read it.',
   'embed.powered': 'Powered by TermBox',
+  'shell.skip': 'Skip to content',
   'embed.count': '{count} terms',
   'embed.view': 'View',
   'embed.view.search': 'Search',

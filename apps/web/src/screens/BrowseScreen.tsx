@@ -32,6 +32,7 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
   const t = useT()
   const wide = useWide()
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [opened, setOpened] = useState(0) // goes up each time a term is opened, moves focus to it
 
   const active = activeId === 'all' ? undefined : (sources.find(s => s.id === activeId) ?? sources[0])
   const locked = !!active?.secured && activeId !== 'all' && !unlocked.includes(active.id)
@@ -78,7 +79,18 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
       source={sourceById.get(selected.sourceId)}
       query=""
       mode="term"
-      onBack={detailOnly ? () => setSelectedId(null) : undefined}
+      focusSignal={opened}
+      onBack={
+        detailOnly
+          ? () => {
+              setSelectedId(null)
+              // back to the term in the list, so the keyboard user continues where they were
+              const id = selected.id
+              setTimeout(() => document.querySelector<HTMLElement>(`[data-term-id="${id}"]`)?.focus(), 0)
+            }
+          : undefined
+      }
+      onReturn={detailOnly ? undefined : () => document.querySelector<HTMLElement>(`[data-term-id="${selected.id}"]`)?.focus()}
       onEdit={canEdit(selected) ? () => edit(selected) : undefined}
       onDelete={canEdit(selected) ? () => remove(selected) : undefined}
     />
@@ -151,7 +163,10 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
                         r={r}
                         selected={wide && selected?.id === r.id}
                         sourceName={activeId === 'all' ? sourceById.get(r.sourceId)?.name : undefined}
-                        onOpen={() => setSelectedId(r.id)}
+                        onOpen={() => {
+                          setSelectedId(r.id)
+                          setOpened(n => n + 1)
+                        }}
                       />
                     </li>
                   ))}

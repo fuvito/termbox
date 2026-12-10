@@ -1,4 +1,5 @@
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
+import { useEffect, useRef } from 'react'
 import { plain, useT } from '../i18n'
 import { Button, Card, Tag, useToast } from '../ui'
 import { Marked } from './Marked'
@@ -10,6 +11,8 @@ export function TermDetail({
   query,
   mode,
   onBack,
+  onReturn,
+  focusSignal = 0,
   onEdit,
   onDelete,
 }: {
@@ -18,11 +21,21 @@ export function TermDetail({
   query: string
   mode: 'term' | 'definition'
   onBack?: () => void
+  // Escape: give focus back to where the person came from (the term in the list)
+  onReturn?: () => void
+  // a number that goes up each time the person opens a term: focus moves to the term then, so the
+  // keyboard and screen reader land on it instead of staying in the list
+  focusSignal?: number
   onEdit?: () => void
   onDelete?: () => void
 }) {
   const t = useT()
   const toast = useToast()
+  const heading = useRef<HTMLHeadingElement>(null)
+  // only a new opening moves focus, not a re-render
+  useEffect(() => {
+    if (focusSignal > 0) heading.current?.focus()
+  }, [focusSignal])
 
   async function copy() {
     try {
@@ -34,7 +47,16 @@ export function TermDetail({
   }
 
   return (
-    <Card className="tb-detail">
+    <Card
+      className="tb-detail"
+      onKeyDown={e => {
+        const back = onReturn ?? onBack
+        if (e.key === 'Escape' && back && !e.defaultPrevented) {
+          e.preventDefault()
+          back()
+        }
+      }}
+    >
       <div className="tb-stack">
         {onBack && (
           <div>
@@ -44,7 +66,7 @@ export function TermDetail({
           </div>
         )}
         <div>
-          <h2 className="tb-detail__term">
+          <h2 className="tb-detail__term" tabIndex={-1} ref={heading}>
             <Marked text={term.term} query={mode === 'term' ? query : ''} />
           </h2>
           {term.fullForm && <p className="tb-detail__full">{term.fullForm}</p>}

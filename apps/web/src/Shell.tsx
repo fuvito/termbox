@@ -17,6 +17,17 @@ export function Shell({
   return (
     <>
       <header className="tb-header">
+        {/* a real link would change the page address (it is a hash), so it moves focus instead */}
+        <a
+          className="tb-skip"
+          href={buildHash('search')}
+          onClick={e => {
+            e.preventDefault()
+            document.getElementById('tb-main')?.focus()
+          }}
+        >
+          {t('shell.skip')}
+        </a>
         <div className="tb-header__inner">
           <a className="tb-header__brand" href={buildHash('search')}>
             <svg className="tb-header__logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
@@ -42,7 +53,7 @@ export function Shell({
           </button>
         </div>
       )}
-      <main className="tb-page">{children}</main>
+      <main className="tb-page" id="tb-main" tabIndex={-1}>{children}</main>
     </>
   )
 }

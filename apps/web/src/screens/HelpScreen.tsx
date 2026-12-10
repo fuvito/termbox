@@ -90,8 +90,9 @@ PCR,A technique used to amplify segments of DNA`}</pre>
       <ul className="tb-list">
         <li><kbd>/</kbd> jumps to the search box.</li>
         <li><kbd>↓</kbd> from the search box goes to the first result; <kbd>↑</kbd> and <kbd>↓</kbd> move through results; <kbd>Home</kbd> and <kbd>End</kbd> go to the first and last.</li>
-        <li><kbd>Enter</kbd> opens the focused term.</li>
-        <li><kbd>Esc</kbd> closes a dialog or menu.</li>
+        <li><kbd>Enter</kbd> opens the focused term and moves focus to it, so <kbd>Tab</kbd> reaches Copy, Edit and Delete next. <kbd>Esc</kbd> returns to the term in the list.</li>
+        <li><kbd>Esc</kbd> also closes a dialog or menu and gives focus back to the button you came from.</li>
+        <li>The first <kbd>Tab</kbd> on any page offers <strong>Skip to content</strong>, which jumps past the header.</li>
       </ul>
     ),
   },
@@ -104,7 +105,13 @@ export function HelpScreen({ onShowWelcome }: { onShowWelcome: () => void }) {
       <h1 className="tb-h1">{t('help.title')}</h1>
       <nav className="tb-linkrow" aria-label={t('help.title')}>
         {SECTIONS.map(s => (
-          <a key={s.id} href={`#/help#${s.id}`} onClick={e => { e.preventDefault(); document.getElementById(`help-${s.id}`)?.scrollIntoView() }}>
+          <a key={s.id} href={`#/help#${s.id}`} onClick={e => {
+              e.preventDefault()
+              const heading = document.getElementById(`help-${s.id}`)
+              heading?.scrollIntoView()
+              // the next Tab continues in the section, as with a real page link
+              heading?.focus({ preventScroll: true })
+            }}>
             {s.title}
           </a>
         ))}
@@ -112,7 +119,7 @@ export function HelpScreen({ onShowWelcome }: { onShowWelcome: () => void }) {
       {SECTIONS.map(s => (
         <Card key={s.id}>
           <section className="tb-stack tb-prose" aria-labelledby={`help-${s.id}`}>
-            <h2 id={`help-${s.id}`} className="tb-h2">
+            <h2 id={`help-${s.id}`} className="tb-h2" tabIndex={-1}>
               {s.title}
             </h2>
             {s.body}

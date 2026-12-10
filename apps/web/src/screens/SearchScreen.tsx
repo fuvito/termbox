@@ -56,6 +56,7 @@ function SearchBody({
   const [mode, setMode] = useState<Mode>('term')
   const [limit, setLimit] = useState(RESULT_PAGE)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [opened, setOpened] = useState(0) // goes up each time a term is opened, moves focus to it
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
 
@@ -143,6 +144,7 @@ function SearchBody({
           source={sourceById.get(selected.sourceId)}
           query={query}
           mode={mode}
+          focusSignal={opened}
           onBack={() => {
             setSelectedId(null)
             // give focus back to the search box so the keyboard user can continue
@@ -246,7 +248,10 @@ function SearchBody({
                   mode={mode}
                   selected={wide && selected?.id === r.id}
                   sourceName={activeId === 'all' ? sourceById.get(r.sourceId)?.name : undefined}
-                  onOpen={() => setSelectedId(r.id)}
+                  onOpen={() => {
+                    setSelectedId(r.id)
+                    setOpened(n => n + 1)
+                  }}
                 />
               </li>
             ))}
@@ -278,6 +283,8 @@ function SearchBody({
               source={sourceById.get(selected.sourceId)}
               query={query}
               mode={mode}
+              focusSignal={opened}
+              onReturn={() => listRef.current?.querySelector<HTMLElement>(`[data-term-id="${selected.id}"]`)?.focus()}
               onEdit={canEdit(selected) ? () => edit(selected) : undefined}
               onDelete={canEdit(selected) ? () => remove(selected) : undefined}
             />

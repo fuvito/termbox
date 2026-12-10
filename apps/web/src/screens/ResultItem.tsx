@@ -24,7 +24,7 @@ export function ResultItem({
   const t = useT()
   const alias = r.matchType === 'alias' && mode === 'term' ? matchedAlias(r, query) : null
   return (
-    <button type="button" className="tb-result" aria-current={selected ? 'true' : undefined} onClick={onOpen}>
+    <button type="button" className="tb-result" data-term-id={r.id} aria-current={selected ? 'true' : undefined} onClick={onOpen}>
       <span className="tb-result__head">
         <span className="tb-term">
           <Marked text={r.term} query={mode === 'term' ? query : ''} />

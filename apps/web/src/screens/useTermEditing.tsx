@@ -1,4 +1,4 @@
-import type { TermDraft } from '@termbox/core/edit'
+import { draftOf, type TermDraft } from '@termbox/core/edit'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useMemo, useState } from 'react'
 import { useT } from '../i18n'
@@ -32,7 +32,7 @@ export function useTermEditing({
   const formInitial = useMemo<TermDraft | null>(
     () =>
       form?.mode === 'edit'
-        ? { term: form.term.term, fullForm: form.term.fullForm ?? '', definition: form.term.definition }
+        ? draftOf(form.term)
         : null,
     [form],
   )

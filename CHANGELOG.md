@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
+- Web and iPhone: **More fields** when adding or editing a term: other names (aliases), domain and source reference
 - Browser extension: adding a term opens a dialog (the glossary list stays visible, the dialog stays open for several terms); **More fields** adds other names (aliases), domain and source reference
 - Browser extension: back up all glossaries to one file and restore from it (Glossaries screen); the file is the same as the web and iPhone backup, and protected glossaries stay encrypted
 - Browser extension: protected glossaries lock again after a time without use (choose 1, 5, 15, 30 minutes or never in the **⋯** menu; default 15)

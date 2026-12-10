@@ -35,6 +35,8 @@ a { color: var(--tb-primary); }
 .tb-btn--primary { background: var(--tb-brand); border-color: var(--tb-brand); color: #fff; }
 .tb-btn--primary:hover { background: var(--tb-brand); filter: brightness(1.12); border-color: var(--tb-brand); }
 .tb-btn--danger { color: var(--tb-error); border-color: var(--tb-error); }
+/* the "More fields" toggle sits left, like a link, not as a full button */
+.tb-more-toggle { justify-self: start; align-self: flex-start; padding-left: 0; }
 .tb-btn--ghost { border-color: transparent; background: transparent; }
 .tb-btn--ghost:hover { background: var(--tb-tag); border-color: transparent; }
 

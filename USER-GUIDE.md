@@ -122,10 +122,10 @@ If you publish glossaries for others, see [Share links](docs/SHARE-LINKS.md).
 
 To add a term:
 
-- **On a computer:** use the **+** button on the glossary's row. The form stays open so you can add several; choose **Done** or press **Escape** when finished.
+- **On a computer:** open the glossary's **Actions** menu (**⋯**), then **Add term**. The form stays open so you can add several; choose **Close** or press **Escape** when finished.
 - **On iPhone:** use the glossary's **⋯** button, then **+ Add term**.
 
-**Term** and **Definition** are required. **Full form** is optional (for example "Application Programming Interface" for "API").
+**Term** and **Definition** are required. **Full form** is optional (for example "Application Programming Interface" for "API"). Choose **More fields** for **other names** (separate them with `;`, and a search for any of them finds the term), a **domain** and a **source reference**.
 
 ---
 

@@ -232,7 +232,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [ ] 3b. Same setting in the web and the iPhone app (backlog, do together with the idle lock)
 - [ ] 4. Look up selected text (right-click): NOT now, backlog
 - [x] 5. Extension: backup and restore as a JSON file (shared core format; last-backup date and reminder not done, backlog)
-- [ ] 6. Add term in a dialog with an optional "More fields" part (aliases, domain, source reference) in the extension, web and iPhone. Core (shared draft, strings in 12 languages) + extension DONE; web and iPhone: next. Editing a term still has only the three basic fields in the extension's result list (backlog)
+- [x] 6. Add term in a dialog with an optional "More fields" part (aliases, domain, source reference) in the extension, web and iPhone. DONE in all three (core draft + 12 languages, extension dialog, web More fields incl. editing, iPhone More fields; iPhone typechecked only, look at the Add term screen in the simulator). Editing a term still has only the three basic fields in the extension's result list (backlog)
 - [ ] 7. Extension release: version bump, store notes, then manual checks (Chrome, Edge, Firefox, Safari, VoiceOver, NVDA)
 - [x] 8a. Extension: protected glossaries lock after N minutes without use (1, 5, 15, 30, never; default 15; header menu): checked on open and every 15 s while open; the keys are removed from session storage, so the PIN is asked again. No new permission (a background alarm would need `alarms`)
 - [ ] 8b. Same idle lock in the web (page timer, also when the tab was hidden) and the iPhone app (idle while open, besides the existing "after leaving the app"; keep 5 min default there) — backlog

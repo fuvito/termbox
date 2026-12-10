@@ -4,7 +4,8 @@ import { type FormEvent, useId, useState } from 'react'
 import { useT } from '../i18n'
 import { Button, Dialog, TextField } from '../ui'
 
-const BLANK: TermDraft = { term: '', fullForm: '', definition: '' }
+const BLANK: TermDraft = { term: '', fullForm: '', definition: '', aliases: '', domain: '', sourceReference: '' }
+const hasMore = (d: TermDraft) => !!(d.aliases || d.domain || d.sourceReference)
 
 // Adding a term keeps the dialog open so several can be entered in a row ("Add term", then "Done");
 // editing saves and closes.
@@ -28,6 +29,7 @@ export function TermFormDialog({
   const [draft, setDraft] = useState<TermDraft>(BLANK)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const [more, setMore] = useState(false)
   const editing = initial !== null
 
   // Fill the form as the dialog opens, before anything is drawn (an effect would show it empty first).
@@ -35,7 +37,9 @@ export function TermFormDialog({
   if (open !== wasOpen) {
     setWasOpen(open)
     if (open) {
-      setDraft(initial ?? { ...BLANK, term: prefillTerm })
+      const start = initial ?? { ...BLANK, term: prefillTerm }
+      setDraft(start)
+      setMore(hasMore(start)) // an edit of a term that has them shows them
       setError(null)
     }
   }
@@ -95,6 +99,34 @@ export function TermFormDialog({
           multiline
           required
         />
+        <Button
+          variant="ghost"
+          aria-expanded={more}
+          aria-controls={`${formId}-more`}
+          onClick={() => setMore(m => !m)}
+          className="tb-more-toggle"
+        >
+          {more ? '▾' : '▸'} {t('sources.addTerm.moreFields')}
+        </Button>
+        {more && (
+          <div id={`${formId}-more`} className="tb-stack">
+            <TextField
+              label={t('sources.addTerm.aliasesPlaceholder')}
+              value={draft.aliases ?? ''}
+              onChange={aliases => setDraft(d => ({ ...d, aliases }))}
+            />
+            <TextField
+              label={t('sources.addTerm.domainPlaceholder')}
+              value={draft.domain ?? ''}
+              onChange={domain => setDraft(d => ({ ...d, domain }))}
+            />
+            <TextField
+              label={t('sources.addTerm.sourceReferencePlaceholder')}
+              value={draft.sourceReference ?? ''}
+              onChange={sourceReference => setDraft(d => ({ ...d, sourceReference }))}
+            />
+          </div>
+        )}
         {error && (
           <p role="alert" className="tb-alert">
             {error}

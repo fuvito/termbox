@@ -71,3 +71,32 @@ test('changing screen moves focus to the screen title, and going back focuses th
   await page.getByTitle('About TermBox').click()
   await expect(title('About')).toBeFocused()
 })
+
+const ring = (el: import('@playwright/test').Locator) =>
+  el.evaluate(e => {
+    const s = getComputedStyle(e)
+    return s.outlineStyle !== 'none' && Number.parseFloat(s.outlineWidth) >= 2
+  })
+
+test('every text field shows a visible ring when it has keyboard focus', async ({ page }) => {
+  await open(page)
+  await page.getByTitle(/Manage glossaries/).click()
+  await page.getByTitle('Add term').first().click()
+  for (const field of [page.getByPlaceholder(/Term/).first(), page.getByPlaceholder(/Definition/).first()]) {
+    await field.focus()
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Tab')
+    expect(await ring(field)).toBe(true)
+  }
+})
+
+test('the new-glossary name field shows a visible ring when it has keyboard focus', async ({ page }) => {
+  await open(page)
+  await page.getByTitle(/Manage glossaries/).click()
+  await page.getByRole('button', { name: /New glossary/ }).click()
+  const name = page.getByPlaceholder(/name/i).first()
+  await name.focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  expect(await ring(name)).toBe(true)
+})

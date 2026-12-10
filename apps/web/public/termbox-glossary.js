@@ -1,8 +1,13 @@
 /*
  * <termbox-glossary>: a searchable glossary on any web page. Part of TermBox (https://fuatyazar.com/termbox, MIT).
  *
- *   <script src="https://fuatyazar.com/termbox/web/termbox-glossary.js" defer></script>
+ *   <script src="https://www.fuatyazar.com/termbox/web/termbox-glossary.js" defer></script>
  *   <termbox-glossary src="https://example.com/glossary.csv"></termbox-glossary>
+ *
+ * The same file is on npm as @termbox/glossary, so it can also come from a CDN (for example
+ * https://cdn.jsdelivr.net/npm/@termbox/glossary@1/termbox-glossary.js) or be imported by a bundler.
+ * Wherever the script comes from, the frame it shows is always the TermBox embed page on
+ * www.fuatyazar.com, unless the script tag carries data-embed="https://.../embed.html".
  *
  * Attributes (all but src are optional):
  *   src    the https address of a CSV or JSON glossary; its server must allow other sites to read it (CORS)
@@ -20,10 +25,26 @@
   'use strict'
   if (typeof window === 'undefined' || !window.customElements || window.customElements.get('termbox-glossary')) return
 
-  // The embed page lives next to this script, so a copy hosted elsewhere (or a test server) keeps working.
+  // Where the embed page is. The page must be served by TermBox (it carries the headers that let it be
+  // framed and the security policy), so a copy of this script on a CDN or in a bundle still shows the
+  // page on www.fuatyazar.com. In order: the script tag's data-embed (for a self-hosted TermBox or a
+  // test server), the folder this script is served from when that is a TermBox web folder
+  // (/termbox/web/), and otherwise the public address.
+  const PUBLIC_EMBED = 'https://www.fuatyazar.com/termbox/web/embed.html'
   const script = document.currentScript
-  const here = script && script.src ? script.src : 'https://fuatyazar.com/termbox/web/termbox-glossary.js'
-  const EMBED = here.replace(/[^/]*$/, '') + 'embed.html'
+  function embedAddress() {
+    if (!script) return PUBLIC_EMBED
+    const own = script.getAttribute('data-embed')
+    if (own) {
+      try {
+        const u = new URL(own, document.baseURI)
+        if (u.protocol === 'https:' || u.hostname === 'localhost') return u.href.split('?')[0].split('#')[0]
+      } catch (e) {}
+    }
+    const here = script.src || ''
+    return /\/termbox\/web\/[^/]*$/.test(here.split('?')[0]) ? here.split('?')[0].replace(/[^/]*$/, '') + 'embed.html' : PUBLIC_EMBED
+  }
+  const EMBED = embedAddress()
 
   const STYLE =
     ':host{display:block;max-width:100%}' +

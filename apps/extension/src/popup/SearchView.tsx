@@ -204,11 +204,6 @@ export function SearchView({
 
   return (
     <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', width: '100%', height: '100%', background: theme.bg, overflow: 'hidden' }}>
-      <style>{`
-        .tb-field:focus-within { border-color: ${theme.focus}; box-shadow: 0 0 0 3px ${theme.focus}55; }
-        button:focus-visible, input:focus-visible, [role=menuitem]:focus-visible, li:focus-visible { outline: 2px solid ${theme.focus} !important; outline-offset: 1px; }
-        .tb-field input:focus-visible { outline: none !important; }
-      `}</style>
 
       {/* Resize handles — pointer-only drag controls, no keyboard equivalent */}
       {/* biome-ignore lint/a11y/noStaticElementInteractions: drag handle */}

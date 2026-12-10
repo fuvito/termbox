@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
@@ -92,4 +94,43 @@ test('the script defines the element once, even when it is loaded twice', async 
     return document.querySelectorAll('termbox-glossary').length
   }, `${origin}/termbox/web/termbox-glossary.js`)
   expect(again).toBe(1)
+})
+
+// The same script can come from a CDN or a bundle: the frame is still the TermBox embed page.
+test.describe('loaded from somewhere else than fuatyazar.com', () => {
+  const SCRIPT = readFileSync(resolve(import.meta.dirname, '../public/termbox-glossary.js'), 'utf8')
+
+  async function hostWith(page: Page, baseURL: string | undefined, scriptTag: string) {
+    const origin = new URL('/', baseURL).origin
+    await page.route('https://www.fuatyazar.com/**', r => r.abort()) // nothing here may reach the real site
+    await page.route('https://cdn.example/**', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: SCRIPT }))
+    await page.route(`${origin}/host2`, r =>
+      r.fulfill({
+        contentType: 'text/html',
+        body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Host</title>${scriptTag}</head><body><main><termbox-glossary src="${SRC}"></termbox-glossary></main></body></html>`,
+      }),
+    )
+    await page.goto(`${origin}/host2`)
+    return origin
+  }
+
+  test('a copy on a CDN shows the public embed page', async ({ page, baseURL }) => {
+    await hostWith(page, baseURL, '<script src="https://cdn.example/npm/@termbox/glossary@1/termbox-glossary.js" defer></script>')
+    const src = (await page.locator('termbox-glossary iframe').getAttribute('src')) ?? ''
+    expect(src.startsWith('https://www.fuatyazar.com/termbox/web/embed.html?')).toBe(true)
+    expect(new URL(src).searchParams.get('src')).toBe(SRC)
+  })
+
+  test('data-embed points a self-hosted copy at its own embed page', async ({ page, baseURL }) => {
+    const origin = new URL('/', baseURL).origin
+    await hostWith(page, baseURL, `<script src="https://cdn.example/x/termbox-glossary.js" data-embed="${origin}/termbox/web/embed.html" defer></script>`)
+    const src = (await page.locator('termbox-glossary iframe').getAttribute('src')) ?? ''
+    expect(src.startsWith(`${origin}/termbox/web/embed.html?`)).toBe(true)
+  })
+
+  test('a data-embed that is not https (and not localhost) is ignored', async ({ page, baseURL }) => {
+    await hostWith(page, baseURL, '<script src="https://cdn.example/x/termbox-glossary.js" data-embed="http://evil.example/embed.html" defer></script>')
+    const src = (await page.locator('termbox-glossary iframe').getAttribute('src')) ?? ''
+    expect(src.startsWith('https://www.fuatyazar.com/termbox/web/embed.html?')).toBe(true)
+  })
 })

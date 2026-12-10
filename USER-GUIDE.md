@@ -350,10 +350,18 @@ You can put a TermBox search for one of your glossaries on any web page. Visitor
 **With the `<termbox-glossary>` tag** (easiest). Add the script once and then use the tag wherever you want the search:
 
 ```html
-<script src="https://fuatyazar.com/termbox/web/termbox-glossary.js" defer></script>
+<script src="https://www.fuatyazar.com/termbox/web/termbox-glossary.js" defer></script>
 
 <termbox-glossary src="https://example.com/my-glossary.csv"></termbox-glossary>
 ```
+
+**The script from a CDN or npm.** The same file is published as [`@termbox/glossary`](https://www.npmjs.com/package/@termbox/glossary), so you can load it from a CDN with a version you choose, or import it in your own build with `import '@termbox/glossary'`:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@termbox/glossary@1/termbox-glossary.js" defer></script>
+```
+
+Only the small script comes from the CDN. The search itself is always shown from `www.fuatyazar.com`, so fixes reach your site without you changing anything. The difference is who your visitors' browsers contact: with the CDN, the CDN as well as `fuatyazar.com`; with the first snippet above, only `fuatyazar.com`. To pin the file, use an exact version and the `integrity` value shown on the CDN. If you host TermBox yourself, add `data-embed="https://your-site.example/termbox/web/embed.html"` to the script tag.
 
 **Or with an iframe**, which works anywhere a tag cannot be used:
 

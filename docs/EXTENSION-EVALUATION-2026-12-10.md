@@ -133,7 +133,7 @@ Each fix ships with a test (the Playwright suite and the axe checks in `apps/ext
 - [x] A 120-character word shows in full or is shortened with "…" in "No results" (X5)
 - [x] `<html lang>` follows the chosen language (X6)
 - [x] The glossary badge and the lock icons meet the contrast rules, with an axe test using two glossaries (X7)
-- [ ] Every text field on every screen has a visible keyboard focus (X8)
+- [x] Every text field on every screen has a visible keyboard focus (X8)
 - [ ] The Firefox import window uses the chosen language and theme (X9)
 - [ ] Input borders reach 3:1 (X10)
 - [ ] The glossary button opens a list of glossaries (U1)
@@ -250,3 +250,5 @@ Accepted, with the correction made here (section 8 itself is left as written, so
 Done so far (committed locally): the **split** of `popup.tsx` into one file per screen (`apps/extension/src/popup/`), then **X1, X2, X5, X6, X7** with `tests/fixes.spec.ts` (10 tests; 8 of them fail on the old code) and a unit test for the storage error. Details: focus and select when the search box appears; a failed save now rejects with a `StorageError` (quota detected), imports save the terms first and remove them again if the glossary entry cannot be saved, and any other failed save shows a red message bar; the long word wraps; `<html lang>` follows the language (removed for a custom pack, so the browser decides); the result badge uses the secondary text colour, and the lock icons are darker in light mode (`#c2410c`, `#15803d`; 5.18:1 and 5.02:1 on white). The lock icons are graphics, so axe cannot check them; that part rests on the calculation. New English strings `sources.error.storageFull` and `sources.error.saveFailed` are not translated yet (other languages show English until they are).
 
 Done after 8.6 (X3 and X4): one `useModal` hook (`src/popup/useModal.ts`) gives the Language and PIN dialogs focus on open, a Tab loop, Escape from anywhere (a field that wants Escape for itself calls `preventDefault` first, as the language-name step does) and focus back to the opener (the More button when the opener is a closed menu item). Each screen title is now an `h1` that takes focus when the screen changes; Search focuses its own box. Three tests in `tests/dialogs.spec.ts`, all failing on the old code. The opener is read during render, because a field with `autoFocus` takes focus before any effect runs.
+
+Done after X3/X4: **X8**. The focus style moved out of `SearchView` into one `<style>` in `App`, covering buttons, fields, selects, links and menu items on every screen (a `!important` outline beats the inline `outline: none`). Two tests in `tests/dialogs.spec.ts`, both failing on the old code. **X10** (input borders) is next; it changes a shared token, so the iPhone screens come first.

@@ -166,6 +166,14 @@ function App() {
       flexDirection: 'column',
       borderRadius: 12,
     }}>
+      {/* One focus style for every screen: fields and buttons used to lose their ring (outline: none) outside Search */}
+      <style>{`
+        .tb-field:focus-within { border-color: ${theme.focus}; box-shadow: 0 0 0 3px ${theme.focus}55; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible,
+        [role=menuitem]:focus-visible, li:focus-visible { outline: 2px solid ${theme.focus} !important; outline-offset: 1px; }
+        .tb-field input:focus-visible { outline: none !important; }
+        [data-screen-title]:focus { outline: none; }
+      `}</style>
       {saveProblem && (
         <div role="alert" style={{ background: '#fef2f2', color: '#991b1b', padding: '8px 12px', fontSize: 13, display: 'flex', gap: 8, alignItems: 'center' }}>
           <span style={{ flex: 1 }}>{localeCtxValue.t(saveProblem.quota ? 'sources.error.storageFull' : 'sources.error.saveFailed')}</span>

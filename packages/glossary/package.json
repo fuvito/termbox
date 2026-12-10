@@ -1,0 +1,26 @@
+{
+  "name": "@termbox/glossary",
+  "version": "1.0.0",
+  "description": "<termbox-glossary>: a searchable glossary on any web page, from a CSV or JSON file. A 4 kB script that shows the TermBox embed page in a frame.",
+  "keywords": ["glossary", "web-component", "custom-element", "acronyms", "terminology", "embed", "termbox"],
+  "license": "MIT",
+  "author": "Fuat Yazar",
+  "homepage": "https://fuatyazar.com/termbox/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/fuvito/termbox.git", "directory": "packages/glossary" },
+  "main": "./termbox-glossary.js",
+  "browser": "./termbox-glossary.js",
+  "unpkg": "./termbox-glossary.js",
+  "jsdelivr": "./termbox-glossary.js",
+  "exports": { ".": "./termbox-glossary.js", "./termbox-glossary.js": "./termbox-glossary.js", "./package.json": "./package.json" },
+  "sideEffects": true,
+  "files": ["termbox-glossary.js", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.5"
+  }
+}

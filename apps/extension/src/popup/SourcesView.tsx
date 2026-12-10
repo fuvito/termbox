@@ -272,7 +272,7 @@ export function SourcesView({
       {/* Header */}
       <header style={{ background: BRAND, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
         <BackButton onBack={onBack} label={t('pin.back')} />
-        <span style={{ fontWeight: 700, color: '#fff', fontSize: 18 }}>{t('sources.title')}</span>
+        <h1 data-screen-title tabIndex={-1} style={{ fontWeight: 700, color: '#fff', fontSize: 18, margin: 0 }}>{t('sources.title')}</h1>
       </header>
 
       <div style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}>

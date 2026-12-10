@@ -12,6 +12,7 @@ All notable changes to this project are documented here.
 ### Fixed
 - Browser extension: the search box now has focus when the popup opens, and a remembered search is selected so typing replaces it
 - Browser extension: a full storage no longer fails silently; importing a file or adding a term now says "Not enough storage space" and no empty glossary is left behind (English only for now)
+- Browser extension: the Language and PIN dialogs now take focus, keep it inside, close with Escape and give focus back; changing screen moves focus to the screen title, so keyboard and screen reader users know where they are
 - Browser extension: a long word with no spaces is wrapped in "No results", the page language follows the chosen language for screen readers, and the glossary badge and the lock icons are easier to see
 
 ### Changed

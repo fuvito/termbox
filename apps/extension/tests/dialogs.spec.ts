@@ -1,0 +1,73 @@
+import { expect, type Page, test } from '@playwright/test'
+
+// Dialogs take focus, keep it, close on Escape and give it back; changing screen moves focus.
+
+const ID = 'dlg-src'
+const source = { id: ID, name: 'Test Glossary', type: 'file', url: null, termCount: 1, lastLoaded: new Date().toISOString(), autoRefresh: false, secured: false, author: null, authorUrl: null }
+const term = { id: `${ID}_0`, term: 'API', fullForm: null, definition: 'Rules for software', domain: null, sourceReference: null, aliases: [], sourceId: ID }
+
+async function open(page: Page) {
+  await page.addInitScript(({ source, term }) => {
+    localStorage.setItem('__termbox_termbox_sources', JSON.stringify([source]))
+    localStorage.setItem(`__termbox_termbox_terms_${source.id}`, JSON.stringify([term]))
+    localStorage.setItem('__termbox_termbox_prefs', JSON.stringify({ activeSourceId: source.id }))
+  }, { source, term })
+  await page.goto('/popup.html?noinit')
+  await expect(page.getByPlaceholder('Search terms…')).toBeFocused()
+}
+
+const insideDialog = (page: Page) => page.evaluate(() => !!document.activeElement?.closest('[role=dialog]'))
+
+test.describe('the Language dialog', () => {
+  test('takes focus, keeps it while tabbing, closes on Escape and gives focus back', async ({ page }) => {
+    await open(page)
+    await page.getByTitle('More', { exact: true }).click()
+    await page.getByTitle('Language').click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    expect(await insideDialog(page)).toBe(true)
+    for (let i = 0; i < 25; i++) {
+      await page.keyboard.press('Tab')
+      expect(await insideDialog(page)).toBe(true)
+    }
+    for (let i = 0; i < 25; i++) {
+      await page.keyboard.press('Shift+Tab')
+      expect(await insideDialog(page)).toBe(true)
+    }
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.getByTitle('More', { exact: true })).toBeFocused()
+  })
+})
+
+test.describe('the PIN dialog', () => {
+  test('takes focus in its field, keeps it, closes on Escape and gives focus back to the lock button', async ({ page }) => {
+    await open(page)
+    await page.getByTitle(/Manage glossaries/).click()
+    const lock = page.getByTitle('Add PIN protection')
+    await lock.click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await expect(page.getByPlaceholder(/PIN/).first()).toBeFocused()
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press('Tab')
+      expect(await insideDialog(page)).toBe(true)
+    }
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(lock).toBeFocused()
+  })
+})
+
+test('changing screen moves focus to the screen title, and going back focuses the search box', async ({ page }) => {
+  await open(page)
+  const title = (name: string) => page.getByRole('heading', { level: 1, name })
+  await page.getByTitle(/Manage glossaries/).click()
+  await expect(title('Glossaries')).toBeFocused()
+  await page.getByRole('button', { name: 'Back' }).click()
+  await expect(page.getByPlaceholder('Search terms…')).toBeFocused()
+  await page.getByTitle(/Browse/).first().click()
+  await expect(title('Browse')).toBeFocused()
+  await page.getByRole('button', { name: 'Back' }).click()
+  await page.getByTitle('More', { exact: true }).click()
+  await page.getByTitle('About TermBox').click()
+  await expect(title('About')).toBeFocused()
+})

@@ -128,8 +128,8 @@ Each fix ships with a test (the Playwright suite and the axe checks in `apps/ext
 
 - [x] Opening the popup and typing puts the text in the search box, and a remembered search is selected (X1)
 - [x] A failed storage write shows a message and leaves no empty glossary behind (X2)
-- [ ] Language and PIN dialogs take focus, keep it, close on Escape and return focus (X3)
-- [ ] Changing screen moves focus to the screen title (X4)
+- [x] Language and PIN dialogs take focus, keep it, close on Escape and return focus (X3)
+- [x] Changing screen moves focus to the screen title (X4)
 - [x] A 120-character word shows in full or is shortened with "…" in "No results" (X5)
 - [x] `<html lang>` follows the chosen language (X6)
 - [x] The glossary badge and the lock icons meet the contrast rules, with an axe test using two glossaries (X7)
@@ -249,3 +249,4 @@ Accepted, with the correction made here (section 8 itself is left as written, so
 
 Done so far (committed locally): the **split** of `popup.tsx` into one file per screen (`apps/extension/src/popup/`), then **X1, X2, X5, X6, X7** with `tests/fixes.spec.ts` (10 tests; 8 of them fail on the old code) and a unit test for the storage error. Details: focus and select when the search box appears; a failed save now rejects with a `StorageError` (quota detected), imports save the terms first and remove them again if the glossary entry cannot be saved, and any other failed save shows a red message bar; the long word wraps; `<html lang>` follows the language (removed for a custom pack, so the browser decides); the result badge uses the secondary text colour, and the lock icons are darker in light mode (`#c2410c`, `#15803d`; 5.18:1 and 5.02:1 on white). The lock icons are graphics, so axe cannot check them; that part rests on the calculation. New English strings `sources.error.storageFull` and `sources.error.saveFailed` are not translated yet (other languages show English until they are).
 
+Done after 8.6 (X3 and X4): one `useModal` hook (`src/popup/useModal.ts`) gives the Language and PIN dialogs focus on open, a Tab loop, Escape from anywhere (a field that wants Escape for itself calls `preventDefault` first, as the language-name step does) and focus back to the opener (the More button when the opener is a closed menu item). Each screen title is now an `h1` that takes focus when the screen changes; Search focuses its own box. Three tests in `tests/dialogs.spec.ts`, all failing on the old code. The opener is read during render, because a field with `autoFocus` takes focus before any effect runs.

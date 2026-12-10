@@ -3,7 +3,7 @@ import '@fontsource-variable/inter'
 import { csvToTermEntries, parseCsv } from '@termbox/core/csv'
 import { DARK, LIGHT } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
-import { StrictMode, useCallback, useEffect, useState } from 'react'
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { type Locale, LocaleCtx, makeT, BUILTIN_LOCALES } from './locale'
 import { AboutView } from './popup/AboutView'
@@ -124,6 +124,15 @@ function App() {
       }
     })
   }, [reload])
+
+  // Changing screen moves focus to the new screen's title, so a screen reader announces where you
+  // are and keyboard use starts at the top. Search focuses its own box.
+  const shownScreen = useRef(screen)
+  useEffect(() => {
+    if (shownScreen.current === screen) return
+    shownScreen.current = screen
+    document.querySelector<HTMLElement>('[data-screen-title]')?.focus()
+  }, [screen])
 
   // any failed save shows a message, wherever it started
   const [saveProblem, setSaveProblem] = useState<StorageError | null>(null)

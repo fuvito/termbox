@@ -43,7 +43,7 @@ export function BrowseView({
       <header style={{ background: BRAND, padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
         <BackButton onBack={onBack} label={t('pin.back')} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ fontWeight: 700, color: '#fff', fontSize: 18 }}>{t('browse.title')}</span>
+          <h1 data-screen-title tabIndex={-1} style={{ fontWeight: 700, color: '#fff', fontSize: 18, margin: 0 }}>{t('browse.title')}</h1>
           {subtitle && (
             <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {subtitle}

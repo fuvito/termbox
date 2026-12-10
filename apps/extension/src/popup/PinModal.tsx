@@ -2,6 +2,7 @@ import { decryptStr, deriveKeyFromPin, deriveKeyFromRecoveryKey, encryptStr, gen
 import { BRAND } from '@termbox/core/tokens'
 import type { GlossarySource, SecureSourceMeta } from '@termbox/core/types'
 import { useState } from 'react'
+import { useModal } from './useModal'
 import { useLocale } from '../locale'
 import { deleteTerms, getSecureMeta, getSources, getTerms, setSecureMeta, setSecureTerms, setSources } from '../storage'
 import type { Prefs, Theme } from './shared'
@@ -31,6 +32,7 @@ export function PinModal({
   const [busy, setBusy] = useState(false)
   const fs = prefs.fontSize
   const { t } = useLocale()
+  const dialogRef = useModal<HTMLDivElement>(onClose)
   const sourceName = sources.find(s => s.id === sourceId)?.name ?? t('pin.thisSource')
 
   async function handleUnlock() {
@@ -129,9 +131,8 @@ export function PinModal({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: modal backdrop closes on outside click
     <div role="presentation" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.48)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 500 }}
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
-      onKeyDown={e => { if (e.key === 'Escape') onClose() }}>
-      <div role="dialog" aria-modal="true" aria-label={sourceName} style={{ background: theme.surface, borderRadius: 10, padding: 22, width: 272, boxShadow: '0 8px 32px rgba(0,0,0,0.28)', border: `1px solid ${theme.border}` }}>
+      onClick={e => { if (e.target === e.currentTarget) onClose() }}>
+      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={sourceName} style={{ background: theme.surface, borderRadius: 10, padding: 22, width: 272, boxShadow: '0 8px 32px rgba(0,0,0,0.28)', border: `1px solid ${theme.border}` }}>
 
         {step === 'enter' && (
           <>

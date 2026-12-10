@@ -40,6 +40,7 @@ export default defineConfig({
       exclude: [
         'src/**/*.test.ts',
         'src/popup.tsx',
+        'src/popup/**', // screens and the dialog hook: covered by the browser tests in tests/
         'src/chrome-mock.ts',
         'src/background.ts',
         'src/importer.ts',

@@ -1,5 +1,6 @@
 import { BRAND } from '@termbox/core/tokens'
 import { useRef, useState } from 'react'
+import { useModal } from './useModal'
 import { BUILTIN_LOCALES, BUILTIN_NAMES, getCustomLangCodes, getCustomStrings, normalizeLangCode, removeCustomPack, saveCustomPack, useLocale } from '../locale'
 import { loadFromFile, type Prefs, type Theme } from './shared'
 
@@ -9,6 +10,7 @@ export function LanguageModal({ theme, prefs, onClose }: {
   onClose: () => void
 }) {
   const { locale, setLocale, t } = useLocale()
+  const dialogRef = useModal<HTMLDivElement>(onClose)
   const fs = prefs.fontSize
   const [customCodes, setCustomCodes] = useState(() => getCustomLangCodes())
   const [step, setStep] = useState<'list' | 'naming' | 'overwrite'>('list')
@@ -82,9 +84,8 @@ export function LanguageModal({ theme, prefs, onClose }: {
     // biome-ignore lint/a11y/noStaticElementInteractions: modal backdrop closes on outside click
     <div role="presentation"
       style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.48)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 500 }}
-      onClick={e => { if (e.target === e.currentTarget) onClose() }}
-      onKeyDown={e => { if (e.key === 'Escape') onClose() }}>
-      <div role="dialog" aria-modal="true" aria-label={t('lang.title')} style={{ background: theme.surface, borderRadius: 10, width: 272, maxHeight: 400, display: 'flex', flexDirection: 'column', boxShadow: '0 8px 32px rgba(0,0,0,0.28)', border: `1px solid ${theme.border}`, overflow: 'hidden' }}>
+      onClick={e => { if (e.target === e.currentTarget) onClose() }}>
+      <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('lang.title')} style={{ background: theme.surface, borderRadius: 10, width: 272, maxHeight: 400, display: 'flex', flexDirection: 'column', boxShadow: '0 8px 32px rgba(0,0,0,0.28)', border: `1px solid ${theme.border}`, overflow: 'hidden' }}>
 
         {/* Header */}
         <div style={{ background: BRAND, padding: '10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
@@ -153,7 +154,7 @@ export function LanguageModal({ theme, prefs, onClose }: {
               {/* biome-ignore lint/a11y/noAutofocus: focus moves to code input when naming step opens */}
               <input autoFocus type="text" placeholder={t('lang.naming.placeholder')} value={nameInput}
                 onChange={e => setNameInput(e.target.value)}
-                onKeyDown={e => { if (e.key === 'Enter' && derivedCode && derivedCode !== '???') tryInstall(); if (e.key === 'Escape') setStep('list') }}
+                onKeyDown={e => { if (e.key === 'Enter' && derivedCode && derivedCode !== '???') tryInstall(); if (e.key === 'Escape') { e.preventDefault(); setStep('list') } }}
                 style={{ flex: 1, border: `1px solid ${theme.inputBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }} />
               {derivedCode && derivedCode !== '???' && (
                 <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.5px', color: '#fff', background: BRAND, borderRadius: 4, padding: '3px 7px', fontFamily: 'monospace', flexShrink: 0 }}>

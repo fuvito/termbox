@@ -30,7 +30,7 @@ export function HeaderMenu({ prefs, onOpenAbout, onOpenLanguage, language, t, th
 
   return (
     <div ref={box} style={{ position: 'relative' }}>
-      <button type="button" style={button} title={t('header.more')} aria-label={t('header.more')}
+      <button type="button" data-modal-return style={button} title={t('header.more')} aria-label={t('header.more')}
         aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(o => !o)}>
         <Icon name="more" size={20} width={2.6} />
       </button>

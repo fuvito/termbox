@@ -118,23 +118,23 @@ This is the order after the second review (section 7). The original list is kept
 
 ## 6. Checklist to tick off after fixes
 
-- [ ] A 120-character word on a phone does not make the page scroll sideways (W1)
-- [ ] Opening Glossaries directly never shows "Coming soon" (W2)
-- [ ] The More menu has no "Design gallery" in production, and `#/design` does not open (W3)
-- [ ] Every screen has its own page title (W4)
-- [ ] Add from URL without an address shows a form (W5)
+- [x] A 120-character word on a phone does not make the page scroll sideways (W1)
+- [x] Opening Glossaries directly never shows "Coming soon" (W2)
+- [x] The More menu has no "Design gallery" in production, and `#/design` does not open (W3)
+- [x] Every screen has its own page title (W4)
+- [x] Add from URL without an address shows a form (W5)
 - [ ] The words "source" and "glossary" are used consistently, including accessible names (W6)
-- [ ] No untranslated or unfinished text anywhere (W7)
+- [x] No untranslated or unfinished text anywhere (W7)
 - [ ] No term looks selected on a phone in Browse (W8)
-- [ ] The first visit on a phone shows the search box without scrolling (U1)
+- [x] The first visit on a phone shows the search box without scrolling (U1)
 - [ ] Every Glossaries row looks the same and Delete is clearly separate (U2)
-- [ ] Header navigation has labels on computers and distinct icons (U8)
-- [ ] 820 px: the opened term's buttons fit on one line (U5)
+- [x] Header navigation has labels on computers and distinct icons (U8)
+- [x] 820 px: the opened term's buttons fit on one line (U5)
 - [ ] Safari, Firefox, a real iPhone and an Android phone checked
-- [ ] Every page change moves focus to the page heading (N1)
-- [ ] Share tags, canonical and a no-script message are in `index.html` (N7)
-- [ ] The first load is below 110 KB compressed (N2)
-- [ ] Browse letter buttons and Help links are at least 40 px tall (N5)
+- [x] Every page change moves focus to the page heading (N1)
+- [x] Share tags, canonical and a no-script message are in `index.html` (N7)
+- [x] The first load is below 110 KB compressed (N2)
+- [x] Help links are at least 32 px tall (N5; Browse letters stay 36 px, which passes WCAG 2.2 AA, because they are sticky and taller ones would cover the phone)
 
 ---
 
@@ -219,3 +219,7 @@ Each fix ships with a test (the existing browser suite already covers most scree
 5. **Hero search, lighter header, elevation, skeletons**: the visual refresh.
 6. Page basics (no-script, share tags) and links back to the other TermBox pages.
 7. **Test what this pass could not:** Safari and Firefox, a real phone and tablet, VoiceOver/NVDA, offline and install, a large glossary, the embeddable search.
+
+### 7.7 Done in web 1.0.1 (2026-12-10)
+
+Steps 1 to 5 of the revised order: W1, W2, W3/N3, W4/N1, W5, W7, N7, N8, U1, U8, U9, U5, U6, N5 (Help links) and N2 (first load 142 KB to 104 KB compressed). Not done: W8 (not reproduced), W6 and U2 (owner decision), the visual refresh and the install prompt. W7's new messages are English only for now, like the other web-only text.

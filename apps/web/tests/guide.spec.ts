@@ -3,14 +3,14 @@ import { type Page, expect, test } from '@playwright/test'
 
 const welcome = (page: Page) => page.getByRole('region', { name: 'Welcome to TermBox' })
 
-test('a first visit shows the three-step welcome; Got it hides it for good', async ({ page }) => {
+test('a first visit shows the three-step welcome; Start searching hides it for good', async ({ page }) => {
   await page.goto('')
   await expect(welcome(page)).toBeVisible()
   await expect(welcome(page).getByRole('listitem')).toHaveCount(3)
   await expect(welcome(page)).toContainText('Search')
   await expect(welcome(page)).toContainText('Add your own')
   await expect(welcome(page)).toContainText('Back up')
-  await welcome(page).getByRole('button', { name: 'Got it' }).click()
+  await welcome(page).getByRole('button', { name: 'Start searching' }).click()
   await expect(welcome(page)).toHaveCount(0)
   await expect.poll(() => page.evaluate(() => new Promise<string>(r => { const o = indexedDB.open('termbox-web', 1); o.onsuccess = () => { const g = o.result.transaction('kv').objectStore('kv').get('termbox_prefs'); g.onsuccess = () => r(JSON.stringify(g.result)) } }))).toContain('"welcomeSeen":true')
   await page.reload()
@@ -37,7 +37,7 @@ test('Open Help in the welcome dismisses it and opens Help', async ({ page }) =>
 
 test('Help can bring the welcome back', async ({ page }) => {
   await page.goto('')
-  await welcome(page).getByRole('button', { name: 'Got it' }).click()
+  await welcome(page).getByRole('button', { name: 'Start searching' }).click()
   await page.getByRole('button', { name: 'More' }).click()
   await page.getByRole('menuitem', { name: 'Help' }).click()
   await page.getByRole('button', { name: 'Show the welcome again' }).click()

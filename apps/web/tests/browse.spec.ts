@@ -63,7 +63,7 @@ test('a new term appears in its place in the list; edit and delete work from her
   await page.getByRole('dialog').getByLabel('Term *').fill('Aaardvark')
   await page.getByRole('dialog').getByLabel('Definition *').fill('An animal')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
-  await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
   await expect(page.getByText('411 terms', { exact: true })).toBeVisible()
   const mine = items(page).filter({ hasText: 'Aaardvark' })
   await expect(mine).toHaveCount(1)

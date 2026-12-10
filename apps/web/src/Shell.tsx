@@ -40,8 +40,8 @@ export function Shell({
               TermBox<span className="tb-header__sub">on the web</span>
             </span>
           </a>
-          <IconButton icon="list" label={t('header.browseAZ')} tone="onBrand" onClick={() => { window.location.hash = buildHash('browse') }} />
-          <IconButton icon="book" label={t('header.manageSources')} tone="onBrand" onClick={() => { window.location.hash = buildHash('glossaries') }} />
+          <IconButton icon="list" label={t('header.browseAZ')} text={t('browse.title')} tone="onBrand" onClick={() => { window.location.hash = buildHash('browse') }} />
+          <IconButton icon="book" label={t('nav.glossaries')} text={t('nav.glossaries')} tone="onBrand" onClick={() => { window.location.hash = buildHash('glossaries') }} />
           <Menu label={t('header.more')} icon="more" tone="onBrand" items={menuItems} />
         </div>
       </header>

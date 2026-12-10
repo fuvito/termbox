@@ -2,6 +2,10 @@
 // the shared translations in packages/core/src/locales stay the single source for everything else.
 export const WEB_STRINGS: Record<string, string> = {
   'search.title': 'Search your glossaries',
+  'app.storageFailed': 'TermBox could not open its storage in this browser. This happens in some private windows or when the device storage is full. Try a normal window, free some space, or use another browser.',
+  'nav.glossaries': 'Glossaries',
+  'import.review': 'Review address',
+  'app.retry': 'Try again',
   'search.loading': 'Opening your glossaries…',
   'search.try': 'Try:',
   'search.copyFailed': 'Could not copy. Select the text and copy it instead.',
@@ -67,7 +71,7 @@ export const WEB_STRINGS: Record<string, string> = {
   'welcome.step2.body': 'Open Glossaries to add a CSV or JSON file, or start an empty glossary and type your own terms.',
   'welcome.step3.title': 'Back up',
   'welcome.step3.body': 'Your glossaries live only in this browser. Make a backup file in Settings now and then.',
-  'welcome.start': 'Got it',
+  'welcome.start': 'Start searching',
   'welcome.help': 'Open Help',
   'about.web': 'TermBox on the web',
   'about.noCredits': 'No credits to show.',

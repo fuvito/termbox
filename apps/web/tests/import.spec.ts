@@ -58,13 +58,9 @@ for (const bad of ['http://insecure.example.com/a.csv', 'ftp://x.example.com/a.c
     await page.goto(link(bad))
     await expect(page.getByRole('alert')).toContainText('Enter a valid https:// address.')
     await expect(page.getByRole('button', { name: 'Download and add' })).toHaveCount(0)
+    await expect(page.getByLabel('Web address of the file')).toBeVisible()
   })
 }
-
-test('no address in the link is refused the same way', async ({ page }) => {
-  await page.goto('#/import')
-  await expect(page.getByRole('alert')).toContainText('Enter a valid https:// address.')
-})
 
 test('a glossary you already have is offered for opening instead of adding twice', async ({ page }) => {
   const hits = { n: 0 }
@@ -133,3 +129,11 @@ for (const scheme of ['light', 'dark'] as const) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
 }
+
+test('opening the import page without an address shows a field to type it in', async ({ page }) => {
+  await page.goto('#/import')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await page.getByLabel('Web address of the file').fill('https://example.com/terms.csv')
+  await page.getByRole('button', { name: 'Review address' }).click()
+  await expect(page.getByTestId('import-address')).toContainText('example.com')
+})

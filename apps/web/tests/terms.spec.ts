@@ -38,7 +38,7 @@ test('adding terms to a glossary one after another, then finishing', async ({ pa
   await expect(dialog.getByLabel('Term *')).toHaveValue('')
   await fillTerm(page, 'RAM', 'Working memory')
   await dialog.getByRole('button', { name: 'Add term' }).click()
-  await dialog.getByRole('button', { name: 'Done' }).click()
+  await dialog.getByRole('button', { name: 'Close' }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.getByRole('listitem').filter({ hasText: 'Mine' })).toContainText('2 terms')
 
@@ -67,7 +67,7 @@ test('a term made only of spaces is refused with a message', async ({ page }) =>
   await fillTerm(page, '   ', '   ')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
   await expect(page.getByRole('alert')).toContainText('A term and a definition are needed.')
-  await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
   await expect(page.getByRole('listitem').filter({ hasText: 'Mine' })).toContainText('0 terms')
 })
 
@@ -79,7 +79,7 @@ test('the Add term button on the search screen adds to the glossary being search
   await expect(page.getByRole('dialog')).toContainText('Adding to: Mine')
   await fillTerm(page, 'SSD', 'Solid state drive')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
-  await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
   await box(page).fill('ssd')
   await expect(results(page).first()).toContainText('Solid state drive')
 })
@@ -97,7 +97,7 @@ test('a search with no results offers to add that term, already filled in', asyn
   await expect(page.getByRole('dialog').getByLabel('Term *')).toHaveValue('zzfoo')
   await page.getByRole('dialog').getByLabel('Definition *').fill('A made-up term')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
-  await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
   await expect(results(page).first()).toContainText('zzfoo')
 })
 

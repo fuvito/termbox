@@ -111,7 +111,7 @@ for (const [name, hash] of SCREENS) {
   test(`every control on the ${name} screen can be reached with Tab`, async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', 'Tab does not reach buttons in Safari by default')
     await open(page, hash)
-    await page.getByRole('button', { name: 'Got it' }).click({ timeout: 1500 }).catch(() => {})
+    await page.getByRole('button', { name: 'Start searching' }).click({ timeout: 1500 }).catch(() => {})
     // the controls a keyboard user should be able to reach (one radio per group is enough, arrows move inside a group)
     const mark = () =>
       page.evaluate(() => {

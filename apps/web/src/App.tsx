@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
-import { DesignGallery } from './DesignGallery'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { I18nProvider } from './I18nProvider'
 import { useT } from './i18n'
 import { useAppUpdate, useInstall } from './pwa'
 import { backupReminderDue } from './reminder'
-import { parseHash, type Route } from './route'
+import { isKnownHash, parseHash, type Route } from './route'
 import { Shell } from './Shell'
 import { AboutScreen } from './screens/AboutScreen'
 import { BackupReminder } from './screens/BackupReminder'
@@ -20,6 +19,11 @@ import { systemTheme } from './theme'
 import { Card, ToastProvider } from './ui'
 import { useLibrary } from './useLibrary'
 import { type PrefsActions, type PrefsState, usePrefs } from './usePrefs'
+
+// Development only: the bundler removes this (and the gallery) from the production build.
+const DesignGallery = import.meta.env.DEV
+  ? lazy(() => import('./DesignGallery').then(m => ({ default: m.DesignGallery })))
+  : null
 
 export function App() {
   const { prefs, actions } = usePrefs()
@@ -40,11 +44,39 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
   const install = useInstall()
 
   useEffect(() => {
-    const onChange = () => setRoute(parseHash(window.location.hash))
+    const onChange = () => {
+      // an address that matches no screen goes back to search
+      if (!isKnownHash(window.location.hash)) window.location.replace('#/')
+      setRoute(parseHash(window.location.hash))
+    }
     window.addEventListener('hashchange', onChange)
     onChange() // the address may have changed between the first render and now
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
+
+  // Each screen has its own page title, and a page change moves focus to the page heading, so
+  // screen readers announce where the person is and keyboard users start at the top.
+  const pageTitle: Partial<Record<Route['name'], string>> = {
+    browse: t('browse.title'),
+    glossaries: t('glossaries.title'),
+    import: t('import.title'),
+    settings: t('settings.title'),
+    help: t('help.title'),
+    about: t('header.about'),
+  }
+  const title = pageTitle[route.name]
+  useEffect(() => {
+    document.title = title ? `${title} – TermBox` : 'TermBox'
+  }, [title])
+  const shown = useRef(route.name)
+  useEffect(() => {
+    if (shown.current === route.name) return // first render, or a re-run of this effect
+    shown.current = route.name
+    const heading = document.querySelector<HTMLElement>('#tb-main h1')
+    const target = heading ?? document.getElementById('tb-main')
+    if (heading && !heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1')
+    target?.focus({ preventScroll: false })
+  }, [route.name])
 
   const reminder =
     prefs.ready &&
@@ -61,9 +93,11 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           onSelect: () => prefActions.setTheme(dark ? 'light' : 'dark'),
         },
         { label: t('settings.title'), icon: 'sliders', onSelect: () => { window.location.hash = '#/settings' } },
-        { label: t('header.help'), icon: 'book', onSelect: () => { window.location.hash = '#/help' } },
+        { label: t('header.help'), icon: 'help', onSelect: () => { window.location.hash = '#/help' } },
         { label: t('header.about'), icon: 'info', onSelect: () => { window.location.hash = '#/about' } },
-        { label: 'Design gallery', icon: 'sliders', onSelect: () => { window.location.hash = '#/design' } },
+        ...(import.meta.env.DEV
+          ? [{ label: 'Design gallery', icon: 'sliders' as const, onSelect: () => { window.location.hash = '#/design' } }]
+          : []),
       ]}
     >
       {reminder && (
@@ -78,10 +112,17 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
       )}
       {failed ? (
         <Card>
-          <p role="alert">Could not open the glossary storage in this browser.</p>
+          <p role="alert">{t('app.storageFailed')}</p>
+          <p>
+            <button type="button" className="tb-btn" onClick={() => window.location.reload()}>
+              {t('app.retry')}
+            </button>
+          </p>
         </Card>
-      ) : route.name === 'design' ? (
-        <DesignGallery />
+      ) : route.name === 'design' && DesignGallery ? (
+        <Suspense fallback={null}>
+          <DesignGallery />
+        </Suspense>
       ) : route.name === 'search' ? (
         <>
           {prefs.ready && !prefs.welcomeSeen && <Welcome onDismiss={() => prefActions.setWelcomeSeen(true)} />}
@@ -124,16 +165,15 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
       ) : route.name === 'glossaries' && library ? (
         <GlossariesScreen sources={library.sources} activeId={library.activeId} actions={actions} unlocked={unlocked} pin={pin} />
       ) : (
-        // The other screens are built in the next steps of docs/WEB-TASKLIST.md, section 4.
-        <Card>
-          <h1>Coming soon</h1>
-          <p className="tb-muted">
-            This screen (<strong>{route.name}</strong>) is not built yet. Version {__APP_VERSION__}.
-          </p>
-          <p>
-            <a href="#/">Back to search</a>
-          </p>
-        </Card>
+        // the glossaries screen while the library opens
+        <div className="tb-stack" aria-busy="true">
+          <h1 className="tb-h1">{t('glossaries.title')}</h1>
+          <Card>
+            <p className="tb-muted" role="status">
+              {t('search.loading')}
+            </p>
+          </Card>
+        </div>
       )}
     </Shell>
   )

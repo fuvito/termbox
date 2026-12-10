@@ -159,3 +159,24 @@ test('offline still works under the policy (the service worker and its saved fil
   await expect(page.getByRole('combobox')).toBeVisible()
   expect(await violations(page)).toEqual([])
 })
+
+test('the built app has no design gallery page or menu item', async ({ page }) => {
+  await page.goto('#/design')
+  await expect(page).toHaveURL(/#\/$/)
+  await page.getByRole('button', { name: 'More' }).click()
+  await expect(page.getByRole('menuitem', { name: 'Design gallery' })).toHaveCount(0)
+})
+
+test('only the chosen language is downloaded, and only when it is chosen', async ({ page }) => {
+  const files: string[] = []
+  page.on('request', r => {
+    const m = r.url().match(/assets\/([a-z]{2})-[\w-]+\.js$/)
+    if (m) files.push(m[1] as string)
+  })
+  await page.goto('#/settings')
+  await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible()
+  expect(files).toEqual([])
+  await page.locator('select').first().selectOption('de')
+  await expect(page.getByRole('heading', { level: 1, name: 'Einstellungen' })).toBeVisible()
+  expect(files).toEqual(['de'])
+})

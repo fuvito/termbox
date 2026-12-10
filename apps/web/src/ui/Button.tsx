@@ -29,6 +29,7 @@ export function IconButton({
   icon,
   label,
   tone = 'plain',
+  text,
   className = '',
   type = 'button',
   ...rest
@@ -36,16 +37,19 @@ export function IconButton({
   icon: IconName
   label: string
   tone?: 'plain' | 'onBrand'
+  // Shown beside the icon on wide screens (the icon alone on phones). It should be part of the label.
+  text?: string
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'>) {
   return (
     <button
       type={type}
       aria-label={label}
       data-tip={label}
-      className={`tb-iconbtn tb-iconbtn--${tone} ${className}`.trim()}
+      className={`tb-iconbtn tb-iconbtn--${tone}${text ? ' tb-iconbtn--text' : ''} ${className}`.trim()}
       {...rest}
     >
       <Icon name={icon} />
+      {text && <span className="tb-iconbtn__text">{text}</span>}
     </button>
   )
 }

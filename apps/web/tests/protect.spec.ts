@@ -88,7 +88,7 @@ test('editing terms and deleting glossaries count too', async ({ page }) => {
     await page.getByRole('dialog').getByLabel('Term *').fill(`T${i}`)
     await page.getByRole('dialog').getByLabel('Definition *').fill('A term')
     await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
-    await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
   }
   await expect(reminder(page)).toHaveCount(0) // 4 changes so far
   await page.getByRole('button', { name: 'Delete source: Mine' }).click()

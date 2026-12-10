@@ -1,7 +1,7 @@
 // Hash-based routing: static hosting cannot rewrite paths, so a refresh must work on any screen.
 // Examples: "#/", "#/glossaries", "#/import?url=https%3A%2F%2Fexample.com%2Fa.csv"
 
-export type RouteName = 'search' | 'browse' | 'glossaries' | 'import' | 'settings' | 'help' | 'suggest' | 'about' | 'design'
+export type RouteName = 'search' | 'browse' | 'glossaries' | 'import' | 'settings' | 'help' | 'about' | 'design'
 
 export interface Route {
   name: RouteName
@@ -15,9 +15,15 @@ const NAMES: Record<string, RouteName> = {
   import: 'import',
   settings: 'settings',
   help: 'help',
-  suggest: 'suggest',
   about: 'about',
-  design: 'design',
+  // the design gallery is a development page: it does not exist in the production build
+  ...(import.meta.env.DEV ? { design: 'design' as const } : {}),
+}
+
+// False for an address that matches no screen (the app then goes back to search).
+export function isKnownHash(hash: string): boolean {
+  const path = (hash.replace(/^#\/?/, '').split('?')[0] ?? '').replace(/\/+$/, '')
+  return path in NAMES
 }
 
 export function parseHash(hash: string): Route {

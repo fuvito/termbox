@@ -12,6 +12,25 @@ All notable changes to this project are documented here.
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
 
+## [Web 1.0.1] — 2026-12-10
+
+### Fixed
+- Web: a very long word or pasted address no longer makes the page scroll sideways on a phone
+- Web: opening Glossaries directly no longer flashes an unfinished "Coming soon" screen
+- Web: the developer design gallery is no longer part of the public app
+- Web: opening **Add from URL** without an address now shows a field to type it in
+- Web: an unknown address goes back to search instead of showing Search under the wrong address
+- Web: the storage error message now says what to try and has a **Try again** button
+
+### Changed
+- Web: every screen has its own page title, and changing screen moves focus to the page heading, so screen readers announce where you are
+- Web: on a computer the header names **Browse** and **Glossaries**; Help has its own question-mark icon
+- Web: the first visit on a phone is shorter, so the search box is visible; the welcome button now says **Start searching**
+- Web: the term pane opens beside the results from 960 px wide (was 720 px), so its buttons no longer wrap on a tablet; Help is centred on wide screens
+- Web: the dialog button after adding a term says **Close** (English)
+- Web: shared links show a title, description and picture, and a page without JavaScript explains what to do
+- Web: loads about 27% less on the first visit; a language other than English is downloaded only when you choose it
+
 ## [Web 1.0.0] — 2026-12-10
 
 ### Added

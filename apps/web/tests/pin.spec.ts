@@ -112,7 +112,7 @@ test('edits made while unlocked are still there after locking and unlocking', as
   await dialog(page).getByLabel('Term *').fill('ZetaTerm')
   await dialog(page).getByLabel('Definition *').fill('A secret term')
   await dialog(page).getByRole('button', { name: 'Add term' }).click()
-  await dialog(page).getByRole('button', { name: 'Done' }).click()
+  await dialog(page).getByRole('button', { name: 'Close' }).click()
   await expect(row(page)).toContainText('675 terms')
   await lock(page)
   await row(page).getByRole('button', { name: `Unlock: ${NAME}` }).click()

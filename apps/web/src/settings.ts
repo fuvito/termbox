@@ -1,4 +1,4 @@
-import { BUILTIN_LOCALES } from '@termbox/core/i18n'
+import { BUILTIN_LOCALES } from '@termbox/core/languages'
 import type { LangPacks, Prefs } from './storage/store'
 import type { ThemeMode } from './theme'
 

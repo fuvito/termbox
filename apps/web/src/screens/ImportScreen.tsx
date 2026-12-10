@@ -3,7 +3,8 @@ import type { GlossarySource } from '@termbox/core/types'
 import { useState } from 'react'
 import { describeImportError } from '../errors'
 import { useT } from '../i18n'
-import { Button, Card, useToast } from '../ui'
+import { buildHash } from '../route'
+import { Button, Card, TextField, useToast } from '../ui'
 import { AlreadyHaveError, type GlossaryActions } from '../useLibrary'
 
 // Opened from a link (#/import?url=...), for example a button on a website. Anyone can make such a
@@ -23,6 +24,7 @@ export function ImportScreen({
   const toast = useToast()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [typed, setTyped] = useState('')
 
   // exactly what will be requested (a GitHub file page becomes the file itself)
   let target: URL | null = null
@@ -57,14 +59,36 @@ export function ImportScreen({
       {!target ? (
         <Card>
           <div className="tb-stack">
-            <p role="alert" className="tb-alert">
-              {t('import.error.invalidUrl')}
-            </p>
-            <div>
-              <a className="tb-btn" href="#/glossaries">
-                {t('header.manageSources')}
-              </a>
-            </div>
+            <form
+              className="tb-stack"
+              onSubmit={e => {
+                e.preventDefault()
+                if (typed.trim()) window.location.hash = buildHash('import', { url: typed.trim() })
+              }}
+            >
+              <TextField
+                label={t('glossaries.add.addressLabel')}
+                value={typed}
+                onChange={setTyped}
+                placeholder="https://example.com/glossary.csv"
+                hint={`${t('glossaries.add.addressHint')} ${t('import.warning')}`}
+                type="url"
+                inputMode="url"
+              />
+              {url !== undefined && (
+                <p role="alert" className="tb-alert">
+                  {t('import.error.invalidUrl')}
+                </p>
+              )}
+              <div className="tb-row">
+                <Button type="submit" variant="primary" disabled={!typed.trim()}>
+                  {t('import.review')}
+                </Button>
+                <a className="tb-btn" href="#/glossaries">
+                  {t('header.manageSources')}
+                </a>
+              </div>
+            </form>
           </div>
         </Card>
       ) : (

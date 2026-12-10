@@ -51,7 +51,7 @@ test('the More menu switches to dark mode', async ({ page }) => {
 
 test('every icon-only button has a name', async ({ page }) => {
   await openGallery(page)
-  for (const name of ['Browse all terms A–Z', 'Manage sources', 'More', 'Switch to light mode', 'Download']) {
+  for (const name of ['Browse all terms A–Z', 'Glossaries', 'More', 'Switch to light mode', 'Download']) {
     await expect(page.getByRole('button', { name, exact: true })).toBeVisible()
   }
 })

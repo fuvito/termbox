@@ -228,11 +228,11 @@ function SearchBody({
       </p>
       {results.length === 0 ? (
         <div className="tb-stack">
-          <p className="tb-noresults">{t('search.noResults', { query })}</p>
+          <p className="tb-noresults">{t('search.noResults', { query: shortQuery(query) })}</p>
           {target && (
             <div>
               <Button icon="plus" onClick={() => add(query.trim())}>
-                {t('term.addNew', { query: query.trim(), name: target.name })}
+                {t('term.addNew', { query: shortQuery(query.trim()), name: target.name })}
               </Button>
             </div>
           )}
@@ -295,4 +295,9 @@ function SearchBody({
       )}
     </div>
   )
+}
+
+// A pasted address or long token would fill the screen when quoted back.
+function shortQuery(q: string): string {
+  return q.length > 40 ? `${q.slice(0, 40)}…` : q
 }

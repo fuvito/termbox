@@ -23,6 +23,7 @@ a { color: var(--tb-primary); }
 .tb-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--tb-space-2);
   min-height: 40px; padding: 0 var(--tb-space-4); border-radius: 999px;
+  max-width: 100%; min-width: 0; overflow-wrap: anywhere; text-align: center; /* a long label wraps instead of widening the page */
   font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
   border: 1px solid var(--tb-input-border); background: var(--tb-surface); color: var(--tb-secondary);
   transition: background 0.15s, border-color 0.15s;
@@ -57,6 +58,13 @@ a { color: var(--tb-primary); }
 }
 .tb-iconbtn:hover::after, .tb-iconbtn:focus-visible::after { display: block; }
 .tb-iconbtn[aria-expanded='true']::after { display: none; }
+/* Labelled navigation on wide screens: the text sits beside the icon and replaces the tooltip. */
+.tb-iconbtn__text { display: none; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+@media (min-width: 900px) {
+  .tb-iconbtn--text { width: auto; padding: 0 var(--tb-space-4); gap: var(--tb-space-2); }
+  .tb-iconbtn--text .tb-iconbtn__text { display: inline; }
+  .tb-iconbtn--text::after { display: none !important; }
+}
 
 /* ── Fields ──────────────────────────────────────────────── */
 .tb-search {
@@ -161,9 +169,10 @@ a { color: var(--tb-primary); }
 .tb-page { max-width: 1200px; margin: 0 auto; padding: var(--tb-space-5); }
 .tb-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tb-space-4); }
 .tb-row { display: flex; flex-wrap: wrap; gap: var(--tb-space-2); align-items: center; }
-/* Two columns from 720px: results on the left, the opened term on the right. */
+/* Two columns from 960px: results on the left, the opened term on the right. At 820px the term
+   pane was only about 330px wide and its buttons wrapped. */
 .tb-split { display: grid; gap: var(--tb-space-5); }
-@media (min-width: 720px) { .tb-split { grid-template-columns: minmax(340px, 420px) 1fr; align-items: start; } }
+@media (min-width: 960px) { .tb-split { grid-template-columns: minmax(340px, 420px) 1fr; align-items: start; } }
 @media (max-width: 480px) { .tb-header__sub { display: none; } }
 @media (max-width: 719px) {
   .tb-header__inner, .tb-page { padding-left: var(--tb-space-4); padding-right: var(--tb-space-4); }
@@ -199,7 +208,7 @@ a { color: var(--tb-primary); }
 .tb-result__snippet {
   color: var(--tb-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.tb-noresults { color: var(--tb-secondary); padding: var(--tb-space-4) 0; }
+.tb-noresults { color: var(--tb-secondary); padding: var(--tb-space-4) 0; overflow-wrap: anywhere; }
 .tb-examples { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--tb-space-2); }
 
 .tb-detail__term { font-size: 1.75rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
@@ -273,9 +282,10 @@ select.tb-field__input { appearance: auto; }
 .tb-facts dt { color: var(--tb-muted); }
 .tb-facts dd { overflow-wrap: anywhere; }
 .tb-credits { list-style: none; display: grid; gap: var(--tb-space-3); }
-.tb-linkrow { display: flex; flex-wrap: wrap; gap: var(--tb-space-3) var(--tb-space-5); }
+.tb-linkrow { display: flex; flex-wrap: wrap; gap: var(--tb-space-1) var(--tb-space-5); }
+.tb-linkrow a { display: inline-flex; align-items: center; min-height: 32px; } /* easier to tap */
 .tb-linkrow a, .tb-about a, .tb-help a:not(.tb-btn) { color: var(--tb-primary); }
-.tb-help { max-width: 760px; }
+.tb-help { max-width: 760px; margin-inline: auto; } /* centred on wide screens */
 .tb-prose p { line-height: 1.6; }
 .tb-prose code, .tb-prose kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--tb-bg); border: 1px solid var(--tb-border); border-radius: 6px; padding: 1px 6px; }
 .tb-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875rem; background: var(--tb-bg); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md); padding: var(--tb-space-3); overflow-x: auto; }
@@ -284,6 +294,8 @@ select.tb-field__input { appearance: auto; }
 .tb-list { padding-left: var(--tb-space-5); display: grid; gap: var(--tb-space-2); }
 .tb-welcome { border-color: var(--tb-brand); margin-bottom: var(--tb-space-4); }
 .tb-steps { list-style: none; display: grid; gap: var(--tb-space-3); }
+/* On a phone the three steps would push the search out of sight; Help has them. */
+@media (max-width: 719px) { .tb-welcome .tb-steps { display: none; } }
 .tb-steps li { display: flex; gap: var(--tb-space-3); align-items: flex-start; }
 .tb-steps__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--tb-tag); color: var(--tb-tag-text); display: flex; align-items: center; justify-content: center; }
 .tb-secondary { color: var(--tb-secondary); }

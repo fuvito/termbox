@@ -1,5 +1,5 @@
 import { BackupError } from '@termbox/core/backup'
-import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack } from '@termbox/core/i18n'
+import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack } from '@termbox/core/languages'
 import { useEffect, useId, useRef, useState } from 'react'
 import { isSafari } from '../browser'
 import { useT } from '../i18n'

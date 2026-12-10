@@ -61,7 +61,7 @@ test('a backup of a glossary made here, then restored after deleting it, has the
   await page.getByRole('dialog').getByLabel('Term *').fill('GPU')
   await page.getByRole('dialog').getByLabel('Definition *').fill('Graphics processor')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
-  await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
   await page.goto('#/settings')
   const { text } = await makeBackup(page)
   await page.goto('#/glossaries')

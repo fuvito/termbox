@@ -90,7 +90,7 @@ const en: Record<string, string> = {
   'sources.addTerm.fullFormPlaceholder': 'Full form (optional)',
   'sources.addTerm.definitionPlaceholder': 'Definition *',
   'sources.addTerm.add': 'Add term',
-  'sources.addTerm.done': 'Done',
+  'sources.addTerm.done': 'Close',
   'sources.newGlossary.defaultName': 'My Glossary',
   'sources.newGlossary.namePlaceholder': 'Glossary name',
   'sources.newGlossary.create': 'Create',

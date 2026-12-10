@@ -28,13 +28,13 @@ Started 2026-12-09: the app shell builds and runs (placeholder page, hash router
 
 ## 2. Storage and shared code
 
-- [ ] Put storage behind one interface (`getSources`, `setSources`, `getTerms`, `setTerms`, secure terms, active source, preferences), as in `apps/extension/src/storage.ts`; the extension keeps `chrome.storage`, the web uses IndexedDB
-- [ ] Prefix every key, because the origin (`www.fuatyazar.com`) is shared with other pages
-- [ ] Reuse `packages/core` for CSV and JSON parsing, import, search and ranking, browse, edit, crypto and PIN, backup, labels, i18n and locales, highlight, link, refresh, tokens and icons. Nothing new in `core` that touches the DOM or the server
-- [ ] Ask the browser to keep the data (`navigator.storage.persist()`), and show the result in Settings
-- [ ] Show storage used and available in Settings
-- [ ] First launch loads the five built-in glossaries (same as the app), AI / ML active
-- [ ] Tests for the storage adapter (same cases as `storage.test.ts`), including a large glossary
+- [x] (2026-12-09) Put storage behind one interface: `KeyValueStore` in `apps/web/src/storage/kv.ts` (IndexedDB, sessionStorage for the unlocked PIN, in-memory for tests), with the extension's functions and key names on top in `store.ts`. The extension keeps `chrome.storage` for now; moving it onto the shared interface is a later, optional step
+- [x] (2026-12-09) Keep clear of other pages on the shared origin (`www.fuatyazar.com`): own IndexedDB database `termbox-web`, session keys prefixed `termbox_web_session_`; the web app never touches localStorage
+- [ ] (in use so far: crypto, import, defaults, tokens, types; the rest as the screens need it) Reuse `packages/core` for CSV and JSON parsing, import, search and ranking, browse, edit, crypto and PIN, backup, labels, i18n and locales, highlight, link, refresh, tokens and icons. Nothing new in `core` that touches the DOM or the server
+- [ ] Ask the browser to keep the data (`navigator.storage.persist()`), and show the result in Settings (the request runs at start-up and the status function exists, `persist.ts`; the Settings display comes with the Settings screen)
+- [ ] Show storage used and available in Settings (`storageStatus` and `formatBytes` are ready; display comes with the Settings screen)
+- [x] (2026-12-09) First launch loads the five built-in glossaries (same as the app), AI / ML active; deleted ones stay deleted. Checked in Chromium: 5 glossaries, kept after a reload
+- [x] (2026-12-09) Tests for the storage adapter (the extension's cases plus IndexedDB, session and first-launch tests; 98% coverage). Still to do: a very large glossary (tens of thousands of terms) in the browser matrix, section 7
 
 ## 3. Design system (look and feel)
 

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import type { GlossarySource } from '@termbox/core/types'
+import { boot } from './boot'
 import { type Route, parseHash } from './route'
 
 // Foundation placeholder: shows the shell and the current route. The real screens are built in the
@@ -9,6 +11,12 @@ export function App() {
     const onChange = () => setRoute(parseHash(window.location.hash))
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+
+  const [sources, setSources] = useState<GlossarySource[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    boot().then(setSources, () => setFailed(true))
   }, [])
 
   return (
@@ -24,6 +32,16 @@ export function App() {
             The web version of TermBox is being built. Current screen: <strong>{route.name}</strong>. Version{' '}
             {__APP_VERSION__}.
           </p>
+          {failed && <p role="alert">Could not open the glossary storage in this browser.</p>}
+          {sources && (
+            <ul aria-label="Glossaries on this device">
+              {sources.map(g => (
+                <li key={g.id}>
+                  {g.name} <span className="tb-muted">({g.termCount} terms)</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </main>
     </>

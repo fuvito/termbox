@@ -47,7 +47,7 @@ Proposal, recorded 2026-12-09. Not final until the product brief is written.
 - **Shared code:** `packages/core` (CSV and JSON parsing, search, source packs) is meant to be reused here; keep it free of browser and server code
 - **Content rules:** what can be published or suggested, and how it is moderated (see the glossary content checks in `docs/IMPROVEMENTS.md`)
 - **Sync with the apps:** whether the extension and the iPhone app can later sign in and sync, or only import and export
-- **Cost and hosting:** expected running cost and who pays
+- **Cost and hosting:** expected running cost
 
 ## First steps (proposal)
 

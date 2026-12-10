@@ -76,6 +76,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web keyboard-only pass: skip link, focus moves to an opened term and Escape returns, focus kept when opening/closing terms on a phone and in Browse, Help links move focus; `tests/keyboard.spec.ts` (19 tests). Screen reader pass (VoiceOver/NVDA) is still the owner's
 - [x] (2026-12-10) Web component `<termbox-glossary>` (`apps/web/public/termbox-glossary.js`, plain script, ~3 kB): attributes src, theme, lang, view, height, label; adds `allow="clipboard-write"` so Copy works in a cross-origin frame (the iframe snippet in the guide now has it too); 8 tests incl. axe on a host page (found: two main landmarks, fixed by using a region when framed). Landing preview has a Tag / iframe toggle (checked against a built landing server with the real GitHub glossary: 7 results in the tag)
 - [x] (2026-12-10) Bug found by a flaky Safari-engine test: the first launch could add the five glossaries twice (the app boots twice in development, and two tabs opened together can do the same), leaving the active glossary pointing at one that no longer exists. Boot now runs once per page and takes a browser lock shared by tabs; test with two tabs
+- [x] (2026-12-10) Screen reader checklist for the owner's VoiceOver / NVDA pass: `docs/WEB-SCREEN-READER-CHECKLIST.md` (25 checks with a notes column). Waiting for the owner's results
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

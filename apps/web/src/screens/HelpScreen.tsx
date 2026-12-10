@@ -1,5 +1,6 @@
 import { useT } from '../i18n'
 import { Button, Card } from '../ui'
+import { SuggestionCard } from './SuggestionCard'
 
 // The help text is in English for now; the rest of the screens use the shared translations.
 const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
@@ -118,6 +119,7 @@ export function HelpScreen({ onShowWelcome }: { onShowWelcome: () => void }) {
           </section>
         </Card>
       ))}
+      <SuggestionCard />
       <div>
         <Button onClick={onShowWelcome}>{t('help.showWelcome')}</Button>
       </div>

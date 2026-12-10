@@ -336,6 +336,7 @@ Both follow your system's dark mode until you choose otherwise.
 ## 15. Tips
 
 - **Offline:** once a glossary is added, searching needs no internet connection
+- **On the web:** **Help → Send a suggestion** opens your email app with a message to termbox365@gmail.com, or copies the address if you use webmail. Nothing is sent by TermBox itself
 - **On a computer:** your last search is restored when you reopen TermBox (✕ clears it), and **Escape** cancels a form
 
 ---

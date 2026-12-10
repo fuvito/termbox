@@ -11,7 +11,7 @@ Tick a box when it is done and add the date. New requests go in `docs/TASKLIST.m
 ## 0. Decisions to confirm first
 
 - [ ] Owner confirms `docs/WEB-BRIEF.md` (audience, scope, local-first)
-- [ ] How suggestions arrive: outside form service, email, or GitHub issues (see brief, "Open questions")
+- [x] (2026-12-10, decided with the owner) How suggestions arrive: by email, from the person's own mail app (no outside form service, nothing for strangers to post to), to termbox365@gmail.com
 - [x] UI library: plain React and CSS variables built from `packages/core/src/tokens.ts`, no CSS framework, as in the extension (2026-12-09, `src/theme.ts`)
 - [x] Router: hash-based (`#/glossaries`), so refresh works on static hosting (own 30-line router in `src/route.ts`, 2026-12-09)
 - [ ] Name shown on the page and for the installed app: "TermBox"
@@ -83,10 +83,10 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 
 ## 6. Suggestions and ideas form
 
-- [ ] Choose the channel (see section 0) and build a form: type (new term, correction, idea), glossary, text, optional contact
-- [ ] Say next to the form where the text goes and that nothing else is sent
-- [ ] Protect against spam without tracking (a hidden field or a simple check)
-- [ ] Add the outside service to `PRIVACY.md`
+- [x] (2026-12-10) Channel chosen: email. Built as a "Send a suggestion" card on Help: **Write an email** opens the mail app with the address, a subject and a short body with the app version; **Copy the address** is the fallback for webmail. No type or glossary fields: the person writes what they want
+- [x] (2026-12-10) The card says the email app opens, that TermBox sends nothing itself and that the message tells us only what the person writes (tested: no request leaves the page)
+- [x] (2026-12-10) Spam: nothing to protect. There is no form or endpoint; abuse can only reach the mailbox, which has its own filters
+- [x] (2026-12-10) No outside service, so `PRIVACY.md` needs no new entry (it already describes the person's own mail app)
 
 ## 7. Quality
 

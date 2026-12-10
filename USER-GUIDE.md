@@ -360,6 +360,7 @@ Change what comes after `src=` to the address of your glossary. It must be a CSV
 |---|---|---|
 | `theme` | `light`, `dark`, `auto` (follows the visitor's setting) | `auto` |
 | `lang` | a built-in language code such as `en`, `de`, `fr`, `es`, `pt`, `tr`, `ja`, `ko`, `zh`, `vi`, `sw`, `rw` | `en` |
+| `view` | `search` or `browse` (the A–Z list), what visitors see first. They can switch either way | `search` |
 
 Example: `embed.html?src=…&theme=dark&lang=de`.
 

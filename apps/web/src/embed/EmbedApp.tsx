@@ -1,3 +1,4 @@
+import { groupByLetter } from '@termbox/core/browse'
 import { importGlossary } from '@termbox/core/import'
 import { LinkError } from '@termbox/core/link'
 import { rankTerms } from '@termbox/core/search'
@@ -13,6 +14,8 @@ import { Button, SearchField, Segmented } from '../ui'
 import type { EmbedParams } from './params'
 
 type Mode = 'term' | 'definition'
+type View = 'search' | 'browse'
+const letterId = (letter: string) => `tb-letter-${letter === '#' ? 'other' : letter}`
 type Loaded = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; source: GlossarySource; terms: TermEntry[] }
 
 // The glossary search a website embeds in an iframe: search and copy only. It keeps the glossary in
@@ -24,6 +27,7 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
   const [query, setQuery] = useState('')
   const [mode, setMode] = useState<Mode>('term')
   const [limit, setLimit] = useState(RESULT_PAGE)
+  const [view, setView] = useState<View>(params.view)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -51,7 +55,8 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
 
   const terms = data.status === 'ready' ? data.terms : []
   const { results, hasMore } = useMemo(() => rankTerms(terms, query, mode, limit), [terms, query, mode, limit])
-  const selected = results.find(r => r.id === selectedId)
+  const groups = useMemo(() => (view === 'browse' ? groupByLetter(terms) : []), [terms, view])
+  const selected = terms.find(x => x.id === selectedId)
 
   const powered = (
     <p className="tb-embed__powered tb-small">
@@ -94,7 +99,7 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
           mode={mode}
           onBack={() => {
             setSelectedId(null)
-            setTimeout(() => inputRef.current?.focus(), 0)
+            if (view === 'search') setTimeout(() => inputRef.current?.focus(), 0)
           }}
         />
         {powered}
@@ -112,6 +117,47 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
       <h1 className="tb-embed__title">{data.source.name}</h1>
       <p className="tb-small tb-muted">{t('embed.count', { count: terms.length })}</p>
       <div className="tb-stack">
+        <Segmented<View>
+          label={t('embed.view')}
+          value={view}
+          onChange={setView}
+          options={[
+            { value: 'search', label: t('embed.view.search') },
+            { value: 'browse', label: t('embed.view.browse') },
+          ]}
+        />
+        {view === 'browse' ? (
+          <>
+            <nav className="tb-letters" aria-label={t('browse.title')}>
+              {groups.map(g => (
+                <button
+                  key={g.letter}
+                  type="button"
+                  className="tb-letters__btn"
+                  aria-label={t('browse.jump', { letter: g.letter === '#' ? '0–9 / #' : g.letter })}
+                  onClick={() => document.getElementById(letterId(g.letter))?.scrollIntoView({ block: 'start' })}
+                >
+                  {g.letter}
+                </button>
+              ))}
+            </nav>
+            {groups.map(g => (
+              <section key={g.letter} className="tb-letter-group">
+                <h2 id={letterId(g.letter)} className="tb-letter">
+                  {g.letter}
+                </h2>
+                <ul className="tb-results">
+                  {g.terms.map(r => (
+                    <li key={r.id}>
+                      <ResultItem r={r} selected={false} sourceName={undefined} onOpen={() => setSelectedId(r.id)} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </>
+        ) : (
+          <>
         <SearchField
           value={query}
           onChange={change}
@@ -154,6 +200,8 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
                 <Button onClick={() => setLimit(n => n + RESULT_PAGE)}>{t('search.showMore')}</Button>
               </div>
             )}
+          </>
+        )}
           </>
         )}
       </div>

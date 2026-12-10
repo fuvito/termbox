@@ -9,11 +9,17 @@ describe('parseEmbedParams', () => {
       src: 'https://a.example/g.csv',
       theme: 'dark',
       lang: 'de',
+      view: 'search',
     })
   })
   it('falls back to automatic theme and English for anything it does not know', () => {
-    expect(parseEmbedParams('?theme=purple&lang=xx', LANGS)).toEqual({ src: null, theme: 'auto', lang: 'en' })
-    expect(parseEmbedParams('', LANGS)).toEqual({ src: null, theme: 'auto', lang: 'en' })
+    expect(parseEmbedParams('?theme=purple&lang=xx', LANGS)).toEqual({ src: null, theme: 'auto', lang: 'en', view: 'search' })
+    expect(parseEmbedParams('', LANGS)).toEqual({ src: null, theme: 'auto', lang: 'en', view: 'search' })
+  })
+  it('starts on A–Z only when asked, and otherwise on the search', () => {
+    expect(parseEmbedParams('?view=browse', LANGS).view).toBe('browse')
+    expect(parseEmbedParams('?view=BROWSE', LANGS).view).toBe('search')
+    expect(parseEmbedParams('?view=other', LANGS).view).toBe('search')
   })
   it('ignores the case of the language and blank addresses', () => {
     expect(parseEmbedParams('?lang=FR&src=%20%20', LANGS)).toMatchObject({ lang: 'fr', src: null })

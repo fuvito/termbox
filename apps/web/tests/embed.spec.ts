@@ -190,3 +190,30 @@ for (const scheme of ['light', 'dark'] as const) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
 }
+
+test('A–Z lists every term by letter, a letter button jumps, a term opens and Back returns to the list', async ({ page }) => {
+  await serve(page)
+  await page.goto(embedUrl())
+  await page.getByRole('radio', { name: 'A–Z' }).check()
+  await expect(page.getByRole('heading', { name: 'A', level: 2 })).toBeVisible()
+  await expect(page.locator('.tb-result')).toHaveCount(3)
+  await expect(page.getByRole('searchbox')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Jump to Z' }).click()
+  await page.locator('.tb-result').filter({ hasText: 'ZED' }).click()
+  await expect(page.getByText('A made-up term for tests').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Back' }).click()
+  await expect(page.locator('.tb-result')).toHaveCount(3)
+  await page.getByRole('radio', { name: 'Search' }).check()
+  await expect(page.getByRole('searchbox')).toBeVisible()
+})
+
+test('view=browse opens on the A–Z list, and the list has no accessibility problems in light and dark', async ({ page }) => {
+  await serve(page)
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.goto(embedUrl('&view=browse'))
+    await expect(page.locator('.tb-result')).toHaveCount(3)
+    const results = await new AxeBuilder({ page }).analyze()
+    expect(results.violations.map(v => v.id), scheme).toEqual([])
+  }
+})

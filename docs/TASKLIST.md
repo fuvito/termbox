@@ -69,6 +69,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web design review (section 7 of `docs/WEB-TASKLIST.md`): screenshots at three widths in light and dark reviewed; polish: grouped row buttons on phones, welcome card gap, two-column Settings on wide screens, link buttons not underlined. Owner: desktop and phone look good
 - [x] (2026-12-10) npm package `@termbox/search` (packages/search): search, import and ranking only (no encryption, backup, storage), built from the shared core source; README, test on the built output, dry-run pack 6.9 kB. Published by the owner as 0.1.0; clean install and import checked in Node and under node16 module resolution; library section added to USER-GUIDE (17) and README
 - [x] (2026-12-10) Embed loads only the chosen language: shared script 107 kB to 80 kB gzipped (about 3 kB per language), test that only one language file is fetched
+- [x] (2026-12-10) Embed: A–Z browse (Search / A–Z switch, letter buttons, `view=browse` option), tests in Chrome and Safari's engine incl. accessibility in light and dark
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

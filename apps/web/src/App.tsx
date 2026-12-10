@@ -92,6 +92,9 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           icon: dark ? 'sun' : 'moon',
           onSelect: () => prefActions.setTheme(dark ? 'light' : 'dark'),
         },
+        ...(install.canInstall
+          ? [{ label: t('app.install'), icon: 'download' as const, onSelect: () => void install.install() }]
+          : []),
         { label: t('settings.title'), icon: 'sliders', onSelect: () => { window.location.hash = '#/settings' } },
         { label: t('header.help'), icon: 'help', onSelect: () => { window.location.hash = '#/help' } },
         { label: t('header.about'), icon: 'info', onSelect: () => { window.location.hash = '#/about' } },

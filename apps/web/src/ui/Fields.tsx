@@ -9,6 +9,7 @@ export function SearchField({
   clearLabel = 'Clear search',
   inputRef,
   onKeyDown,
+  hint,
 }: {
   value: string
   onChange: (v: string) => void
@@ -17,6 +18,7 @@ export function SearchField({
   clearLabel?: string
   inputRef?: Ref<HTMLInputElement>
   onKeyDown?: KeyboardEventHandler<HTMLInputElement>
+  hint?: string // a key to show at the right when the box is empty, such as "/"
 }) {
   return (
     <search className="tb-search">
@@ -36,6 +38,11 @@ export function SearchField({
         autoCapitalize="off"
         spellCheck={false}
       />
+      {value === '' && hint && (
+        <span className="tb-search__hint" aria-hidden="true">
+          {hint}
+        </span>
+      )}
       {value !== '' && (
         <button type="button" className="tb-search__clear" aria-label={clearLabel} onClick={() => onChange('')}>
           <Icon name="x" size={18} />

@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page, expect, test } from '@playwright/test'
+import { rowAction } from './rowMenu'
 import { readFileSync } from 'node:fs'
 
 const NAME = 'Cybersecurity'
@@ -16,7 +17,7 @@ async function openGlossaries(page: Page) {
 // Protects Cybersecurity with the PIN; returns the recovery key that was shown.
 async function protect(page: Page, pin = '1234'): Promise<string> {
   await openGlossaries(page)
-  await page.getByRole('button', { name: `Add PIN protection: ${NAME}` }).click()
+  await rowAction(page, NAME, 'Add PIN protection')
   await dialog(page).getByLabel('Choose a PIN (min 4 chars)').fill(pin)
   await dialog(page).getByLabel('Confirm PIN').fill(pin)
   await dialog(page).getByRole('button', { name: 'Next' }).click()
@@ -28,14 +29,13 @@ async function protect(page: Page, pin = '1234'): Promise<string> {
 }
 
 async function lock(page: Page) {
-  await row(page).getByRole('button', { name: new RegExp(`^Secured & unlocked.*${NAME}`) }).click()
-  await page.getByRole('menuitem', { name: 'Lock now' }).click()
+  await rowAction(page, NAME, 'Lock now')
   await expect(row(page).getByText('Locked', { exact: true })).toBeVisible()
 }
 
 test('setting a PIN: it must be long enough and match, then a recovery key is shown once', async ({ page }) => {
   await openGlossaries(page)
-  await page.getByRole('button', { name: `Add PIN protection: ${NAME}` }).click()
+  await rowAction(page, NAME, 'Add PIN protection')
   await dialog(page).getByLabel('Choose a PIN (min 4 chars)').fill('12')
   await dialog(page).getByLabel('Confirm PIN').fill('12')
   await dialog(page).getByRole('button', { name: 'Next' }).click()
@@ -99,16 +99,17 @@ test('browse shows the locked notice too', async ({ page }) => {
 test('while locked: no download, no add term, no search from the list; Unlock opens the PIN dialog', async ({ page }) => {
   await protect(page)
   await lock(page)
-  await expect(row(page).getByRole('button', { name: `Download: ${NAME}` })).toHaveCount(0)
-  await expect(row(page).getByRole('button', { name: `Add term to ${NAME}` })).toHaveCount(0)
+  await page.getByRole('button', { name: `Actions for ${NAME}` }).click()
+  await expect(page.getByRole('menuitem')).toHaveText(['Delete glossary'])
+  await page.keyboard.press('Escape')
   await expect(row(page).getByRole('button', { name: 'Search this glossary' })).toHaveCount(0)
   await row(page).getByRole('button', { name: `Unlock: ${NAME}` }).click()
-  await expect(dialog(page)).toContainText('Unlock source')
+  await expect(dialog(page)).toContainText('Unlock glossary')
 })
 
 test('edits made while unlocked are still there after locking and unlocking', async ({ page }) => {
   await protect(page)
-  await page.getByRole('button', { name: `Add term to ${NAME}` }).click()
+  await rowAction(page, NAME, 'Add term')
   await dialog(page).getByLabel('Term *').fill('ZetaTerm')
   await dialog(page).getByLabel('Definition *').fill('A secret term')
   await dialog(page).getByRole('button', { name: 'Add term' }).click()
@@ -149,15 +150,15 @@ test('forgot PIN: the recovery key lets you set a new PIN; the old one stops wor
 
 test('removing PIN protection asks first and makes the glossary readable again', async ({ page }) => {
   await protect(page)
-  await row(page).getByRole('button', { name: new RegExp(`^Secured & unlocked.*${NAME}`) }).click()
-  await page.getByRole('menuitem', { name: 'Remove PIN protection' }).click()
+  await rowAction(page, NAME, 'Remove PIN protection')
   await expect(dialog(page)).toContainText('decrypted for good')
   await dialog(page).getByRole('button', { name: 'Cancel' }).click()
   await expect(row(page).getByText('Protected', { exact: true })).toBeVisible()
-  await row(page).getByRole('button', { name: new RegExp(`^Secured & unlocked.*${NAME}`) }).click()
-  await page.getByRole('menuitem', { name: 'Remove PIN protection' }).click()
+  await rowAction(page, NAME, 'Remove PIN protection')
   await dialog(page).getByRole('button', { name: 'Remove PIN protection' }).click()
-  await expect(row(page).getByRole('button', { name: `Add PIN protection: ${NAME}` })).toBeVisible()
+  await page.getByRole('button', { name: `Actions for ${NAME}` }).click()
+  await expect(page.getByRole('menuitem', { name: 'Add PIN protection' })).toBeVisible()
+  await page.keyboard.press('Escape')
   await expect(row(page).getByText('Protected', { exact: true })).toHaveCount(0)
   const other = await page.context().newPage() // a new tab: still readable, no PIN needed
   await other.goto('#/browse')
@@ -180,7 +181,7 @@ test('a backup keeps a protected glossary encrypted', async ({ page }) => {
 
 test('deleting a protected glossary removes it for good', async ({ page }) => {
   await protect(page)
-  await row(page).getByRole('button', { name: `Delete source: ${NAME}` }).click()
+  await rowAction(page, NAME, 'Delete glossary')
   await dialog(page).getByRole('button', { name: 'Delete', exact: true }).click()
   await expect(row(page)).toHaveCount(0)
 })
@@ -204,7 +205,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await expect(page.locator('html')).toHaveAttribute('data-theme', scheme)
     await page.waitForTimeout(400)
     const clean = async () => expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-    await page.getByRole('button', { name: `Add PIN protection: ${NAME}` }).click()
+    await rowAction(page, NAME, 'Add PIN protection')
     await clean()
     await dialog(page).getByLabel('Choose a PIN (min 4 chars)').fill('1234')
     await dialog(page).getByLabel('Confirm PIN').fill('1234')

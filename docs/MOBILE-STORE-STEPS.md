@@ -220,7 +220,7 @@ TermBox is free and open source (MIT licence). Source code and sample glossaries
 **Review notes:**
 ```
 No login is needed. Five glossaries are bundled and the app works offline.
-PIN protection is optional (Glossary Sources, then the ... menu on a glossary, then Add PIN protection).
+PIN protection is optional (Glossaries, then the ... menu on a glossary, then Add PIN protection).
 To test "add from a web address", use: https://raw.githubusercontent.com/fuvito/termbox/main/samples/cybersecurity.csv
 The termbox:// link scheme opens the import screen, for example termbox://import?url=https://raw.githubusercontent.com/fuvito/termbox/main/samples/cybersecurity.csv
 Encryption: standard algorithms only (AES-256-GCM, PBKDF2) to protect the user's own data on the device; nothing is sent anywhere.

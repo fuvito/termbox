@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page, expect, test } from '@playwright/test'
+import { rowAction } from './rowMenu'
 
 const reminder = (page: Page) => page.getByRole('region', { name: 'Back up your glossaries' })
 const toast = (page: Page) => page.locator('.tb-toast-region')
@@ -84,14 +85,14 @@ test('editing terms and deleting glossaries count too', async ({ page }) => {
   await page.getByLabel('Glossary name').fill('Mine')
   await page.getByRole('button', { name: 'Create' }).click()
   for (let i = 0; i < 3; i++) {
-    await page.getByRole('button', { name: 'Add term to Mine' }).click()
+    await rowAction(page, 'Mine', 'Add term')
     await page.getByRole('dialog').getByLabel('Term *').fill(`T${i}`)
     await page.getByRole('dialog').getByLabel('Definition *').fill('A term')
     await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
   }
   await expect(reminder(page)).toHaveCount(0) // 4 changes so far
-  await page.getByRole('button', { name: 'Delete source: Mine' }).click()
+  await rowAction(page, 'Mine', 'Delete glossary')
   await page.getByRole('dialog').getByRole('button', { name: 'Delete', exact: true }).click()
   await expect(reminder(page)).toContainText('5 changes')
 })

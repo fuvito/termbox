@@ -11,7 +11,7 @@ Tested with: ______________ (device, browser, date)
 | # | Check | OK | Notes |
 |---|---|---|---|
 | 1 | First Tab says "Skip to content"; activating it lands in the page | | |
-| 2 | The three header buttons are named (Browse all terms A–Z, Manage sources, More) | | |
+| 2 | The three header buttons are named (Browse all terms A–Z, Glossaries, More) | | |
 | 3 | The search box is announced as "Search terms" | | |
 | 4 | Term / Definition is announced as a choice between two, with the selected one named | | |
 | 5 | Typing "llm" announces the number of results | | |
@@ -25,7 +25,7 @@ Tested with: ______________ (device, browser, date)
 
 | # | Check | OK | Notes |
 |---|---|---|---|
-| 11 | Glossaries: each row's buttons say which glossary they belong to ("Delete source: AI / ML") | | |
+| 11 | Glossaries: each row's buttons say which glossary they belong to ("Delete glossary: AI / ML") | | |
 | 12 | Add term dialog: focus is inside, Escape closes it, focus returns to the button | | |
 | 13 | Delete confirmation: the question is read, Cancel has focus first | | |
 | 14 | Browse A–Z: letter buttons are named "Jump to A"; the list is grouped under letter headings | | |

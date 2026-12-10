@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { rowAction } from './rowMenu'
 
 // Glossary files come from anywhere. Their text must only ever be shown as text.
 
@@ -43,7 +44,7 @@ test('a hostile glossary name is text, in the list, the picker, dialogs and the 
   await page.getByRole('button', { name: 'Create' }).click()
   await expect(page.locator('.tb-toast-region')).toContainText(name)
   await expect(page.getByRole('list', { name: 'Your glossaries' })).toContainText(name)
-  await page.getByRole('button', { name: `Delete source: ${name}` }).click()
+  await rowAction(page, name, 'Delete glossary')
   await expect(page.getByRole('dialog')).toContainText(name)
   await page.keyboard.press('Escape')
   await page.goto('#/')

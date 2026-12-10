@@ -1,6 +1,6 @@
 {
   "name": "@termbox/search",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Glossary search for the browser and Node: load a CSV or JSON glossary and rank terms. The matching used by TermBox.",
   "keywords": ["glossary", "search", "csv", "acronyms", "terminology", "termbox"],
   "license": "MIT",

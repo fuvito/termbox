@@ -49,7 +49,7 @@ test.describe('empty state', () => {
   test('"Add a glossary" opens Sources view', async ({ page }) => {
     await gotoPopup(page)
     await page.getByRole('button', { name: 'Add a glossary' }).click()
-    await expect(page.getByText('Glossary Sources')).toBeVisible()
+    await expect(page.getByText('Glossaries', { exact: true })).toBeVisible()
   })
 })
 
@@ -142,8 +142,8 @@ test.describe('sources view', () => {
   test.beforeEach(async ({ page }) => {
     await seedGlossary(page)
     await gotoPopup(page)
-    await page.getByTitle('Manage sources').click()
-    await expect(page.getByText('Glossary Sources')).toBeVisible()
+    await page.getByTitle('Manage glossaries').click()
+    await expect(page.getByText('Glossaries', { exact: true })).toBeVisible()
   })
 
   test('shows loaded source with term count', async ({ page }) => {
@@ -179,12 +179,12 @@ test.describe('sources view', () => {
     await expect(page.getByText('Large Language Model')).toBeVisible()
   })
 
-  test('shows "All sources" toggle when multiple sources loaded', async ({ page }) => {
+  test('shows "All glossaries" toggle when multiple sources loaded', async ({ page }) => {
     // This test needs two sources — re-seed via addInitScript before reload
     await seedGlossary(page, true)  // seeds two sources
     await page.reload()
-    await page.getByTitle('Manage sources').click()
-    await expect(page.getByText('All sources')).toBeVisible()
+    await page.getByTitle('Manage glossaries').click()
+    await expect(page.getByText('All glossaries')).toBeVisible()
   })
 })
 
@@ -360,7 +360,7 @@ test.describe('PIN protection', () => {
   test.beforeEach(async ({ page }) => {
     await seedGlossary(page)
     await gotoPopup(page)
-    await page.getByTitle('Manage sources').click()
+    await page.getByTitle('Manage glossaries').click()
   })
 
   test('lock button is visible on each source row', async ({ page }) => {
@@ -484,8 +484,8 @@ test.describe('download dropdown', () => {
   test.beforeEach(async ({ page }) => {
     await seedGlossary(page)
     await gotoPopup(page)
-    await page.getByTitle('Manage sources').click()
-    await expect(page.getByText('Glossary Sources')).toBeVisible()
+    await page.getByTitle('Manage glossaries').click()
+    await expect(page.getByText('Glossaries', { exact: true })).toBeVisible()
   })
 
   test('clicking ↓ opens dropdown with CSV and JSON options', async ({ page }) => {
@@ -561,7 +561,7 @@ test.describe('term ids', () => {
     await page.getByRole('button', { name: 'Delete' }).last().click()
     await expect(page.locator('strong', { hasText: 'API' })).not.toBeVisible()
 
-    await page.getByTitle('Manage sources').click()
+    await page.getByTitle('Manage glossaries').click()
     const sourceRow = page.locator('div').filter({ hasText: /^Test Glossary/ }).first()
     await sourceRow.getByTitle('Add term').click()
     await page.getByPlaceholder('Term *').fill('LLM')

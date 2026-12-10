@@ -90,7 +90,7 @@ Open the **list** button in the header for an alphabetical list of every term in
 
 TermBox reads `.csv` files and `.json` source packs ([formats below](#10-csv-file-format)).
 
-1. Open **Glossary Sources** with the **book** button, or the glossary name near the search box
+1. Open **Glossaries** with the **book** button, or the glossary name near the search box
 2. Choose **+ Add from file**
 3. Pick the file
 
@@ -106,7 +106,7 @@ The glossary is saved on your device and works offline. If a glossary with the s
 
 This works in the iPhone app and on the web. In the browser extensions, download the file and use **+ Add from file**. On the web, some sites do not allow other pages to read their files; if the download fails, save the file and add it from file instead.
 
-1. Open **Glossary Sources → + Add from URL**, or tap a `termbox://import?url=…` link
+1. Open **Glossaries → + Add from URL**, or tap a `termbox://import?url=…` link
 2. Check the address the app shows, then confirm. Only `https` addresses, up to 5 MB
 
 For a glossary added this way, open its **⋯** button and choose **Check for updates**. The app shows how many terms are new, changed or removed and updates only after you confirm. Terms you edited or added yourself in that glossary are replaced.
@@ -117,7 +117,7 @@ If you publish glossaries for others, see [Share links](docs/SHARE-LINKS.md).
 
 ## 6. Creating a glossary and adding terms
 
-1. Open **Glossary Sources → + New glossary**
+1. Open **Glossaries → + New glossary**
 2. Type a name and choose **Create**
 
 To add a term:
@@ -131,9 +131,9 @@ To add a term:
 
 ## 7. Managing glossaries
 
-- **Select:** open **Glossary Sources** and choose a glossary
-- **Search everything:** with more than one glossary, choose **All sources**. Each result then shows which glossary it came from
-- **Delete a glossary:** on the web, use the **delete** button on its row; on a computer, use **✕** on its row; on iPhone, its **⋯** button, then **Delete source**. You are asked to confirm
+- **Select:** open **Glossaries** and choose a glossary
+- **Search everything:** with more than one glossary, choose **All glossaries**. Each result then shows which glossary it came from
+- **Delete a glossary:** on the web, open the **⋯ Actions** menu on its row and choose **Delete glossary**; on a computer, use **✕** on its row; on iPhone, its **⋯** button, then **Delete glossary**. You are asked to confirm
 
 ---
 
@@ -143,7 +143,7 @@ A glossary can be protected with a PIN. While locked, its terms are encrypted (A
 
 ### Setting a PIN
 
-1. In **Glossary Sources**, use the **lock** button on the row (computer), or **⋯ → Add PIN protection** (iPhone)
+1. In **Glossaries**, use the **lock** button on the row (computer), or **⋯ → Add PIN protection** (web and iPhone)
 2. Enter a PIN of at least 4 characters, twice
 3. A **recovery key** is shown **once**. Save it somewhere safe
 4. Confirm that you saved it and finish
@@ -169,7 +169,7 @@ Choose **Forgot PIN?**, enter your recovery key and set a new PIN.
 
 **Export one glossary** as CSV or JSON (unlock it first):
 
-- **On a computer and on the web:** use the **download** button on its row. A file is downloaded.
+- **On a computer and on the web:** on the web use **⋯ Actions → Download CSV** or **Download JSON** on its row; on a computer use the **download** button on its row. A file is downloaded.
 - **On iPhone:** use its **⋯** button, then **CSV** or **JSON**, and choose where to send it from the share sheet.
 
 **Back up everything (iPhone and web):** **Settings → Back up library** saves one file. **Restore from backup** adds glossaries that are not already there and never overwrites. Glossaries without a PIN are readable text in the backup, so keep it somewhere safe; protected ones stay encrypted.
@@ -324,7 +324,7 @@ Choose **Install from file…**, pick a `.json` pack, and give it a code of 1–
 | Button | Action |
 |---|---|
 | **List** | Browse A–Z |
-| **Book** | Glossary Sources |
+| **Book** | Glossaries |
 | **⋯** | Text size (A− / A+), dark / light mode, Language, About |
 
 You can resize the window by dragging its edges.

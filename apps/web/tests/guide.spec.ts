@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page, expect, test } from '@playwright/test'
+import { rowAction } from './rowMenu'
 
 const welcome = (page: Page) => page.getByRole('region', { name: 'Welcome to TermBox' })
 
@@ -90,7 +91,7 @@ test('the More menu has Help and About', async ({ page }) => {
 test('the add-a-glossary card says which CSV columns are needed, and PIN setup explains itself', async ({ page }) => {
   await page.goto('#/glossaries')
   await expect(page.getByText('term and definition are needed')).toBeVisible()
-  await page.getByRole('button', { name: 'Add PIN protection: Cybersecurity' }).click()
+  await rowAction(page, 'Cybersecurity', 'Add PIN protection')
   await expect(page.getByRole('dialog')).toContainText('not a password manager')
 })
 

@@ -12,6 +12,15 @@ All notable changes to this project are documented here.
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
 
+## [Web 1.1.0] — 2026-12-10
+
+### Changed
+- Web: each glossary on the **Glossaries** screen now looks the same: a main **Search** (or **Unlock**) button and one **Actions** menu with Download CSV/JSON, Add term, Check for updates, PIN protection and **Delete glossary** (last, in red); the **Searching** tag sits under the name on every row
+- All products (English and the other 11 languages): "sources" is now "glossaries" everywhere you see or hear it (for example **All glossaries**, **Manage glossaries**, **Delete glossary**). The Kinyarwanda and Kiswahili wording is new and still needs a native speaker to check it
+- Web: when there are more results than shown, the list says **Showing 10 of 18**
+- Web: cards have a soft shadow; placeholder rows show while your glossaries open; a small **/** badge in the search box (on computers) teaches the search shortcut
+- Web: when your browser can install TermBox as an app, **Install** appears in the More menu
+
 ## [Web 1.0.1] — 2026-12-10
 
 ### Fixed

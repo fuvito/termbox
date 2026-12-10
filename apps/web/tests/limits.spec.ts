@@ -1,4 +1,5 @@
 import { type Page, expect, test } from '@playwright/test'
+import { rowAction } from './rowMenu'
 
 const WORDS = ['alpha', 'bravo', 'charlie', 'delta', 'echo', 'foxtrot', 'golf', 'hotel', 'india', 'juliet', 'kilo', 'lima', 'mike']
 const name = (i: number) => `${WORDS[i % 13]}-${WORDS[(i * 5) % 13]}-${i}`
@@ -118,8 +119,7 @@ for (const format of ['CSV', 'JSON'] as const) {
     await page.getByLabel('Glossary name').waitFor()
     await page.locator('input[type=file]:not([data-testid])').first().setInputFiles({ name: 'tricky.csv', mimeType: 'text/csv', buffer: Buffer.from(TRICKY) })
     await expect(page.locator('.tb-toast-region')).toContainText('Tricky')
-    await page.getByRole('button', { name: 'Download: Tricky' }).click()
-    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('menuitem', { name: format }).click()])
+    const [download] = await Promise.all([page.waitForEvent('download'), rowAction(page, 'Tricky', `Download ${format}`)])
     const exported = await readFile((await download.path()) as string)
 
     // add the downloaded file back under a new name and compare it with the original, term by term

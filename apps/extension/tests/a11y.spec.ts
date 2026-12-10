@@ -51,7 +51,7 @@ for (const dark of [false, true]) {
       await page.getByTitle('More', { exact: true }).click()
       expect(await violations(page)).toEqual([])
       await page.keyboard.press('Escape')
-      await page.getByTitle('Manage sources').click()
+      await page.getByTitle('Manage glossaries').click()
       expect(await violations(page)).toEqual([])
       await page.getByRole('button', { name: 'Back', exact: true }).click()
       await page.getByTitle('Browse all terms A–Z').click()

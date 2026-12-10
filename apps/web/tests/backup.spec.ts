@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page, expect, test } from '@playwright/test'
+import { rowAction } from './rowMenu'
 import { readFileSync } from 'node:fs'
 
 const toast = (page: Page) => page.locator('.tb-toast-region')
@@ -35,7 +36,7 @@ test('before any backup it says so; a backup downloads a file and the date is re
 test('restoring into a library that lost a glossary brings it back and leaves the rest alone', async ({ page }) => {
   const { text } = await makeBackup(page)
   await page.goto('#/glossaries')
-  await page.getByRole('button', { name: 'Delete source: Cybersecurity' }).click()
+  await rowAction(page, 'Cybersecurity', 'Delete glossary')
   await page.getByRole('dialog').getByRole('button', { name: 'Delete', exact: true }).click()
   await expect(page.getByRole('listitem').filter({ hasText: 'Cybersecurity' })).toHaveCount(0)
   await page.goto('#/settings')
@@ -57,7 +58,7 @@ test('a backup of a glossary made here, then restored after deleting it, has the
   await page.goto('#/glossaries')
   await page.getByLabel('Glossary name').fill('Mine')
   await page.getByRole('button', { name: 'Create' }).click()
-  await page.getByRole('button', { name: 'Add term to Mine' }).click()
+  await rowAction(page, 'Mine', 'Add term')
   await page.getByRole('dialog').getByLabel('Term *').fill('GPU')
   await page.getByRole('dialog').getByLabel('Definition *').fill('Graphics processor')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
@@ -65,7 +66,7 @@ test('a backup of a glossary made here, then restored after deleting it, has the
   await page.goto('#/settings')
   const { text } = await makeBackup(page)
   await page.goto('#/glossaries')
-  await page.getByRole('button', { name: 'Delete source: Mine' }).click()
+  await rowAction(page, 'Mine', 'Delete glossary')
   await page.getByRole('dialog').getByRole('button', { name: 'Delete', exact: true }).click()
   await page.goto('#/settings')
   await restoreFile(page, 'b.json', text)

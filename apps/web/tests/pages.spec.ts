@@ -102,3 +102,36 @@ test('the Help contents links are at least 32px tall', async ({ page }) => {
   const heights = await page.locator('.tb-linkrow a').evaluateAll(els => els.map(e => e.getBoundingClientRect().height))
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(32)
 })
+
+test('a long result list says how many there are in all', async ({ page }) => {
+  await page.goto('')
+  await page.getByRole('searchbox').fill('ai')
+  await expect(page.getByText(/^Showing 10 of \d+$/)).toBeVisible()
+  await page.getByRole('button', { name: /Show more/i }).click()
+  await expect(page.getByText(/^Showing 2\d of \d+$|^Showing \d+ of \d+$/)).toBeVisible()
+})
+
+test('the / key hint shows on a computer and not on a phone', async ({ page }) => {
+  await page.goto('')
+  await expect(page.locator('.tb-search__hint')).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 800 })
+  await expect(page.locator('.tb-search__hint')).toBeHidden()
+})
+
+test('when the browser offers to install the app, the More menu has an Install item', async ({ page }) => {
+  await page.goto('')
+  await page.getByRole('button', { name: 'More' }).click()
+  await expect(page.getByRole('menuitem', { name: 'Install' })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await page.evaluate(() => {
+    const e = new Event('beforeinstallprompt') as Event & { prompt: () => Promise<void>; userChoice: Promise<unknown> }
+    e.prompt = async () => {
+      ;(window as unknown as { __prompted: boolean }).__prompted = true
+    }
+    e.userChoice = Promise.resolve({ outcome: 'accepted' })
+    window.dispatchEvent(e)
+  })
+  await page.getByRole('button', { name: 'More' }).click()
+  await page.getByRole('menuitem', { name: 'Install' }).click()
+  expect(await page.evaluate(() => (window as unknown as { __prompted?: boolean }).__prompted)).toBe(true)
+})

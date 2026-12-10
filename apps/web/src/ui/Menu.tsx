@@ -7,6 +7,8 @@ export interface MenuItem {
   label: string
   icon?: IconName
   onSelect: () => void
+  danger?: boolean
+  disabled?: boolean
 }
 
 // A button that opens a short list of actions. Arrow keys move, Enter picks, Esc closes and
@@ -79,7 +81,8 @@ export function Menu({
               key={it.label}
               type="button"
               role="menuitem"
-              className="tb-menu__item"
+              className={`tb-menu__item${it.danger ? ' tb-menu__item--danger' : ''}`}
+              disabled={it.disabled}
               onClick={() => {
                 close(true)
                 it.onSelect()

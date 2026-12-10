@@ -3,7 +3,7 @@ import type { GlossarySource } from '@termbox/core/types'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { describeImportError } from '../errors'
 import { plain, useT } from '../i18n'
-import { Button, Card, Dialog, EmptyState, Icon, IconButton, Menu, Tag, TextField, useToast } from '../ui'
+import { Button, Card, Dialog, EmptyState, Icon, Menu, type MenuItem, Tag, TextField, useToast } from '../ui'
 import { AlreadyHaveError, type GlossaryActions, type PendingUpdate, type PinActions } from '../useLibrary'
 import { PinFlow } from './PinFlow'
 import { TermFormDialog } from './TermFormDialog'
@@ -135,6 +135,36 @@ export function GlossariesScreen({
 
   const total = sources.reduce((n, s) => n + s.termCount, 0)
 
+  // Everything else a glossary can do lives in one menu, with Delete last and in red.
+  function rowItems(s: GlossarySource, locked: boolean): MenuItem[] {
+    const items: MenuItem[] = []
+    if (!locked) {
+      items.push(
+        { label: `${t('glossaries.download')} CSV`, icon: 'download', onSelect: () => void actions.download(s.id, 'csv') },
+        { label: `${t('glossaries.download')} JSON`, icon: 'download', onSelect: () => void actions.download(s.id, 'json') },
+        { label: t('sources.addTerm.title'), icon: 'plus', onSelect: () => setAdding(s) },
+      )
+      if (s.type === 'url' && s.url && !s.secured) {
+        items.push({ label: t('update.check'), icon: 'refresh', disabled: busy !== null, onSelect: () => void check(s) })
+      }
+      if (!s.secured) items.push({ label: t('sources.lock.addPin'), icon: 'lock', onSelect: () => setPinFlow({ mode: 'set', source: s }) })
+      else {
+        items.push(
+          {
+            label: plain(t('sources.lock.lockNow')),
+            icon: 'lock',
+            onSelect: () => {
+              void pin.lock(s.id).then(() => toast(t('pin.locked', { name: s.name })))
+            },
+          },
+          { label: t('sources.lock.removePin'), icon: 'unlock', onSelect: () => setRemovingPin(s) },
+        )
+      }
+    }
+    items.push({ label: t('sources.delete.title'), icon: 'trash', danger: true, onSelect: () => setDeleting(s) })
+    return items
+  }
+
   return (
     <div className="tb-glossaries">
       <section className="tb-stack" aria-labelledby="gl-title">
@@ -183,10 +213,14 @@ export function GlossariesScreen({
                           {t('sources.loadedAgo', { ago: timeAgo(t, s.lastLoaded) })}
                           {s.author ? ` · ${s.author}` : ''}
                         </p>
+                        {(activeId === s.id || s.secured) && (
+                          <p className="tb-source__tags">
+                            {activeId === s.id && <Tag>{t('glossaries.active')}</Tag>}
+                            {s.secured && <Tag tone="source">{t(locked ? 'pin.tagLocked' : 'pin.tagUnlocked')}</Tag>}
+                          </p>
+                        )}
                       </div>
                       <div className="tb-source__actions">
-                        {activeId === s.id && <Tag>{t('glossaries.active')}</Tag>}
-                        {s.secured && <Tag tone="source">{t(locked ? 'pin.tagLocked' : 'pin.tagUnlocked')}</Tag>}
                         {locked ? (
                           <Button
                             icon="unlock"
@@ -201,53 +235,7 @@ export function GlossariesScreen({
                             {t('glossaries.search')}
                           </Button>
                         )}
-                        <div className="tb-source__icons">
-                        {!locked && (
-                          <Menu
-                            label={`${t('glossaries.download')}: ${s.name}`}
-                            icon="download"
-                            items={[
-                              { label: plain(t('sources.download.csv')), onSelect: () => void actions.download(s.id, 'csv') },
-                              { label: plain(t('sources.download.json')), onSelect: () => void actions.download(s.id, 'json') },
-                            ]}
-                          />
-                        )}
-                        {s.type === 'url' && s.url && !s.secured && (
-                          <IconButton
-                            icon="refresh"
-                            label={`${t('update.check')}: ${s.name}`}
-                            disabled={busy !== null}
-                            onClick={() => void check(s)}
-                          />
-                        )}
-                        {!locked && (
-                          <IconButton icon="plus" label={t('term.addTo', { name: s.name })} onClick={() => setAdding(s)} />
-                        )}
-                        {!s.secured && (
-                          <IconButton
-                            icon="lock"
-                            label={`${t('sources.lock.addPin')}: ${s.name}`}
-                            onClick={() => setPinFlow({ mode: 'set', source: s })}
-                          />
-                        )}
-                        {s.secured && !locked && (
-                          <Menu
-                            label={`${t('sources.lock.securedUnlocked')}: ${s.name}`}
-                            icon="unlock"
-                            items={[
-                              {
-                                label: plain(t('sources.lock.lockNow')),
-                                icon: 'lock',
-                                onSelect: () => {
-                                  void pin.lock(s.id).then(() => toast(t('pin.locked', { name: s.name })))
-                                },
-                              },
-                              { label: t('sources.lock.removePin'), icon: 'trash', onSelect: () => setRemovingPin(s) },
-                            ]}
-                          />
-                        )}
-                        <IconButton icon="trash" label={`${t('sources.delete.title')}: ${s.name}`} onClick={() => setDeleting(s)} />
-                        </div>
+                        <Menu label={t('glossaries.actions', { name: s.name })} items={rowItems(s, locked)} />
                       </div>
                     </Card>
                   </li>

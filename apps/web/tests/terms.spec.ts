@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page, expect, test } from '@playwright/test'
+import { rowAction } from './rowMenu'
 
 const box = (page: Page) => page.getByRole('searchbox', { name: 'Search terms…' })
 const results = (page: Page) => page.locator('.tb-result')
@@ -28,7 +29,7 @@ async function fillTerm(page: Page, term: string, definition: string, fullForm =
 test('adding terms to a glossary one after another, then finishing', async ({ page }) => {
   await home(page)
   await createMine(page)
-  await page.getByRole('button', { name: 'Add term to Mine' }).click()
+  await rowAction(page, 'Mine', 'Add term')
   const dialog = page.getByRole('dialog', { name: 'Add term' })
   await expect(dialog).toContainText('Adding to: Mine')
   await fillTerm(page, 'GPU', 'Graphics processor', 'Graphics Processing Unit')
@@ -54,7 +55,7 @@ test('adding terms to a glossary one after another, then finishing', async ({ pa
 test('pressing Enter in the Term field adds the term', async ({ page }) => {
   await home(page)
   await createMine(page)
-  await page.getByRole('button', { name: 'Add term to Mine' }).click()
+  await rowAction(page, 'Mine', 'Add term')
   await fillTerm(page, 'CPU', 'The processor')
   await page.getByRole('dialog').getByLabel('Term *').press('Enter')
   await expect(toast(page)).toContainText('Added “CPU” to Mine')
@@ -63,7 +64,7 @@ test('pressing Enter in the Term field adds the term', async ({ page }) => {
 test('a term made only of spaces is refused with a message', async ({ page }) => {
   await home(page)
   await createMine(page)
-  await page.getByRole('button', { name: 'Add term to Mine' }).click()
+  await rowAction(page, 'Mine', 'Add term')
   await fillTerm(page, '   ', '   ')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
   await expect(page.getByRole('alert')).toContainText('A term and a definition are needed.')
@@ -148,7 +149,7 @@ test('deleting a term asks first, then removes it everywhere', async ({ page }) 
   await expect(page.getByRole('listitem').filter({ hasText: 'AI / ML' }).first()).toContainText('409 terms')
 })
 
-test('editing works in All sources and applies to the term’s own glossary', async ({ page }) => {
+test('editing works in All glossaries and applies to the term’s own glossary', async ({ page }) => {
   await home(page)
   await page.getByRole('combobox').selectOption('all')
   await box(page).fill('xss')

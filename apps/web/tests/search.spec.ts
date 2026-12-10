@@ -12,7 +12,7 @@ const results = (page: Page) => page.locator('.tb-result')
 
 test('the first launch lists the five glossaries and invites a search', async ({ page }) => {
   await open(page)
-  await expect(page.getByRole('combobox').locator('option')).toHaveCount(6) // five + "All sources"
+  await expect(page.getByRole('combobox').locator('option')).toHaveCount(6) // five + "All glossaries"
   await expect(page.getByRole('combobox')).toHaveValue(/src-/)
   await expect(page.getByText('Search for terms to see results')).toBeVisible()
   await expect(results(page)).toHaveCount(0)
@@ -137,7 +137,7 @@ test('switching glossary searches that glossary, and the choice is remembered', 
   await expect(page.getByRole('combobox').locator('option:checked')).toHaveText('Cybersecurity')
 })
 
-test('All sources searches every glossary and names the source of each result', async ({ page }) => {
+test('All glossaries searches every glossary and names the source of each result', async ({ page }) => {
   await open(page)
   await page.getByRole('combobox').selectOption('all')
   await box(page).fill('pcr')

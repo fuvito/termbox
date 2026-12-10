@@ -64,7 +64,7 @@ function SearchBody({
   const pickerValue = activeId === 'all' ? 'all' : (active?.id ?? '')
   const locked = !!active?.secured && activeId !== 'all' && !unlocked.includes(active.id)
 
-  const { results, hasMore } = useMemo(() => rankTerms(terms, query, mode, limit), [terms, query, mode, limit])
+  const { results, hasMore, total } = useMemo(() => rankTerms(terms, query, mode, limit), [terms, query, mode, limit])
   const hasQuery = query.trim() !== ''
   // Wide screens always show a term on the right; phones show one only after a tap.
   const selected = results.find(r => r.id === selectedId) ?? (wide ? results[0] : undefined)
@@ -114,9 +114,16 @@ function SearchBody({
 
   if (loading) {
     return (
-      <p className="tb-muted" role="status">
-        {t('search.loading')}
-      </p>
+      <div className="tb-stack">
+        <p className="tb-muted" role="status">
+          {t('search.loading')}
+        </p>
+        <div className="tb-skeleton" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
     )
   }
 
@@ -175,6 +182,7 @@ function SearchBody({
         label={t('search.placeholder')}
         placeholder={t('search.placeholder')}
         clearLabel={t('search.clearSearch')}
+        hint="/"
         inputRef={inputRef}
         onKeyDown={e => {
           if (e.key === 'ArrowDown' && results.length > 0) {
@@ -258,7 +266,7 @@ function SearchBody({
           </ul>
           {hasMore && (
             <div className="tb-row">
-              <p className="tb-small tb-muted">{t('search.hasMore')}</p>
+              <p className="tb-small tb-muted">{t('search.showing', { shown: results.length, total })}</p>
               <Button onClick={() => setLimit(n => n + RESULT_PAGE)}>{t('search.showMore')}</Button>
             </div>
           )}

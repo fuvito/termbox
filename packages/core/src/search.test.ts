@@ -92,6 +92,14 @@ describe('rankTerms (term mode)', () => {
     expect(results).toHaveLength(10)
   })
 
+  it('reports how many terms matched in all, not just the page', () => {
+    const many = Array.from({ length: 25 }, (_, i) => ({ id: `t${i}`, term: `alpha${i}`, fullForm: null, definition: 'd', domain: null, sourceReference: null, aliases: [], sourceId: 's' }))
+    const r = rankTerms(many, 'alpha', 'term', 10)
+    expect(r.results).toHaveLength(10)
+    expect(r.total).toBe(25)
+    expect(rankTerms(many, '', 'term', 10).total).toBe(0)
+  })
+
   it('sets hasMore: false when total matches fit within the limit', () => {
     const { hasMore } = rankTerms([entry('test'), entry('testing')], 'test', 'term', 10)
     expect(hasMore).toBe(false)

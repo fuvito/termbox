@@ -11,7 +11,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
       <>
         <p>Type in the search box and the results appear as you type. Choose <strong>Term</strong> to match the name and its aliases, or <strong>Definition</strong> to search inside the definitions. Use <strong>Show more</strong> for more results.</p>
         <p>Capital letters, accents and spaces do not matter: <code>cafe</code> finds <code>Café</code>. A single letter finds only a term that is exactly that letter, such as <code>R</code> or <code>C</code>. Definition search needs at least 2 characters.</p>
-        <p>Pick one glossary or <strong>All sources</strong> with the picker above the search box. <strong>Copy</strong> on an opened term copies its definition.</p>
+        <p>Pick one glossary or <strong>All glossaries</strong> with the picker above the search box. <strong>Copy</strong> on an opened term copies its definition.</p>
       </>
     ),
   },

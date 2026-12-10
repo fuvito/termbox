@@ -36,11 +36,11 @@ export function rankTerms(
   query: string,
   mode: 'term' | 'definition' = 'term',
   limit = 10,
-): { results: SearchResult[]; hasMore: boolean } {
+): { results: SearchResult[]; hasMore: boolean; total: number } {
   const q = foldText(query)
   // a single character can only be an exact match, so `R` or `C` can be found
   // without every term containing the letter coming back
-  if (q.length === 0 || (q.length < 2 && mode === 'definition')) return { results: [], hasMore: false }
+  if (q.length === 0 || (q.length < 2 && mode === 'definition')) return { results: [], hasMore: false, total: 0 }
   const items = indexOf(terms)
 
   let all: SearchResult[]
@@ -85,5 +85,5 @@ export function rankTerms(
     all = [...exact, ...prefix, ...aliasPrefix, ...substring, ...aliasSubstring]
   }
 
-  return { results: all.slice(0, limit), hasMore: all.length > limit }
+  return { results: all.slice(0, limit), hasMore: all.length > limit, total: all.length }
 }

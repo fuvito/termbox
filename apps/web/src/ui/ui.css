@@ -73,6 +73,14 @@ a { color: var(--tb-primary); }
   padding: 0 var(--tb-space-3); min-height: 56px; color: var(--tb-muted);
 }
 .tb-search:focus-within { border-color: var(--tb-brand); box-shadow: 0 0 0 3px var(--tb-focus); }
+/* A small badge that teaches the "/" shortcut; only where there is a keyboard. */
+.tb-search__hint { display: none; font: inherit; font-size: 0.8125rem; line-height: 1; padding: 3px 7px; border: 1px solid var(--tb-input-border); border-radius: 6px; color: var(--tb-muted); }
+@media (hover: hover) and (min-width: 900px) { .tb-search__hint { display: inline-block; } }
+/* Placeholder rows while the library opens */
+.tb-skeleton { display: grid; gap: var(--tb-space-3); }
+.tb-skeleton span { height: 76px; border-radius: var(--tb-radius-md); background: linear-gradient(90deg, var(--tb-tag) 25%, var(--tb-border) 50%, var(--tb-tag) 75%); background-size: 200% 100%; animation: tb-shimmer 1.4s linear infinite; }
+@keyframes tb-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .tb-skeleton span { animation: none; } }
 .tb-search__icon { display: flex; }
 .tb-search__input {
   flex: 1; min-width: 0; border: 0; background: transparent; color: var(--tb-text);
@@ -102,7 +110,7 @@ a { color: var(--tb-primary); }
 /* ── Display ─────────────────────────────────────────────── */
 .tb-card {
   background: var(--tb-surface); border: 1px solid var(--tb-border);
-  border-radius: var(--tb-radius-md); padding: var(--tb-space-5);
+  border-radius: var(--tb-radius-md); padding: var(--tb-space-5); box-shadow: var(--tb-shadow);
 }
 .tb-tag {
   display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px;
@@ -147,6 +155,8 @@ a { color: var(--tb-primary); }
   border-radius: var(--tb-radius-sm); cursor: pointer; text-align: left;
 }
 .tb-menu__item:hover, .tb-menu__item:focus-visible { background: var(--tb-tag); }
+.tb-menu__item--danger { color: var(--tb-error); border-top: 1px solid var(--tb-border); }
+.tb-menu__item:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ── Toast ───────────────────────────────────────────────── */
 .tb-toast-region { position: fixed; left: 0; right: 0; bottom: var(--tb-space-5); display: flex; justify-content: center; pointer-events: none; z-index: 50; }
@@ -230,6 +240,7 @@ a { color: var(--tb-primary); }
 .tb-source__name { font-weight: 600; font-size: 1.0625rem; overflow-wrap: anywhere; }
 .tb-source__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tb-space-2); }
 /* the icon buttons stay together, so on a narrow screen they wrap as one group under the main button */
+.tb-source__tags { display: flex; flex-wrap: wrap; gap: var(--tb-space-2); margin-top: var(--tb-space-2); }
 .tb-source__icons { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--tb-space-2); }
 .tb-field { display: grid; gap: var(--tb-space-1); }
 .tb-field__label { font-size: 0.875rem; font-weight: 600; color: var(--tb-secondary); }

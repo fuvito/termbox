@@ -3,6 +3,9 @@
 export const WEB_STRINGS: Record<string, string> = {
   'search.title': 'Search your glossaries',
   'app.storageFailed': 'TermBox could not open its storage in this browser. This happens in some private windows or when the device storage is full. Try a normal window, free some space, or use another browser.',
+  'glossaries.actions': 'Actions for {name}',
+  'search.showing': 'Showing {shown} of {total}',
+  'search.shortcut': 'Press / to search',
   'nav.glossaries': 'Glossaries',
   'import.review': 'Review address',
   'app.retry': 'Try again',

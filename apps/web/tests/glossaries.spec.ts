@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page, expect, test } from '@playwright/test'
+import { rowAction } from './rowMenu'
 
 const CSV = 'term,full_form,definition\nZED,Zed Example Data,A made-up term for tests\nQUX,,Another made-up term\n'
 const CSV_V2 = 'term,full_form,definition\nZED,Zed Example Data,A changed definition\nNEW,,A brand new term\n'
@@ -41,7 +42,7 @@ test('"Search this glossary" makes it the active one and opens search', async ({
   await expect(page.getByRole('combobox').locator('option:checked')).toHaveText('Cybersecurity')
 })
 
-test('"Search all glossaries" selects All sources', async ({ page }) => {
+test('"Search all glossaries" selects All glossaries', async ({ page }) => {
   await open(page)
   await page.getByRole('button', { name: 'Search all glossaries' }).click()
   await expect(page.getByRole('combobox')).toHaveValue('all')
@@ -95,7 +96,8 @@ test('adding from a web address downloads the file and remembers where it came f
   await serve(page, 'https://example.com/zed.csv', () => CSV)
   await addAddress(page, 'https://example.com/zed.csv')
   await expect(toast(page)).toContainText('Added “Zed” (2 terms)')
-  await expect(rows(page).last().getByRole('button', { name: /Check for updates/ })).toBeVisible()
+  await rows(page).last().getByRole('button', { name: /^Actions for/ }).click()
+  await expect(page.getByRole('menuitem', { name: 'Check for updates' })).toBeVisible()
 })
 
 test('a site that does not allow other websites to read it gives a helpful message', async ({ page }) => {
@@ -145,12 +147,11 @@ test('creating an empty glossary', async ({ page }) => {
 
 test('deleting asks first, can be cancelled, and removes the glossary', async ({ page }) => {
   await open(page)
-  const del = page.getByRole('button', { name: 'Delete source: Cybersecurity' })
-  await del.click()
+  await rowAction(page, 'Cybersecurity', 'Delete glossary')
   await expect(page.getByRole('dialog', { name: 'Delete “Cybersecurity”?' })).toBeVisible()
   await page.getByRole('button', { name: 'Cancel' }).click()
   await expect(rows(page)).toHaveCount(5)
-  await del.click()
+  await rowAction(page, 'Cybersecurity', 'Delete glossary')
   await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click()
   await expect(toast(page)).toContainText('Deleted “Cybersecurity”')
   await expect(rows(page)).toHaveCount(4)
@@ -160,7 +161,7 @@ test('deleting asks first, can be cancelled, and removes the glossary', async ({
 
 test('deleting the glossary being searched moves search to another one', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: 'Delete source: AI / ML' }).click()
+  await rowAction(page, 'AI / ML', 'Delete glossary')
   await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click()
   await expect(rows(page)).toHaveCount(4)
   await expect(rows(page).first().getByText('Searching')).toBeVisible()
@@ -169,11 +170,12 @@ test('deleting the glossary being searched moves search to another one', async (
 test('deleting every glossary shows the empty state and the add options', async ({ page }) => {
   await open(page)
   for (let i = 0; i < 5; i++) {
-    await page.getByRole('button', { name: /^Delete source:/ }).first().click()
+    await page.getByRole('button', { name: /^Actions for/ }).first().click()
+    await page.getByRole('menuitem', { name: 'Delete glossary' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click()
     await expect(rows(page)).toHaveCount(4 - i)
   }
-  await expect(page.getByText('No sources loaded yet.')).toBeVisible()
+  await expect(page.getByText('No glossaries loaded yet.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Add from file' })).toBeVisible()
 })
 
@@ -181,17 +183,13 @@ test('a glossary can be downloaded as CSV or JSON', async ({ page }) => {
   await open(page)
   await file(page, 'zed.csv', CSV)
   await expect(rows(page)).toHaveCount(6)
-  const menu = page.getByRole('button', { name: 'Download: Zed' })
-
-  await menu.click()
-  const [csv] = await Promise.all([page.waitForEvent('download'), page.getByRole('menuitem', { name: 'CSV' }).click()])
+  const [csv] = await Promise.all([page.waitForEvent('download'), rowAction(page, 'Zed', 'Download CSV')])
   expect(csv.suggestedFilename()).toMatch(/\.csv$/)
   const csvText = await (await import('node:fs/promises')).readFile((await csv.path()) as string, 'utf8')
   expect(csvText).toContain('ZED')
   expect(csvText).toContain('A made-up term for tests')
 
-  await menu.click()
-  const [json] = await Promise.all([page.waitForEvent('download'), page.getByRole('menuitem', { name: 'JSON' }).click()])
+  const [json] = await Promise.all([page.waitForEvent('download'), rowAction(page, 'Zed', 'Download JSON')])
   expect(json.suggestedFilename()).toMatch(/\.json$/)
   const pack = JSON.parse(await (await import('node:fs/promises')).readFile((await json.path()) as string, 'utf8'))
   expect(pack.terms).toHaveLength(2)
@@ -202,14 +200,15 @@ test('checking for updates: up to date, then an update that is applied', async (
   let version = 1
   await serve(page, 'https://example.com/zed.csv', () => (version === 1 ? CSV : CSV_V2))
   await addAddress(page, 'https://example.com/zed.csv')
-  const check = page.getByRole('button', { name: 'Check for updates: Zed' })
-  await expect(check).toBeVisible()
+  await page.getByRole('button', { name: 'Actions for Zed' }).click()
+  await expect(page.getByRole('menuitem', { name: 'Check for updates' })).toBeVisible()
+  await page.keyboard.press('Escape')
 
-  await check.click()
+  await rowAction(page, 'Zed', 'Check for updates')
   await expect(toast(page)).toContainText('This glossary is up to date.')
 
   version = 2
-  await check.click()
+  await rowAction(page, 'Zed', 'Check for updates')
   const dialog = page.getByRole('dialog', { name: 'Update available' })
   await expect(dialog).toContainText('New: 1 · Changed: 1 · Removed: 1')
   await expect(dialog).toContainText('Terms you edited or added yourself in this glossary will be replaced.')
@@ -228,7 +227,7 @@ test('cancelling an update changes nothing', async ({ page }) => {
   await serve(page, 'https://example.com/zed.csv', () => (version === 1 ? CSV : CSV_V2))
   await addAddress(page, 'https://example.com/zed.csv')
   version = 2
-  await page.getByRole('button', { name: 'Check for updates: Zed' }).click()
+  await rowAction(page, 'Zed', 'Check for updates')
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click()
   await expect(rows(page).last()).toContainText('2 terms')
 })
@@ -252,7 +251,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await file(page, 'notes.csv', 'hello,world\n')
       await expect(alertBox(page)).toBeVisible()
       await clean(page)
-      await page.getByRole('button', { name: 'Delete source: Cybersecurity' }).click()
+      await rowAction(page, 'Cybersecurity', 'Delete glossary')
       await expect(page.getByRole('dialog')).toBeVisible()
       await clean(page)
       await page.keyboard.press('Escape')
@@ -261,7 +260,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await serve(page, 'https://example.com/zed.csv', () => (version === 1 ? CSV : CSV_V2))
       await addAddress(page, 'https://example.com/zed.csv')
       version = 2
-      await page.getByRole('button', { name: 'Check for updates: Zed' }).click()
+      await rowAction(page, 'Zed', 'Check for updates')
       await expect(page.getByRole('dialog', { name: 'Update available' })).toBeVisible()
       await clean(page)
     })
@@ -269,7 +268,8 @@ for (const scheme of ['light', 'dark'] as const) {
     test('the empty state has no violations', async ({ page }) => {
       await open(page)
       for (let i = 0; i < 5; i++) {
-        await page.getByRole('button', { name: /^Delete source:/ }).first().click()
+        await page.getByRole('button', { name: /^Actions for/ }).first().click()
+    await page.getByRole('menuitem', { name: 'Delete glossary' }).click()
         await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click()
         await expect(rows(page)).toHaveCount(4 - i)
       }
@@ -302,4 +302,23 @@ test('two tabs opened together on a first launch end up with one set of five glo
   await expect(rows(a).first().getByText('Searching')).toBeVisible()
   await a.reload()
   await expect(rows(a)).toHaveCount(5)
+})
+
+test('every glossary row has the same shape: one main button, one Actions menu, Delete last and in red', async ({ page }) => {
+  await open(page)
+  for (let i = 0; i < 5; i++) {
+    const row = rows(page).nth(i)
+    await expect(row.getByRole('button', { name: /^Search/ })).toHaveCount(1)
+    await expect(row.getByRole('button', { name: /^Actions for/ })).toHaveCount(1)
+    await expect(row.getByRole('button')).toHaveCount(2) // nothing else is a loose icon button
+  }
+  await rows(page).first().getByRole('button', { name: /^Actions for/ }).click()
+  const items = page.getByRole('menuitem')
+  await expect(items.last()).toHaveText('Delete glossary')
+  await expect(items.last()).toHaveClass(/danger/)
+})
+
+test('the glossary being searched is marked Active in the same place on its row', async ({ page }) => {
+  await open(page)
+  await expect(page.locator('.tb-source__tags').getByText('Searching')).toHaveCount(1)
 })

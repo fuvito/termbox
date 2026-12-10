@@ -36,7 +36,7 @@ Proposal, recorded 2026-12-09. Not final until the product brief is written.
 - **Free web version: `apps/web` in this repository.** It fits the existing npm workspaces layout (`apps/extension`, `apps/mobile`, `packages/core`) and reuses `packages/core` for CSV and JSON parsing, search and source packs. A fix in `packages/core` then reaches the extension, the iPhone app and the web version together. Everything here is public and open source (MIT)
 - **Things that are not public: a separate private repository.** This repository is public on GitHub and anything committed to it stays in its history, so anything that should stay private must never be committed here. The public app has to work on its own, without the private repository
 - **Server side:** accounts and stored glossaries need a server and a database. Decide whether that code is public (in `apps/web`) or private (in the private repository, with `apps/web` calling it through an API)
-- **Hosting:** either part of the landing site (`fuat-landing`, Next.js on AWS Amplify) or its own deployment from `apps/web`. A separate deployment keeps the landing site simple and lets each one be released on its own
+- **Hosting:** decided 2026-12-09 for the first version: static files served by the landing site (`fuat-landing`, Next.js on AWS Amplify) at `fuatyazar.com/termbox/web`. Details in `docs/WEB-BRIEF.md`. A separate deployment stays possible later
 - **Keep `packages/core` free of browser and server code**, so it can run in the extension, the app and the web version
 
 ## Questions to answer before building

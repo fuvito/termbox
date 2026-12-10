@@ -33,6 +33,8 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-09) Create `docs/APP-REVIEW-LOG.md` to keep every review rejection and reply for future reference
 - [x] (2026-12-09) Rewrite the web brief as local-first (data in the browser, no server in the first version; accounts and sync moved to a later stage)
 - [x] (2026-12-09) Write the product brief for the web version: `docs/WEB-BRIEF.md` (draft for the owner to confirm)
+- [x] (2026-12-09) Decide the web version's address: `fuatyazar.com/termbox/web`, hosted as static files inside the landing site (`fuat-landing`); recorded in `docs/WEB-BRIEF.md` and `docs/WEB-VERSION.md`
+- [ ] When `apps/web` exists: add the copy script (build to `fuat-landing/public/termbox/web/`), the landing rewrite `/termbox/web` -> `/termbox/web/index.html`, base path and PWA scope `/termbox/web/`, `noindex` while testing
 - [ ] **Next phase: web version of TermBox** (accounts, glossaries users create, maintain and export, collection of ideas and glossary suggestions). Idea stage; notes and open questions in `docs/WEB-VERSION.md`. Decided 2026-12-09: first version is local-first (no server). Next step: confirm the brief in `docs/WEB-BRIEF.md`, then choose the stack
 - [x] (2026-12-09) Record the next phase (web version) in `docs/WEB-VERSION.md`
 - [x] (2026-12-09) Note that the Safari resubmission (video, reply, Notes) is the owner's to do later, when there is time

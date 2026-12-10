@@ -28,6 +28,17 @@ The first version keeps all glossary data **in the user's browser** (IndexedDB),
 | No suggestions inbox | A suggestions form that goes to an outside form service, to email, or to GitHub issues (to choose). See "Open questions" for the privacy wording |
 | No accounts | Not needed. Accounts, sync and sharing are a later stage (below) |
 
+## Address and hosting (decided 2026-12-09)
+
+- **Address:** `https://www.fuatyazar.com/termbox/web`. The name matches `apps/web` and reads as a platform next to the extension and the iPhone app. Not used: `/termbox/app` (confusing next to the iPhone app), `/termbox/glossaries` (already the browse page), `/prod` (suggests a dev copy)
+- **Hosting:** static files served by the landing site (`fuat-landing`, Next.js on AWS Amplify), in `public/termbox/web/`. Nothing runs on a server
+- **How it gets there (first version):** a script in this repository builds `apps/web` (Vite, base path `/termbox/web/`) and copies the output into the landing repository; commit and push the landing repository to deploy. Later the landing build can fetch and build `apps/web` itself so no built files are committed
+- **Landing site change:** one rewrite in `next.config.mjs`, `/termbox/web` to `/termbox/web/index.html`, because Next does not serve a folder's `index.html` by itself
+- **Routing:** hash-based (`#/glossaries`) so a refresh needs no further rewrites
+- **Web app install (PWA):** scope and service worker under `/termbox/web/`
+- **Browser storage:** IndexedDB and localStorage belong to the whole origin (`www.fuatyazar.com`), so the web app prefixes its own keys; moving to another address later means users export and import their glossaries
+- **Search engines:** add `noindex` to the web app's `index.html` while it is being tested
+
 ## The problem
 
 TermBox works in a browser toolbar and on an iPhone, but a person who only has a computer without the extension, or who is on a locked-down work machine, cannot use it. There is also no comfortable place to edit a glossary: a proper table, bulk edits, import and export in one screen. And there is no easy way to tell a glossary's author "this term is wrong".
@@ -95,14 +106,13 @@ Suggested measures, to confirm with the owner:
 - **Browser storage can disappear.** Users who never back up can lose glossaries. The backup reminder and persistent-storage request reduce the risk; they do not remove it
 - **Storage size limits** differ per browser; test a large glossary (tens of thousands of terms) in each browser
 - **Suggestions form and privacy.** Using an outside form service or GitHub means the suggestion text (and an email address, if the person gives one) goes to that service. Choose one, say so next to the form, and add it to `PRIVACY.md`
-- **Hosting:** its own deployment from `apps/web` or part of the landing site (`fuat-landing` on AWS Amplify). Static hosting is enough for the first version
 - **Reuse versus rewrite:** how much of the extension's popup code can be shared with the web app (the extension uses `chrome.*` storage, the web uses IndexedDB; put storage behind an interface)
 - **Does the extension make the web version less needed?** The web version helps people who cannot install it; check that it does not confuse the story on the landing page
 
 ## Proposed next steps
 
 1. Owner confirms or edits this brief (audience, scope, the local-first decision)
-2. Choose hosting; choose how suggestions are collected
+2. Choose how suggestions are collected (hosting and address are decided: see "Address and hosting")
 3. Sketch the three main screens: search, my glossaries, glossary editor
 4. Put storage behind an interface so the extension and the web app can share the screens, then build `apps/web`: search, glossaries, import and export, backup, PWA
 5. Add the suggestions form; update `PRIVACY.md`, `TERMS.md`, the user guide and the landing page; run accessibility tests

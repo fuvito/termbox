@@ -36,20 +36,20 @@ async function mockStorage(page: Page, state: { persisted: boolean | 'unsupporte
   await page.addInitScript(s => {
     const w = window as unknown as { __persisted: boolean }
     w.__persisted = s.persisted === true
-    const storage = navigator.storage
+    // on the prototype: WebKit can recreate the navigator.storage object, losing changes made to it
+    const storage = Object.getPrototypeOf(navigator.storage)
     if (s.persisted === 'unsupported') {
-      Object.defineProperty(storage, 'persisted', { value: undefined })
-      Object.defineProperty(storage, 'persist', { value: undefined })
-      Object.defineProperty(storage, 'estimate', { value: undefined })
+      Object.defineProperty(storage, 'persisted', { value: undefined, configurable: true })
+      Object.defineProperty(storage, 'persist', { value: undefined, configurable: true })
+      Object.defineProperty(storage, 'estimate', { value: undefined, configurable: true })
       return
     }
     Object.defineProperty(storage, 'persisted', { value: async () => w.__persisted })
-    // The first call is the app asking when it opens; the browser leaves things as they are then.
-    // Later calls (the button in Settings) get the answer this test wants.
-    let calls = 0
+    // The browser leaves things as they are when the app asks on its own at start-up; it answers the
+    // way this test wants only once the test sets window.__allow, just before pressing the button.
     Object.defineProperty(storage, 'persist', {
       value: async () => {
-        if (++calls > 1) w.__persisted = s.grant === true
+        if ((window as unknown as { __allow?: boolean }).__allow) w.__persisted = s.grant === true
         return w.__persisted
       },
     })
@@ -156,6 +156,9 @@ test('storage not promised: warns, and Ask the browser to keep it can succeed', 
   await mockStorage(page, { persisted: false, grant: true })
   await page.goto('#/settings')
   await expect(page.getByTestId('storage-state')).toContainText('Not promised')
+  await page.evaluate(() => {
+    ;(window as unknown as { __allow: boolean }).__allow = true
+  })
   await page.getByRole('button', { name: 'Ask the browser to keep it' }).click()
   await expect(page.getByTestId('storage-state')).toContainText('Kept: the browser has promised')
   await expect(page.getByRole('button', { name: 'Ask the browser to keep it' })).toHaveCount(0)
@@ -164,6 +167,9 @@ test('storage not promised: warns, and Ask the browser to keep it can succeed', 
 test('storage not promised: when the browser says no, the person is told what helps', async ({ page }) => {
   await mockStorage(page, { persisted: false, grant: false })
   await page.goto('#/settings')
+  await page.evaluate(() => {
+    ;(window as unknown as { __allow: boolean }).__allow = true
+  })
   await page.getByRole('button', { name: 'Ask the browser to keep it' }).click()
   await expect(page.getByText('The browser did not agree.')).toBeVisible()
   await expect(page.getByTestId('storage-state')).toContainText('Not promised')
@@ -188,7 +194,8 @@ test.describe('Safari', () => {
   })
 })
 
-test('other browsers do not get the Safari note', async ({ page }) => {
+test('other browsers do not get the Safari note', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'WebKit is Safari, which does get the note')
   await page.goto('#/settings')
   await expect(page.getByTestId('storage-state')).not.toBeEmpty()
   await expect(page.getByTestId('safari-note')).toHaveCount(0)

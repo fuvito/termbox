@@ -65,7 +65,7 @@ test('text size scales the whole page and is kept', async ({ page }) => {
   const size = () => page.evaluate(() => getComputedStyle(document.documentElement).fontSize)
   expect(await size()).toBe('16px')
   await page.getByRole('radio', { name: 'Largest' }).check()
-  await expect.poll(size).toBe('20.8px')
+  await expect.poll(async () => Math.round(Number.parseFloat(await size()) * 10) / 10).toBe(20.8) // WebKit reports 20.799999px
   await page.getByRole('radio', { name: 'Small' }).check()
   await expect.poll(size).toBe('14.4px')
   await saved(page, 'termbox_prefs', '"textSize":"small"')

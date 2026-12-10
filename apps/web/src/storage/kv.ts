@@ -45,8 +45,24 @@ export function idbKv(dbName = 'termbox-web', storeName = 'kv'): KeyValueStore {
     opened ??= new Promise<IDBDatabase>((resolve, reject) => {
       const req = indexedDB.open(dbName, 1)
       req.onupgradeneeded = () => req.result.createObjectStore(storeName)
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
+      req.onsuccess = () => {
+        const db = req.result
+        // Another tab, a newer version of the app or the browser's "clear data" wants to delete or upgrade
+        // the database: let go of it (it would wait for this connection otherwise) and reopen on next use.
+        const release = () => {
+          db.close()
+          opened = null
+        }
+        db.onversionchange = release
+        db.onclose = () => {
+          opened = null
+        }
+        resolve(db)
+      }
+      req.onerror = () => {
+        opened = null // a later call may try again
+        reject(req.error)
+      }
     })
     return opened
   }

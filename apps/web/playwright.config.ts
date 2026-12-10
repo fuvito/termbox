@@ -8,6 +8,13 @@ export default defineConfig({
   projects: [
     // Everything except the offline tests runs against the dev server.
     { name: 'chromium', testIgnore: 'pwa/**', use: { ...devices['Desktop Chrome'] } },
+    // The same tests in Safari's engine (WebKit). One-time setup: npx playwright install webkit.
+    // WebKit is slower under a full parallel run on a laptop, so it waits longer before calling a test failed.
+    { name: 'webkit', testIgnore: 'pwa/**', expect: { timeout: 10_000 }, use: { ...devices['Desktop Safari'] } },
+    // Firefox is opt-in (TERMBOX_FIREFOX=1): Playwright's Firefox build does not start on every machine.
+    ...(process.env.TERMBOX_FIREFOX
+      ? [{ name: 'firefox', testIgnore: 'pwa/**', use: { ...devices['Desktop Firefox'] } }]
+      : []),
     // The service worker only exists in the built app, so these run against `vite build` + `vite preview`.
     {
       name: 'pwa',

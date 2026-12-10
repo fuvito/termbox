@@ -72,6 +72,20 @@ describe('idbKv', () => {
     await idbKv('db-one').set('a', 1)
     expect(await idbKv('db-two').get('a')).toBeUndefined()
   })
+  it('lets go of the database when something wants to delete it, and starts afresh on next use', async () => {
+    const kv = idbKv('deleted-db')
+    await kv.set('a', 'before')
+    // without letting go, this would wait for the open connection forever
+    await new Promise<void>((resolve, reject) => {
+      const del = indexedDB.deleteDatabase('deleted-db')
+      del.onsuccess = () => resolve()
+      del.onerror = () => reject(del.error)
+      del.onblocked = () => reject(new Error('the delete was blocked by the open connection'))
+    })
+    expect(await kv.get('a')).toBeUndefined()
+    await kv.set('a', 'after')
+    expect(await kv.get('a')).toBe('after')
+  })
 })
 
 describe('sessionKv', () => {

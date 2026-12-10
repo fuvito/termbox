@@ -62,6 +62,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web documents (section 8 of `docs/WEB-TASKLIST.md`): PRIVACY.md, TERMS.md, USER-GUIDE.md, README.md and the changelog entry (under Unreleased) now cover the web version. Still open: the suggestions-by-email button, which needs the address
 - [x] (2026-12-10) Web hosting (section 9 of `docs/WEB-TASKLIST.md`): `npm run deploy:web` copies the build into the landing repo; landing `next.config.mjs` has the rewrite and headers (uncommitted in `fuat-landing`, waiting for your review); service worker, manifest and scope fixed to work with and without the trailing slash the landing server enforces; checked through the landing server
 - [x] (2026-12-10) Landing page web buttons (section 8 of `docs/WEB-TASKLIST.md`): done and committed in `fuat-landing` with the hosting changes; hidden behind `webAppReleased` (false). Not pushed, not synced
+- [x] (2026-12-10) Web browser matrix (section 7 of `docs/WEB-TASKLIST.md`): browser tests now also run in WebKit (Safari's engine) in `npm run check`; fixed focus not returning after a dialog closes in Safari, an early choice being undone when saved preferences finish loading, the database staying open when the browser wants to delete or upgrade it, and a screen change in the first moments after load being missed; Firefox could not be run on this machine (opt-in with TERMBOX_FIREFOX=1), real Safari and phones still to check by hand
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

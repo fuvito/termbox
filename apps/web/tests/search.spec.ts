@@ -112,13 +112,16 @@ test('typing a slash inside the search box types it', async ({ page }) => {
   await expect(box(page)).toHaveValue('a/')
 })
 
-test('Copy puts the definition on the clipboard and says so', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+test('Copy puts the definition on the clipboard and says so', async ({ page, context, browserName }) => {
+  // only Chromium lets a test read the clipboard; elsewhere the message is checked on its own
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await open(page)
   await box(page).fill('llm')
   await page.locator('.tb-split__detail').getByRole('button', { name: 'Copy' }).click()
   await expect(page.getByRole('status').filter({ hasText: 'Copied to clipboard' })).toBeVisible()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('A neural network trained on vast text corpora')
+  if (browserName === 'chromium') {
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('A neural network trained on vast text corpora')
+  }
 })
 
 test('switching glossary searches that glossary, and the choice is remembered', async ({ page }) => {

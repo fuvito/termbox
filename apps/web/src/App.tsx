@@ -41,6 +41,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
   useEffect(() => {
     const onChange = () => setRoute(parseHash(window.location.hash))
     window.addEventListener('hashchange', onChange)
+    onChange() // the address may have changed between the first render and now
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
 

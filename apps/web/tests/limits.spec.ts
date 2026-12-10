@@ -132,7 +132,10 @@ for (const format of ['CSV', 'JSON'] as const) {
     await page.goto('#/browse')
     const read = async (glossary: string) => {
       await page.getByRole('combobox').selectOption({ label: glossary })
-      return page.locator('.tb-result').allInnerTexts()
+      await expect(page.locator('.tb-result')).toHaveCount(3) // the list has switched
+      await expect(page.locator('.tb-result').first()).toBeVisible()
+      // text with the white space collapsed: how a line breaks on screen depends on layout timing
+      return (await page.locator('.tb-result').allTextContents()).map(t => t.replace(/\s+/g, ' ').trim())
     }
     const original = await read('Tricky')
     // a JSON file keeps the glossary's own name, so the copy is "Tricky - 2"; a CSV takes the file name

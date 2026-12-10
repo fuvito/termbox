@@ -301,7 +301,7 @@ export function SearchView({
             )}
             <div className="tb-field" style={{
               display: 'flex', alignItems: 'center', gap: 8, height: 42, padding: '0 6px 0 12px', borderRadius: 12,
-              border: `1px solid ${theme.inputBorder}`, background: theme.bg, color: theme.muted,
+              border: `1px solid ${theme.fieldBorder}`, background: theme.bg, color: theme.muted,
             }}>
               <Icon name="search" size={18} />
               <input
@@ -399,17 +399,17 @@ export function SearchView({
                           onChange={e => setEditForm(f => ({ ...f, term: e.target.value }))}
                           onKeyDown={e => { if (e.key === 'Escape') setEditingId(null) }}
                           placeholder={t('search.edit.termPlaceholder')}
-                          style={{ border: `1px solid ${theme.inputBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
+                          style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
                         <input value={editForm.fullForm}
                           onChange={e => setEditForm(f => ({ ...f, fullForm: e.target.value }))}
                           onKeyDown={e => { if (e.key === 'Escape') setEditingId(null) }}
                           placeholder={t('search.edit.fullFormPlaceholder')}
-                          style={{ border: `1px solid ${theme.inputBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
+                          style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
                         <input value={editForm.definition}
                           onChange={e => setEditForm(f => ({ ...f, definition: e.target.value }))}
                           onKeyDown={e => { if (e.key === 'Enter' && editForm.term.trim() && editForm.definition.trim()) { void handleEditSave(r) } else if (e.key === 'Escape') setEditingId(null) }}
                           placeholder={t('search.edit.definitionPlaceholder')}
-                          style={{ border: `1px solid ${theme.inputBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
+                          style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
                         <div style={{ display: 'flex', gap: 6 }}>
                           <button type="button" onClick={() => { void handleEditSave(r) }}
                             disabled={!editForm.term.trim() || !editForm.definition.trim()}

@@ -14,6 +14,7 @@ export function paletteVars(p: Palette): Record<string, string> {
     '--tb-muted': p.muted,
     '--tb-primary': p.primary,
     '--tb-input-border': p.inputBorder,
+    '--tb-field-border': p.fieldBorder,
     '--tb-error': p.error,
     '--tb-tag': p.tag,
     '--tb-tag-text': p.tagText,

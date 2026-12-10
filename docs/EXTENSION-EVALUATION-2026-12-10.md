@@ -135,7 +135,7 @@ Each fix ships with a test (the Playwright suite and the axe checks in `apps/ext
 - [x] The glossary badge and the lock icons meet the contrast rules, with an axe test using two glossaries (X7)
 - [x] Every text field on every screen has a visible keyboard focus (X8)
 - [ ] The Firefox import window uses the chosen language and theme (X9)
-- [ ] Input borders reach 3:1 (X10)
+- [x] Input borders reach 3:1 (X10)
 - [ ] The glossary button opens a list of glossaries (U1)
 - [ ] Glossary rows are labelled and Delete is clearly separate (U5)
 - [ ] Add-term form has a multi-line definition and does not hide the list (U6)
@@ -252,3 +252,5 @@ Done so far (committed locally): the **split** of `popup.tsx` into one file per 
 Done after 8.6 (X3 and X4): one `useModal` hook (`src/popup/useModal.ts`) gives the Language and PIN dialogs focus on open, a Tab loop, Escape from anywhere (a field that wants Escape for itself calls `preventDefault` first, as the language-name step does) and focus back to the opener (the More button when the opener is a closed menu item). Each screen title is now an `h1` that takes focus when the screen changes; Search focuses its own box. Three tests in `tests/dialogs.spec.ts`, all failing on the old code. The opener is read during render, because a field with `autoFocus` takes focus before any effect runs.
 
 Done after X3/X4: **X8**. The focus style moved out of `SearchView` into one `<style>` in `App`, covering buttons, fields, selects, links and menu items on every screen (a `!important` outline beats the inline `outline: none`). Two tests in `tests/dialogs.spec.ts`, both failing on the old code. **X10** (input borders) is next; it changes a shared token, so the iPhone screens come first.
+
+Done: **X10**, with a **separate token** (owner decision 7 not needed): `fieldBorder` (light `#878f9c`, dark `#727b8a`; 3.12 to 4.15:1 against the page and card colours) is used only for the edge of text fields, in the extension (all 10 field styles), the web (search box and text fields) and the iPhone app (the search field and the shared `input` style, plus settings). `inputBorder` and `border` are unchanged, so buttons, chips and cards look the same as before. A contrast test in `packages/core/src/tokens.test.ts` and one on the real search field in `apps/extension/tests/dialogs.spec.ts`. The iPhone app was not run (typecheck only): look at the search, add-term, PIN and language-code screens in the simulator before release; the change is a darker grey outline on those fields.

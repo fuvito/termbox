@@ -467,19 +467,19 @@ export function SourcesView({
               type="text" placeholder={t('sources.addTerm.termPlaceholder')} value={newTerm.term}
               onChange={e => setNewTerm(t => ({ ...t, term: e.target.value }))}
               onKeyDown={e => { if (e.key === 'Escape') resetFooter() }}
-              style={{ border: `1px solid ${theme.inputBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
+              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
             />
             <input
               type="text" placeholder={t('sources.addTerm.fullFormPlaceholder')} value={newTerm.fullForm}
               onChange={e => setNewTerm(prev => ({ ...prev, fullForm: e.target.value }))}
               onKeyDown={e => { if (e.key === 'Escape') resetFooter() }}
-              style={{ border: `1px solid ${theme.inputBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
+              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
             />
             <input
               type="text" placeholder={t('sources.addTerm.definitionPlaceholder')} value={newTerm.definition}
               onChange={e => setNewTerm(prev => ({ ...prev, definition: e.target.value }))}
               onKeyDown={e => { if (e.key === 'Enter' && newTerm.term.trim() && newTerm.definition.trim()) { void handleAddTerm() } else if (e.key === 'Escape') resetFooter() }}
-              style={{ border: `1px solid ${theme.inputBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
+              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
             />
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button"
@@ -507,7 +507,7 @@ export function SourcesView({
               type="text" placeholder={t('sources.newGlossary.namePlaceholder')} value={newGlossaryName}
               onChange={e => setNewGlossaryName(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') { void handleCreateGlossary() } else if (e.key === 'Escape') resetFooter() }}
-              style={{ border: `1px solid ${theme.inputBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
+              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
             />
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button"

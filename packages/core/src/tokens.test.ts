@@ -23,6 +23,10 @@ describe('palettes', () => {
     }
   })
 
+  it.each(cases)('%s: the edge of a text field can be seen (3:1)', (_, p) => {
+    for (const surface of [p.bg, p.surface]) expect(contrast(p.fieldBorder, surface)).toBeGreaterThanOrEqual(3)
+  })
+
   it.each(cases)('%s: matched text stays readable on the highlight', (_, p) => {
     expect(contrast(p.text, p.mark)).toBeGreaterThanOrEqual(4.5)
     expect(contrast(p.secondary, p.mark)).toBeGreaterThanOrEqual(4.5)

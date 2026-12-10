@@ -155,7 +155,7 @@ export function LanguageModal({ theme, prefs, onClose }: {
               <input autoFocus type="text" placeholder={t('lang.naming.placeholder')} value={nameInput}
                 onChange={e => setNameInput(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter' && derivedCode && derivedCode !== '???') tryInstall(); if (e.key === 'Escape') { e.preventDefault(); setStep('list') } }}
-                style={{ flex: 1, border: `1px solid ${theme.inputBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }} />
+                style={{ flex: 1, border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }} />
               {derivedCode && derivedCode !== '???' && (
                 <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.5px', color: '#fff', background: BRAND, borderRadius: 4, padding: '3px 7px', fontFamily: 'monospace', flexShrink: 0 }}>
                   {derivedCode}

@@ -205,6 +205,6 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   removeText: { color: c.error, fontSize: 18 },
   naming: { gap: 10 },
   hint: { color: c.secondary, fontSize: 13 },
-  input: { padding: 14, fontSize: 16, borderWidth: 1, borderRadius: 12, borderColor: c.border, backgroundColor: c.surface, color: c.text },
+  input: { padding: 14, fontSize: 16, borderWidth: 1, borderRadius: 12, borderColor: c.fieldBorder, backgroundColor: c.surface, color: c.text },
   error: { color: c.error, fontSize: 14 },
 })

@@ -137,7 +137,7 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   headerButton: { paddingHorizontal: 8, paddingVertical: 4 },
   glossaryChip: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, marginHorizontal: 12, marginTop: 12, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, maxWidth: '92%' },
   glossaryChipText: { color: c.secondary, fontSize: 13, flexShrink: 1 },
-  field: { flexDirection: 'row', alignItems: 'center', gap: 10, margin: 12, paddingHorizontal: 14, height: 48, borderRadius: 14, borderWidth: 1, borderColor: c.inputBorder, backgroundColor: c.surface },
+  field: { flexDirection: 'row', alignItems: 'center', gap: 10, margin: 12, paddingHorizontal: 14, height: 48, borderRadius: 14, borderWidth: 1, borderColor: c.fieldBorder, backgroundColor: c.surface },
   fieldInput: { flex: 1, fontSize: 17, color: c.text, paddingVertical: 0 },
   row: { flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },

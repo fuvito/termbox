@@ -116,7 +116,7 @@ export function PinModal({
   }
 
   const inp: React.CSSProperties = {
-    border: `1px solid ${theme.inputBorder}`, borderRadius: 6, padding: '8px 10px',
+    border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '8px 10px',
     fontSize: fs, outline: 'none', background: theme.bg, color: theme.text, width: '100%', boxSizing: 'border-box',
   }
   const btnPrimary: React.CSSProperties = {

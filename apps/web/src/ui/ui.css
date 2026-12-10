@@ -69,7 +69,7 @@ a { color: var(--tb-primary); }
 /* ── Fields ──────────────────────────────────────────────── */
 .tb-search {
   display: flex; align-items: center; gap: var(--tb-space-2);
-  background: var(--tb-surface); border: 1.5px solid var(--tb-input-border); border-radius: var(--tb-radius-lg);
+  background: var(--tb-surface); border: 1.5px solid var(--tb-field-border); border-radius: var(--tb-radius-lg);
   padding: 0 var(--tb-space-3); min-height: 56px; color: var(--tb-muted);
 }
 .tb-search:focus-within { border-color: var(--tb-brand); box-shadow: 0 0 0 3px var(--tb-focus); }
@@ -246,7 +246,7 @@ a { color: var(--tb-primary); }
 .tb-field__label { font-size: 0.875rem; font-weight: 600; color: var(--tb-secondary); }
 .tb-field__input {
   min-height: 44px; padding: 0 var(--tb-space-3); font: inherit; color: var(--tb-text); background: var(--tb-surface);
-  border: 1.5px solid var(--tb-input-border); border-radius: var(--tb-radius-sm); width: 100%;
+  border: 1.5px solid var(--tb-field-border); border-radius: var(--tb-radius-sm); width: 100%;
 }
 .tb-field__input:focus-visible { outline: none; border-color: var(--tb-brand); box-shadow: 0 0 0 3px var(--tb-focus); }
 .tb-field__input:disabled { opacity: 0.6; }

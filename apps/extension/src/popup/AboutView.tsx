@@ -1,6 +1,7 @@
 import { BRAND } from '@termbox/core/tokens'
 import type { GlossarySource } from '@termbox/core/types'
 import { getCustomLangCodes, getCustomStrings, useLocale } from '../locale'
+import { useEffect, useState } from 'react'
 import { BackButton, type Prefs, type Theme } from './shared'
 
 declare const __APP_VERSION__: string
@@ -13,6 +14,14 @@ export function AboutView({ onBack, theme, prefs, sources }: {
 }) {
   const fs = prefs.fontSize
   const { t } = useLocale()
+
+  // The key that opens the popup (set in the manifest, changeable at chrome://extensions/shortcuts).
+  const [shortcut, setShortcut] = useState<string | null>(null)
+  useEffect(() => {
+    try {
+      chrome.commands?.getAll(all => setShortcut(all.find(c => c.name === '_execute_action')?.shortcut || null))
+    } catch { /* not available (Safari without commands, or the test page) */ }
+  }, [])
 
   function openUrl(url: string) {
     window.open(url, '_blank', 'noopener,noreferrer')
@@ -76,6 +85,7 @@ export function AboutView({ onBack, theme, prefs, sources }: {
         {/* Info rows */}
         <div style={{ width: '100%', borderTop: `1px solid ${theme.border}` }}>
           {infoRow(t('about.author'), 'Fuat Yazar')}
+          {shortcut && infoRow(t('about.shortcut'), shortcut)}
           {infoRow(t('about.license'), 'MIT')}
           {infoRow(t('about.website'), 'fuatyazar.com/termbox', 'https://fuatyazar.com/termbox')}
           {infoRow(t('about.source'), 'github.com/fuvito/termbox', 'https://github.com/fuvito/termbox')}

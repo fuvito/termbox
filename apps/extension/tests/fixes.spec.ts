@@ -179,3 +179,11 @@ test('with more matches than shown, the result line says how many exist', async 
   await page.getByRole('button', { name: 'Show more' }).click()
   await expect(page.getByRole('status').filter({ hasText: /^Results: 25$/ })).toBeVisible()
 })
+
+test('About shows the key that opens TermBox', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'More', exact: true }).click()
+  await page.getByRole('button', { name: 'About' }).click()
+  await expect(page.getByText('Open with')).toBeVisible()
+  await expect(page.getByText('Ctrl+Shift+K')).toBeVisible()
+})

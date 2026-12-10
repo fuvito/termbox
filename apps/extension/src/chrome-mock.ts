@@ -82,6 +82,9 @@ if (!g.chrome?.storage) {
       onInstalled: { addListener() {} },
       getURL(path: string) { return `/${path}` },
     },
+    commands: {
+      getAll(cb: (all: { name: string; shortcut: string }[]) => void) { cb([{ name: '_execute_action', shortcut: 'Ctrl+Shift+K' }]) },
+    },
     permissions: {
       request(_perms: object, cb: (granted: boolean) => void) { cb(true) },
       contains(_perms: object, cb: (result: boolean) => void) { cb(true) },

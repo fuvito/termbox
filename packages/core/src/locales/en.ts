@@ -6,6 +6,7 @@ const en: Record<string, string> = {
   'autoName.default': 'Glossary',
 
   'about.title': 'About',
+  'about.shortcut': 'Open with',
   'about.version': 'Version {v}',
   'about.tagline': 'Build your own glossary or acronym finder from any CSV. Free, open-source, and fully offline.',
   'about.author': 'Author',

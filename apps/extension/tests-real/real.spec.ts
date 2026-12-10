@@ -98,3 +98,13 @@ test('every screen opens without an error in the console', async () => {
   expect(errors).toEqual([])
   await page.close()
 })
+
+test('the manifest gives TermBox a keyboard shortcut to open the popup, and About shows it', async () => {
+  const page = await popup()
+  const cmd = await page.evaluate(() => new Promise<{ name: string; shortcut: string }[]>(r => chrome.commands.getAll(r)))
+  expect(cmd.find(c => c.name === '_execute_action')?.shortcut).toMatch(/K$/) // "Ctrl+Shift+K", or "⇧⌘K" on a Mac
+  await page.getByRole('button', { name: 'More', exact: true }).click()
+  await page.getByRole('button', { name: 'About' }).click()
+  await expect(page.getByText('Open with')).toBeVisible()
+  await page.close()
+})

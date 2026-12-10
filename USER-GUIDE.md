@@ -347,14 +347,27 @@ Both follow your system's dark mode until you choose otherwise.
 
 _Available when TermBox on the web launches._ You can put a TermBox search for one of your glossaries on any web page. Visitors can search it and copy a definition; they cannot change anything.
 
+**With the `<termbox-glossary>` tag** (easiest). Add the script once and then use the tag wherever you want the search:
+
+```html
+<script src="https://fuatyazar.com/termbox/web/termbox-glossary.js" defer></script>
+
+<termbox-glossary src="https://example.com/my-glossary.csv"></termbox-glossary>
+```
+
+**Or with an iframe**, which works anywhere a tag cannot be used:
+
 ```html
 <iframe
   src="https://fuatyazar.com/termbox/web/embed.html?src=https%3A%2F%2Fexample.com%2Fmy-glossary.csv"
   title="Glossary search"
+  allow="clipboard-write"
   width="100%" height="520" loading="lazy" style="border:0"></iframe>
 ```
 
-Change what comes after `src=` to the address of your glossary. It must be a CSV or [JSON source pack](#11-json-source-pack-format) on `https`, written in the [web address form](https://developer.mozilla.org/docs/Glossary/Percent-encoding) (replace `:` with `%3A` and `/` with `%2F`, or let your tool do it). Options, all optional:
+`allow="clipboard-write"` lets the **Copy** button work for your visitors. The tag adds it for you.
+
+Change `src` to the address of your glossary. It must be a CSV or [JSON source pack](#11-json-source-pack-format) on `https`, written in the [web address form](https://developer.mozilla.org/docs/Glossary/Percent-encoding) (replace `:` with `%3A` and `/` with `%2F`, or let your tool do it). Options, all optional:
 
 | Option | Values | Default |
 |---|---|---|
@@ -362,7 +375,7 @@ Change what comes after `src=` to the address of your glossary. It must be a CSV
 | `lang` | a built-in language code such as `en`, `de`, `fr`, `es`, `pt`, `tr`, `ja`, `ko`, `zh`, `vi`, `sw`, `rw` | `en` |
 | `view` | `search` or `browse` (the A–Z list), what visitors see first. They can switch either way | `search` |
 
-Example: `embed.html?src=…&theme=dark&lang=de`.
+With the tag, the options are attributes: `<termbox-glossary src="…" theme="dark" lang="de" view="browse" height="400px" label="Our glossary"></termbox-glossary>`. `height` (default `520px`) and `label` (the name screen readers announce for the frame) are only for the tag; with an iframe, set them on the iframe. In an iframe the options go in the address: `embed.html?src=…&theme=dark&lang=de`.
 
 **Your glossary file must allow other websites to read it** (CORS: the file's server must send `Access-Control-Allow-Origin: *`). Files on GitHub's `raw.githubusercontent.com` do. If the file cannot be read, the embed says so. Files are limited to 5 MB.
 

@@ -290,3 +290,16 @@ test('if the built-in glossaries cannot be loaded on the first visit, the app st
   await page.goto('#/glossaries')
   await expect(page.getByRole('list', { name: 'Your glossaries' }).getByRole('listitem')).toHaveCount(5)
 })
+
+test('two tabs opened together on a first launch end up with one set of five glossaries and a working active one', async ({ context }) => {
+  const a = await context.newPage()
+  const b = await context.newPage()
+  await Promise.all([a.goto(''), b.goto('')])
+  await expect(a.getByRole('combobox')).toBeVisible()
+  await expect(b.getByRole('combobox')).toBeVisible()
+  await a.goto('#/glossaries')
+  await expect(rows(a)).toHaveCount(5)
+  await expect(rows(a).first().getByText('Searching')).toBeVisible()
+  await a.reload()
+  await expect(rows(a)).toHaveCount(5)
+})

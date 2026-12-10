@@ -69,3 +69,15 @@ test('offline, the embed address opens the embed page, not the app', async ({ pa
   await expect(page.getByRole('alert')).toContainText('could not be loaded')
   await expect(page.getByRole('combobox')).toHaveCount(0) // the app's glossary picker is not here
 })
+
+test('the web component script is published next to the embed page, small, and carries no app code', async ({ request }) => {
+  const res = await request.get('termbox-glossary.js')
+  expect(res.status()).toBe(200)
+  expect(res.headers()['content-type']).toMatch(/javascript/)
+  const code = await res.text()
+  expect(code.length).toBeLessThan(5_000)
+  expect(code).toContain("customElements.define('termbox-glossary'")
+  // a plain script, not a module, so any page can load it from another site without extra headers
+  expect(/^\s*(import|export)\s/m.test(code)).toBe(false)
+  for (const marker of ['indexedDB', 'localStorage', 'serviceWorker', 'AES-GCM']) expect(code.includes(marker), marker).toBe(false)
+})

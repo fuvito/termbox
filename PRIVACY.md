@@ -72,7 +72,7 @@ Exports and backups are files your browser saves where you choose. Unprotected g
 
 ### Embedded glossary search
 
-Other websites can show a TermBox glossary search in a frame (`https://fuatyazar.com/termbox/web/embed.html`). In that page your browser loads the page's files from fuatyazar.com and downloads the glossary file named by the embedding website, from wherever that website hosts it; that site receives the usual technical details of a web request, such as your IP address. The embedded page sets no cookies and saves nothing on your device (the glossary is kept in memory only), cannot see glossaries you added in TermBox on the web, and has no analytics or tracking. The website that embeds it is responsible for its own use of your data.
+Other websites can show a TermBox glossary search in a frame (`https://fuatyazar.com/termbox/web/embed.html`), directly or with the `<termbox-glossary>` tag (a small script from `https://fuatyazar.com/termbox/web/termbox-glossary.js` that adds that frame). In that page your browser loads the page's files from fuatyazar.com and downloads the glossary file named by the embedding website, from wherever that website hosts it; that site receives the usual technical details of a web request, such as your IP address. The embedded page sets no cookies and saves nothing on your device (the glossary is kept in memory only), cannot see glossaries you added in TermBox on the web, and has no analytics or tracking. The website that embeds it is responsible for its own use of your data.
 
 ## Mobile apps (iOS and Android)
 

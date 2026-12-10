@@ -3,7 +3,7 @@ import { importGlossary } from '@termbox/core/import'
 import { LinkError } from '@termbox/core/link'
 import { rankTerms } from '@termbox/core/search'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { downloadGlossary } from '../download'
 import { describeImportError } from '../errors'
 import { useT } from '../i18n'
@@ -12,6 +12,19 @@ import { RESULT_PAGE } from '../screens/searchHelpers'
 import { TermDetail } from '../screens/TermDetail'
 import { Button, SearchField, Segmented } from '../ui'
 import type { EmbedParams } from './params'
+
+// The page's main landmark when the embed is opened on its own. Inside another website's page, which has
+// its own main, a second one would confuse screen readers, so the embed is a named region there.
+const framed = typeof window !== 'undefined' && window.self !== window.top
+function Page({ label, children }: { label: string; children: ReactNode }) {
+  return framed ? (
+    <section className="tb-embed" aria-label={label}>
+      {children}
+    </section>
+  ) : (
+    <main className="tb-embed">{children}</main>
+  )
+}
 
 type Mode = 'term' | 'definition'
 type View = 'search' | 'browse'
@@ -68,29 +81,29 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
 
   if (data.status === 'loading') {
     return (
-      <main className="tb-embed">
+      <Page label={t('search.title')}>
         <h1 className="tb-sr">{t('search.title')}</h1>
         <p className="tb-muted" role="status">
           {t('search.loading')}
         </p>
-      </main>
+      </Page>
     )
   }
   if (data.status === 'error') {
     return (
-      <main className="tb-embed">
+      <Page label={t('search.title')}>
         <h1 className="tb-sr">{t('search.title')}</h1>
         <p role="alert" className="tb-alert">
           {data.message}
         </p>
         {powered}
-      </main>
+      </Page>
     )
   }
 
   if (selected) {
     return (
-      <main className="tb-embed">
+      <Page label={data.source.name}>
         <h1 className="tb-sr">{data.source.name}</h1>
         <TermDetail
           term={selected}
@@ -103,7 +116,7 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
           }}
         />
         {powered}
-      </main>
+      </Page>
     )
   }
 
@@ -113,7 +126,7 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
     setLimit(RESULT_PAGE)
   }
   return (
-    <main className="tb-embed">
+    <Page label={data.source.name}>
       <h1 className="tb-embed__title">{data.source.name}</h1>
       <p className="tb-small tb-muted">{t('embed.count', { count: terms.length })}</p>
       <div className="tb-stack">
@@ -206,6 +219,6 @@ export function EmbedApp({ params }: { params: EmbedParams }) {
         )}
       </div>
       {powered}
-    </main>
+    </Page>
   )
 }

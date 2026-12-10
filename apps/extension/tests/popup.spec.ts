@@ -172,7 +172,8 @@ test.describe('sources view', () => {
     await page.getByPlaceholder('Term *').fill('LLM')
     await page.getByPlaceholder('Full form (optional)').fill('Large Language Model')
     await page.getByPlaceholder('Definition *').fill('A neural network trained on vast text data')
-    await page.getByRole('button', { name: 'Add term' }).last().click()
+    await page.getByRole('button', { name: 'Add term', exact: true }).last().click()
+    await page.getByRole('button', { name: 'Close' }).click()
     // Go back and search
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.getByPlaceholder('Search terms…').fill('LLM')

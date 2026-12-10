@@ -295,3 +295,69 @@ test.describe('backup and restore on the Glossaries screen', () => {
     await expect(page.getByRole('button', { name: 'Back up library' })).toBeFocused()
   })
 })
+
+test.describe('the add-term dialog', () => {
+  const full = (page: Page) => page.evaluate(() => localStorage.setItem('__termbox_fail_writes', '1'))
+  async function openDialog(page: Page) {
+    await open(page, { second: true })
+    await page.getByTitle(/Manage glossaries/).click()
+    await page.getByRole('button', { name: 'Actions' }).first().click()
+    await page.getByRole('menuitem', { name: 'Add term' }).click()
+    return page.getByRole('dialog', { name: 'Add term' })
+  }
+
+  test('is a dialog: focus goes to Term, the list stays full size behind it, Escape closes and returns focus', async ({ page }) => {
+    const dialog = await openDialog(page)
+    await expect(dialog.getByPlaceholder(/Term/)).toBeFocused()
+    await expect(page.getByText('Alpha').first()).toBeVisible()
+    await expect(page.getByText('Beta').first()).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Actions' }).first()).toBeFocused()
+  })
+
+  test('stays open after a term so several can be added in a row', async ({ page }) => {
+    const dialog = await openDialog(page)
+    for (const [term, def] of [['ONE', 'first'], ['TWO', 'second']] as const) {
+      await dialog.getByPlaceholder(/Term/).fill(term)
+      await dialog.getByPlaceholder(/Definition/).fill(def)
+      await dialog.getByRole('button', { name: 'Add term', exact: true }).click()
+      await expect(dialog.getByPlaceholder(/Term/)).toHaveValue('')
+      await expect(dialog.getByPlaceholder(/Term/)).toBeFocused()
+    }
+    await expect(dialog.getByRole('status')).toHaveText('✓ 2')
+    await dialog.getByRole('button', { name: 'Close' }).click()
+    await expect(page.getByText('3 terms').first()).toBeVisible()
+  })
+
+  test('"More fields" adds aliases, domain and source reference, and search finds the term by its alias', async ({ page }) => {
+    const dialog = await openDialog(page)
+    await expect(dialog.getByPlaceholder(/Other names/)).toHaveCount(0)
+    const more = dialog.getByRole('button', { name: /More fields/ })
+    await expect(more).toHaveAttribute('aria-expanded', 'false')
+    await more.click()
+    await expect(more).toHaveAttribute('aria-expanded', 'true')
+    await dialog.getByPlaceholder(/Term/).fill('Widget')
+    await dialog.getByPlaceholder(/Definition/).fill('A small device')
+    await dialog.getByPlaceholder(/Other names/).fill('gadget; gizmo')
+    await dialog.getByPlaceholder(/Domain/).fill('Hardware')
+    await dialog.getByPlaceholder(/Source reference/).fill('Manual p. 4')
+    await dialog.getByRole('button', { name: 'Add term', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Close' }).click()
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('__termbox_termbox_terms_fix-a') ?? '[]'))
+    expect(saved.at(-1)).toMatchObject({ term: 'Widget', aliases: ['gadget', 'gizmo'], domain: 'Hardware', sourceReference: 'Manual p. 4' })
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await box(page).fill('gizmo')
+    await expect(page.locator('li').first()).toContainText('Widget')
+  })
+
+  test('a failed save is shown inside the dialog and keeps what was typed', async ({ page }) => {
+    const dialog = await openDialog(page)
+    await full(page)
+    await dialog.getByPlaceholder(/Term/).fill('KEEP')
+    await dialog.getByPlaceholder(/Definition/).fill('stays')
+    await dialog.getByRole('button', { name: 'Add term', exact: true }).click()
+    await expect(dialog.getByRole('alert')).toContainText(/storage|save/i)
+    await expect(dialog.getByPlaceholder(/Term/)).toHaveValue('KEEP')
+  })
+})

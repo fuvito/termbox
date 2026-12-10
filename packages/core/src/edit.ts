@@ -1,11 +1,31 @@
 import { uniqueName } from './import'
 import type { GlossarySource, TermEntry } from './types'
 
+// What a form holds. The last three are the "more fields": left out (undefined), they change nothing,
+// so a form that does not show them keeps whatever the term already has.
 export interface TermDraft {
   term: string
   fullForm: string
   definition: string
+  aliases?: string          // other names, separated by ";" like in a CSV file
+  domain?: string
+  sourceReference?: string
 }
+
+export const ALIAS_SEPARATOR = ';'
+
+export const splitAliases = (text: string): string[] =>
+  text.split(ALIAS_SEPARATOR).map(a => a.trim()).filter(Boolean)
+
+// A form's starting values for an existing term.
+export const draftOf = (t: TermEntry): TermDraft => ({
+  term: t.term,
+  fullForm: t.fullForm ?? '',
+  definition: t.definition,
+  aliases: t.aliases.join(`${ALIAS_SEPARATOR} `),
+  domain: t.domain ?? '',
+  sourceReference: t.sourceReference ?? '',
+})
 
 export const isCompleteDraft = (d: TermDraft) => !!(d.term.trim() && d.definition.trim())
 
@@ -13,6 +33,9 @@ const fields = (d: TermDraft) => ({
   term: d.term.trim(),
   fullForm: d.fullForm.trim() || null,
   definition: d.definition.trim(),
+  ...(d.aliases !== undefined && { aliases: splitAliases(d.aliases) }),
+  ...(d.domain !== undefined && { domain: d.domain.trim() || null }),
+  ...(d.sourceReference !== undefined && { sourceReference: d.sourceReference.trim() || null }),
 })
 
 export function emptySource(
@@ -37,8 +60,8 @@ function nextTermId(terms: TermEntry[], sourceId: string): string {
 export function addTerm(terms: TermEntry[], draft: TermDraft, sourceId: string): TermEntry[] {
   return [...terms, {
     id: nextTermId(terms, sourceId),
-    ...fields(draft),
     domain: null, sourceReference: null, aliases: [],
+    ...fields(draft),
     sourceId,
   }]
 }

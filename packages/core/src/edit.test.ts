@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addTerm, emptySource, exportFileName, isCompleteDraft, removeTerm, updateTerm } from './edit'
+import { addTerm, draftOf, emptySource, exportFileName, isCompleteDraft, removeTerm, splitAliases, updateTerm } from './edit'
 
 const draft = { term: ' API ', fullForm: ' ', definition: ' An interface ' }
 
@@ -24,6 +24,38 @@ describe('term editing', () => {
     const [first] = addTerm([], draft, 'src')
     const [updated] = updateTerm([{ ...first, domain: 'Tech' }], 'src_0', { ...draft, term: 'SDK' })
     expect(updated).toMatchObject({ id: 'src_0', term: 'SDK', domain: 'Tech' })
+  })
+})
+
+describe('the more fields: aliases, domain, source reference', () => {
+  const more = { ...draft, aliases: ' Application Programming Interface ; ; interface ', domain: ' Software ', sourceReference: ' ISO 1 ' }
+
+  it('splits aliases on ";", trimming and dropping empty ones', () => {
+    expect(splitAliases('a; b ;;c ')).toEqual(['a', 'b', 'c'])
+    expect(splitAliases('')).toEqual([])
+  })
+
+  it('adds a term with them, trimmed, and empty text means none', () => {
+    expect(addTerm([], more, 'src')[0]).toMatchObject({ aliases: ['Application Programming Interface', 'interface'], domain: 'Software', sourceReference: 'ISO 1' })
+    expect(addTerm([], { ...more, domain: ' ', aliases: '' }, 'src')[0]).toMatchObject({ domain: null, aliases: [] })
+  })
+
+  it('a form without them leaves a term\'s aliases, domain and reference as they were', () => {
+    const [first] = addTerm([], more, 'src')
+    const [updated] = updateTerm([first as never], 'src_0', draft)
+    expect(updated).toMatchObject({ aliases: first?.aliases, domain: 'Software', sourceReference: 'ISO 1' })
+  })
+
+  it('a form with them changes them, and an emptied field clears it', () => {
+    const [first] = addTerm([], more, 'src')
+    const [updated] = updateTerm([first as never], 'src_0', { ...draft, aliases: 'x', domain: '', sourceReference: 'R' })
+    expect(updated).toMatchObject({ aliases: ['x'], domain: null, sourceReference: 'R' })
+  })
+
+  it('draftOf gives a form the values of an existing term', () => {
+    const [first] = addTerm([], more, 'src')
+    expect(draftOf(first as never)).toEqual({ term: 'API', fullForm: '', definition: 'An interface', aliases: 'Application Programming Interface; interface', domain: 'Software', sourceReference: 'ISO 1' })
+    expect(splitAliases(draftOf(first as never).aliases ?? '')).toEqual(first?.aliases)
   })
 })
 

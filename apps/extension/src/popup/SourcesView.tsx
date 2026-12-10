@@ -1,5 +1,5 @@
 import { termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
-import { addTerm as appendTerm, isCompleteDraft } from '@termbox/core/edit'
+import { addTerm as appendTerm, isCompleteDraft, type TermDraft } from '@termbox/core/edit'
 import { importGlossary, uniqueName } from '@termbox/core/import'
 import { timeAgo } from '@termbox/core/time'
 import { BRAND, DARK } from '@termbox/core/tokens'
@@ -9,6 +9,7 @@ import { useLocale } from '../locale'
 import { BackupError } from '@termbox/core/backup'
 import { looksLikeBackup, makeBackup, restoreFromBackup } from '../backup'
 import { RowMenu } from './RowMenu'
+import { TermDialog } from './TermDialog'
 import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, deleteTerms, getSecureTerms, getSessionDek, getSources, getTerms, setActiveSourceId, setSecureTerms, setSources, setTerms, StorageError } from '../storage'
 import { BackButton, describeStorageError, Icon, loadFromFile, type Prefs, type Theme } from './shared'
 
@@ -43,7 +44,6 @@ export function SourcesView({
   const [newGlossaryMode, setNewGlossaryMode] = useState(false)
   const [newGlossaryName, setNewGlossaryName] = useState('')
   const [addTermSourceId, setAddTermSourceId] = useState<string | null>(null)
-  const [newTerm, setNewTerm] = useState({ term: '', fullForm: '', definition: '' })
   const [managingSourceId, setManagingSourceId] = useState<string | null>(null)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const [confirmDeleteSourceId, setConfirmDeleteSourceId] = useState<string | null>(null)
@@ -146,7 +146,6 @@ export function SourcesView({
   function resetFooter() {
     setNewGlossaryMode(false)
     setAddTermSourceId(null)
-    setNewTerm({ term: '', fullForm: '', definition: '' })
     setError(null)
   }
 
@@ -165,9 +164,9 @@ export function SourcesView({
     await onReload()
   }
 
-  async function handleAddTerm() {
+  async function handleAddTerm(draft: TermDraft) {
     if (!addTermSourceId) return
-    if (!isCompleteDraft(newTerm)) return
+    if (!isCompleteDraft(draft)) return
     const src = sources.find(s => s.id === addTermSourceId)
     let existing: TermEntry[]
     let save: (terms: TermEntry[]) => Promise<void>
@@ -180,12 +179,11 @@ export function SourcesView({
       existing = await getTerms(addTermSourceId)
       save = terms => setTerms(addTermSourceId, terms)
     }
-    const updated = appendTerm(existing, newTerm, addTermSourceId)
+    const updated = appendTerm(existing, draft, addTermSourceId)
     await save(updated)
     await setSources(sources.map(s =>
       s.id === addTermSourceId ? { ...s, termCount: updated.length, lastLoaded: new Date().toISOString() } : s
     ))
-    setNewTerm({ term: '', fullForm: '', definition: '' })
     await onReload()
   }
 
@@ -443,50 +441,7 @@ export function SourcesView({
       <div style={{ borderTop: `1px solid ${theme.border}`, padding: 14, background: theme.surface, flexShrink: 0 }}>
         <input ref={fileInputRef} type="file" accept=".csv,.json" style={{ display: 'none' }} onChange={handleFile} />
 
-        {addTermSourceId ? (
-          /* ── Add term form ── */
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <span style={{ fontSize: fs - 1, color: theme.muted }}>
-              {t('sources.addTerm.addingTo', { name: sources.find(s => s.id === addTermSourceId)?.name ?? '' })}
-            </span>
-            <input
-              type="text" placeholder={t('sources.addTerm.termPlaceholder')} value={newTerm.term}
-              onChange={e => setNewTerm(t => ({ ...t, term: e.target.value }))}
-              onKeyDown={e => { if (e.key === 'Escape') resetFooter() }}
-              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
-            />
-            <input
-              type="text" placeholder={t('sources.addTerm.fullFormPlaceholder')} value={newTerm.fullForm}
-              onChange={e => setNewTerm(prev => ({ ...prev, fullForm: e.target.value }))}
-              onKeyDown={e => { if (e.key === 'Escape') resetFooter() }}
-              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text }}
-            />
-            <textarea
-              placeholder={t('sources.addTerm.definitionPlaceholder')} value={newTerm.definition} rows={3}
-              onChange={e => setNewTerm(prev => ({ ...prev, definition: e.target.value }))}
-              onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && newTerm.term.trim() && newTerm.definition.trim()) { e.preventDefault(); void handleAddTerm() } else if (e.key === 'Escape') resetFooter() }}
-              style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 6, padding: '7px 10px', fontSize: fs, outline: 'none', background: theme.bg, color: theme.text, fontFamily: 'inherit', resize: 'vertical', maxHeight: 120 }}
-            />
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button"
-                onClick={() => { void handleAddTerm() }}
-                disabled={!newTerm.term.trim() || !newTerm.definition.trim()}
-                style={{
-                  flex: 1, background: BRAND, color: '#fff', border: 'none', borderRadius: 6,
-                  padding: '8px 0', fontSize: fs,
-                  cursor: newTerm.term.trim() && newTerm.definition.trim() ? 'pointer' : 'not-allowed',
-                  opacity: newTerm.term.trim() && newTerm.definition.trim() ? 1 : 0.5,
-                }}>
-                {t('sources.addTerm.add')}
-              </button>
-              <button type="button" onClick={resetFooter}
-                style={{ background: 'none', border: `1px solid ${theme.border}`, borderRadius: 6, padding: '8px 12px', fontSize: fs, cursor: 'pointer', color: theme.secondary }}>
-                {t('sources.addTerm.done')}
-              </button>
-            </div>
-          </div>
-
-        ) : newGlossaryMode ? (
+        {newGlossaryMode ? (
           /* ── New glossary name input ── */
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <input
@@ -526,6 +481,10 @@ export function SourcesView({
           </div>
         )}
       </div>
+      {addTermSourceId && (
+        <TermDialog glossaryName={sources.find(x => x.id === addTermSourceId)?.name ?? ''} theme={theme} fontSize={fs}
+          onAdd={handleAddTerm} onClose={() => { setAddTermSourceId(null); void onReload() }} />
+      )}
     </div>
   )
 }

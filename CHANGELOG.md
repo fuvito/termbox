@@ -8,12 +8,19 @@ All notable changes to this project are documented here.
 
 ### Added
 - Web and iPhone: **More fields** when adding or editing a term: other names (aliases), domain and source reference
+- TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
+
+### Changed
+- Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
+
+## [Extension 1.2.0] — 2026-12-10
+
+### Added
 - Browser extension: adding a term opens a dialog (the glossary list stays visible, the dialog stays open for several terms); **More fields** adds other names (aliases), domain and source reference
 - Browser extension: back up all glossaries to one file and restore from it (Glossaries screen); the file is the same as the web and iPhone backup, and protected glossaries stay encrypted
 - Browser extension: protected glossaries lock again after a time without use (choose 1, 5, 15, 30 minutes or never in the **⋯** menu; default 15)
 - Browser extension: a setting to stop copying the definition when you open a result (**⋯** menu)
 - Browser extension: a keyboard shortcut opens TermBox (Ctrl+Shift+K, Command+Shift+K on Mac; change it at chrome://extensions/shortcuts); About shows the key
-- TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
 
 ### Fixed
 - Browser extension: the search box now has focus when the popup opens, and a remembered search is selected so typing replaces it
@@ -26,10 +33,9 @@ All notable changes to this project are documented here.
 ### Changed
 - Browser extension: the unused "load from a web address" code and the website-access permission it declared are removed; the extension now asks only for `storage`
 - Browser extension: when more results exist, the result line shows "Results: 10 / 42" instead of "10+"
-- Browser extension: each glossary in the Glossaries screen has one **Actions** menu (Add term, Refresh, CSV, JSON, Delete in red, last) instead of four small icons; the definition of a new term can have several lines
+- Browser extension: each glossary in the Glossaries screen has one **Actions** menu (Add term, CSV, JSON, Delete in red, last) instead of four small icons; the definition of a new term can have several lines
 - Browser extension: the glossary button above the search box is now a list: pick a glossary or **All glossaries** without leaving the search, or choose **Manage glossaries…**
 - Browser extension and iPhone: "sources" is now "glossaries" everywhere you see or hear it (for example **Glossaries**, **Manage glossaries**, **All glossaries**, **Delete glossary**); the Kinyarwanda and Kiswahili wording needs a native check
-- Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
 
 ## [Web 1.2.1] — 2026-12-10
 

@@ -39,8 +39,7 @@ Choosing a result copies its definition to your clipboard. The extension never r
 
 | Permission | Reason |
 |---|---|
-| `storage` | Save glossaries and preferences on your device |
-| Optional access to websites (`<all_urls>`, Chrome and Edge) | Reserved for a future feature that adds a glossary from a web address. Not requested when you install, and not used by the current version |
+| `storage` | Save glossaries and preferences on your device. The extension asks for no other permission and cannot read the websites you visit |
 
 ## TermBox on the web
 

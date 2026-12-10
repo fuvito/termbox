@@ -43,6 +43,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-09) Create `apps/web` and start the web foundation (section 1 of `docs/WEB-TASKLIST.md`), with the latest React: workspace, Vite base `/termbox/web/`, shell, hash router, theme tokens, tests, root scripts (`npm run web`, `npm run build:web`); remaining foundation item: content-security rules
 - [x] (2026-12-09) Web storage interface (section 2 of `docs/WEB-TASKLIST.md`): key-value store behind an interface, IndexedDB for the web, same storage functions as the extension; first launch adds the five glossaries. Open in section 2: Settings display of persistence and storage use
 - [ ] Idea (2026-12-09): make the web version embeddable so other sites can show a TermBox glossary search; plan in section 11 of `docs/WEB-TASKLIST.md`. Not started; keep screens separate from storage so it stays possible
+- [x] (2026-12-09, first part) Web design system (section 3 of `docs/WEB-TASKLIST.md`): design guide `docs/WEB-DESIGN.md`, shared components, header shell, gallery at `#/design`, Playwright and axe tests. Still open in section 3: welcome screen, inline help and Help page, text size and 200% zoom, review on real devices
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

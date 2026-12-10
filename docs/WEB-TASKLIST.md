@@ -40,17 +40,17 @@ Started 2026-12-09: the app shell builds and runs (placeholder page, hash router
 
 Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, the icon set, the pill tags, highlighted matches, 4.5:1 contrast, visible focus. Improve: layout, spacing, clarity and first-time guidance.
 
-- [ ] Write a one-page design guide for the web (`docs/WEB-DESIGN.md`): layout grid, type scale, spacing, components, states, voice of the text
-- [ ] Responsive layout: phone, tablet, desktop. On desktop, a two-column view (list of results on the left, term detail on the right) instead of a narrow popup
-- [ ] Header: logo, the search box as the centre of the page, glossary picker, and the same three actions as the extension (Browse A-Z, Glossaries, More)
-- [ ] One set of components (button, icon button, input, tag, card, dialog, toast, menu, tabs) used everywhere; no one-off styles
-- [ ] Every icon-only button has a visible tooltip and an accessible name
-- [ ] Empty states say what to do next ("No glossary yet: add one or use a built-in one")
+- [x] (2026-12-09) Write a one-page design guide for the web (`docs/WEB-DESIGN.md`): principles, colour, type scale, spacing, layout, components, voice, accessibility
+- [ ] Responsive layout: phone, tablet, desktop. On desktop, a two-column view (list of results on the left, term detail on the right) instead of a narrow popup (the one-column / two-column switch at 720 px is built and tested in the gallery; the real search screen uses it in section 4)
+- [ ] Header: logo, the search box as the centre of the page, glossary picker, and the same three actions as the extension (Browse A-Z, Glossaries, More) (header with the three actions is built, `Shell.tsx`; the search box and glossary picker come with the search screen)
+- [x] (2026-12-09) One set of components (button, icon button, search field, segmented switch, tag, card, dialog, toast, menu, empty state) in `apps/web/src/ui/`, live gallery at `#/design`; use them for every screen, no one-off styles
+- [x] (2026-12-09) Every icon-only button has a visible tooltip (hover and keyboard focus) and an accessible name (`IconButton` requires a `label`; tested)
+- [ ] Empty states say what to do next ("No glossary yet: add one or use a built-in one") (the `EmptyState` component is built; each screen needs its own text)
 - [ ] First-visit welcome: three short steps (search, add your own, back up), easy to dismiss and to reopen from Help
 - [ ] Inline help text where a choice is not obvious (PIN, "check for updates", CSV columns); a Help page with the user guide content
-- [ ] Dark mode that starts from the system setting, with a choice in the menu (as in the extension)
+- [x] (2026-12-09) Dark mode that starts from the system setting, with a choice in the More menu (as in the extension); remembering the choice comes with Settings
 - [ ] Text size setting, and a layout that still works at 200% zoom
-- [ ] Motion kept small and respectful of "reduce motion"
+- [x] (2026-12-09) Motion kept small and respectful of "reduce motion" (transitions under 0.15 s, switched off when the user asks)
 - [ ] Design review on real phone, tablet and laptop, light and dark
 
 ## 4. Features (same functions as the extension)
@@ -91,8 +91,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
-- [ ] Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
+- [ ] (started 2026-12-09: Playwright and axe set up in `apps/web`, 18 tests on the design gallery, included in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (gallery, dialog and menu pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small
 - [ ] Storage test: fill to the browser limit and check the error message; clear data and check the app recovers cleanly

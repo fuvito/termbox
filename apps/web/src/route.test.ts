@@ -9,6 +9,7 @@ describe('parseHash', () => {
   it('reads known screens, with or without a trailing slash', () => {
     expect(parseHash('#/glossaries').name).toBe('glossaries')
     expect(parseHash('#/browse/').name).toBe('browse')
+    expect(parseHash('#/design').name).toBe('design')
   })
   it('falls back to search for an unknown screen', () => {
     expect(parseHash('#/nope').name).toBe('search')

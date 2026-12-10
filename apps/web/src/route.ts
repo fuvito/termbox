@@ -1,7 +1,7 @@
 // Hash-based routing: static hosting cannot rewrite paths, so a refresh must work on any screen.
 // Examples: "#/", "#/glossaries", "#/import?url=https%3A%2F%2Fexample.com%2Fa.csv"
 
-export type RouteName = 'search' | 'browse' | 'glossaries' | 'import' | 'settings' | 'help' | 'suggest' | 'about'
+export type RouteName = 'search' | 'browse' | 'glossaries' | 'import' | 'settings' | 'help' | 'suggest' | 'about' | 'design'
 
 export interface Route {
   name: RouteName
@@ -17,6 +17,7 @@ const NAMES: Record<string, RouteName> = {
   help: 'help',
   suggest: 'suggest',
   about: 'about',
+  design: 'design',
 }
 
 export function parseHash(hash: string): Route {

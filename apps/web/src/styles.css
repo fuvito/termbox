@@ -1,10 +1,6 @@
+@import './ui/ui.css';
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
 body { background: var(--tb-bg); color: var(--tb-text); min-height: 100vh; }
 :focus-visible { outline: 3px solid var(--tb-focus); outline-offset: 2px; }
-.tb-header { background: var(--tb-brand); color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 12px; }
-.tb-header h1 { font-size: 20px; font-weight: 700; }
-.tb-main { max-width: 960px; margin: 0 auto; padding: 24px; }
-.tb-card { background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: 12px; padding: 24px; }
-.tb-muted { color: var(--tb-muted); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

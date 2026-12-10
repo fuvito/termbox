@@ -77,8 +77,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-10) Installable web app (PWA): manifest (`start_url` and `scope` `/termbox/web/`), icons (192, 512, maskable 512, Apple touch icon, favicon), service worker generated at build time (`apps/web/sw/sw.template.js` + plugin in `vite.config.ts`) with scope `/termbox/web/`, works offline after the first load; Settings has an Install button where the browser offers one and the Safari instructions elsewhere. For hosting: serve `sw.js` with `Cache-Control: no-cache` so updates are noticed
 - [x] (2026-12-10) Offline test: no network after the first load, reload, every screen opens from its own address, search works, editing works and is still there when back online, fonts saved, other sites' downloads untouched (`tests/pwa/offline.spec.ts`, run against the built app on port 5175)
 - [x] (2026-12-10) Update flow: a new version waits until the person chooses; a notice with Reload to update appears; the old saved copy is removed after the switch; no notice on the very first install (tested by changing the real worker file)
-- [ ] Backup reminder after N changes or N days without one (dismissible)
-- [ ] Message about browsers that may clear data (Safari) and a link to install the web app
+- [x] (2026-12-10) Backup reminder: after 5 changes (a glossary added, removed or created, a term added, edited or deleted, an update applied) with no backup in the last 14 days; Back up now or Remind me later (quiet for 14 days); shown on search, browse and glossaries, not on Settings; rules in `src/reminder.ts`
+- [x] (2026-12-10) Message about browsers that may clear data (Safari) with the Home Screen install steps, in Settings; Settings also shows storage status (kept or not promised, space used) with a button to ask the browser to keep the data; Help explains it
 - [ ] Share a glossary by file only (no link sharing in the first version)
 
 ## 6. Suggestions and ideas form
@@ -91,7 +91,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (2026-12-09: 156 browser tests so far: design gallery 19, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16, offline 11; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (2026-12-09: 171 browser tests so far: design gallery 19, search 19, glossaries 24, terms 13, browse 10, settings 12, backup 7, PIN 13, guide 12, import 16, offline 11, data protection 15; all in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
 - [ ] (gallery, dialog, menu, search, glossaries and the term dialogs pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small

@@ -23,6 +23,8 @@ export interface Prefs {
   textSize?: 'small' | 'normal' | 'large' | 'xlarge'
   locale?: string
   welcomeSeen?: boolean // the first-visit welcome was dismissed
+  changesSinceBackup?: number // edits to glossaries or terms since the last backup
+  reminderDismissedAt?: string // "Remind me later" on the backup reminder
   lastBackup?: string // when the last backup file was made (ISO time)
 }
 

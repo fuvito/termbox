@@ -54,8 +54,9 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web: PIN protection (section 4 of `docs/WEB-TASKLIST.md`): add a PIN with a recovery key, unlock, lock now, forgot PIN (recovery key, new PIN), remove protection; protected glossaries open from search, browse and the glossary list; stays unlocked until the tab or browser is closed; 7 unit tests, 13 browser tests incl. accessibility
 - [x] (2026-12-10) Web: About, Help and first-visit welcome (section 3 and 4 of `docs/WEB-TASKLIST.md`): About screen (version, licence, links, credits), Help page (user guide content, keyboard, CSV columns), three-step welcome that can be dismissed and reopened, inline help for PIN and CSV columns, About and Help in the More menu; 12 browser tests incl. accessibility
 - [x] (2026-12-10) Web: import by link (`#/import?url=...`, section 4 of `docs/WEB-TASKLIST.md`): shows the address and asks before downloading, already-have check, errors, then opens the glossary; 16 browser tests incl. accessibility. The landing site's buttons can now link to it
-- [ ] Web: installable and offline (section 5 of `docs/WEB-TASKLIST.md`): done 2026-12-10: manifest and icons, service worker scoped to `/termbox/web/`, offline after the first load, update notice, install button; still to do: backup reminder, storage status and the Safari data-clearing message
+- [x] (2026-12-10) Web: installable and offline (section 5 of `docs/WEB-TASKLIST.md`): manifest and icons, service worker scoped to `/termbox/web/`, offline after the first load, update notice, install button; 11 browser tests on the built app
 - [x] (2026-12-10) Web: put the TermBox icon in the header just before "TermBox on the web" so the brand looks clickable (icon plus name is one link, highlights on hover; 1 browser test)
+- [x] (2026-12-10) Web: protect people's data (section 5 of `docs/WEB-TASKLIST.md`): backup reminder, storage status in Settings, Safari data-clearing message with install steps; 7 unit tests, 15 browser tests incl. accessibility
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

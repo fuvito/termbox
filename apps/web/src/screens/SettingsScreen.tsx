@@ -1,9 +1,11 @@
 import { BackupError } from '@termbox/core/backup'
 import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack } from '@termbox/core/i18n'
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { isSafari } from '../browser'
 import { useT } from '../i18n'
 import type { InstallState } from '../pwa'
 import type { TextSize, ThemePref } from '../settings'
+import { formatBytes, requestPersistence, type StorageStatus, storageStatus } from '../storage/persist'
 import { Button, Card, Dialog, Segmented, TextField, useToast } from '../ui'
 import type { GlossaryActions } from '../useLibrary'
 import type { PrefsActions, PrefsState } from '../usePrefs'
@@ -29,6 +31,11 @@ export function SettingsScreen({
   const selectId = useId()
   const fileRef = useRef<HTMLInputElement>(null)
   const backupRef = useRef<HTMLInputElement>(null)
+  const [storage, setStorage] = useState<StorageStatus | null>(null)
+  const [askDenied, setAskDenied] = useState(false)
+  useEffect(() => {
+    void storageStatus(navigator.storage).then(setStorage)
+  }, [])
   const [backupError, setBackupError] = useState<string | null>(null)
   const [pending, setPending] = useState<{ strings: Record<string, string>; code: string } | null>(null)
   const [replace, setReplace] = useState(false)
@@ -170,6 +177,46 @@ export function SettingsScreen({
                 </li>
               ))}
             </ul>
+          )}
+        </div>
+      </Card>
+
+      <Card>
+        <div className="tb-stack">
+          <h2 className="tb-h2">{t('storage.title')}</h2>
+          <p data-testid="storage-state">
+            {storage === null
+              ? ''
+              : storage.persisted === true
+                ? t('storage.kept')
+                : storage.persisted === false
+                  ? t('storage.maybeCleared')
+                  : t('storage.unknown')}
+          </p>
+          {storage?.usedBytes != null && storage.quotaBytes != null && (
+            <p className="tb-small tb-muted">
+              {t('storage.used', { used: formatBytes(storage.usedBytes), quota: formatBytes(storage.quotaBytes) })}
+            </p>
+          )}
+          {storage?.persisted === false && (
+            <div>
+              <Button
+                onClick={() =>
+                  void requestPersistence(navigator.storage).then(async granted => {
+                    setAskDenied(!granted)
+                    setStorage(await storageStatus(navigator.storage))
+                  })
+                }
+              >
+                {t('storage.ask')}
+              </Button>
+            </div>
+          )}
+          {askDenied && <p className="tb-small tb-muted">{t('storage.askDenied')}</p>}
+          {isSafari(navigator.userAgent) && !app.installed && (
+            <p role="note" className="tb-note" data-testid="safari-note">
+              {t('storage.safari')}
+            </p>
           )}
         </div>
       </Card>

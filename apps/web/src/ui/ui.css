@@ -280,3 +280,6 @@ select.tb-field__input { appearance: auto; }
 .tb-importaddress { display: grid; gap: var(--tb-space-1); overflow-wrap: anywhere; padding: var(--tb-space-3); background: var(--tb-bg); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md); }
 
 .tb-updatebar { display: flex; flex-wrap: wrap; gap: var(--tb-space-3); align-items: center; justify-content: center; padding: var(--tb-space-3) var(--tb-space-4); background: var(--tb-tag); color: var(--tb-tag-text); border-bottom: 1px solid var(--tb-border); font-weight: 600; }
+
+.tb-reminder { border-color: var(--tb-warn); margin-bottom: var(--tb-space-4); }
+.tb-note { padding: var(--tb-space-3); border-left: 4px solid var(--tb-warn); background: var(--tb-bg); border-radius: var(--tb-radius-md); }

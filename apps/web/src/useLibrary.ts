@@ -77,13 +77,16 @@ function saveFile(filename: string, mime: string, text: string) {
 }
 
 // The glossaries on this device, the terms of the active one, and what can be done to them.
-export function useLibrary() {
+export function useLibrary(onChange?: () => void) {
   const [library, setLibrary] = useState<Library | null>(null)
   const [terms, setTerms] = useState<TermEntry[]>([])
   const [unlocked, setUnlocked] = useState<string[]>([])
   const [failed, setFailed] = useState(false)
   const latest: RefObject<Library | null> = useRef(null)
   latest.current = library
+  const changed = useRef(onChange)
+  changed.current = onChange
+  const touch = () => changed.current?.() // counts toward the backup reminder
 
   useEffect(() => {
     boot().then(async lib => {
@@ -115,6 +118,7 @@ export function useLibrary() {
       const text = await file.text()
       const { library: next, source } = await addFromText(store, current(), text, file.name, { fallbackName })
       setLibrary(next)
+      touch()
       return source
     },
     async addAddress(address, fallbackName) {
@@ -126,15 +130,18 @@ export function useLibrary() {
         fallbackName,
       })
       setLibrary(next)
+      touch()
       return source
     },
     async create(name, fallbackName) {
       const { library: next, source } = await createEmpty(store, current(), name, fallbackName)
       setLibrary(next)
+      touch()
       return source
     },
     async remove(id) {
       setLibrary(await removeSource(store, current(), id))
+      touch()
     },
     async checkUpdate(id) {
       const source = current().sources.find(s => s.id === id)
@@ -145,16 +152,19 @@ export function useLibrary() {
         changes,
         apply: async () => {
           setLibrary(await applyUpdate(store, current(), id, fresh))
+          touch()
         },
       }
     },
     async saveTerm(sourceId, draft, termId) {
       const { library: next, term } = await saveTerm(store, current(), sourceId, draft, termId)
       setLibrary(next)
+      touch()
       return term
     },
     async deleteTerm(sourceId, termId) {
       setLibrary(await deleteTerm(store, current(), sourceId, termId))
+      touch()
     },
     async backup() {
       const b = await makeBackup(store, current())

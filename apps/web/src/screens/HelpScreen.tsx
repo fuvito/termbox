@@ -72,7 +72,7 @@ PCR,A technique used to amplify segments of DNA`}</pre>
     title: 'Your data and backups',
     body: (
       <>
-        <p>Everything stays in this browser on this device. Nothing is sent anywhere. That also means clearing the site data, or switching browser or device, loses your glossaries unless you made a backup.</p>
+        <p>Everything stays in this browser on this device. Nothing is sent anywhere. That also means clearing the site data, or switching browser or device, loses your glossaries unless you made a backup. TermBox asks the browser to keep the data, and Settings shows whether it agreed. Safari may delete the data of sites you have not opened for about a week; installing TermBox to the Home Screen or keeping a backup protects you. After several changes without a recent backup, TermBox reminds you.</p>
         <p><strong>Settings → Back up library</strong> saves one file with all your glossaries. <strong>Restore from backup</strong> adds the glossaries in a file that you do not have yet and never changes what you have. The same file works in the iPhone app. Glossaries without a PIN are readable text in the backup, so keep it safe; protected ones stay encrypted. You can also download a single glossary as CSV or JSON from its download button.</p>
       </>
     ),

@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { DesignGallery } from './DesignGallery'
 import { I18nProvider, useT } from './i18n'
 import { useAppUpdate, useInstall } from './pwa'
+import { backupReminderDue } from './reminder'
 import { parseHash, type Route } from './route'
 import { Shell } from './Shell'
 import { AboutScreen } from './screens/AboutScreen'
+import { BackupReminder } from './screens/BackupReminder'
 import { BrowseScreen } from './screens/BrowseScreen'
 import { GlossariesScreen } from './screens/GlossariesScreen'
 import { HelpScreen } from './screens/HelpScreen'
@@ -32,7 +34,7 @@ export function App() {
 function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: PrefsActions }) {
   const t = useT()
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash))
-  const { library, terms, unlocked, failed, actions, pin } = useLibrary()
+  const { library, terms, unlocked, failed, actions, pin } = useLibrary(prefActions.countChange)
   const applyUpdate = useAppUpdate()
   const install = useInstall()
 
@@ -42,6 +44,10 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
 
+  const reminder =
+    prefs.ready &&
+    ['search', 'browse', 'glossaries'].includes(route.name) &&
+    backupReminderDue({ changes: prefs.changes, lastBackup: prefs.lastBackup, dismissedAt: prefs.reminderDismissedAt })
   const dark = resolveTheme(prefs.theme, systemTheme() === 'dark') === 'dark'
   return (
     <Shell
@@ -58,6 +64,16 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
         { label: 'Design gallery', icon: 'sliders', onSelect: () => { window.location.hash = '#/design' } },
       ]}
     >
+      {reminder && (
+        <BackupReminder
+          changes={prefs.changes}
+          neverBackedUp={prefs.lastBackup === null}
+          onBackup={() => {
+            void actions.backup().then(() => prefActions.markBackup())
+          }}
+          onLater={prefActions.dismissReminder}
+        />
+      )}
       {failed ? (
         <Card>
           <p role="alert">Could not open the glossary storage in this browser.</p>

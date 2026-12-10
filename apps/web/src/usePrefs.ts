@@ -11,6 +11,8 @@ export interface PrefsState {
   packs: LangPacks
   lastBackup: string | null
   welcomeSeen: boolean
+  changes: number // edits since the last backup
+  reminderDismissedAt: string | null
   ready: boolean // the saved choices have been read
 }
 
@@ -22,9 +24,11 @@ export interface PrefsActions {
   removePack: (code: string) => void
   markBackup: () => void
   setWelcomeSeen: (seen: boolean) => void
+  countChange: () => void
+  dismissReminder: () => void
 }
 
-const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null, welcomeSeen: true, ready: false }
+const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null, welcomeSeen: true, changes: 0, reminderDismissedAt: null, ready: false }
 
 // Display and language choices: loaded once, applied to the page as they change, and saved.
 // Needs a browser, so it is covered by the browser tests rather than unit tests.
@@ -44,6 +48,8 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
         packs,
         lastBackup: p.lastBackup ?? null,
         welcomeSeen: p.welcomeSeen ?? false,
+        changes: p.changesSinceBackup ?? 0,
+        reminderDismissedAt: p.reminderDismissedAt ?? null,
         ready: true,
       })
     })
@@ -97,8 +103,19 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
     }, []),
     markBackup: useCallback(() => {
       const lastBackup = new Date().toISOString()
-      setPrefs(p => ({ ...p, lastBackup }))
-      void store.setPrefs({ lastBackup })
+      setPrefs(p => ({ ...p, lastBackup, changes: 0, reminderDismissedAt: null }))
+      void store.setPrefs({ lastBackup, changesSinceBackup: 0, reminderDismissedAt: undefined })
+    }, []),
+    countChange: useCallback(() => {
+      const changes = current.current.changes + 1
+      current.current = { ...current.current, changes } // two quick changes must both count
+      setPrefs(p => ({ ...p, changes }))
+      void store.setPrefs({ changesSinceBackup: changes })
+    }, []),
+    dismissReminder: useCallback(() => {
+      const reminderDismissedAt = new Date().toISOString()
+      setPrefs(p => ({ ...p, reminderDismissedAt }))
+      void store.setPrefs({ reminderDismissedAt })
     }, []),
   }
   return { prefs, actions }

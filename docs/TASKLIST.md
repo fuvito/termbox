@@ -39,6 +39,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-09) Record the next phase (web version) in `docs/WEB-VERSION.md`
 - [x] (2026-12-09) Note that the Safari resubmission (video, reply, Notes) is the owner's to do later, when there is time
 - [x] (2026-12-09) Add "Where the code lives" to `docs/WEB-VERSION.md`: free web version in `apps/web`, anything private in a separate repository
+- [x] (2026-12-09) Create the web version tasklist: `docs/WEB-TASKLIST.md` (same functions as the extension, a clearer and better-looking design)
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

@@ -1,0 +1,129 @@
+# TermBox web version — tasklist
+
+Created 2026-12-09. Plan: `docs/WEB-BRIEF.md` (local-first, no server, no accounts in the first version) and `docs/WEB-VERSION.md` (ideas). Address: `fuatyazar.com/termbox/web`, `apps/web` in this repository.
+
+Tick a box when it is done and add the date. New requests go in `docs/TASKLIST.md` first (project rule); this file holds the detailed web steps.
+
+**Goal:** the same functions as the extension, in a design that is clearer, more consistent, self-explanatory and better looking. Same brand and the same colours, a bigger canvas.
+
+---
+
+## 0. Decisions to confirm first
+
+- [ ] Owner confirms `docs/WEB-BRIEF.md` (audience, scope, local-first)
+- [ ] How suggestions arrive: outside form service, email, or GitHub issues (see brief, "Open questions")
+- [ ] UI library: plain React with the shared tokens, or add a small component library (recommendation: plain React and CSS variables built from `packages/core/src/tokens.ts`, no CSS framework, as in the extension)
+- [ ] Router: hash-based (`#/glossaries`), so refresh works on static hosting (recommended)
+- [ ] Name shown on the page and for the installed app: "TermBox"
+
+## 1. Foundation
+
+- [ ] Create `apps/web` as an npm workspace (`@termbox/web`): Vite, React, TypeScript, same lint (`biome`) and test setup as the extension
+- [ ] Vite `base` set to `/termbox/web/`; build output is plain static files
+- [ ] Root scripts: `npm run web` (dev server), `npm run build:web`, and include the web app in `npm run check` (lint, typecheck, unit tests, end-to-end tests)
+- [ ] `index.html` has `noindex` while testing (remove at launch)
+- [ ] Content-security rules suitable for a static page (no inline scripts if avoidable)
+
+## 2. Storage and shared code
+
+- [ ] Put storage behind one interface (`getSources`, `setSources`, `getTerms`, `setTerms`, secure terms, active source, preferences), as in `apps/extension/src/storage.ts`; the extension keeps `chrome.storage`, the web uses IndexedDB
+- [ ] Prefix every key, because the origin (`www.fuatyazar.com`) is shared with other pages
+- [ ] Reuse `packages/core` for CSV and JSON parsing, import, search and ranking, browse, edit, crypto and PIN, backup, labels, i18n and locales, highlight, link, refresh, tokens and icons. Nothing new in `core` that touches the DOM or the server
+- [ ] Ask the browser to keep the data (`navigator.storage.persist()`), and show the result in Settings
+- [ ] Show storage used and available in Settings
+- [ ] First launch loads the five built-in glossaries (same as the app), AI / ML active
+- [ ] Tests for the storage adapter (same cases as `storage.test.ts`), including a large glossary
+
+## 3. Design system (look and feel)
+
+Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, the icon set, the pill tags, highlighted matches, 4.5:1 contrast, visible focus. Improve: layout, spacing, clarity and first-time guidance.
+
+- [ ] Write a one-page design guide for the web (`docs/WEB-DESIGN.md`): layout grid, type scale, spacing, components, states, voice of the text
+- [ ] Responsive layout: phone, tablet, desktop. On desktop, a two-column view (list of results on the left, term detail on the right) instead of a narrow popup
+- [ ] Header: logo, the search box as the centre of the page, glossary picker, and the same three actions as the extension (Browse A-Z, Glossaries, More)
+- [ ] One set of components (button, icon button, input, tag, card, dialog, toast, menu, tabs) used everywhere; no one-off styles
+- [ ] Every icon-only button has a visible tooltip and an accessible name
+- [ ] Empty states say what to do next ("No glossary yet: add one or use a built-in one")
+- [ ] First-visit welcome: three short steps (search, add your own, back up), easy to dismiss and to reopen from Help
+- [ ] Inline help text where a choice is not obvious (PIN, "check for updates", CSV columns); a Help page with the user guide content
+- [ ] Dark mode that starts from the system setting, with a choice in the menu (as in the extension)
+- [ ] Text size setting, and a layout that still works at 200% zoom
+- [ ] Motion kept small and respectful of "reduce motion"
+- [ ] Design review on real phone, tablet and laptop, light and dark
+
+## 4. Features (same functions as the extension)
+
+- [ ] **Search** as you type, Term and Definition modes, same ranking, accent- and case-insensitive, highlighted matches, result count announced, clear button
+- [ ] **Result and term detail:** term, full form, definition, domain tag, aliases, source, author credit; copy definition with "Copied" feedback
+- [ ] **Browse A-Z** with letter headers and quick jump
+- [ ] **Add, edit and delete a term**; duplicate-ID safety as fixed in 1.1.0
+- [ ] **Glossaries screen:** list, active glossary, "All glossaries", term counts, last loaded time
+- [ ] **Add a glossary:** from a CSV or JSON file (button and drag and drop), from a source pack, from a web address, create an empty glossary
+- [ ] **Check for updates** on a glossary loaded from a web address
+- [ ] **Export** any glossary to CSV or JSON
+- [ ] **PIN protection:** set, lock, unlock, remove; auto-lock; forgotten-PIN wording as in the user guide
+- [ ] **Backup and restore** of the whole library (same file as the iPhone app where possible)
+- [ ] **Languages:** the 12 built-in languages and installing a language pack from a JSON file
+- [ ] **Display settings:** dark mode, text size
+- [ ] **About:** version, licence, privacy link, author credits
+- [ ] Keyboard: `/` focuses search, arrow keys move through results, Enter opens, Esc closes dialogs; all documented in Help
+- [ ] **Import by link:** `#/import?url=...` opens the import screen (the web equivalent of `termbox://import`), so the landing site's glossary buttons can offer "Open in TermBox on the web"
+
+## 5. Web-specific work
+
+- [ ] **Web address import and CORS:** a web page can only fetch addresses that allow it (the extension could fetch any). Raw GitHub files work. Show a clear message when a site blocks it, and offer "download the file and add it from your device"
+- [ ] Installable web app (PWA): manifest, icons, service worker with scope `/termbox/web/`, works offline after the first load
+- [ ] Offline test: airplane mode after first load, reload, search works
+- [ ] Update flow: when a new version is available, tell the user (no silent breakage)
+- [ ] Backup reminder after N changes or N days without one (dismissible)
+- [ ] Message about browsers that may clear data (Safari) and a link to install the web app
+- [ ] Share a glossary by file only (no link sharing in the first version)
+
+## 6. Suggestions and ideas form
+
+- [ ] Choose the channel (see section 0) and build a form: type (new term, correction, idea), glossary, text, optional contact
+- [ ] Say next to the form where the text goes and that nothing else is sent
+- [ ] Protect against spam without tracking (a hidden field or a simple check)
+- [ ] Add the outside service to `PRIVACY.md`
+
+## 7. Quality
+
+- [ ] Unit tests for every new module; `npm run check` passes
+- [ ] End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
+- [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
+- [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small
+- [ ] Storage test: fill to the browser limit and check the error message; clear data and check the app recovers cleanly
+- [ ] Round trip: export from the web, open in the extension and the iPhone app, and the other way round
+
+## 8. Documents and legal
+
+- [ ] `PRIVACY.md`: add the web version (data stays in the browser; the only outside contact is a web address the user loads and the suggestions form)
+- [ ] `TERMS.md`: add the web version
+- [ ] `USER-GUIDE.md`: add "On the web" notes next to "On a computer / On iPhone", and a row in the platform table
+- [ ] `README.md`: platform table
+- [ ] `CHANGELOG.md`: user-facing entry at release
+- [ ] Landing page (`fuat-landing`): "Open TermBox on the web" button; add a web option next to "Add to TermBox" on the glossary pages (after the web import link works)
+
+## 9. Hosting at fuatyazar.com/termbox/web
+
+- [ ] Script in this repository: build `apps/web` and copy to `fuat-landing/public/termbox/web/`
+- [ ] Landing repository: rewrite `/termbox/web` to `/termbox/web/index.html` in `next.config.mjs`
+- [ ] Check the page, the service worker scope, the manifest and the icons at the real address
+- [ ] Later: let the landing build fetch and build `apps/web` itself, so built files are not committed
+
+## 10. Release
+
+- [ ] Remove `noindex`, add the site to the sitemap and the landing page
+- [ ] Final check on every browser in section 7
+- [ ] Tag the release and write the changelog entry
+- [ ] Watch for questions about sync or sharing before deciding on stage 2 (accounts and sync, see the brief)
+
+---
+
+## Risks to watch
+
+- Browser storage can be cleared by the user or the browser; backup is the safety net
+- Web address import is limited by CORS
+- One origin (`www.fuatyazar.com`) is shared with the landing site; prefix keys and avoid collisions
+- The extension screens are in one large file (`popup.tsx`); copy ideas, not the file, and share logic through `packages/core`

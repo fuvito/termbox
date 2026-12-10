@@ -105,7 +105,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [x] (2026-12-10) `USER-GUIDE.md`: Web row, "On the web" notes in sections 1, 4, 5, 7, 8, 9 and a new "keeping your glossaries safe" part
 - [x] (2026-12-10) `README.md`: platform table (Web: coming soon)
 - [ ] (2026-12-10: entry written under Unreleased; set the date and version at release) `CHANGELOG.md`: user-facing entry at release
-- [ ] Landing page (`fuat-landing`): "Open TermBox on the web" button; add a web option next to "Add to TermBox" on the glossary pages (after the web import link works)
+- [x] (2026-12-10, committed in `fuat-landing`, not pushed) Landing page (`fuat-landing`): "Open TermBox on the web" button (hero and bottom call to action) and "Add on the web" on every glossary, both hidden until `webAppReleased` is set to true in `src/content/termbox-glossaries.json` (`?app=preview` shows them for testing); checked on the built site, the link opens the web import confirmation
 
 ## 9. Hosting at fuatyazar.com/termbox/web
 

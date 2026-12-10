@@ -1,26 +1,16 @@
-import { BUILTIN_STRINGS, createT, type TFunc } from '@termbox/core/i18n'
 import { plainLabel } from '@termbox/core/labels'
-import { createContext, type ReactNode, useContext, useMemo } from 'react'
-import type { LangPacks } from './storage/store'
+import en from '@termbox/core/locales/en'
+import { createTranslator, type TFunc } from '@termbox/core/translate'
+import { createContext, useContext } from 'react'
 import { WEB_STRINGS } from './strings'
 
-// The same translations as the extension and the app (packages/core/src/locales), plus any language
-// packs the person installed. Text a language does not have falls back to English.
-const withWeb = (locale: string, packs: LangPacks = {}) => ({
-  ...WEB_STRINGS,
-  ...BUILTIN_STRINGS.en,
-  ...(packs[locale] ?? BUILTIN_STRINGS[locale] ?? {}),
-})
-const ENGLISH = createT(withWeb('en'))
+// Reading translations (the part every page needs). The provider that holds all languages is in
+// I18nProvider.tsx, so the embeddable page can leave the other languages out.
+const ENGLISH_STRINGS: Record<string, string> = { ...WEB_STRINGS, ...en }
 
-const Ctx = createContext<TFunc>(ENGLISH)
-
-export function I18nProvider({ locale = 'en', packs, children }: { locale?: string; packs?: LangPacks; children: ReactNode }) {
-  const t = useMemo(() => createT(withWeb(locale, packs)), [locale, packs])
-  return <Ctx.Provider value={t}>{children}</Ctx.Provider>
-}
-
-export const useT = () => useContext(Ctx)
+export const ENGLISH: TFunc = createTranslator(ENGLISH_STRINGS, en)
+export const I18nContext = createContext<TFunc>(ENGLISH)
+export const useT = () => useContext(I18nContext)
 
 // Some shared labels start with a symbol ("✏ Edit", "✓ Copied"). Buttons here have real icons.
 export const plain = plainLabel

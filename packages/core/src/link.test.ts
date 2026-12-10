@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildShareLink, checkContent, decodeLinkSource, findExistingSource, LinkError, rewriteImportLink, parseSourceUrl, sourceFileName } from './link'
+import { buildShareLink, checkContent, decodeLinkSource, findExistingSource, LinkError, parseSourceUrl, rewriteImportLink, sourceFileName } from './link'
 import type { GlossarySource } from './types'
 
 describe('parseSourceUrl', () => {

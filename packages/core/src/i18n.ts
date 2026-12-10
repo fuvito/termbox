@@ -10,6 +10,7 @@ import sw from './locales/sw'
 import tr from './locales/tr'
 import vi from './locales/vi'
 import zh from './locales/zh'
+import { createTranslator, type TFunc } from './translate'
 
 export type Locale = string
 
@@ -36,7 +37,7 @@ export function normalizeLangCode(input: string): string {
   return clean.slice(0, 3).padEnd(3, '#')
 }
 
-export type TFunc = (key: string, vars?: Record<string, string | number>) => string
+export type { TFunc } from './translate'
 
 // Reads a language pack file. Only text entries are kept.
 export function parseLanguagePack(text: string): { strings: Strings; suggestedCode: string } {
@@ -50,10 +51,5 @@ export function parseLanguagePack(text: string): { strings: Strings; suggestedCo
 }
 
 export function createT(strings: Strings): TFunc {
-  const fallback = BUILTIN_STRINGS.en
-  return (key, vars) => {
-    const template = strings[key] ?? fallback[key] ?? key
-    if (!vars) return template
-    return template.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`))
-  }
+  return createTranslator(strings, BUILTIN_STRINGS.en)
 }

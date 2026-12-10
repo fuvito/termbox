@@ -68,6 +68,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [ ] Landing: refresh the copied web app, push `fuat-landing` and sync the production fork to deploy (you asked for it 2026-12-10)
 - [x] (2026-12-10) Web design review (section 7 of `docs/WEB-TASKLIST.md`): screenshots at three widths in light and dark reviewed; polish: grouped row buttons on phones, welcome card gap, two-column Settings on wide screens, link buttons not underlined. Owner: desktop and phone look good
 - [x] (2026-12-10) npm package `@termbox/search` (packages/search): search, import and ranking only (no encryption, backup, storage), built from the shared core source; README, test on the built output, dry-run pack 6.9 kB. Published by the owner as 0.1.0; clean install and import checked in Node and under node16 module resolution; library section added to USER-GUIDE (17) and README
+- [x] (2026-12-10) Embed loads only the chosen language: shared script 107 kB to 80 kB gzipped (about 3 kB per language), test that only one language file is fetched
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { backupFileName, BackupError, createBackup, mergeBackup, parseBackup } from './backup'
+import { BackupError, backupFileName, createBackup, mergeBackup, parseBackup } from './backup'
 import type { GlossarySource, TermEntry } from './types'
 
 const source = (id: string, name: string, secured = false): GlossarySource => ({

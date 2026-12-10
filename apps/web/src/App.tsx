@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DesignGallery } from './DesignGallery'
-import { I18nProvider, useT } from './i18n'
+import { I18nProvider } from './I18nProvider'
+import { useT } from './i18n'
 import { useAppUpdate, useInstall } from './pwa'
 import { backupReminderDue } from './reminder'
 import { parseHash, type Route } from './route'

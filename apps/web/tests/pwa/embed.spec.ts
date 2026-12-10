@@ -37,8 +37,23 @@ test('the embed page does not carry the app’s storage, backup or PIN code', as
   for (const marker of ['termbox_prefs', 'termbox_langpacks', 'AES-GCM', 'indexedDB', 'serviceWorker']) {
     expect(all.includes(marker), marker).toBe(false)
   }
-  // React, the shared texts and the code of the result list: about 350 KB before compression
-  expect(all.length).toBeLessThan(450_000)
+  // React and the code of the result list: about 260 KB before compression (the texts of one language load separately)
+  expect(all.length).toBeLessThan(300_000)
+})
+
+test('the embed loads only the language it shows', async ({ page }) => {
+  await page.route('https://glossaries.example.com/**', r =>
+    r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'text/csv' }, body: GLOSSARY }),
+  )
+  const scripts: string[] = []
+  page.on('request', r => {
+    if (r.url().endsWith('.js')) scripts.push(r.url().split('/').pop() ?? '')
+  })
+  await page.goto(`${EMBED}&lang=de`)
+  await expect(page.getByRole('searchbox')).toHaveAttribute('placeholder', /Begriffe/i)
+  const languages = scripts.filter(f => /^(de|es|fr|ja|ko|pt|rw|sw|tr|vi|zh)-/.test(f))
+  expect(languages).toHaveLength(1)
+  expect(languages[0]).toMatch(/^de-/)
 })
 
 test('offline, the embed address opens the embed page, not the app', async ({ page, context }) => {

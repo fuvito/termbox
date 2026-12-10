@@ -100,11 +100,11 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 
 ## 8. Documents and legal
 
-- [ ] `PRIVACY.md`: add the web version (data stays in the browser; the only outside contact is a web address the user loads and the suggestions form)
-- [ ] `TERMS.md`: add the web version
-- [ ] `USER-GUIDE.md`: add "On the web" notes next to "On a computer / On iPhone", and a row in the platform table
-- [ ] `README.md`: platform table
-- [ ] `CHANGELOG.md`: user-facing entry at release
+- [x] (2026-12-10) `PRIVACY.md`: web version added (what is stored where, loading the page, adding from an address, nothing else; suggestions are the person's own email, so no outside service)
+- [x] (2026-12-10) `TERMS.md`: web version added, with the backup responsibility
+- [x] (2026-12-10) `USER-GUIDE.md`: Web row, "On the web" notes in sections 1, 4, 5, 7, 8, 9 and a new "keeping your glossaries safe" part
+- [x] (2026-12-10) `README.md`: platform table (Web: coming soon)
+- [ ] (2026-12-10: entry written under Unreleased; set the date and version at release) `CHANGELOG.md`: user-facing entry at release
 - [ ] Landing page (`fuat-landing`): "Open TermBox on the web" button; add a web option next to "Add to TermBox" on the glossary pages (after the web import link works)
 
 ## 9. Hosting at fuatyazar.com/termbox/web

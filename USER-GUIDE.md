@@ -12,7 +12,7 @@ Most of this guide applies everywhere. Where the extension and the iPhone app di
 2. [Searching for a term](#2-searching-for-a-term)
 3. [Browsing all terms A–Z](#3-browsing-all-terms-az)
 4. [Adding a glossary from a file](#4-adding-a-glossary-from-a-file)
-5. [Adding a glossary from a web address (iPhone)](#5-adding-a-glossary-from-a-web-address-iphone)
+5. [Adding a glossary from a web address](#5-adding-a-glossary-from-a-web-address)
 6. [Creating a glossary and adding terms](#6-creating-a-glossary-and-adding-terms)
 7. [Managing glossaries](#7-managing-glossaries)
 8. [PIN protection](#8-pin-protection)
@@ -34,6 +34,7 @@ Most of this guide applies everywhere. Where the extension and the iPhone app di
 | Microsoft Edge | Available | Install from the same Chrome Web Store link; Edge may first ask you to allow extensions from other stores |
 | Firefox | Available | Open the [TermBox page on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/termbox/) and choose **Add to Firefox** |
 | Safari (Mac) | Coming soon | |
+| Web | Coming soon | Open <https://fuatyazar.com/termbox/web> in any current browser. Nothing to install; you can add it to your home screen or desktop from the page's **Install** button in Settings |
 | iPhone | Coming soon | |
 | Android | Later | |
 
@@ -44,6 +45,8 @@ Stores update at different times. If your buttons look different from this guide
 **On a computer:** click the **TermBox icon** in the browser toolbar. If you don't see it, open the **Extensions** button (a puzzle piece) in the toolbar and pin TermBox. In Safari, the extension is turned on under **Safari → Settings → Extensions**.
 
 **On iPhone:** tap the TermBox app.
+
+**On the web:** open the TermBox page. Your glossaries stay in that browser on that device, so use the same browser each time (see [On the web: keeping your glossaries safe](#on-the-web-keeping-your-glossaries-safe)).
 
 Five glossaries are already loaded: **AI / ML** (selected at first), **Biotest Diagnostics**, **Cybersecurity**, **Software Engineering & DevOps** and **Finance & Business Intelligence**. You can search straight away.
 
@@ -93,12 +96,13 @@ The glossary is saved on your device and works offline. If a glossary with the s
 
 - **On a computer:** in Firefox, a small separate window opens to pick the file.
 - **On iPhone:** you can pick files from the Files app, including iCloud Drive.
+- **On the web:** choose **Add from file** or drop a file onto the page.
 
 ---
 
-## 5. Adding a glossary from a web address (iPhone)
+## 5. Adding a glossary from a web address
 
-This is in the iPhone app only. In a browser, download the file and use **+ Add from file**.
+This works in the iPhone app and on the web. In the browser extensions, download the file and use **+ Add from file**. On the web, some sites do not allow other pages to read their files; if the download fails, save the file and add it from file instead.
 
 1. Open **Glossary Sources → + Add from URL**, or tap a `termbox://import?url=…` link
 2. Check the address the app shows, then confirm. Only `https` addresses, up to 5 MB
@@ -127,7 +131,7 @@ To add a term:
 
 - **Select:** open **Glossary Sources** and choose a glossary
 - **Search everything:** with more than one glossary, choose **All sources**. Each result then shows which glossary it came from
-- **Delete a glossary:** on a computer, use **✕** on its row; on iPhone, its **⋯** button, then **Delete source**. You are asked to confirm
+- **Delete a glossary:** on the web, use the **delete** button on its row; on a computer, use **✕** on its row; on iPhone, its **⋯** button, then **Delete source**. You are asked to confirm
 
 ---
 
@@ -146,7 +150,7 @@ A glossary can be protected with a PIN. While locked, its terms are encrypted (A
 
 Select the locked glossary and enter the PIN.
 
-- **On a computer:** it stays unlocked until you close the browser, or choose **Lock now**.
+- **On a computer and on the web:** it stays unlocked until you close the browser tab (web) or the browser (extension), or choose **Lock now**.
 - **On iPhone:** unlocking can take several seconds. It locks again when the app is closed, or after it has been in the background for the time chosen in **Settings** (immediately, 1, 5 or 15 minutes, or never; 5 by default). **Lock now** is also available.
 
 **Remove PIN protection** decrypts the glossary permanently.
@@ -163,12 +167,21 @@ Choose **Forgot PIN?**, enter your recovery key and set a new PIN.
 
 **Export one glossary** as CSV or JSON (unlock it first):
 
-- **On a computer:** use the **download** button on its row. A file is downloaded.
+- **On a computer and on the web:** use the **download** button on its row. A file is downloaded.
 - **On iPhone:** use its **⋯** button, then **CSV** or **JSON**, and choose where to send it from the share sheet.
 
-**Back up everything (iPhone):** **Settings → Back up library** saves one file. **Restore from backup** adds glossaries that are not already there and never overwrites. Glossaries without a PIN are readable text in the backup, so keep it somewhere safe; protected ones stay encrypted.
+**Back up everything (iPhone and web):** **Settings → Back up library** saves one file. **Restore from backup** adds glossaries that are not already there and never overwrites. Glossaries without a PIN are readable text in the backup, so keep it somewhere safe; protected ones stay encrypted.
 
 Your data is not synced between devices. To move a glossary, export it on one and add it on the other.
+
+### On the web: keeping your glossaries safe
+
+On the web your glossaries live only in your browser, on your device. TermBox helps you keep them:
+
+- **Backups.** After several changes without a recent backup, TermBox shows a reminder with **Back up now**. Settings shows when you last backed up.
+- **Storage.** Settings shows whether the browser promised to keep your data and how much space it uses. If it did not, use **Ask the browser to keep it**.
+- **Safari** may delete the data of sites you have not opened for about a week. Add TermBox to your Home Screen (**Share → Add to Home Screen**) or keep a recent backup.
+- **Clearing site data** in the browser removes your glossaries. Restore from a backup to get them back.
 
 ---
 

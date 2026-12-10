@@ -1,10 +1,10 @@
 # TermBox — Privacy Policy
 
-_Last updated: 2026-12-08_
+_Last updated: 2026-12-10_
 
 ## Summary
 
-TermBox does not collect, transmit, or share any personal data. Everything stays on your device. This policy covers the TermBox browser extensions (Chrome, Edge, Firefox and Safari) and the TermBox mobile apps (iOS and Android).
+TermBox does not collect, transmit, or share any personal data. Everything stays on your device. This policy covers the TermBox browser extensions (Chrome, Edge, Firefox and Safari), TermBox on the web (a web page you open in any browser) and the TermBox mobile apps (iOS and Android).
 
 ---
 
@@ -41,6 +41,34 @@ Choosing a result copies its definition to your clipboard. The extension never r
 |---|---|
 | `storage` | Save glossaries and preferences on your device |
 | Optional access to websites (`<all_urls>`, Chrome and Edge) | Reserved for a future feature that adds a glossary from a web address. Not requested when you install, and not used by the current version |
+
+## TermBox on the web
+
+TermBox on the web is a page at <https://fuatyazar.com/termbox/web>. It runs entirely in your browser.
+
+### Data stored on your device
+
+| Data | Where | How stored |
+|---|---|---|
+| Glossary terms (unprotected) | The browser's site storage (IndexedDB) for the TermBox page | Plain JSON |
+| Glossary terms (PIN-protected) | The same | AES-256-GCM encrypted |
+| Glossary names, term counts, load dates, the selected glossary | The same | Plain JSON |
+| PIN security data (salt, encrypted data key, recovery key hash) | The same | No plain PIN or key is stored |
+| Unlock key | The browser's session storage | Cleared when the tab closes |
+| Preferences (theme, text size, language, language packs), the date of your last backup and a count of changes since | The same site storage | Plain text |
+| Copy of the app itself, for offline use | The browser's cache, kept by a service worker | The page's own files |
+
+There is no TermBox server and no account. Clearing the site's data in your browser removes all of it, and glossaries you did not back up are lost. TermBox asks the browser to keep the data and shows, in Settings, whether it agreed.
+
+### Network requests
+
+- **Loading the page.** Opening TermBox on the web loads the page's files from fuatyazar.com, like any website. The site operator's web server may keep ordinary access logs. TermBox adds no analytics, cookies, tracking or third-party scripts, and the page tells the browser not to send a referrer. After the first visit the app works offline.
+- **Adding a glossary from a web address.** Only when you add a glossary from a web address, or open a TermBox link with one, the page asks you to confirm and then downloads from that address over `https`. That site receives the usual technical details of any web request, such as your IP address. TermBox itself receives nothing.
+- **Nothing else.** The page's content security policy allows no other outside scripts, styles, fonts, frames or forms.
+
+### Files, clipboard and suggestions
+
+Exports and backups are files your browser saves where you choose. Unprotected glossaries in a backup are readable text; protected ones stay encrypted. Choosing a result copies its definition to your clipboard; the page never reads the clipboard. The page asks for no device permissions such as location, camera or microphone. If you send a suggestion, it is an email from your own mail app to the address shown; TermBox does not send it for you.
 
 ## Mobile apps (iOS and Android)
 

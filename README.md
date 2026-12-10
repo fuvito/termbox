@@ -50,6 +50,7 @@ No accounts. No backend. No subscription. Works fully offline.
 | Edge | Available, from the Chrome Web Store |
 | Firefox | Available on Firefox Add-ons |
 | Safari (macOS) | Coming soon; can be built from source (see below) |
+| Web | Coming soon at fuatyazar.com/termbox/web: the same lookup in any current browser, works offline and can be installed as an app |
 | iPhone | Coming soon |
 | Android | Later |
 

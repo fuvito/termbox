@@ -45,7 +45,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [ ] Header: logo, the search box as the centre of the page, glossary picker, and the same three actions as the extension (Browse A-Z, Glossaries, More) (header with the three actions is built, `Shell.tsx`; the search box and glossary picker come with the search screen)
 - [x] (2026-12-09) One set of components (button, icon button, search field, segmented switch, tag, card, dialog, toast, menu, empty state) in `apps/web/src/ui/`, live gallery at `#/design`; use them for every screen, no one-off styles
 - [x] (2026-12-09) Every icon-only button has a visible tooltip (hover and keyboard focus) and an accessible name (`IconButton` requires a `label`; tested)
-- [ ] Empty states say what to do next ("No glossary yet: add one or use a built-in one") (the `EmptyState` component is built; each screen needs its own text)
+- [ ] (search screen done 2026-12-09: no glossaries, nothing typed yet, no results) Empty states say what to do next ("No glossary yet: add one or use a built-in one") (the `EmptyState` component is built; each screen needs its own text)
 - [ ] First-visit welcome: three short steps (search, add your own, back up), easy to dismiss and to reopen from Help
 - [ ] Inline help text where a choice is not obvious (PIN, "check for updates", CSV columns); a Help page with the user guide content
 - [x] (2026-12-09) Dark mode that starts from the system setting, with a choice in the More menu (as in the extension); remembering the choice comes with Settings
@@ -55,8 +55,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 
 ## 4. Features (same functions as the extension)
 
-- [ ] **Search** as you type, Term and Definition modes, same ranking, accent- and case-insensitive, highlighted matches, result count announced, clear button
-- [ ] **Result and term detail:** term, full form, definition, domain tag, aliases, source, author credit; copy definition with "Copied" feedback
+- [x] (2026-12-09) **Search** as you type, Term and Definition modes, same ranking (shared `rankTerms`), accent- and case-insensitive, highlighted matches, result count announced, clear button, "Show more", glossary picker with "All sources" (remembered), "Try" examples on the empty screen
+- [x] (2026-12-09) **Result and term detail:** term, full form, definition, domain tag, aliases and the alias that matched, source reference, glossary, author credit; Copy puts the definition on the clipboard and shows "Copied to clipboard". Two columns from 720 px, full-width view with Back on phones
 - [ ] **Browse A-Z** with letter headers and quick jump
 - [ ] **Add, edit and delete a term**; duplicate-ID safety as fixed in 1.1.0
 - [ ] **Glossaries screen:** list, active glossary, "All glossaries", term counts, last loaded time
@@ -68,7 +68,7 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 - [ ] **Languages:** the 12 built-in languages and installing a language pack from a JSON file
 - [ ] **Display settings:** dark mode, text size
 - [ ] **About:** version, licence, privacy link, author credits
-- [ ] Keyboard: `/` focuses search, arrow keys move through results, Enter opens, Esc closes dialogs; all documented in Help
+- [ ] (done 2026-12-09: `/` focuses search, arrow keys, Home and End move through results, Enter opens, ArrowUp from the first result returns to the box; dialogs and menus close with Esc) Keyboard: `/` focuses search, arrow keys move through results, Enter opens, Esc closes dialogs; all documented in Help (the Help page is still to do)
 - [ ] **Import by link:** `#/import?url=...` opens the import screen (the web equivalent of `termbox://import`), so the landing site's glossary buttons can offer "Open in TermBox on the web"
 
 ## 5. Web-specific work
@@ -91,8 +91,8 @@ Keep: the brand blue (`#3B4BC8`), the light and dark palettes from `tokens.ts`, 
 ## 7. Quality
 
 - [ ] Unit tests for every new module; `npm run check` passes
-- [ ] (started 2026-12-09: Playwright and axe set up in `apps/web`, 18 tests on the design gallery, included in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
-- [ ] (gallery, dialog and menu pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
+- [ ] (2026-12-09: 37 browser tests so far, 18 on the design gallery and 19 on search, in `npm run check`) End-to-end tests (Playwright) for search, browse, add and edit, import, export, PIN, backup and restore, languages, dark mode
+- [ ] (gallery, dialog, menu and the search screen pass in light and dark, 2026-12-09) Accessibility tests (axe) in light and dark, on every screen and dialog; keyboard-only pass; screen reader pass (VoiceOver and NVDA)
 - [ ] Browser matrix: current Chrome, Edge, Firefox, Safari on a computer, and Safari and Chrome on a phone
 - [ ] Performance: a glossary with tens of thousands of terms searches without lag; first load is small
 - [ ] Storage test: fill to the browser limit and check the error message; clear data and check the app recovers cleanly

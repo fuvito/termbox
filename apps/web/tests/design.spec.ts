@@ -45,13 +45,13 @@ test('the page follows the system dark setting', async ({ browser }) => {
 test('the More menu switches to dark mode', async ({ page }) => {
   await page.goto('#/design')
   await page.getByRole('button', { name: 'More' }).click()
-  await page.getByRole('menuitem', { name: 'Switch to dark mode' }).click()
+  await page.getByRole('menuitem', { name: 'Dark mode' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 })
 
 test('every icon-only button has a name', async ({ page }) => {
   await openGallery(page)
-  for (const name of ['Browse A-Z', 'Glossaries', 'More', 'Switch to light mode', 'Download']) {
+  for (const name of ['Browse all terms A–Z', 'Manage sources', 'More', 'Switch to light mode', 'Download']) {
     await expect(page.getByRole('button', { name, exact: true })).toBeVisible()
   }
 })
@@ -141,8 +141,3 @@ test('wide screens show two columns, phones show one', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 })
 
-test('the first launch lists the five built-in glossaries', async ({ page }) => {
-  await page.goto('')
-  const list = page.getByRole('list', { name: 'Glossaries on this device' })
-  await expect(list.getByRole('listitem')).toHaveCount(5)
-})

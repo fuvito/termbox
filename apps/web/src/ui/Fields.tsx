@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { type KeyboardEventHandler, type Ref, useId } from 'react'
 import { Icon } from './Icon'
 
 export function SearchField({
@@ -7,12 +7,16 @@ export function SearchField({
   label,
   placeholder,
   clearLabel = 'Clear search',
+  inputRef,
+  onKeyDown,
 }: {
   value: string
   onChange: (v: string) => void
   label: string
   placeholder?: string
   clearLabel?: string
+  inputRef?: Ref<HTMLInputElement>
+  onKeyDown?: KeyboardEventHandler<HTMLInputElement>
 }) {
   return (
     <search className="tb-search">
@@ -21,6 +25,8 @@ export function SearchField({
       </span>
       <input
         type="search"
+        ref={inputRef}
+        onKeyDown={onKeyDown}
         className="tb-search__input"
         value={value}
         onChange={e => onChange(e.target.value)}

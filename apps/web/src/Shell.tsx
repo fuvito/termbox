@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useT } from './i18n'
 import { buildHash } from './route'
 import { Menu, type MenuItem, IconButton } from './ui'
 
@@ -10,6 +11,7 @@ export function Shell({
   children: ReactNode
   menuItems: MenuItem[]
 }) {
+  const t = useT()
   return (
     <>
       <header className="tb-header">
@@ -17,9 +19,9 @@ export function Shell({
           <a className="tb-header__brand" href={buildHash('search')}>
             TermBox<span className="tb-header__sub">on the web</span>
           </a>
-          <IconButton icon="list" label="Browse A-Z" tone="onBrand" onClick={() => { window.location.hash = buildHash('browse') }} />
-          <IconButton icon="book" label="Glossaries" tone="onBrand" onClick={() => { window.location.hash = buildHash('glossaries') }} />
-          <Menu label="More" icon="more" tone="onBrand" items={menuItems} />
+          <IconButton icon="list" label={t('header.browseAZ')} tone="onBrand" onClick={() => { window.location.hash = buildHash('browse') }} />
+          <IconButton icon="book" label={t('header.manageSources')} tone="onBrand" onClick={() => { window.location.hash = buildHash('glossaries') }} />
+          <Menu label={t('header.more')} icon="more" tone="onBrand" items={menuItems} />
         </div>
       </header>
       <main className="tb-page">{children}</main>

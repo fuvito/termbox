@@ -7,5 +7,5 @@ import { ensureDefaults } from './storage/defaults'
 export async function boot() {
   await requestPersistence(navigator.storage)
   await ensureDefaults(store, loadBundledCsv)
-  return store.getSources()
+  return { sources: await store.getSources(), activeId: await store.getActiveSourceId() }
 }

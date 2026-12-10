@@ -134,6 +134,7 @@ const en: Record<string, string> = {
   'search.copied': '✓ Copied to clipboard',
   'search.alsoKnownAs': 'Also known as: {aliases}',
   'search.sourceRef': 'Source: {ref}',
+  'search.glossary': 'Glossary',
   'search.allSources': 'All glossaries',
   'search.lockedTitle': '{name} is locked',
   'search.lockedBody': 'Enter the PIN to unlock and search this glossary.',

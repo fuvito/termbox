@@ -106,3 +106,43 @@ for (const dark of [false, true]) {
     })
   })
 }
+
+test.describe('the glossary picker above the search box', () => {
+  const picker = (page: Page) => page.getByRole('combobox', { name: 'Glossary' })
+
+  test('lists the glossaries, All glossaries and a way to manage them', async ({ page }) => {
+    await open(page, { second: true })
+    await expect(picker(page)).toHaveValue(A)
+    await expect(picker(page).locator('option')).toHaveText(['All glossaries (2)', 'Alpha', 'Beta', 'Manage glossaries…'])
+  })
+
+  test('choosing a glossary searches it straight away, without leaving the screen', async ({ page }) => {
+    await open(page, { second: true })
+    await box(page).fill('apix')
+    await expect(page.getByText('No results')).toBeVisible() // Alpha has no APIX
+    await picker(page).selectOption(B)
+    await expect(picker(page)).toHaveValue(B)
+    await expect(page.locator('li').first()).toContainText('APIX')
+    await expect(box(page)).toHaveValue('apix')
+  })
+
+  test('All glossaries searches both, and the choice is remembered', async ({ page }) => {
+    await open(page, { second: true })
+    await picker(page).selectOption('all')
+    await box(page).fill('api')
+    await expect(page.locator('li')).toHaveCount(2)
+    // saved like any other choice of glossary (the test page seeds its own start-up state, so read the store)
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('__termbox_termbox_prefs') ?? '{}').activeSourceId)).toBe('all')
+  })
+
+  test('the last entry opens the Glossaries screen and leaves the choice alone', async ({ page }) => {
+    await open(page, { second: true })
+    await picker(page).selectOption('__manage')
+    await expect(page.getByRole('heading', { level: 1, name: 'Glossaries' })).toBeFocused()
+  })
+
+  test('a single glossary has no All glossaries entry', async ({ page }) => {
+    await open(page)
+    await expect(picker(page).locator('option')).toHaveText(['Alpha', 'Manage glossaries…'])
+  })
+})

@@ -63,7 +63,7 @@ test.describe('search', () => {
 
   test('shows search input and source subtitle', async ({ page }) => {
     await expect(page.getByPlaceholder('Search terms…')).toBeVisible()
-    await expect(page.getByText('Test Glossary')).toBeVisible()
+    await expect(page.getByRole('combobox', { name: 'Glossary' })).toHaveValue(SID)
   })
 
   test('finds a term by name', async ({ page }) => {

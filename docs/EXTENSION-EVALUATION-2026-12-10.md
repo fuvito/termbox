@@ -136,7 +136,7 @@ Each fix ships with a test (the Playwright suite and the axe checks in `apps/ext
 - [x] Every text field on every screen has a visible keyboard focus (X8)
 - [ ] The Firefox import window uses the chosen language and theme (X9)
 - [x] Input borders reach 3:1 (X10)
-- [ ] The glossary button opens a list of glossaries (U1)
+- [x] The glossary button opens a list of glossaries (U1)
 - [ ] Glossary rows are labelled and Delete is clearly separate (U5)
 - [ ] Add-term form has a multi-line definition and does not hide the list (U6)
 - [ ] Backup and restore exist in the extension, or the owner decided against it
@@ -254,3 +254,5 @@ Done after 8.6 (X3 and X4): one `useModal` hook (`src/popup/useModal.ts`) gives 
 Done after X3/X4: **X8**. The focus style moved out of `SearchView` into one `<style>` in `App`, covering buttons, fields, selects, links and menu items on every screen (a `!important` outline beats the inline `outline: none`). Two tests in `tests/dialogs.spec.ts`, both failing on the old code. **X10** (input borders) is next; it changes a shared token, so the iPhone screens come first.
 
 Done: **X10**, with a **separate token** (owner decision 7 not needed): `fieldBorder` (light `#878f9c`, dark `#727b8a`; 3.12 to 4.15:1 against the page and card colours) is used only for the edge of text fields, in the extension (all 10 field styles), the web (search box and text fields) and the iPhone app (the search field and the shared `input` style, plus settings). `inputBorder` and `border` are unchanged, so buttons, chips and cards look the same as before. A contrast test in `packages/core/src/tokens.test.ts` and one on the real search field in `apps/extension/tests/dialogs.spec.ts`. The iPhone app was not run (typecheck only): look at the search, add-term, PIN and language-code screens in the simulator before release; the change is a darker grey outline on those fields.
+
+Done: **U1**. The pill above the search box is now a real `select` (accessible name "Glossary"): All glossaries with the term count (only when there are two or more), each glossary (a lock shows on protected ones), and **Manage glossaries…** as the last entry, which opens the full screen. Choosing a glossary searches it at once and keeps the typed query. Same pattern as the web's glossary picker. Five tests in `tests/fixes.spec.ts`, all failing on the old code. Next: U5 + U6 + Y3 (row menu and the add-term form).

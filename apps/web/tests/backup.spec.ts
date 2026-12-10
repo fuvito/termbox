@@ -68,6 +68,7 @@ test('a backup of a glossary made here, then restored after deleting it, has the
   await page.goto('#/glossaries')
   await rowAction(page, 'Mine', 'Delete glossary')
   await page.getByRole('dialog').getByRole('button', { name: 'Delete', exact: true }).click()
+  await expect(toast(page)).toContainText('Deleted “Mine”') // the deletion must be finished before restoring
   await page.goto('#/settings')
   await restoreFile(page, 'b.json', text)
   await expect(toast(page)).toContainText('Added: 1')

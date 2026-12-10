@@ -18,6 +18,7 @@ All notable changes to this project are documented here.
 - Browser extension: a long word with no spaces is wrapped in "No results", the page language follows the chosen language for screen readers, and the glossary badge and the lock icons are easier to see
 
 ### Changed
+- Browser extension: the glossary button above the search box is now a list: pick a glossary or **All glossaries** without leaving the search, or choose **Manage glossaries…**
 - Browser extension and iPhone: "sources" is now "glossaries" everywhere you see or hear it (for example **Glossaries**, **Manage glossaries**, **All glossaries**, **Delete glossary**); the Kinyarwanda and Kiswahili wording needs a native check
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
 

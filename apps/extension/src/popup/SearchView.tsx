@@ -5,7 +5,7 @@ import { BRAND } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocale } from '../locale'
-import { getSecureTerms, getSessionDek, getSources, getTerms, setSecureTerms, setSources, setTerms } from '../storage'
+import { getSecureTerms, getSessionDek, getSources, getTerms, setSecureTerms, setSources, setTerms, setActiveSourceId } from '../storage'
 import { HeaderMenu } from './HeaderMenu'
 import { LanguageModal } from './LanguageModal'
 import { Icon, Marked, type Prefs, RESULT_PAGE, type Theme } from './shared'
@@ -288,16 +288,37 @@ export function SearchView({
           {/* Search panel */}
           <div style={{ background: theme.surface, padding: '12px 14px', borderBottom: `1px solid ${theme.border}`, flexShrink: 0 }}>
             {activeSourceLabel && (
-              <button type="button" onClick={onOpenSources} aria-label={activeSourceLabel}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 6, maxWidth: '100%', marginBottom: 10, padding: '4px 10px',
-                  border: `1px solid ${theme.border}`, borderRadius: 999, background: theme.bg, color: theme.secondary,
-                  fontSize: fs - 1, fontFamily: 'inherit', cursor: 'pointer',
-                }}>
-                <Icon name="book" size={13} />
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{activeSourceLabel}</span>
-                <Icon name="chevronDown" size={13} />
-              </button>
+              // A real list of glossaries: changing glossary is one choice here, not a trip to the
+              // Glossaries screen. The last entry opens that screen.
+              <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', maxWidth: '100%', marginBottom: 10 }}>
+                <span aria-hidden="true" style={{ position: 'absolute', left: 10, display: 'flex', pointerEvents: 'none', color: theme.secondary }}>
+                  <Icon name="book" size={13} />
+                </span>
+                <select
+                  value={activeSourceId === 'all' ? 'all' : (sources.find(s => s.id === activeSourceId)?.id ?? sources[0]?.id ?? '')}
+                  aria-label={t('search.glossary')}
+                  onChange={e => {
+                    const id = e.target.value
+                    if (id === '__manage') { onOpenSources(); return }
+                    void setActiveSourceId(id).then(onReload)
+                  }}
+                  style={{
+                    appearance: 'none', maxWidth: '100%', padding: '4px 28px 4px 28px',
+                    border: `1px solid ${theme.border}`, borderRadius: 999, background: theme.bg, color: theme.secondary,
+                    fontSize: fs - 1, fontFamily: 'inherit', cursor: 'pointer', textOverflow: 'ellipsis',
+                  }}>
+                  {sources.length > 1 && (
+                    <option value="all">{t('search.allSources')} ({sources.reduce((n, x) => n + x.termCount, 0)})</option>
+                  )}
+                  {sources.map(x => (
+                    <option key={x.id} value={x.id}>{x.secured ? '🔒 ' : ''}{x.name}</option>
+                  ))}
+                  <option value="__manage">{t('header.manageSources')}…</option>
+                </select>
+                <span aria-hidden="true" style={{ position: 'absolute', right: 9, display: 'flex', pointerEvents: 'none', color: theme.secondary }}>
+                  <Icon name="chevronDown" size={13} />
+                </span>
+              </div>
             )}
             <div className="tb-field" style={{
               display: 'flex', alignItems: 'center', gap: 8, height: 42, padding: '0 6px 0 12px', borderRadius: 12,

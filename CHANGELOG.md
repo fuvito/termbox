@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 - TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
 
 ### Changed
+- Browser extension and iPhone: "sources" is now "glossaries" everywhere you see or hear it (for example **Glossaries**, **Manage glossaries**, **All glossaries**, **Delete glossary**); the Kinyarwanda and Kiswahili wording needs a native check
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
 
 ## [Web 1.2.0] — 2026-12-10

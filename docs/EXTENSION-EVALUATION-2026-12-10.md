@@ -1,6 +1,6 @@
 # TermBox browser extension — evaluation: bugs, enhancements, UI/UX
 
-Written 2026-12-10, as a companion to `WEB-EVALUATION-2026-12-10.md`. Scope: **the browser extension only** (`apps/extension`, version 1.1.0: Chrome, Edge, Firefox and Safari builds share one popup). The iPhone app and Android are for a later pass. The goals are the same as for the web: consistency and clarity first, then a more modern look, plus bugs. This is a first pass: it has **not had a second review yet**, so treat every finding as "one person's reading" until it has.
+Written 2026-12-10, as a companion to `WEB-EVALUATION-2026-12-10.md`. Scope: **the browser extension only** (`apps/extension`, version 1.1.0: Chrome, Edge, Firefox and Safari builds share one popup). The iPhone app and Android are for a later pass. The goals are the same as for the web: consistency and clarity first, then a more modern look, plus bugs. This is a first pass; its second review is in **section 8** (what was confirmed, corrections, objections, additions, and a revised order).
 
 ## How this was done, and its limits
 
@@ -16,7 +16,7 @@ Written 2026-12-10, as a companion to `WEB-EVALUATION-2026-12-10.md`. Scope: **t
   - VoiceOver, NVDA and JAWS.
   - The full PIN flows (set up, recovery, forgot PIN) beyond opening the dialog.
   - Large glossaries.
-  - The Playwright suite (49 tests) and `npm run check`.
+  - The Playwright suite (49 tests) and `npm run check`. *(Second review: the suite has 60 tests and passes; see 8.2.)*
   - The Search screen in Vietnamese and Chinese, and every other screen in languages other than English.
   - The store listings and screenshots.
 - The screenshots were saved to a temporary folder, not the repository. Say if you want them added to `docs/`.
@@ -115,7 +115,7 @@ The popup is in good shape. It is clean and consistent, the same header and back
 1. **X1** (focus on open) with its test. It is the one most visitors will feel every day, and it is small.
 2. **X2** (storage errors), then **X5, X6, X7**: the silent failure, the cut-off message, the language tag and the two colours. One short pass, each with a test (add the two-glossary axe test for X7).
 3. **X3 and X4 together**: one dialog helper and focus on every screen change. Then **X8** (focus styles for every screen) and **X10** (input border), which share the same style block and token.
-4. **U1** (glossary menu) and **U5 + U6** (row menu and add-term form). Do U5 with the web and iPhone as one planned change (the web evaluation lists the same item as U2); the English words already say "glossary", so the web's W6 wording change does not apply here (`Visit source` and the internal "Source security data not found" are the only remaining places).
+4. **U1** (glossary menu) and **U5 + U6** (row menu and add-term form). Do U5 with the web and iPhone as one planned change (the web evaluation lists the same item as U2); the English words already say "glossary", so the web's W6 wording change does not apply here (`Visit source` and the internal "Source security data not found" are the only remaining places). *(Second review: this is out of date, see 8.2 item 1.)*
 5. The **backup** (M), the **keyboard shortcut** (S), and the decision on **Add from URL**.
 6. **X9** (Firefox importer window), **U2, U3, U4, U9**, and the code health items.
 7. Test what is still untested: install the build in Chrome, Edge, Firefox and Safari; a real quota; VoiceOver and NVDA; the Playwright suite and `npm run check`.
@@ -153,3 +153,71 @@ Each fix ships with a test (the Playwright suite and the axe checks in `apps/ext
 4. **Copy on open (U2):** keep as it is, make it a setting, or change the Copy button's meaning?
 5. **Look up selected text:** worth a new permission (`contextMenus`)?
 6. **A second review**, like the web evaluation had: someone should re-run each item above, especially X1 and X2, in an installed build before work starts.
+
+---
+
+## 8. Second review (2026-12-10)
+
+Reviewed by Claude the same day. Method: ran the popup on the dev server (`npm run serve`, Chromium, 360 × 420 and 700 px, the storage mock) and re-ran each bug, calculated the colour numbers again from `packages/core/src/tokens.ts`, read `storage.ts` and the import code in `popup.tsx`, and ran the extension's Playwright suite (60 tests, all passing). Like the first pass, it did **not** run an installed extension, Firefox or Safari.
+
+### 8.1 What was confirmed
+
+| ID | Verdict | Notes from this pass |
+|---|---|---|
+| X1 | **Confirmed** | After opening and waiting 1.2 s, focus is on `BODY` and typing "api" leaves the box empty. With a remembered search the box is empty in the dev run only because the first typing went nowhere, so the "text not selected" half is by code reading (`inputRef.current?.focus()` with no `select()`) |
+| X2 | **Confirmed by reading** | `storageSet` is `new Promise(resolve => chrome.storage.local.set(…, resolve))`: `lastError` is never read. `importFileContent` does `setSources` then `setTerms`, inside a `try` that only catches a rejection that can never happen. The same pattern is in `background.js` for the first install (check) |
+| X3 | **Confirmed** | Language dialog: focus stays on `BODY` after opening, and **Escape leaves the dialog open** (dialog count 1 before and after) |
+| X4 | **Confirmed** | After Glossaries, focus is on `BODY` and the document title stays "TermBox" |
+| X5 | **Confirmed** | The "No results for …" line is 879 px wide in a 360 px popup (`overflow-wrap: normal`). The popup clips it, so nothing scrolls, but the end is not readable |
+| X6 | **Confirmed** | `document.documentElement.lang` stays `en` |
+| X7 | **Confirmed, numbers reproduced** | Badge: muted on border 3.90:1 (light) and 4.06:1 (dark). Lock icons: orange `#f97316` on white **2.80:1**, green `#16a34a` **3.30:1**. In dark mode the same colours are fine (orange 5.24:1, green 4.45:1 on the surface), so the fix is for light mode only |
+| X8 | **Confirmed** | A focused add-term field has `outline: none` and no box shadow, so there is no visible focus. The New glossary field uses the browser's own ring (it has no `outline: none`), so the list in the document should say "add-term form, PIN fields, language-pack name", not "new-glossary name" |
+| X10 | **Confirmed** | 1.47:1 (light, on white), 1.94:1 (dark, on the surface) and 2.35:1 on the page background |
+| U5 | **Confirmed** | Four 29 × 27 px icon buttons per row, Delete directly after Download |
+| Other | Dead code | `showUrlInput`, `requestOriginPermission` and `hasOriginPermission` still have 6 references in `popup.tsx`, as stated |
+
+### 8.2 Corrections and objections
+
+1. **The wording note in 5.4 is out of date.** Since the evaluation was written, the shared English strings changed (web 1.1.0, committed `d9f3c3a`): the extension now says **Glossaries** (was "Glossary Sources"), **Manage glossaries**, **All glossaries**, **Delete glossary**, **Unlock glossary** and the 11 translations changed too. The extension's tests were updated. This is **not in an extension release yet**, and the changelog entry sits under Web 1.1.0, so the next extension release (1.1.1 or 1.2.0) needs its own changelog line (added to `[Unreleased]`) and a store "what's new" note. The two exceptions the document names (`Visit source` and the internal error) are still English-only "source" and should be changed in the same pass, since "source" there means the origin of a glossary: keep **Visit source**, but say "glossary" in the PIN error.
+2. **"The Playwright suite (49 tests) … not run" is stale.** There are 60 tests (49 popup, 7 accessibility, 4 more), they run in `npm run check`, and they pass. The a11y tests use one glossary, which is exactly why X7 was invisible; the new two-glossary test is the right fix.
+3. **U1 (glossary button opens a menu): agree with the goal, change the means.** On the web, the search screen has a **native-style picker** (a labelled `select`) that lists every glossary and "All glossaries" and was accessible without any custom menu code. Use the same idea here (a `select`, or a menu with `role="listbox"`) rather than a new custom popover; it is the smallest change that makes the pill do what its chevron says, it keeps the web and extension the same, and it works with the keyboard and touch from day one. Keep "Manage glossaries…" as the last row. Effort stays S–M.
+4. **U2 (copy on open): this is a consistency problem, not only a surprise.** The web version copies **only** when you press Copy (`TermDetail.tsx`), the extension copies on open. A person who uses both gets two behaviours. My recommendation: keep it in the extension (documented and used), add a setting "Copy a definition when I open it" (on by default for existing users), and say so in the user guide's comparison table. Not before X1 to X7.
+5. **U9 (A–Z jump bar): a lesson from the web.** Letter buttons that stay on screen take about 170 px of a phone-height view in 3 rows; in a 360 × 420 popup that would be **40% of the height**. Do it as one horizontally scrolling row, not sticky, or skip it (the search box is the faster way into a glossary in a popup).
+6. **"Look up selected text" is worth less than it looks.** The popup cannot be opened by an extension at will: `chrome.action.openPopup` exists only in recent Chrome, needs a user gesture and is not in Safari, and `minimum_chrome_version` is 102. A context-menu item would have to open the web app or a separate window, which is a different product. Recommend **not** doing this; the keyboard shortcut plus a clipboard-aware search (below) gets most of the value with no new permission.
+7. **X2 fix detail.** "Save the terms before the glossary entry" is the right order and enough. Also decide the limit: raising `minimum_chrome_version` from 102 to **114** (10 MB quota, still four years old) removes the 5 MB case without any new permission; `unlimitedStorage` is a stronger permission to explain at every store submission, so use it only if a 10 MB limit proves too small. A 5 MB CSV is roughly 40,000 terms.
+8. **X10 touches the iPhone app too.** `inputBorder` is a shared token, so changing it changes the iPhone app's borders. Proposed values (calculated): light `#878f9c` (3.26:1 on white, 3.12:1 on the page background), dark `#727b8a` (3.44:1 on the surface, 4.15:1 on the page background). Check the iPhone screens before changing; or add a second token used only for text fields.
+9. **Code health: do the split first, not fifth.** `popup.tsx` is 2,110 lines (not 2,254 after formatting). Every fix in the first four steps (X1, X3, X4, X8, the row menu, the add-term form) changes the same big file, so the split reduces conflicts and review size. Suggested split, as small commits that change no behaviour: `Dialog` (Language and PIN), `AboutView`, `BrowseView`, `SourcesView`, `SearchView`, and a shared `focus.ts` and `theme.ts`.
+10. **Bundle size is "check first", agreed.** The built `popup.js` is 401 KB. The popup opens its search box in about 142 ms on the dev server (unminified, with all 12 languages), so this is not a problem to spend time on yet. If it is measured in a real popup and is slow, reuse the web's one-language loader (`apps/web/src/localeLoader.ts`).
+
+### 8.3 Additions (found in this pass)
+
+| ID | Pri | Where | Finding | Fix | Effort |
+|---|---|---|---|---|---|
+| Y1 | P2 | Testing | **No test runs the real extension.** The suite uses a mock for `chrome.storage`, so the quota, `lastError` (X2), `storage.session`, the real popup URL and the toolbar are untested. This is the gap the first review lists as "not done" | Add one Playwright project that loads `dist` as an unpacked extension (a persistent context with `--load-extension`, new headless mode) and opens `chrome-extension://<id>/popup.html`. Use it for X1, X2 (fill the quota), a PIN flow and a smoke test of every screen. Not tried here; it is a normal Playwright pattern | M |
+| Y2 | P2 | Result count | The shared `rankTerms` now returns the **total** number of matches (added in web 1.1.0), so U3 can say "Showing 10 of 42" exactly like the web instead of "10+" | Use `total` in the extension's result line (one line plus a string) | S |
+| Y3 | P3 | Row menu | The web now has the row design U5 asks for (one main button plus an Actions menu with Delete last in red; commit `d9f3c3a`). The extension already has a similar "⋯" menu on results, so no new component is needed | Copy the web's item order and labels so the two match | M |
+| Y4 | P3 | Release | The extension is 1.1.0 and carries a new wording and the same shared strings; Firefox and Safari builds are produced at packaging time | At the next release: version bump, changelog (see 8.2 item 1), store listing screenshots re-taken if they show "Glossary Sources" | S |
+| Y5 | P3 | Settings | There is no way to change the popup size or to see the shortcut; once a shortcut exists (X-order step 5), About should show the key and link to `chrome://extensions/shortcuts` | One line in About | S |
+| Y6 | P3 | Add from URL | My recommendation for the owner decision: **remove it.** The web and iPhone apps already cover addresses and `termbox://` links, the extension's CSP and Firefox popup behaviour make it the hardest place to support, and removing it deletes six code paths, the "not available" strings in 12 languages, the unused `optional_host_permissions` and an explanation at every store submission | Delete the code and the permission; keep the sentence in the guide that says to download the file and use **+ Add from file** | M |
+
+Checked and fine: the built `dist` loads the five glossaries as files; the manifest only declares `storage` plus the optional host permission; Manifest V3 and the content security policy are as described; the popup opens its search box in about 142 ms on the dev server.
+
+### 8.4 Revised order
+
+1. **Split `popup.tsx`** into screen files and a shared dialog and focus helper (8.2 item 9). No behaviour change; its own commit.
+2. **X1** (focus on open) with a test, then **X2** (storage errors; decide the limit, 8.2 item 7), then **X5, X6, X7** (long word, language tag, light-mode lock colours and badge, with the two-glossary axe test).
+3. **X3 + X4** with the shared dialog (focus in, Escape, focus back; focus on screen change), then **X8** and **X10** (focus styles and the border token; check the iPhone screens first).
+4. **U1** as the same glossary picker the web has (8.2 item 3), **Y2** (result total), then **U5 + U6 + Y3** (row menu and a multi-line add-term form, with the web's labels).
+5. **Y1** (real-extension test project), the **keyboard shortcut** (`_execute_action`), and the owner decisions (Add from URL, backup, copy on open).
+6. **X9** (Firefox importer window), **U3, U4, U7, U9** (as a scrolling row or skipped), and **Y4/Y5** at release time.
+7. Install the build in Chrome, Edge, Firefox and Safari; screen readers; a real quota.
+
+### 8.5 Decisions needed from the owner (updated)
+
+1. **Add from URL:** remove it (recommended, Y6) or build it?
+2. **Storage limit:** raise `minimum_chrome_version` to 114 and warn on large files (recommended), or add `unlimitedStorage`?
+3. **Row and glossary menus:** do them now with the web's wording (recommended; the web side is already done, and only the iPhone app is left to match).
+4. **Copy on open:** keep and add a setting (recommended), or follow the web (copy only on pressing Copy)?
+5. **Look up selected text:** leave out (recommended, 8.2 item 6)?
+6. **Backup in the extension:** build it with the shared `backup.ts` (the web has it), or rely on per-glossary Download?
+7. **X10:** change the shared border colour for both the extension and the iPhone, or add a separate text-field token?

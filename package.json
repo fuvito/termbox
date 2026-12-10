@@ -9,7 +9,9 @@
   "scripts": {
     "serve": "npm run serve -w @termbox/extension --",
     "dev": "npm run dev -w @termbox/extension --",
+    "web": "npm run dev -w @termbox/web --",
     "build": "npm run build -w @termbox/extension --",
+    "build:web": "npm run build -w @termbox/web --",
     "test:e2e": "npm run test:e2e -w @termbox/extension --",
     "icons": "npm run icons -w @termbox/extension --",
     "screenshots": "npm run screenshots -w @termbox/extension --",

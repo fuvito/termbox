@@ -12,16 +12,18 @@ Tick a box when it is done and add the date. New requests go in `docs/TASKLIST.m
 
 - [ ] Owner confirms `docs/WEB-BRIEF.md` (audience, scope, local-first)
 - [ ] How suggestions arrive: outside form service, email, or GitHub issues (see brief, "Open questions")
-- [ ] UI library: plain React with the shared tokens, or add a small component library (recommendation: plain React and CSS variables built from `packages/core/src/tokens.ts`, no CSS framework, as in the extension)
-- [ ] Router: hash-based (`#/glossaries`), so refresh works on static hosting (recommended)
+- [x] UI library: plain React and CSS variables built from `packages/core/src/tokens.ts`, no CSS framework, as in the extension (2026-12-09, `src/theme.ts`)
+- [x] Router: hash-based (`#/glossaries`), so refresh works on static hosting (own 30-line router in `src/route.ts`, 2026-12-09)
 - [ ] Name shown on the page and for the installed app: "TermBox"
 
 ## 1. Foundation
 
-- [ ] Create `apps/web` as an npm workspace (`@termbox/web`): Vite, React, TypeScript, same lint (`biome`) and test setup as the extension
-- [ ] Vite `base` set to `/termbox/web/`; build output is plain static files
-- [ ] Root scripts: `npm run web` (dev server), `npm run build:web`, and include the web app in `npm run check` (lint, typecheck, unit tests, end-to-end tests)
-- [ ] `index.html` has `noindex` while testing (remove at launch)
+Started 2026-12-09: the app shell builds and runs (placeholder page, hash router, theme variables from the shared tokens, 100% unit-test coverage). `popup.tsx` is not shared; screens are built fresh in the next sections.
+
+- [x] (2026-12-09) Create `apps/web` as an npm workspace (`@termbox/web`): Vite 8, React 19.3 (latest), TypeScript, same lint (`biome`) and test setup as the extension
+- [x] (2026-12-09) Vite `base` set to `/termbox/web/`; build output is plain static files (checked: preview serves `/termbox/web/` with assets under that path)
+- [x] (2026-12-09) Root scripts: `npm run web` (dev server on port 5174), `npm run build:web`; the web app is in `npm run check` for lint, typecheck and unit tests (end-to-end tests for the web come with the first real screens)
+- [x] (2026-12-09) `index.html` has `noindex` while testing (remove at launch)
 - [ ] Content-security rules suitable for a static page (no inline scripts if avoidable)
 
 ## 2. Storage and shared code

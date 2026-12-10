@@ -58,6 +58,22 @@ How to use TermBox on each: [USER-GUIDE.md](USER-GUIDE.md).
 
 ---
 
+## Use the search in your own code
+
+The search, import and ranking code is published as [`@termbox/search`](https://www.npmjs.com/package/@termbox/search) (no dependencies, browser and Node):
+
+```sh
+npm install @termbox/search
+```
+
+```js
+import { importGlossary, rankTerms } from '@termbox/search'
+const { terms } = importGlossary(csvText, 'glossary.csv', { id: 'my', existing: [], fallbackName: 'Glossary' })
+const { results } = rankTerms(terms, 'api')
+```
+
+See the [user guide](USER-GUIDE.md#17-using-the-search-in-your-own-code).
+
 ## CSV format
 
 ```csv

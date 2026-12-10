@@ -67,7 +67,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web: embeddable version, first part (section 11 of `docs/WEB-TASKLIST.md`): iframe page `embed.html` (search and copy, theme and language options, in-memory), framing allowed for that page only, guide and privacy text, 5 unit tests, 17 browser tests plus 3 on the built app. Still to do: browse in the embed, web component, load one language only, live preview page on the landing site
 - [ ] Landing: refresh the copied web app, push `fuat-landing` and sync the production fork to deploy (you asked for it 2026-12-10)
 - [x] (2026-12-10) Web design review (section 7 of `docs/WEB-TASKLIST.md`): screenshots at three widths in light and dark reviewed; polish: grouped row buttons on phones, welcome card gap, two-column Settings on wide screens, link buttons not underlined. Owner: desktop and phone look good
-- [x] (2026-12-10) npm package `@termbox/search` (packages/search): search, import and ranking only (no encryption, backup, storage), built from the shared core source; README, test on the built output, dry-run pack 6.9 kB. Publishing (`npm publish` from packages/search) is left to the owner
+- [x] (2026-12-10) npm package `@termbox/search` (packages/search): search, import and ranking only (no encryption, backup, storage), built from the shared core source; README, test on the built output, dry-run pack 6.9 kB. Published by the owner as 0.1.0; clean install and import checked in Node and under node16 module resolution; library section added to USER-GUIDE (17) and README
 - [ ] _(new assignments go here, newest first)_
 
 ## Bugs

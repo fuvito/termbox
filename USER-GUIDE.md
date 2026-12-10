@@ -24,6 +24,7 @@ Most of this guide applies everywhere. Where the extension and the iPhone app di
 14. [Display settings and buttons](#14-display-settings-and-buttons)
 15. [Tips](#15-tips)
 16. [Embedding a glossary search on your website](#16-embedding-a-glossary-search-on-your-website)
+17. [Using the search in your own code](#17-using-the-search-in-your-own-code)
 
 ---
 
@@ -365,6 +366,28 @@ Example: `embed.html?src=…&theme=dark&lang=de`.
 **Your glossary file must allow other websites to read it** (CORS: the file's server must send `Access-Control-Allow-Origin: *`). Files on GitHub's `raw.githubusercontent.com` do. If the file cannot be read, the embed says so. Files are limited to 5 MB.
 
 **What visitors' browsers do:** they load the search page from fuatyazar.com and download your glossary file from where you host it. Nothing else is sent anywhere. The embed sets no cookies, keeps no data on the visitor's device, and cannot see the visitor's own TermBox glossaries. A small "Powered by TermBox" link is shown.
+
+---
+
+## 17. Using the search in your own code
+
+If you build websites or apps, the search and import code behind TermBox is on npm as **@termbox/search**. It is a small library with no dependencies, for the browser and Node. It does not include the app, encryption, backups or storage.
+
+```sh
+npm install @termbox/search
+```
+
+```js
+import { importGlossary, rankTerms } from '@termbox/search'
+
+const csv = 'term,definition\nAPI,A set of rules that lets software talk to other software\n'
+const { terms } = importGlossary(csv, 'my-glossary.csv', { id: 'my', existing: [], fallbackName: 'Glossary' })
+
+const { results, hasMore } = rankTerms(terms, 'ap')           // by term and aliases
+const inside = rankTerms(terms, 'rules', 'definition')         // inside definitions
+```
+
+Matching is the same as in TermBox: capitals, accents and extra spaces do not matter, exact matches come first, then terms that start with the search, then aliases. The package also reads and writes CSV and TermBox JSON packs, and finds where a search matched so you can highlight it. The full list is in the package's README. For a ready-made search box without writing code, use the embed in section 16.
 
 ---
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildHash, parseHash } from './route'
+import { buildHash, isKnownHash, parseHash } from './route'
 
 describe('parseHash', () => {
   it('opens search for an empty hash', () => {
@@ -28,5 +28,15 @@ describe('buildHash', () => {
   })
   it('uses the bare hash for search', () => {
     expect(buildHash('search')).toBe('#/')
+  })
+})
+
+describe('isKnownHash', () => {
+  it('knows the real screens, with or without query and trailing slash', () => {
+    for (const h of ['', '#/', '#/browse/', '#/import?url=x', '#/settings']) expect(isKnownHash(h)).toBe(true)
+  })
+  it('does not know anything else', () => {
+    expect(isKnownHash('#/nope')).toBe(false)
+    expect(isKnownHash('#/suggest')).toBe(false)
   })
 })

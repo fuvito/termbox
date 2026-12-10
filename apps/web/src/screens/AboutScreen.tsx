@@ -10,6 +10,12 @@ const LINKS = [
   { key: 'about.termsConditions', url: 'https://github.com/fuvito/termbox/blob/main/TERMS.md' },
 ]
 
+const MORE = [
+  { key: 'about.extension', url: 'https://www.fuatyazar.com/termbox/extension' },
+  { key: 'about.iphone', url: 'https://www.fuatyazar.com/termbox/iphone' },
+  { key: 'about.developers', url: 'https://www.fuatyazar.com/termbox/developers' },
+]
+
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const
 
 // Version, licence, links and who made the glossaries and language packs in use.
@@ -52,6 +58,21 @@ export function AboutScreen({ sources, packs }: { sources: GlossarySource[]; pac
             </a>
           </dd>
         </dl>
+      </Card>
+
+      <Card>
+        <div className="tb-stack">
+          <h2 className="tb-h2">{t('about.more')}</h2>
+          <ul className="tb-linkcol">
+            {MORE.map(l => (
+              <li key={l.key}>
+                <a href={l.url} {...external}>
+                  {t(l.key)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Card>
 
       <Card>

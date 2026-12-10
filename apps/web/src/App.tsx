@@ -95,6 +95,13 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
         ...(install.canInstall
           ? [{ label: t('app.install'), icon: 'download' as const, onSelect: () => void install.install() }]
           : []),
+        {
+          label: prefs.lastBackup
+            ? t('menu.backupLast', { date: new Date(prefs.lastBackup).toLocaleDateString() })
+            : t('menu.backupNever'),
+          icon: 'download',
+          onSelect: () => { window.location.hash = '#/settings' },
+        },
         { label: t('settings.title'), icon: 'sliders', onSelect: () => { window.location.hash = '#/settings' } },
         { label: t('header.help'), icon: 'help', onSelect: () => { window.location.hash = '#/help' } },
         { label: t('header.about'), icon: 'info', onSelect: () => { window.location.hash = '#/about' } },

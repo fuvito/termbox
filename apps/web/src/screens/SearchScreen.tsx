@@ -200,6 +200,7 @@ function SearchBody({
           { value: 'definition', label: t('search.mode.definition') },
         ]}
       />
+      {query.trim() === '' && <p className="tb-small tb-muted">{t('search.private')}</p>}
     </div>
   )
 

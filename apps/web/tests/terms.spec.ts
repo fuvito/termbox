@@ -171,7 +171,7 @@ test.describe('on a phone', () => {
     await page.getByRole('button', { name: 'Edit' }).click()
     await page.getByRole('dialog').getByLabel('Definition *').fill('Edited on a phone')
     await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click()
-    await expect(page.getByText('Edited on a phone')).toBeVisible()
+    await expect(page.locator('.tb-detail__definition', { hasText: 'Edited on a phone' })).toBeVisible()
     await page.getByRole('button', { name: 'Delete' }).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Delete', exact: true }).click()
     await expect(box(page)).toHaveValue('llm')

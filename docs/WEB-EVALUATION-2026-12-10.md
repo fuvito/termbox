@@ -227,3 +227,7 @@ Steps 1 to 5 of the revised order: W1, W2, W3/N3, W4/N1, W5, W7, N7, N8, U1, U8,
 ### 7.8 Done in web 1.1.0 (2026-12-10)
 
 Steps 6 and 7: W6 (shared English and 11 translations; Kinyarwanda and Kiswahili need a native check), U2 (web only), result total ("Showing 10 of 18", `rankTerms` now returns `total`; `@termbox/search` is 0.2.0 in the repo but not published), skeleton rows, soft card shadow, the `/` badge, and Install in the More menu. The blue header stays (owner decision). Not done: hero search (left out on purpose), W8 (not reproduced), picker chips, print styles.
+
+### 7.9 Done in web 1.2.0 (2026-12-10)
+
+Links back to the other TermBox pages (About), offline notice, the "stays on this device" note and backup state in the More menu, print styles. Still not done: picker chips and W8.

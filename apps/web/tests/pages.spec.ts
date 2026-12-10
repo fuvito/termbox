@@ -135,3 +135,44 @@ test('when the browser offers to install the app, the More menu has an Install i
   await page.getByRole('menuitem', { name: 'Install' }).click()
   expect(await page.evaluate(() => (window as unknown as { __prompted?: boolean }).__prompted)).toBe(true)
 })
+
+test('About links back to the extension, iPhone and developer pages', async ({ page }) => {
+  await page.goto('#/about')
+  for (const [name, path] of [['Browser extension', '/termbox/extension'], ['TermBox for iPhone', '/termbox/iphone'], ['Put a glossary on your own website', '/termbox/developers']]) {
+    await expect(page.getByRole('link', { name: new RegExp(name as string) })).toHaveAttribute('href', new RegExp(`${path}$`))
+  }
+})
+
+test('going offline shows a notice, coming back removes it', async ({ page, context }) => {
+  await page.goto('')
+  await expect(page.getByRole('searchbox')).toBeVisible()
+  await expect(page.locator('.tb-offlinebar')).toHaveCount(0)
+  await context.setOffline(true)
+  await expect(page.locator('.tb-offlinebar')).toContainText('You are offline')
+  await context.setOffline(false)
+  await expect(page.locator('.tb-offlinebar')).toHaveCount(0)
+})
+
+test('the search screen says the data stays on this device, until you type', async ({ page }) => {
+  await page.goto('')
+  await expect(page.getByText('Your glossaries and searches stay on this device.')).toBeVisible()
+  await page.getByRole('searchbox').fill('ai')
+  await expect(page.getByText('Your glossaries and searches stay on this device.')).toHaveCount(0)
+})
+
+test('the More menu shows the backup state and opens Settings', async ({ page }) => {
+  await page.goto('')
+  await page.getByRole('button', { name: 'More' }).click()
+  await page.getByRole('menuitem', { name: 'Backup: not yet' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible()
+})
+
+test('printing hides the header and controls and keeps the term', async ({ page }) => {
+  await page.goto('')
+  await page.getByRole('searchbox').fill('llm')
+  await page.locator('.tb-result').first().click()
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('.tb-header')).toBeHidden()
+  await expect(page.locator('.tb-search')).toBeHidden()
+  await expect(page.locator('.tb-split__detail')).toBeVisible()
+})

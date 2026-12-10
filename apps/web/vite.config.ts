@@ -88,7 +88,7 @@ export default defineConfig({
       reporter: ['text', 'html'],
       include: ['src/**/*.ts'],
       // Browser-only wiring and plain text: covered by the end-to-end tests (apps/web/tests).
-      exclude: ['src/**/*.test.ts', 'src/main.tsx', 'src/boot.ts', 'src/useWide.ts', 'src/useLibrary.ts', 'src/usePrefs.ts', 'src/pwa.ts', 'src/strings.ts', 'src/storage/browser.ts'],
+      exclude: ['src/**/*.test.ts', 'src/main.tsx', 'src/boot.ts', 'src/useWide.ts', 'src/useOnline.ts', 'src/useLibrary.ts', 'src/usePrefs.ts', 'src/pwa.ts', 'src/strings.ts', 'src/storage/browser.ts'],
       thresholds: { statements: 90, branches: 90, functions: 90, lines: 90 },
     },
   },

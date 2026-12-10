@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useT } from './i18n'
 import { buildHash } from './route'
 import { IconButton, Menu, type MenuItem } from './ui'
+import { useOnline } from './useOnline'
 
 // The page frame shared by every screen: brand and the three header actions, same as the extension.
 export function Shell({
@@ -14,6 +15,7 @@ export function Shell({
   onUpdate?: (() => void) | null
 }) {
   const t = useT()
+  const online = useOnline()
   return (
     <>
       <header className="tb-header">
@@ -45,6 +47,11 @@ export function Shell({
           <Menu label={t('header.more')} icon="more" tone="onBrand" items={menuItems} />
         </div>
       </header>
+      {!online && (
+        <div className="tb-offlinebar" role="status">
+          {t('offline.notice')}
+        </div>
+      )}
       {onUpdate && (
         <div className="tb-updatebar" role="status">
           <span>{t('app.updateReady')}</span>

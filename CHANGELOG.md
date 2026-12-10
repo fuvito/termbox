@@ -12,6 +12,14 @@ All notable changes to this project are documented here.
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
 
+## [Web 1.2.0] — 2026-12-10
+
+### Added
+- Web: **About** links to the browser extension, the iPhone app and the page about putting a glossary on your own website
+- Web: a notice appears while you are offline, saying TermBox still works
+- Web: the search screen says your glossaries and searches stay on this device, and the More menu shows when you last made a backup (it opens Settings)
+- Web: printing a term, results or the A–Z list prints only the content, without the header and buttons
+
 ## [Web 1.1.0] — 2026-12-10
 
 ### Changed

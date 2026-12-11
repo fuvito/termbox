@@ -1,6 +1,6 @@
 # Browser extension 1.2.0 — release notes and checks (2026-12-10)
 
-Version 1.1.0 → **1.2.0** (new features, so a minor version). Built from the commits up to this file; `npm run check` passes.
+Version 1.1.0 → **1.2.0** (new features, so a minor version). Packages rebuilt 2026-12-10 (22:05) from the commits up to `a8d61f3`; `npm run check` passes. Each zip holds 25 files, manifest version 1.2.0, permission `storage` only, the open shortcut; the Firefox zip has the `termbox@fuvito` id.
 
 ## What's new (for the store listings)
 
@@ -16,6 +16,10 @@ Short (Chrome Web Store "what's new", Edge, Firefox release notes):
 > • A setting to stop copying a definition when you open a result
 > • Easier to see and use with a keyboard or screen reader: visible focus everywhere, dialogs that keep focus, clearer text-field outlines
 > • A full browser storage is now reported instead of silently losing a change
+> • A reminder to back up after several changes, and the date of your last backup
+> • Edit a term with the same dialog (other names, domain, source reference)
+> • CSV files separated by semicolons or tabs (Excel in many countries) are read
+> • Terms saved with a repeated id by old versions are repaired; "1 term" instead of "1 terms"
 > • Smaller permission list: the unused website-access permission is gone, only "storage" remains
 
 ## Store paperwork that changed
@@ -33,7 +37,7 @@ From `apps/extension/` (run `npm run package`, `npm run package:firefox`, `npm r
 |---|---|
 | Chrome Web Store, Edge Add-ons | `termbox.zip` |
 | Firefox (AMO) | `termbox-firefox.zip` |
-| Safari | `safari/` Xcode project (bundle id `com.fuatyazar.termbox`), archive in Xcode |
+| Safari | `safari/` Xcode project (bundle id `com.fuatyazar.termbox`), archive in Xcode. The packaging script **creates the Xcode project from scratch each time**, so its version is 1.0, build 1, with no team, no export-compliance answer and no category: set version **1.2.0**, a new build number, your team, "Uses non-exempt encryption" = No and the Productivity category again, as in `docs/SAFARI-CHECKLIST.md`, before archiving |
 
 ## Manual checks still needed (cannot be done by the build)
 

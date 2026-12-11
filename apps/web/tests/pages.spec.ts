@@ -176,3 +176,15 @@ test('printing hides the header and controls and keeps the term', async ({ page 
   await expect(page.locator('.tb-search')).toBeHidden()
   await expect(page.locator('.tb-split__detail')).toBeVisible()
 })
+
+test('About, Import and Settings sit in the middle of a wide window, like Help', async ({ page }) => {
+  for (const [hash, width] of [['#/about', 1280], ['#/import', 1280], ['#/help', 1280], ['#/settings', 800]] as const) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(hash)
+    const box = await page.locator('main h1').first().locator('xpath=ancestor::*[contains(@class,"tb-about") or contains(@class,"tb-import") or contains(@class,"tb-help") or contains(@class,"tb-settings")][1]').boundingBox()
+    expect(box, hash).not.toBeNull()
+    const left = box!.x
+    const right = width - (box!.x + box!.width)
+    expect(Math.abs(left - right), `${hash}: ${left} left, ${right} right`).toBeLessThan(20)
+  }
+})

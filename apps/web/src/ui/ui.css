@@ -285,10 +285,10 @@ a { color: var(--tb-primary); }
 .tb-h2 { font-size: 1.125rem; font-weight: 700; }
 .tb-h3 { font-size: 0.9375rem; font-weight: 700; color: var(--tb-secondary); }
 .tb-packs { list-style: none; display: grid; gap: var(--tb-space-2); }
-.tb-settings { max-width: 640px; }
+.tb-settings { max-width: 640px; margin-inline: auto; } /* centred, like Help */
 /* wide screens: two columns instead of one narrow column beside an empty page */
 @media (min-width: 1000px) {
-  .tb-settings { display: block; max-width: none; column-count: 2; column-gap: var(--tb-space-4); }
+  .tb-settings { display: block; max-width: none; margin-inline: 0; column-count: 2; column-gap: var(--tb-space-4); }
   .tb-settings > h1 { column-span: all; margin-bottom: var(--tb-space-4); }
   .tb-settings > * { break-inside: avoid; margin-bottom: var(--tb-space-4); }
 }
@@ -298,7 +298,7 @@ select.tb-field__input { appearance: auto; }
 .tb-check { display: flex; gap: var(--tb-space-3); align-items: flex-start; }
 .tb-check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
 
-.tb-about { max-width: 640px; }
+.tb-about { max-width: 640px; margin-inline: auto; }
 .tb-about__head { justify-items: center; text-align: center; }
 .tb-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--tb-space-3) var(--tb-space-5); }
 .tb-facts dt { color: var(--tb-muted); }
@@ -322,7 +322,7 @@ select.tb-field__input { appearance: auto; }
 .tb-steps__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--tb-tag); color: var(--tb-tag-text); display: flex; align-items: center; justify-content: center; }
 .tb-secondary { color: var(--tb-secondary); }
 
-.tb-import { max-width: 640px; }
+.tb-import { max-width: 640px; margin-inline: auto; }
 .tb-importaddress { display: grid; gap: var(--tb-space-1); overflow-wrap: anywhere; padding: var(--tb-space-3); background: var(--tb-bg); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md); }
 
 .tb-updatebar { display: flex; flex-wrap: wrap; gap: var(--tb-space-3); align-items: center; justify-content: center; padding: var(--tb-space-3) var(--tb-space-4); background: var(--tb-tag); color: var(--tb-tag-text); border-bottom: 1px solid var(--tb-border); font-weight: 600; }

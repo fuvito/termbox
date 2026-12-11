@@ -36,6 +36,7 @@ All notable changes to this project are documented here.
 - Browser extension: a keyboard shortcut opens TermBox (Ctrl+Shift+K, Command+Shift+K on Mac; change it at chrome://extensions/shortcuts); About shows the key
 
 ### Fixed
+- Browser extension: terms that were saved with a repeated id by versions before 1.1.0 (so that editing or deleting one changed another) are repaired when the glossary is opened
 - Browser extension: the search box now has focus when the popup opens, and a remembered search is selected so typing replaces it
 - Browser extension: a full storage no longer fails silently; importing a file or adding a term now says "Not enough storage space" and no empty glossary is left behind (English only for now)
 - Browser extension: the Language and PIN dialogs now take focus, keep it inside, close with Escape and give focus back; changing screen moves focus to the screen title, so keyboard and screen reader users know where they are

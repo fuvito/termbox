@@ -1,4 +1,5 @@
 import { decryptStr, encryptStr, importDekHex } from '@termbox/core/crypto'
+import { repairTermIds } from '@termbox/core/edit'
 import type { SealedBlob } from '@termbox/core/secure'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
@@ -67,8 +68,12 @@ export async function setSources(sources: GlossarySource[]): Promise<void> {
   await storageSet(SOURCES_KEY, sources)
 }
 
+// Terms saved by extension versions before 1.1.0 can share an id; they are repaired here, once, and saved.
 export async function getTerms(sourceId: string): Promise<TermEntry[]> {
-  return (await storageGet<TermEntry[]>(termsKey(sourceId))) ?? []
+  const stored = (await storageGet<TermEntry[]>(termsKey(sourceId))) ?? []
+  const { terms, changed } = repairTermIds(stored)
+  if (changed) await setTerms(sourceId, terms)
+  return terms
 }
 
 export async function setTerms(sourceId: string, terms: TermEntry[]): Promise<void> {
@@ -110,7 +115,7 @@ export async function getSecureTerms(sourceId: string, dekHex: string): Promise<
   if (!blob) return []
   const dek = await importDekHex(dekHex)
   const json = await decryptStr(dek, blob.iv, blob.ct)
-  return JSON.parse(json) as TermEntry[]
+  return repairTermIds(JSON.parse(json) as TermEntry[]).terms // saved with the next change
 }
 
 export async function setSecureTerms(sourceId: string, terms: TermEntry[], dekHex: string): Promise<void> {

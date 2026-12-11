@@ -57,6 +57,24 @@ function nextTermId(terms: TermEntry[], sourceId: string): string {
   return `${sourceId}_${highest + 1}`
 }
 
+// Extension versions before 1.1.0 could give two terms of one glossary the same id (adding a term
+// after deleting one), so editing or deleting one changed the other. The first term keeps its id;
+// each later one with the same id gets a new, unused id. Returns the same array when nothing is wrong.
+export function repairTermIds(terms: TermEntry[]): { terms: TermEntry[]; changed: boolean } {
+  const seen = new Set<string>()
+  const dupes: number[] = []
+  terms.forEach((t, i) => {
+    if (seen.has(t.id)) dupes.push(i)
+    else seen.add(t.id)
+  })
+  if (dupes.length === 0) return { terms, changed: false }
+  const out = [...terms]
+  for (const i of dupes) {
+    out[i] = { ...out[i], id: nextTermId(out, out[i].sourceId) }
+  }
+  return { terms: out, changed: true }
+}
+
 export function addTerm(terms: TermEntry[], draft: TermDraft, sourceId: string): TermEntry[] {
   return [...terms, {
     id: nextTermId(terms, sourceId),

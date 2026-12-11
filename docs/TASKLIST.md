@@ -65,7 +65,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10) Web browser matrix (section 7 of `docs/WEB-TASKLIST.md`): browser tests now also run in WebKit (Safari's engine) in `npm run check`; fixed focus not returning after a dialog closes in Safari, an early choice being undone when saved preferences finish loading, the database staying open when the browser wants to delete or upgrade it, and a screen change in the first moments after load being missed; Firefox could not be run on this machine (opt-in with TERMBOX_FIREFOX=1), real Safari and phones still to check by hand
 - [x] (2026-12-10) Web: suggestions by email: "Send a suggestion" card on Help (Write an email, Copy the address) to termbox365@gmail.com; 3 unit tests, 8 browser tests incl. accessibility, phone width and that nothing leaves the page
 - [x] (2026-12-10) Web: embeddable version, first part (section 11 of `docs/WEB-TASKLIST.md`): iframe page `embed.html` (search and copy, theme and language options, in-memory), framing allowed for that page only, guide and privacy text, 5 unit tests, 17 browser tests plus 3 on the built app. Still to do: browse in the embed, web component, load one language only, live preview page on the landing site
-- [ ] Landing: refresh the copied web app, push `fuat-landing` and sync the production fork to deploy (you asked for it 2026-12-10)
+- [x] Landing: refresh the copied web app, push `fuat-landing` and sync the production fork to deploy (done 2026-12-10, web 1.5.0)
 - [x] (2026-12-10) Web design review (section 7 of `docs/WEB-TASKLIST.md`): screenshots at three widths in light and dark reviewed; polish: grouped row buttons on phones, welcome card gap, two-column Settings on wide screens, link buttons not underlined. Owner: desktop and phone look good
 - [x] (2026-12-10) npm package `@termbox/search` (packages/search): search, import and ranking only (no encryption, backup, storage), built from the shared core source; README, test on the built output, dry-run pack 6.9 kB. Published by the owner as 0.1.0; clean install and import checked in Node and under node16 module resolution; library section added to USER-GUIDE (17) and README
 - [x] (2026-12-10) Embed loads only the chosen language: shared script 107 kB to 80 kB gzipped (about 3 kB per language), test that only one language file is fetched
@@ -95,7 +95,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] Version bumped to 1.1.0 and store zip built (2026-12-06)
 - [x] Store screenshots and promo images retaken with the new look (2026-12-06; the promo scripts now use real popup screenshots)
 - [ ] Upload 1.1.0 to the Chrome Web Store and Firefox (AMO), and build and submit Safari; then tag the release and create the GitHub release
-- [ ] Repair duplicate term IDs already saved by users (the fix only prevents new ones)
+- [x] (2026-12-10) Repair duplicate term IDs already saved by users: the extension repairs them when a glossary is read (`repairTermIds` in core; the first term keeps its id, later ones get new ids; saved at once, protected glossaries at the next change)
 - [ ] Add continuous integration running `npm run check`
 - [x] Test in Safari after the redesign (2026-12-06: new look and functions work; Xcode needed the app bundle ID lowercased to `com.fuatyazar.termbox`)
 - [ ] Test in Firefox and Edge after the redesign

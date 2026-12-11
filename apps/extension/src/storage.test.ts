@@ -345,3 +345,24 @@ describe('last use (for locking after a while)', () => {
     expect(at).toBeLessThanOrEqual(Date.now())
   })
 })
+
+// ─── terms saved with a repeated id (extension before 1.1.0) ──────────────────
+
+describe('repeated term ids', () => {
+  const twins = () => { const t = makeTerms(3); t[2] = { ...t[2], id: 'src_1' }; return t }
+
+  it('getTerms repairs them and saves the repair', async () => {
+    await setTerms('src', twins())
+    const got = await getTerms('src')
+    expect(new Set(got.map(t => t.id)).size).toBe(3)
+    expect(got[1].id).toBe('src_1')
+    expect(got[2].id).toBe('src_2')
+    expect((await getTerms('src')).map(t => t.id)).toEqual(got.map(t => t.id))
+  })
+
+  it('getSecureTerms repairs them in what it returns', async () => {
+    const dek = generateDekHex()
+    await setSecureTerms('src', twins(), dek)
+    expect(new Set((await getSecureTerms('src', dek)).map(t => t.id)).size).toBe(3)
+  })
+})

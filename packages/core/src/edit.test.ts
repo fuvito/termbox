@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addTerm, addTerms, draftOf, emptySource, exportFileName, isCompleteDraft, removeTerm, splitAliases, updateTerm } from './edit'
+import { addTerm, addTerms, repairTermIds, draftOf, emptySource, exportFileName, isCompleteDraft, removeTerm, splitAliases, updateTerm } from './edit'
 
 const draft = { term: ' API ', fullForm: ' ', definition: ' An interface ' }
 
@@ -82,5 +82,21 @@ describe('addTerms', () => {
     const out = addTerms([], [{ term: 'A', fullForm: '', definition: 'a' }, { term: 'B', fullForm: '', definition: 'b', aliases: 'x; y' }], 's')
     expect(out.map(t => [t.id, t.term])).toEqual([['s_0', 'A'], ['s_1', 'B']])
     expect(out[1].aliases).toEqual(['x', 'y'])
+  })
+})
+
+describe('repairTermIds', () => {
+  const t = (id: string, term: string) => ({ id, sourceId: 's', term, fullForm: null, definition: term, domain: null, sourceReference: null, aliases: [] })
+  it('leaves a list without repeated ids as it is', () => {
+    const list = [t('s_0', 'A'), t('s_1', 'B')]
+    const r = repairTermIds(list)
+    expect(r.changed).toBe(false)
+    expect(r.terms).toBe(list)
+  })
+  it('keeps the first term of a repeated id and gives each later one a new unused id', () => {
+    const r = repairTermIds([t('s_0', 'A'), t('s_1', 'B'), t('s_1', 'C'), t('s_1', 'D'), t('s_5', 'E')])
+    expect(r.changed).toBe(true)
+    expect(r.terms.map(x => [x.id, x.term])).toEqual([['s_0', 'A'], ['s_1', 'B'], ['s_6', 'C'], ['s_7', 'D'], ['s_5', 'E']])
+    expect(new Set(r.terms.map(x => x.id)).size).toBe(5)
   })
 })

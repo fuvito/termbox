@@ -137,3 +137,16 @@ test('opening the import page without an address shows a field to type it in', a
   await page.getByRole('button', { name: 'Review address' }).click()
   await expect(page.getByTestId('import-address')).toContainText('example.com')
 })
+
+test('a file separated by semicolons (as Excel saves it in many countries) is read', async ({ page }) => {
+  await page.goto('#/glossaries')
+  await page.locator('input[type=file]:not([data-testid])').first().setInputFiles({
+    name: 'excel.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('term;full_form;definition;aliases\nZED;Zed Example Data;"A made-up term, with a comma";"zeta; zedd"\n'),
+  })
+  await expect(toast(page)).toContainText('Added “Excel” (1 terms)')
+  await page.goto('')
+  await page.getByRole('searchbox').fill('zedd')
+  await expect(page.locator('.tb-result').first()).toContainText('A made-up term, with a comma')
+})

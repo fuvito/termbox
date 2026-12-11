@@ -5,6 +5,17 @@ export interface CsvMeta {
   url: string | null
 }
 
+// The separator of a file is read from its header line: whichever of comma, semicolon and tab
+// it has most of (Excel in many countries saves with semicolons, spreadsheets copy with tabs).
+// A header with none of them, or a tie, means comma.
+export function detectDelimiter(headerLine: string): ',' | ';' | '\t' {
+  const count = (c: string) => headerLine.split(c).length - 1
+  const [comma, semicolon, tab] = [count(','), count(';'), count('\t')]
+  if (tab > comma && tab > semicolon) return '\t'
+  if (semicolon > comma) return ';'
+  return ','
+}
+
 // Minimal RFC 4180-compliant CSV parser. No external dependencies.
 // Lines starting with # at the top of the file are treated as metadata comments
 // in the form "# key: value" and stripped before parsing.
@@ -28,6 +39,7 @@ export function parseCsv(text: string, extractMeta?: true): Record<string, strin
     dataStart++
   }
   const dataText = lines.slice(dataStart).join('\n')
+  const delimiter = detectDelimiter(lines[dataStart] ?? '')
 
   const rows: string[][] = []
   let row: string[] = []
@@ -47,7 +59,7 @@ export function parseCsv(text: string, extractMeta?: true): Record<string, strin
       }
     } else if (ch === '"') {
       inQuotes = true
-    } else if (ch === ',') {
+    } else if (ch === delimiter) {
       row.push(field)
       field = ''
     } else if (ch === '\n') {

@@ -102,7 +102,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [ ] Test a 100-character query on both apps (layout and typing)
 - [ ] Mobile release prep: follow `MOBILE-STORE-STEPS.md` (requirements in `MOBILE-STORE-REQUIREMENTS.md`; store text in `MOBILE-RELEASE.md`) (accounts, builds, splash screen, store listing, Kinyarwanda and Swahili review)
 - [ ] Mobile: Face ID or fingerprint unlock; tablet layout (optional)
-- [ ] Extension: keyboard shortcut to open; semicolon and tab separated imports
+- [x] Extension: keyboard shortcut to open (done in 1.2.0); semicolon and tab separated imports (done 2026-12-10 in core, so for the extension, web and iPhone: the header line decides the separator)
 - [ ] Content check for published glossaries (profanity, hate speech)
 - [ ] Plural forms review for languages with more than two forms
 

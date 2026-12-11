@@ -222,6 +222,8 @@ PCR,Polymerase Chain Reaction,A technique used to amplify DNA,Molecular Biology,
 API,Application Programming Interface,A set of rules for software communication,Software,,
 ```
 
+**Other separators:** a file that uses **semicolons** (how Excel saves CSV in many countries) or **tabs** instead of commas is read too; TermBox looks at the header line to see which. In a semicolon file, put a cell that holds several aliases in quotes, for example `"qPCR;rt-PCR"`. Files that TermBox makes are always comma separated.
+
 ### Author credits
 
 You can embed author credit information at the top of a CSV file using `#`-prefixed comment lines before the header row:

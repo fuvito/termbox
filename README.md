@@ -97,6 +97,7 @@ API,Application Programming Interface,A set of rules for software communication,
 
 - Column header names are **case-insensitive** and **order-independent**
 - Quoted fields with commas inside are supported (RFC 4180)
+- Files separated by **semicolons** or **tabs** are read too (the header line decides); in a semicolon file, quote a cell that holds several `;`-separated aliases
 - Encoding: UTF-8
 
 ## JSON source pack format

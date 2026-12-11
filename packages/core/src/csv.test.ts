@@ -1,8 +1,41 @@
 import { describe, expect, it } from 'vitest'
-import { csvToTermEntries, parseCsv, parseSourcePackJson, termEntriesToCsv, termEntriesToSourcePackJson } from './csv'
+import { csvToTermEntries, detectDelimiter, parseCsv, parseSourcePackJson, termEntriesToCsv, termEntriesToSourcePackJson } from './csv'
 import type { TermEntry } from './types'
 
 // ─── parseCsv ─────────────────────────────────────────────────────────────────
+
+describe('separators other than a comma', () => {
+  it('detectDelimiter reads the header line', () => {
+    expect(detectDelimiter('term,definition')).toBe(',')
+    expect(detectDelimiter('term;definition;aliases')).toBe(';')
+    expect(detectDelimiter('term\tdefinition')).toBe('\t')
+    expect(detectDelimiter('term')).toBe(',')
+    expect(detectDelimiter('a,b;c')).toBe(',') // a tie goes to the comma
+    expect(detectDelimiter('')).toBe(',')
+  })
+
+  it('parses a semicolon-separated file (Excel in many countries), with a quoted cell holding a comma and a semicolon', () => {
+    const rows = parseCsv('term;definition;aliases\nAPI;"Rules, of use";"a; b"\nSQL;Query language;')
+    expect(rows).toEqual([
+      { term: 'API', definition: 'Rules, of use', aliases: 'a; b' },
+      { term: 'SQL', definition: 'Query language', aliases: '' },
+    ])
+  })
+
+  it('parses a tab-separated file, keeping commas in cells', () => {
+    expect(parseCsv('term\tdefinition\nAPI\tRules, of use')).toEqual([{ term: 'API', definition: 'Rules, of use' }])
+  })
+
+  it('the separator is read after the comment lines at the top', () => {
+    const { rows, meta } = parseCsv('# author: Me\nterm;definition\nA;b', true)
+    expect(meta.author).toBe('Me')
+    expect(rows).toEqual([{ term: 'A', definition: 'b' }])
+  })
+
+  it('a comma file stays as it was, even with semicolons in cells', () => {
+    expect(parseCsv('term,definition,aliases\nAPI,Rules,a; b')).toEqual([{ term: 'API', definition: 'Rules', aliases: 'a; b' }])
+  })
+})
 
 describe('parseCsv', () => {
   it('parses a basic CSV', () => {

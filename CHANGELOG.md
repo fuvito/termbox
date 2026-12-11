@@ -15,7 +15,7 @@ All notable changes to this project are documented here.
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
 
-## [Unreleased web]
+## [Web 1.5.0] — 2026-12-10
 
 ### Added
 - **Add many** (Search and Browse screens, when a glossary is chosen): a table to add many terms at once, one row per term (term, full form, definition, other names). Paste rows copied from a spreadsheet, or type; Enter moves down a row, Tab from the last cell adds a row. Incomplete rows block saving and are named; terms that repeat a row above or are already in the glossary are pointed out but still added. One save adds them all

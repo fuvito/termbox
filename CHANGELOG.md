@@ -7,7 +7,6 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Changed
-- Web: About, Import and Settings are centred on wide screens, as Help already was, instead of sitting against the left edge
 - iPhone: on a wide screen (an iPad, or a phone turned sideways) every screen keeps its content in a centred, readable column instead of running the full width
 
 ### Fixed
@@ -22,6 +21,11 @@ All notable changes to this project are documented here.
 
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
+
+## [Web 1.6.1] — 2026-12-11
+
+### Changed
+- About, Import and Settings are centred on wide screens, as Help already was, instead of sitting against the left edge
 
 ## [Web 1.6.0] — 2026-12-11
 

@@ -168,3 +168,20 @@ test('the Add menu offers Add term and Add many, and both work from far down the
   await addMenu(page, 'Add term')
   await expect(page.getByRole('dialog')).toContainText('Adding to:')
 })
+
+test('on a wide screen the bar runs across the whole width and the opened term starts below it', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 })
+  await open(page)
+  const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!
+  const b = await box('.tb-browsebar')
+  const list = await box('.tb-split__list')
+  const d = await box('.tb-split__detail')
+  // the bar is wider than the list column and spans past the detail column
+  expect(b.width).toBeGreaterThan(list.width + d.width)
+  expect(d.y).toBeGreaterThanOrEqual(b.y + b.height - 1)
+  await page.evaluate(() => window.scrollTo({ top: 1500 }))
+  const b2 = await box('.tb-browsebar')
+  const d2 = await box('.tb-split__detail')
+  expect(d2.y).toBeGreaterThanOrEqual(b2.y + b2.height - 1)
+  expect(d2.y).toBeLessThan(b2.y + b2.height + 40)
+})

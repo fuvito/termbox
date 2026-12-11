@@ -1,16 +1,16 @@
 import { groupByLetter } from '@termbox/core/browse'
-import { useRouter } from 'expo-router'
-import { Icon } from '../Icon'
-import { Column } from '../Column'
 import type { TermEntry } from '@termbox/core/types'
 import * as Clipboard from 'expo-clipboard'
+import { useRouter } from 'expo-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, ScrollView, SectionList, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useSettings } from '../settings'
-import { LockedNotice } from '../LockedNotice'
-import { TermActions } from '../TermActions'
+import { Column } from '../Column'
+import { Icon } from '../Icon'
 import { useGlossary } from '../LibraryContext'
+import { LockedNotice } from '../LockedNotice'
+import { useSettings } from '../settings'
+import { TermActions } from '../TermActions'
 import { type Theme, useStyles, useTheme } from '../theme'
 
 export default function BrowseScreen() {
@@ -40,10 +40,26 @@ export default function BrowseScreen() {
     timer.current = setTimeout(() => setCopiedId(null), 1500)
   }
 
-  function jumpTo(index: number) {
-    setCurrent(sections[index]?.title ?? null)
+  // The rows differ in height, so a far letter is not drawn yet: go to a close guess first, then to the letter.
+  const target = useRef(0)
+  function go(index: number) {
     list.current?.scrollToLocation({ sectionIndex: index, itemIndex: 0, viewOffset: 0, animated: false })
   }
+  function jumpTo(index: number) {
+    target.current = index
+    setCurrent(sections[index]?.title ?? null)
+    go(index)
+  }
+  function missed(info: { index: number, averageItemLength: number }) {
+    const y = info.index * info.averageItemLength
+    ;(list.current?.getScrollResponder() as unknown as { scrollTo: (o: { y: number, animated: boolean }) => void } | null)
+      ?.scrollTo({ y, animated: false })
+    setTimeout(() => go(target.current), 120)
+  }
+  const viewable = useRef(({ viewableItems }: { viewableItems: { section?: { title: string } }[] }) => {
+    const first = viewableItems[0]?.section?.title
+    if (first) setCurrent(first)
+  })
 
   if (locked && active) {
     return <LockedNotice source={active} title="browse.lockedTitle" body="browse.lockedBody" action="browse.enterPin" />
@@ -91,7 +107,7 @@ export default function BrowseScreen() {
             </Pressable>
           ))}
         </ScrollView>}
-      <SectionList ref={list} onScrollToIndexFailed={() => {}} sections={sections} keyExtractor={item => item.id} renderItem={renderItem}
+      <SectionList ref={list} onScrollToIndexFailed={missed} onViewableItemsChanged={viewable.current} sections={sections} keyExtractor={item => item.id} renderItem={renderItem}
         extraData={`${openId} ${copiedId}`} stickySectionHeadersEnabled
         renderSectionHeader={({ section }) => <Text style={s.letter} accessibilityRole="header">{section.title}</Text>}
         contentContainerStyle={s.list}

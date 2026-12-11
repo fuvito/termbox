@@ -4,6 +4,7 @@ import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useRef, useState } from 'react'
 import { useLocale } from '../locale'
 import { BackButton, type Prefs, type Theme } from './shared'
+import { WINDOW_FROM, useWindowedBlocks } from './useWindowedBlocks'
 
 export function BrowseView({
   glossary, sources, activeSourceId, unlockedSources, onBack, onRequestUnlock, theme, prefs,
@@ -32,12 +33,16 @@ export function BrowseView({
   const groups = groupByLetter(glossary)
   const scroller = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState<string | null>(null)
+  const win = useWindowedBlocks(scroller, glossary.length, expanded, groups)
 
   function jumpTo(letter: string) {
     const box = scroller.current
     const head = box?.querySelector<HTMLElement>(`[data-letter-head="${CSS.escape(letter)}"]`)
     if (!box || !head) return
-    box.scrollTop = head.offsetTop
+    const go = () => { box.scrollTop = head.offsetTop }
+    go()
+    // in a big glossary the blocks above are drawn only now, with their real height: line up again
+    if (glossary.length >= WINDOW_FROM) for (const ms of [80, 300]) setTimeout(go, ms)
     setCurrent(letter)
   }
 
@@ -128,7 +133,7 @@ export function BrowseView({
               }}>
                 {letter}
               </div>
-              {terms.map(term => {
+              {win.blocks(letter, terms, term => {
                 const isExpanded = expanded === term.id
                 const isCopied = copiedId === term.id
                 return (

@@ -183,41 +183,41 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
   }
 
   return (
-    <div className="tb-split">
-      <div className="tb-stack tb-split__list">
-        <h1 className="tb-h1">{t('browse.title')}</h1>
-        {/* One bar that stays in view while the list scrolls: glossary, count, Add, and the letters. */}
-        <div className="tb-browsebar" ref={bar}>
-          <GlossaryPicker
-            sources={sources}
-            value={activeId === 'all' ? 'all' : (active?.id ?? '')}
-            onChange={id => {
-              onSelectSource(id)
-              setSelectedId(null)
-            }}
-            onAddTerm={target ? () => add() : undefined}
-            onAddMany={target ? addMany : undefined}
-          />
-          {!locked && terms.length > 0 && <p className="tb-small tb-muted">{t('browse.termCount', { count: terms.length.toLocaleString(), plural: terms.length })}</p>}
-          {listShown && (
-            <nav className="tb-letters" aria-label={t('browse.letters')} ref={strip}>
-              {groups.map(g => (
-                <button
-                  key={g.letter}
-                  type="button"
-                  className="tb-letters__btn"
-                  data-letter={g.letter}
-                  aria-current={current === g.letter ? 'true' : undefined}
-                  aria-label={t('browse.jump', { letter: g.letter === '#' ? '0–9 / #' : g.letter })}
-                  onClick={() => jumpTo(g.letter)}
-                >
-                  {g.letter}
-                </button>
-              ))}
-            </nav>
-          )}
-        </div>
+    <div className="tb-split tb-split--browse">
+      <h1 className="tb-h1 tb-split__top">{t('browse.title')}</h1>
+      {/* One bar that stays in view while the list scrolls: glossary, count, Add, and the letters. */}
+      <div className="tb-browsebar tb-split__top" ref={bar}>
+        <GlossaryPicker
+          sources={sources}
+          value={activeId === 'all' ? 'all' : (active?.id ?? '')}
+          onChange={id => {
+            onSelectSource(id)
+            setSelectedId(null)
+          }}
+          onAddTerm={target ? () => add() : undefined}
+          onAddMany={target ? addMany : undefined}
+        />
+        {!locked && terms.length > 0 && <p className="tb-small tb-muted">{t('browse.termCount', { count: terms.length.toLocaleString(), plural: terms.length })}</p>}
+        {listShown && (
+          <nav className="tb-letters" aria-label={t('browse.letters')} ref={strip}>
+            {groups.map(g => (
+              <button
+                key={g.letter}
+                type="button"
+                className="tb-letters__btn"
+                data-letter={g.letter}
+                aria-current={current === g.letter ? 'true' : undefined}
+                aria-label={t('browse.jump', { letter: g.letter === '#' ? '0–9 / #' : g.letter })}
+                onClick={() => jumpTo(g.letter)}
+              >
+                {g.letter}
+              </button>
+            ))}
+          </nav>
+        )}
+      </div>
 
+      <div className="tb-stack tb-split__list">
         {locked && active ? (
           <LockedNotice
             source={active}

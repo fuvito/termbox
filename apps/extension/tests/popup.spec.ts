@@ -607,3 +607,33 @@ test.describe('system theme', () => {
     await expect(page.getByTitle('Dark mode')).toBeVisible()
   })
 })
+
+// ─── Browse of a very large glossary ─────────────────────────────────────────
+
+test('browse of a big glossary draws only the terms near the screen, and letters still jump', async ({ page }) => {
+  await page.addInitScript(({ sid, source }) => {
+    const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    const terms = Array.from({ length: 6000 }, (_, i) => ({
+      id: `${sid}_${i}`, term: `${L[i % 26]}${i}`, fullForm: null, definition: `Definition ${i}`,
+      domain: null, sourceReference: null, aliases: [], sourceId: sid, secured: false,
+    }))
+    const P = '__termbox_'
+    localStorage.setItem(`${P}termbox_sources`, JSON.stringify([{ ...source, termCount: terms.length }]))
+    localStorage.setItem(`${P}termbox_terms_${sid}`, JSON.stringify(terms))
+    localStorage.setItem(`${P}termbox_prefs`, JSON.stringify({ activeSourceId: sid }))
+  }, { sid: SID, source: BASE_SOURCE })
+  await gotoPopup(page)
+  await page.getByTitle('Browse all terms A–Z').click()
+  await expect(page.getByText('6,000 terms').or(page.getByText('6000 terms'))).toBeVisible()
+  // not one button per term
+  expect(await page.locator('strong').count()).toBeLessThan(1500)
+  await page.getByRole('navigation', { name: 'Letters' }).getByRole('button', { name: 'Z', exact: true }).click()
+  const headingTop = await page.waitForFunction(() => {
+    const h = document.querySelector('[data-letter-head="Z"]') as HTMLElement | null
+    const box = document.querySelector('[data-letter-head]')?.parentElement as HTMLElement | null
+    return h && box && Math.abs(h.getBoundingClientRect().top - box.getBoundingClientRect().top) < 40
+  })
+  expect(headingTop).toBeTruthy()
+  await expect(page.locator('strong', { hasText: /^Z\d+$/ }).first()).toBeVisible()
+  expect(await page.locator('strong').count()).toBeLessThan(1500)
+})

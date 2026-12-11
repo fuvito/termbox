@@ -17,6 +17,9 @@ const upload = (page: Page, csv: string) =>
 
 test('a glossary of 20,000 terms loads, searches quickly and browses', async ({ page }) => {
   test.slow() // the time limits below are the real check; this only guards against a busy machine
+  const log: string[] = []
+  page.on('console', m => log.push(`${m.type()}: ${m.text()}`))
+  page.on('pageerror', e => log.push(`page error: ${e.message}`))
   await page.goto('#/glossaries')
   await page.getByLabel('Glossary name').waitFor()
   await upload(page, bigCsv(20000))
@@ -42,7 +45,16 @@ test('a glossary of 20,000 terms loads, searches quickly and browses', async ({ 
   // it survives a reload and opens on Browse
   await page.goto('#/browse')
   await page.reload()
-  await expect(page.locator('.tb-result').first()).toBeVisible({ timeout: 45000 })
+  try {
+    await expect(page.locator('.tb-result').first()).toBeVisible({ timeout: 45000 })
+  } catch (e) {
+    // This step failed on CI with the page stuck on "Opening your glossaries…". Say what the page knew.
+    const locks = await Promise.race([
+      page.evaluate(async () => JSON.stringify(await navigator.locks.query())).catch(String),
+      new Promise(resolve => setTimeout(() => resolve('no answer in 10 s'), 10000)),
+    ])
+    throw new Error(`${(e as Error).message}\nBrowser locks: ${locks}\nBrowser log:\n${log.slice(-20).join('\n') || '(empty)'}`)
+  }
 })
 
 test('a file over 5 MB is refused with a clear message and changes nothing', async ({ page }) => {

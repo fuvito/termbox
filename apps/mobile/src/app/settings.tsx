@@ -1,4 +1,5 @@
 import { BackupError, createBackup } from '@termbox/core/backup'
+import { Column } from '../Column'
 import { IDLE_LOCK_CHOICES } from '@termbox/core/idle'
 import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack, type Strings } from '@termbox/core/i18n'
 import * as DocumentPicker from 'expo-document-picker'
@@ -136,6 +137,7 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Column>
       <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <View style={s.row}>
           {themes.map(([value, label]) => button(label, () => { save(() => ({ theme: value })) }, themeChoice === value))}
@@ -196,6 +198,7 @@ export default function SettingsScreen() {
         ) : button(t('lang.installFromFile'), () => { void pickPack() })}
         {error && <Text style={s.error}>{error}</Text>}
       </ScrollView></KeyboardAvoid>
+      </Column>
     </SafeAreaView>
   )
 }

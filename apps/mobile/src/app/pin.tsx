@@ -1,4 +1,5 @@
 import { newPinProblem, PIN_MIN_LENGTH } from '@termbox/core/secure'
+import { Column } from '../Column'
 import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { ActivityIndicator, Platform, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native'
@@ -119,6 +120,7 @@ export default function PinScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Column>
       <Stack.Screen options={{ title: '', gestureEnabled: !busy, headerBackVisible: !busy }} />
       <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <Text style={s.title} accessibilityRole="header">{t(title)}</Text>
@@ -173,6 +175,7 @@ export default function PinScreen() {
 
         {error && <Text style={s.error}>{error}</Text>}
       </ScrollView></KeyboardAvoid>
+      </Column>
     </SafeAreaView>
   )
 }

@@ -1,4 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router'
+import { Column } from '../../Column'
 import { useEffect, useState } from 'react'
 import { Alert, Pressable, ScrollView, type StyleProp, Text, type TextStyle, type ViewStyle } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -80,6 +81,7 @@ export default function SourceScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Column>
       <Stack.Screen options={{ title: t('sources.title') }} />
       <ScrollView contentContainerStyle={s.content}>
         <Text style={s.title} accessibilityRole="header">{source.name}</Text>
@@ -106,6 +108,7 @@ export default function SourceScreen() {
         )}
         {error && <Text style={s.error}>{error}</Text>}
       </ScrollView>
+      </Column>
     </SafeAreaView>
   )
 }

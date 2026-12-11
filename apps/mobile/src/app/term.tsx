@@ -1,4 +1,5 @@
 import { draftOf, isCompleteDraft, type TermDraft } from '@termbox/core/edit'
+import { Column } from '../Column'
 import { router, Stack, useLocalSearchParams } from 'expo-router'
 import { useState } from 'react'
 import { Pressable, ScrollView, Text, TextInput } from 'react-native'
@@ -48,6 +49,7 @@ export default function TermScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Column>
       <Stack.Screen options={{ title: termId ? t('search.context.edit') : t('sources.addTerm.title') }} />
       <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         {source && <Text style={s.note}>
@@ -74,6 +76,7 @@ export default function TermScreen() {
         </Pressable>
         {error && <Text style={s.error}>{error}</Text>}
       </ScrollView></KeyboardAvoid>
+      </Column>
     </SafeAreaView>
   )
 }

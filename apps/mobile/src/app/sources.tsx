@@ -1,4 +1,5 @@
 import { timeAgo } from '@termbox/core/time'
+import { Column } from '../Column'
 import * as DocumentPicker from 'expo-document-picker'
 import { File } from 'expo-file-system'
 import { router } from 'expo-router'
@@ -76,6 +77,7 @@ export default function SourcesScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Column>
       <FlatList data={sources} keyExtractor={x => x.id} contentContainerStyle={s.list}
         extraData={library?.activeId}
         ListHeaderComponent={sources.length > 1 ? row('all', t('sources.allSources'), count(total), allSelected) : undefined}
@@ -99,6 +101,7 @@ export default function SourcesScreen() {
         accessibilityRole="button">
         <Text style={s.secondaryText}>{t('sources.btn.newGlossary')}</Text>
       </Pressable>
+      </Column>
     </SafeAreaView>
   )
 }

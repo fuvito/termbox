@@ -1,4 +1,5 @@
 import { decodeLinkSource, findExistingSource, LinkError, parseSourceUrl } from '@termbox/core/link'
+import { Column } from '../Column'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useRef, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput } from 'react-native'
@@ -69,6 +70,7 @@ function ImportForm({ linked }: { linked?: string }) {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Column>
       <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         {linked === undefined ? (
           <TextInput style={s.input} value={typed} onChangeText={setTyped} autoFocus editable={!busy}
@@ -110,6 +112,7 @@ function ImportForm({ linked }: { linked?: string }) {
         </Pressable>
         {(error || invalid) && <Text style={s.error}>{error ?? t('import.error.invalidUrl')}</Text>}
       </ScrollView></KeyboardAvoid>
+      </Column>
     </SafeAreaView>
   )
 }

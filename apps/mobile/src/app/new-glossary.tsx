@@ -1,4 +1,5 @@
 import { router } from 'expo-router'
+import { Column } from '../Column'
 import { useState } from 'react'
 import { Pressable, ScrollView, Text, TextInput } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -29,6 +30,7 @@ export default function NewGlossaryScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Column>
       <KeyboardAvoid><ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         <TextInput style={s.input} value={name} onChangeText={setName} autoFocus returnKeyType="done"
           onSubmitEditing={() => { void submit() }}
@@ -39,6 +41,7 @@ export default function NewGlossaryScreen() {
         </Pressable>
         {error && <Text style={s.error}>{error}</Text>}
       </ScrollView></KeyboardAvoid>
+      </Column>
     </SafeAreaView>
   )
 }

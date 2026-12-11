@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+- iPhone: on a wide screen (an iPad, or a phone turned sideways) every screen keeps its content in a centred, readable column instead of running the full width
+
 ### Fixed
 - All products: counts now say "1 term" instead of "1 terms" (and "1 change" in the backup reminder) in English, German, Spanish, French, Portuguese, Kiswahili and Kinyarwanda. Language packs can give a singular and other plural forms for a text (`key.one`, `key.few`, …); packs made before keep working
 

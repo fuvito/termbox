@@ -1,4 +1,5 @@
 import type { IconName } from '@termbox/core/icons'
+import { Column } from '../Column'
 import { matchedAlias } from '@termbox/core/highlight'
 import { rankTerms, type SearchResult } from '@termbox/core/search'
 import { router, Stack } from 'expo-router'
@@ -88,6 +89,7 @@ export default function SearchScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right']} style={s.screen}>
+      <Column>
       <Stack.Screen options={{
         headerLeft: () => (
           <View style={s.headerButtons}>
@@ -139,6 +141,7 @@ export default function SearchScreen() {
             <Text style={s.secondaryText}>{t('search.showMore')}</Text>
           </Pressable>
         ) : undefined} />
+      </Column>
     </SafeAreaView>
   )
 }

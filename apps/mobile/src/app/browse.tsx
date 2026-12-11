@@ -1,4 +1,5 @@
 import { groupByLetter } from '@termbox/core/browse'
+import { Column } from '../Column'
 import type { TermEntry } from '@termbox/core/types'
 import * as Clipboard from 'expo-clipboard'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -60,6 +61,7 @@ export default function BrowseScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right']} style={s.screen}>
+      <Column>
       <View style={s.summary}>
         <Text style={s.summaryText} numberOfLines={1}>{active ? active.name : t('browse.allSources')}</Text>
         <Text style={s.detail}>{t('browse.termCount', { count: glossary.length })}</Text>
@@ -69,6 +71,7 @@ export default function BrowseScreen() {
         renderSectionHeader={({ section }) => <Text style={s.letter} accessibilityRole="header">{section.title}</Text>}
         contentContainerStyle={s.list}
         ListEmptyComponent={<Text style={s.empty}>{t('browse.noTerms')}</Text>} />
+      </Column>
     </SafeAreaView>
   )
 }

@@ -1,4 +1,5 @@
 import Constants from 'expo-constants'
+import { Column } from '../Column'
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useSettings } from '../settings'
@@ -33,6 +34,7 @@ export default function AboutScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>
+      <Column>
       <ScrollView contentContainerStyle={s.content}>
         <Image source={require('../../assets/icon.png')} style={s.logo} />
         <Text style={s.title} accessibilityRole="header">TermBox</Text>
@@ -74,6 +76,7 @@ export default function AboutScreen() {
           {link(t('about.termsConditions'), `${REPO}/blob/main/TERMS.md`)}
         </View>
       </ScrollView>
+      </Column>
     </SafeAreaView>
   )
 }

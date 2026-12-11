@@ -338,7 +338,7 @@ export function SourcesView({
                     {source.name}
                   </div>
                   <div style={{ fontSize: fs - 2, color: theme.muted, marginTop: 2 }}>
-                    {source.termCount !== 1 ? t('sources.termCountPlural', { count: source.termCount }) : t('sources.termCount', { count: source.termCount })} · {t('sources.loadedAgo', { ago: timeAgo(t, source.lastLoaded) })}
+                    {t('sources.termCount', { count: source.termCount })} · {t('sources.loadedAgo', { ago: timeAgo(t, source.lastLoaded) })}
                   </div>
                 </div>
               </label>

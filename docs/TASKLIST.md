@@ -104,7 +104,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [ ] Mobile: Face ID or fingerprint unlock; tablet layout (optional)
 - [x] Extension: keyboard shortcut to open (done in 1.2.0); semicolon and tab separated imports (done 2026-12-10 in core, so for the extension, web and iPhone: the header line decides the separator)
 - [ ] Content check for published glossaries (profanity, hate speech)
-- [ ] Plural forms review for languages with more than two forms
+- [x] (2026-12-10) Plural forms review: none of the 12 built-in languages has more than two forms (German, Spanish, French, Portuguese, Kiswahili, Kinyarwanda and English have singular and general; Turkish, Vietnamese, Japanese, Korean and Chinese one form). Added plural variants to the translator (`key.one`, `.few`, `.many`, `.two`, `.zero` by the language's own rules; Kinyarwanda and unknown codes use the English rule), so a language pack for Russian, Arabic or Polish can be written correctly; "1 terms" fixed; packs made before keep working. Other texts with a number (e.g. `bulk.*`) are worded so they need no plural form
 
 ## Done since the mobile app began (2026-12)
 

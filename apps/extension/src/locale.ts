@@ -41,7 +41,7 @@ export function getAllLocales(): string[] {
 }
 
 export function makeT(locale: Locale): TFunc {
-  return createT(BUILTIN_STRINGS[locale] ?? getCustomStrings(locale) ?? {})
+  return createT(BUILTIN_STRINGS[locale] ?? getCustomStrings(locale) ?? {}, locale)
 }
 
 interface LocaleCtxValue {

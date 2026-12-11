@@ -139,7 +139,7 @@ The `sample-packs/` folder contains ready-to-use templates you can load or adapt
 1. Copy `sample-packs/language-pack-template.json` to your computer
 2. Change `_name` to a 1–3 character code for your language (e.g. `pl` for Polish)
 3. Add `_author` with your name (optional — displayed in the About page Credits)
-4. Translate every string value (keep the keys and `{placeholder}` tokens unchanged)
+4. Translate every string value (keep the keys and `{placeholder}` tokens unchanged). A text with a number has the general form under its key and the singular under the same key plus `.one` (for example `sources.termCount` and `sources.termCount.one`); a language with more forms, such as Russian or Arabic, can add `.few`, `.many`, `.two` and `.zero`. A language with a single form can leave the `.one` texts out
 5. Open TermBox → click **🌐** in the header → **Install from file…** → select your `.json` file
 6. Enter or confirm the 3-character code and click **Install**
 

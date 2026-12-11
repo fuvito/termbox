@@ -187,7 +187,7 @@ export function GlossariesScreen({
               <Card className="tb-source">
                 <div>
                   <p className="tb-source__name">{t('sources.allSources')}</p>
-                  <p className="tb-small tb-muted">{t('glossaries.total', { count: total.toLocaleString(), sources: sources.length })}</p>
+                  <p className="tb-small tb-muted">{t(sources.length === 1 ? 'glossaries.totalSingle' : 'glossaries.total', { count: total.toLocaleString(), plural: total, sources: sources.length })}</p>
                 </div>
                 <div className="tb-source__actions">
                   {activeId === 'all' && <Tag>{t('glossaries.active')}</Tag>}
@@ -208,7 +208,7 @@ export function GlossariesScreen({
                           {s.secured && <Icon name="lock" size={16} />} {s.name}
                         </p>
                         <p className="tb-small tb-muted">
-                          {t(s.termCount === 1 ? 'sources.termCount' : 'sources.termCountPlural', { count: s.termCount })}
+                          {t('sources.termCount', { count: s.termCount })}
                           {' · '}
                           {t('sources.loadedAgo', { ago: timeAgo(t, s.lastLoaded) })}
                           {s.author ? ` · ${s.author}` : ''}

@@ -72,7 +72,7 @@ export default function SourcesScreen() {
     )
   }
 
-  const count = (n: number) => t(n === 1 ? 'sources.termCount' : 'sources.termCountPlural', { count: n })
+  const count = (n: number) => t('sources.termCount', { count: n })
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={s.screen}>

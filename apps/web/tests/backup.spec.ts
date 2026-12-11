@@ -74,7 +74,7 @@ test('a backup of a glossary made here, then restored after deleting it, has the
   await expect(toast(page)).toContainText('Added: 1')
   await page.goto('#/browse')
   await page.getByRole('combobox').selectOption({ label: 'Mine' })
-  await expect(page.getByText('1 terms', { exact: true })).toBeVisible()
+  await expect(page.getByText('1 term', { exact: true })).toBeVisible()
   await expect(page.locator('.tb-result')).toContainText('Graphics processor')
 })
 

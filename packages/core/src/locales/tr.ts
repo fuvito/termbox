@@ -66,7 +66,6 @@ const tr: Record<string, string> = {
   'sources.allSourcesCount': '({count} terim)',
   'sources.noSources': 'Henüz sözlük yüklenmedi.',
   'sources.termCount': '{count} terim',
-  'sources.termCountPlural': '{count} terim',
   'sources.loadedAgo': '{ago} yüklendi',
   'sources.lock.securedUnlocked': 'Güvenli ve açık — yönetmek için tıklayın',
   'sources.lock.locked': 'Kilitli — açmak için tıklayın',

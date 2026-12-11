@@ -26,7 +26,7 @@ export function I18nProvider({ locale = 'en', packs, children }: { locale?: stri
   }, [locale, pack])
   const t = useMemo(() => {
     const own = pack ?? (loaded?.locale === locale ? loaded.strings : {})
-    return createTranslator({ ...ENGLISH, ...own }, ENGLISH)
+    return createTranslator({ ...ENGLISH, ...own }, ENGLISH, locale)
   }, [locale, pack, loaded])
   return <I18nContext.Provider value={t}>{children}</I18nContext.Provider>
 }

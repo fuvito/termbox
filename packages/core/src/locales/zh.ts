@@ -66,7 +66,6 @@ const zh: Record<string, string> = {
   'sources.allSourcesCount': '（{count}个词条）',
   'sources.noSources': '尚未加载词汇表。',
   'sources.termCount': '{count}个词条',
-  'sources.termCountPlural': '{count}个词条',
   'sources.loadedAgo': '{ago}已加载',
   'sources.lock.securedUnlocked': '已保护且已解锁 — 点击管理',
   'sources.lock.locked': '已锁定 — 点击解锁',

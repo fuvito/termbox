@@ -66,7 +66,6 @@ const ja: Record<string, string> = {
   'sources.allSourcesCount': '（{count}件）',
   'sources.noSources': '用語集が読み込まれていません。',
   'sources.termCount': '{count}件',
-  'sources.termCountPlural': '{count}件',
   'sources.loadedAgo': '{ago}に読み込み',
   'sources.lock.securedUnlocked': '保護済み・解錠済み — クリックして管理',
   'sources.lock.locked': 'ロック中 — クリックして解錠',

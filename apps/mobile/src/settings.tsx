@@ -69,7 +69,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const t = useMemo(() => {
     const code = settings?.locale ?? getLocales()[0].languageCode ?? 'en'
-    return createT(BUILTIN_STRINGS[code] ?? settings?.packs[code] ?? BUILTIN_STRINGS.en)
+    return createT(BUILTIN_STRINGS[code] ?? settings?.packs[code] ?? BUILTIN_STRINGS.en, code)
   }, [settings?.locale, settings?.packs])
 
   if (!settings) return null

@@ -24,6 +24,6 @@ export const BUILTIN_STRINGS: Record<string, Strings> = {
 
 export type { TFunc } from './translate'
 
-export function createT(strings: Strings): TFunc {
-  return createTranslator(strings, BUILTIN_STRINGS.en)
+export function createT(strings: Strings, locale = 'en'): TFunc {
+  return createTranslator(strings, BUILTIN_STRINGS.en, locale)
 }

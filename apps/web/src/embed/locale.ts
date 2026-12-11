@@ -8,5 +8,5 @@ export const EMBED_LANGUAGES = ['en', 'de', 'es', 'fr', 'ja', 'ko', 'pt', 'rw', 
 
 export async function loadEmbedT(lang: string): Promise<TFunc> {
   const own = await loadBuiltinStrings(lang)
-  return createTranslator({ ...WEB_STRINGS, ...en, ...own }, { ...WEB_STRINGS, ...en })
+  return createTranslator({ ...WEB_STRINGS, ...en, ...own }, { ...WEB_STRINGS, ...en }, lang)
 }

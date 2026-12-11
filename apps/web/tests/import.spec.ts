@@ -145,7 +145,7 @@ test('a file separated by semicolons (as Excel saves it in many countries) is re
     mimeType: 'text/csv',
     buffer: Buffer.from('term;full_form;definition;aliases\nZED;Zed Example Data;"A made-up term, with a comma";"zeta; zedd"\n'),
   })
-  await expect(toast(page)).toContainText('Added “Excel” (1 terms)')
+  await expect(toast(page)).toContainText('Added “Excel” (1 term)')
   await page.goto('')
   await page.getByRole('searchbox').fill('zedd')
   await expect(page.locator('.tb-result').first()).toContainText('A made-up term, with a comma')

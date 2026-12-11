@@ -66,7 +66,6 @@ const vi: Record<string, string> = {
   'sources.allSourcesCount': '({count} thuật ngữ)',
   'sources.noSources': 'Chưa tải bảng thuật ngữ nào.',
   'sources.termCount': '{count} thuật ngữ',
-  'sources.termCountPlural': '{count} thuật ngữ',
   'sources.loadedAgo': 'đã tải {ago}',
   'sources.lock.securedUnlocked': 'Đã bảo mật & mở khóa — nhấp để quản lý',
   'sources.lock.locked': 'Đã khóa — nhấp để mở khóa',

@@ -66,7 +66,6 @@ const ko: Record<string, string> = {
   'sources.allSourcesCount': '({count}개 용어)',
   'sources.noSources': '로드된 용어집이 없습니다.',
   'sources.termCount': '{count}개 용어',
-  'sources.termCountPlural': '{count}개 용어',
   'sources.loadedAgo': '{ago}에 로드됨',
   'sources.lock.securedUnlocked': '보호됨 & 잠금 해제 — 클릭하여 관리',
   'sources.lock.locked': '잠김 — 클릭하여 해제',

@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+- All products: counts now say "1 term" instead of "1 terms" (and "1 change" in the backup reminder) in English, German, Spanish, French, Portuguese, Kiswahili and Kinyarwanda. Language packs can give a singular and other plural forms for a text (`key.one`, `key.few`, …); packs made before keep working
+
 ### Added
 - All products: CSV files separated by semicolons or tabs (Excel in many countries saves with semicolons) are now read when added from a file or a web address; the header line decides the separator
 - iPhone: protected glossaries also lock after a time without a touch (Settings: 1, 5, 15, 30 minutes or never; default 15), in addition to locking after leaving the app

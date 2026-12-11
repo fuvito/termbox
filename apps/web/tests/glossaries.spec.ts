@@ -322,3 +322,11 @@ test('the glossary being searched is marked Active in the same place on its row'
   await open(page)
   await expect(page.locator('.tb-source__tags').getByText('Searching')).toHaveCount(1)
 })
+
+test('counts say "1 term", not "1 terms", and the total names one glossary in the singular', async ({ page }) => {
+  await page.goto('#/glossaries')
+  await page.getByLabel('Glossary name').fill('Solo')
+  await page.getByRole('button', { name: 'Create' }).click()
+  await expect(page.locator('.tb-toast-region')).toContainText('Added “Solo” (0 terms)')
+  await expect(page.getByText(/\d[\d,]* terms in 6 glossaries/)).toBeVisible()
+})

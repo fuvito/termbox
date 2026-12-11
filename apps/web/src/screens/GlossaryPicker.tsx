@@ -2,21 +2,20 @@ import type { GlossarySource } from '@termbox/core/types'
 import { useT } from '../i18n'
 import { Button, Icon, Menu } from '../ui'
 
-// Chooses which glossary a screen works on, with an Add term button when new terms can go to it.
+// Chooses which glossary a screen works on. When new terms can go to it there is one Add menu (Add term,
+// Add many): two buttons did not fit beside the picker in a narrow column and wrapped onto separate lines.
 export function GlossaryPicker({
   sources,
   value,
   onChange,
   onAddTerm,
   onAddMany,
-  addAsMenu = false,
 }: {
   sources: GlossarySource[]
   value: string // a glossary id, or 'all'
   onChange: (id: string) => void
   onAddTerm?: () => void
   onAddMany?: () => void // table entry for many terms
-  addAsMenu?: boolean // one "Add" menu instead of two buttons (a narrow, fixed bar)
 }) {
   const t = useT()
   return (
@@ -36,7 +35,7 @@ export function GlossaryPicker({
           <Icon name="chevronDown" size={16} />
         </span>
       </label>
-      {onAddTerm && addAsMenu && onAddMany ? (
+      {onAddTerm && onAddMany ? (
         <Menu
           label={t('browse.add')}
           text={t('browse.add')}

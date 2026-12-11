@@ -188,7 +188,6 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
             }}
             onAddTerm={target ? () => add() : undefined}
             onAddMany={target ? addMany : undefined}
-            addAsMenu
           />
           {!locked && terms.length > 0 && <p className="tb-small tb-muted">{t('browse.termCount', { count: terms.length.toLocaleString(), plural: terms.length })}</p>}
           {listShown && (

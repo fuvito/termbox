@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Changed
+- Web: on the search screen the glossary picker and the two add buttons no longer wrap onto separate lines: one **Add terms** menu (Add term, Add many) sits beside the picker, as in Browse
 - Web: Browse keeps a bar in view while you scroll: the glossary, the term count, one **Add terms** menu (Add term, Add many) and the letters A–Z as one row that marks the letter you are reading; a **Back to top** button appears after a long scroll, and on wide screens the opened term stays beside the list
 - iPhone: on a wide screen (an iPad, or a phone turned sideways) every screen keeps its content in a centred, readable column instead of running the full width
 

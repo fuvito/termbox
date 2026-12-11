@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
+import { addVia } from './addMenu'
 import { type Page, expect, test } from '@playwright/test'
 
 const toast = (page: Page) => page.locator('.tb-toast-region')
@@ -11,7 +12,7 @@ async function openTable(page: Page) {
   await expect(toast(page)).toContainText('Added “Mine”')
   await page.goto('')
   await page.getByRole('combobox').selectOption({ label: 'Mine' })
-  await page.getByRole('button', { name: 'Add many' }).click()
+  await addVia(page, 'Add many')
   await expect(page.getByRole('dialog', { name: 'Add many terms' })).toBeVisible()
 }
 
@@ -67,7 +68,7 @@ test('a term already in the glossary is pointed out, empty rows are ignored, and
   await cell(page, 'Definition *', 1).fill('first')
   await page.getByRole('button', { name: 'Add terms (1)' }).click()
   await expect(toast(page)).toContainText('Terms added to Mine: 1')
-  await page.getByRole('button', { name: 'Add many' }).click()
+  await addVia(page, 'Add many')
   await cell(page, 'Term *', 1).fill('aaa')
   await cell(page, 'Definition *', 1).fill('second')
   await expect(page.getByRole('dialog')).toContainText('Row 1: "aaa" is already in this glossary')

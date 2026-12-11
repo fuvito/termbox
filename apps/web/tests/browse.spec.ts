@@ -1,14 +1,12 @@
 import AxeBuilder from '@axe-core/playwright'
 import { type Page, expect, test } from '@playwright/test'
+import { addVia } from './addMenu'
 
 const toast = (page: Page) => page.locator('.tb-toast-region')
 const detail = (page: Page) => page.locator('.tb-split__detail')
 const items = (page: Page) => page.locator('.tb-result')
 const bar = (page: Page) => page.locator('.tb-browsebar')
-const addMenu = async (page: Page, item: string) => {
-  await bar(page).getByRole('button', { name: 'Add terms' }).click()
-  await page.getByRole('menuitem', { name: item }).click()
-}
+const addMenu = addVia
 
 async function open(page: Page) {
   await page.goto('#/browse')

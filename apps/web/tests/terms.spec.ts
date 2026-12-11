@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
+import { addVia } from './addMenu'
 import { type Page, expect, test } from '@playwright/test'
 import { rowAction } from './rowMenu'
 
@@ -76,7 +77,7 @@ test('the Add term button on the search screen adds to the glossary being search
   await home(page)
   await createMine(page)
   await page.goto('#/')
-  await page.getByRole('button', { name: 'Add term' }).click()
+  await addVia(page, 'Add term')
   await expect(page.getByRole('dialog')).toContainText('Adding to: Mine')
   await fillTerm(page, 'SSD', 'Solid state drive')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
@@ -194,7 +195,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page.getByRole('dialog')).toBeVisible()
       await clean(page)
       await page.keyboard.press('Escape')
-      await page.getByRole('button', { name: 'Add term', exact: true }).click()
+      await addVia(page, 'Add term')
       await expect(page.getByRole('dialog')).toBeVisible()
       await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click() // blocked: required fields
       await clean(page)

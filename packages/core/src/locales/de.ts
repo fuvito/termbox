@@ -222,6 +222,13 @@ const de: Record<string, string> = {
   'backup.restore': 'Aus Sicherung wiederherstellen',
   'backup.warning': 'Eine Sicherung enthält Glossare ohne PIN als lesbaren Text. Bewahre sie sicher auf. Geschützte Glossare bleiben verschlüsselt.',
   'backup.done': 'Hinzugefügt: {added} · Bereits vorhanden: {skipped}',
+  'backup.last': 'Letztes Backup: {date}',
+  'backup.never': 'Noch kein Backup erstellt',
+  'reminder.title': 'Sichere deine Glossare',
+  'reminder.bodyNever': 'Du hast {count} Änderungen gemacht und noch kein Backup erstellt. Deine Glossare werden nur in diesem Browser gespeichert; eine Backup-Datei hält sie sicher.',
+  'reminder.bodySince': 'Du hast seit deinem letzten Backup {count} Änderungen gemacht. Deine Glossare werden nur in diesem Browser gespeichert; eine Backup-Datei hält sie sicher.',
+  'reminder.now': 'Jetzt sichern',
+  'reminder.later': 'Später erinnern',
   'backup.error': 'Das ist keine TermBox-Sicherung.',
 
   'search.showMore': 'Mehr anzeigen',

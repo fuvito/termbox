@@ -7,10 +7,11 @@ import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../locale'
 import { BackupError } from '@termbox/core/backup'
-import { looksLikeBackup, makeBackup, restoreFromBackup } from '../backup'
+import { looksLikeBackup, restoreFromBackup } from '../backup'
 import { RowMenu } from './RowMenu'
 import { TermDialog } from './TermDialog'
-import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, deleteTerms, getSecureTerms, getSessionDek, getSources, getTerms, setActiveSourceId, setSecureTerms, setSources, setTerms, StorageError } from '../storage'
+import { saveBackupFile } from './backupFile'
+import { clearSessionDek, countChange, deleteEncryptedBlob, deleteSecureMeta, deleteTerms, getSecureTerms, getSessionDek, getSources, getTerms, setActiveSourceId, setSecureTerms, setSources, setTerms, StorageError } from '../storage'
 import { BackButton, describeStorageError, Icon, loadFromFile, type Prefs, type Theme } from './shared'
 
 export function SourcesView({
@@ -25,6 +26,7 @@ export function SourcesView({
   onRemoveSecurity,
   theme,
   prefs,
+  lastBackup,
 }: {
   sources: GlossarySource[]
   activeSourceId: string | 'all' | null
@@ -37,6 +39,7 @@ export function SourcesView({
   onRemoveSecurity: (sourceId: string) => Promise<void>
   theme: Theme
   prefs: Prefs
+  lastBackup: string | null
 }) {
   const [loadingId, setLoadingId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -61,6 +64,7 @@ export function SourcesView({
     setLoadingId('backup')
     try {
       const { added, skipped } = await restoreFromBackup(content)
+      if (added > 0) await countChange()
       setNotice(t('backup.done', { added, skipped }))
       await onReload()
     } catch (err) {
@@ -74,14 +78,9 @@ export function SourcesView({
     setError(null)
     setNotice(null)
     try {
-      const { filename, text } = await makeBackup()
-      const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8;' }))
-      const a = document.createElement('a')
-      a.href = url
-      a.download = filename
-      a.click()
-      URL.revokeObjectURL(url)
+      const filename = await saveBackupFile()
       setNotice(`${t('backup.create')}: ${filename}`)
+      await onReload()
     } catch (err) {
       setError((err as Error).message || t('sources.error.failedToLoad'))
     }
@@ -114,6 +113,7 @@ export function SourcesView({
         throw err
       }
       await setActiveSourceId(id)
+      await countChange()
       await onReload()
     } catch (err) {
       setError(err instanceof StorageError ? describeStorageError(t, err) : (err as Error).message || t('sources.error.failedToLoad'))
@@ -160,6 +160,7 @@ export function SourcesView({
     await setSources([...sources, source])
     await setTerms(id, [])
     await setActiveSourceId(id)
+    await countChange()
     resetFooter()
     await onReload()
   }
@@ -184,6 +185,7 @@ export function SourcesView({
     await setSources(sources.map(s =>
       s.id === addTermSourceId ? { ...s, termCount: updated.length, lastLoaded: new Date().toISOString() } : s
     ))
+    await countChange()
     await onReload()
   }
 
@@ -216,6 +218,7 @@ export function SourcesView({
         ? (newSources.length > 0 ? newSources[0].id : null)
         : activeSourceId
     await setActiveSourceId(newActiveId)
+    await countChange()
     await onReload()
   }
 
@@ -416,6 +419,7 @@ export function SourcesView({
         <section aria-labelledby="backup-title" style={{ margin: '14px', padding: '12px', border: `1px solid ${theme.border}`, borderRadius: 8, background: theme.surface }}>
           <h2 id="backup-title" style={{ fontSize: fs, fontWeight: 700, color: theme.text, margin: '0 0 6px' }}>{t('backup.title')}</h2>
           <p style={{ fontSize: fs - 2, color: theme.secondary, lineHeight: 1.5, margin: '0 0 10px' }}>{t('backup.warning')}</p>
+          <p style={{ fontSize: fs - 2, color: theme.secondary, margin: '0 0 10px' }}>{lastBackup ? t('backup.last', { date: new Date(lastBackup).toLocaleString() }) : t('backup.never')}</p>
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" onClick={() => { void handleBackup() }} disabled={isBusy || sources.length === 0}
               style={{ flex: 1, background: 'none', border: `1px solid ${theme.border}`, borderRadius: 6, padding: '7px 6px', fontSize: fs - 1, cursor: 'pointer', color: theme.text, fontFamily: 'inherit', opacity: isBusy || sources.length === 0 ? 0.5 : 1 }}>

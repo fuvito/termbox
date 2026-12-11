@@ -231,7 +231,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] 3a. "Copy when a result is opened" is a setting (default on) in the EXTENSION (header menu)
 - [x] 3b. Same setting in the web (Settings, On/Off, default on; opening a result copies) and the iPhone app (Settings; Browse already copied on tap, Search now does too; iPhone typechecked only, look at it in the simulator)
 - [ ] 4. Look up selected text (right-click): NOT now, backlog
-- [x] 5. Extension: backup and restore as a JSON file (shared core format; last-backup date and reminder not done, backlog)
+- [x] 5. Extension: backup and restore as a JSON file (shared core format; the last-backup date and the reminder are done too, 2026-12-10: the reminder rules moved to core and are shared with the web, 5 changes then a banner with Back up now / Remind me later, 14 quiet days)
 - [x] 6. Add term in a dialog with an optional "More fields" part (aliases, domain, source reference) in the extension, web and iPhone. DONE in all three (core draft + 12 languages, extension dialog, web More fields incl. editing, iPhone More fields; iPhone typechecked only, look at the Add term screen in the simulator). Editing a term still has only the three basic fields in the extension's result list (backlog)
 - [x] 7a. Extension 1.2.0 prepared (version, changelog, privacy text, packages built, notes in `docs/RELEASE-EXTENSION-1.2.0.md`)
 - [ ] 7b. OWNER: manual checks and store uploads (Chrome, Edge, Firefox, Safari, VoiceOver, NVDA); remove the old permission justification in the Chrome dashboard

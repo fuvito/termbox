@@ -9,9 +9,12 @@ import { AboutView } from './popup/AboutView'
 import { BrowseView } from './popup/BrowseView'
 import { PinModal, type PinModalMode } from './popup/PinModal'
 import { SearchView } from './popup/SearchView'
+import { BackupReminder } from './popup/BackupReminder'
+import { saveBackupFile } from './popup/backupFile'
 import { SourcesView } from './popup/SourcesView'
 import { type Prefs, prefersDark, useStoredPref } from './popup/shared'
-import { clearSessionDek, deleteEncryptedBlob, deleteSecureMeta, getActiveSourceId, getLastActivity, getSecureTerms, getSessionDek, getSources, loadGlossary, setSessionDek, setSources, setTerms, StorageError, touchActivity } from './storage'
+import { backupReminderDue } from '@termbox/core/reminder'
+import { type BackupState, clearSessionDek, dismissReminder, getBackupState, deleteEncryptedBlob, deleteSecureMeta, getActiveSourceId, getLastActivity, getSecureTerms, getSessionDek, getSources, loadGlossary, setSessionDek, setSources, setTerms, StorageError, touchActivity } from './storage'
 
 type Screen = 'search' | 'sources' | 'about' | 'browse'
 
@@ -19,6 +22,7 @@ interface AppData {
   sources: GlossarySource[]
   activeSourceId: string | 'all' | null
   glossary: TermEntry[]
+  backup: BackupState
 }
 
 function App() {
@@ -35,7 +39,7 @@ function App() {
   const size = { w: Math.max(280, Math.min(700, rawSize.w)), h: Math.max(220, Math.min(550, rawSize.h)) }
 
   const [screen, setScreen] = useState<Screen>('search')
-  const [appData, setAppData] = useState<AppData>({ sources: [], activeSourceId: null, glossary: [] })
+  const [appData, setAppData] = useState<AppData>({ sources: [], activeSourceId: null, glossary: [], backup: { lastBackup: null, changes: 0, dismissedAt: null } })
   const [unlockedSources, setUnlockedSources] = useState<Set<string>>(new Set())
   const [pinModal, setPinModal] = useState<{ mode: PinModalMode; sourceId: string; then?: () => void } | null>(null)
 
@@ -56,7 +60,7 @@ function App() {
       : srcs.length > 0 ? 'all'
       : null
     const glossary = await loadGlossary(srcs, effectiveId)
-    setAppData({ sources: srcs, activeSourceId: effectiveId, glossary })
+    setAppData({ sources: srcs, activeSourceId: effectiveId, glossary, backup: await getBackupState() })
   }, [])
 
   // Restore unlocked sources from session storage on mount, unless they have been unused for longer
@@ -187,7 +191,7 @@ function App() {
       <style>{`
         .tb-field:focus-within { border-color: ${theme.focus}; box-shadow: 0 0 0 3px ${theme.focus}55; }
         button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible,
-        [role=menuitem]:focus-visible, li:focus-visible { outline: 2px solid ${theme.focus} !important; outline-offset: 1px; }
+        [role=menuitem]:focus-visible, li:focus-visible, [data-scroll]:focus-visible { outline: 2px solid ${theme.focus} !important; outline-offset: 1px; }
         .tb-field input:focus-visible { outline: none !important; }
         [data-screen-title]:focus { outline: none; }
       `}</style>
@@ -197,6 +201,16 @@ function App() {
           <button type="button" onClick={() => setSaveProblem(null)} aria-label={localeCtxValue.t('sources.url.dismiss')}
             style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: 16 }}>×</button>
         </div>
+      )}
+      {(screen === 'search' || screen === 'sources') && backupReminderDue({ changes: appData.backup.changes, lastBackup: appData.backup.lastBackup, dismissedAt: appData.backup.dismissedAt }) && (
+        <BackupReminder
+          theme={theme}
+          fs={fontSize}
+          changes={appData.backup.changes}
+          neverBackedUp={appData.backup.lastBackup === null}
+          onBackup={() => { void saveBackupFile().then(reload).catch(() => undefined) }}
+          onLater={() => { void dismissReminder().then(reload) }}
+        />
       )}
       {screen === 'search' && (
         <SearchView
@@ -240,6 +254,7 @@ function App() {
           onRemoveSecurity={handleRemoveSecurity}
           theme={theme}
           prefs={prefs}
+          lastBackup={appData.backup.lastBackup}
         />
       )}
       {pinModal && (

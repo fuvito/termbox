@@ -222,6 +222,13 @@ const zh: Record<string, string> = {
   'backup.restore': '从备份恢复',
   'backup.warning': '备份会以可读文本包含没有 PIN 的术语表。请妥善保管。受保护的术语表仍保持加密。',
   'backup.done': '已添加：{added} · 已存在：{skipped}',
+  'backup.last': '上次备份：{date}',
+  'backup.never': '尚未备份',
+  'reminder.title': '请备份你的词汇表',
+  'reminder.bodyNever': '你已做了 {count} 处更改，但还没有备份。词汇表只保存在此浏览器中，备份文件可以保证安全。',
+  'reminder.bodySince': '自上次备份以来，你已做了 {count} 处更改。词汇表只保存在此浏览器中，备份文件可以保证安全。',
+  'reminder.now': '立即备份',
+  'reminder.later': '稍后提醒',
   'backup.error': '这不是 TermBox 备份。',
 
   'search.showMore': '显示更多',

@@ -75,9 +75,9 @@ describe('backup of the extension library', () => {
     await setSources([src('a', 'Alpha')])
     await setTerms('a', [term('a', 'API')])
     const { text } = await makeBackup()
-    const full = makeArea(1) // the terms fit, the list of glossaries does not
+    const full = makeArea(2) // the terms fit, the list of glossaries does not
     install(full)
-    await setSources([])  // first write allowed
+    await setSources([])  // first write allowed; the restore's terms are the second
     await expect(restoreFromBackup(text)).rejects.toThrow()
     expect(full.store.termbox_terms_a).toBeUndefined()
   })

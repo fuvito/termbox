@@ -29,6 +29,7 @@ All notable changes to this project are documented here.
 ## [Extension 1.2.0] — 2026-12-10
 
 ### Added
+- Browser extension: the Glossaries screen shows the date of your last backup, and after five changes without a recent backup a reminder offers **Back up now** or **Remind me later** (14 quiet days), as on the web
 - Browser extension: adding a term opens a dialog (the glossary list stays visible, the dialog stays open for several terms); **More fields** adds other names (aliases), domain and source reference
 - Browser extension: back up all glossaries to one file and restore from it (Glossaries screen); the file is the same as the web and iPhone backup, and protected glossaries stay encrypted
 - Browser extension: protected glossaries lock again after a time without use (choose 1, 5, 15, 30 minutes or never in the **⋯** menu; default 15)

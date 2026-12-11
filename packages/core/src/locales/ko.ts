@@ -222,6 +222,13 @@ const ko: Record<string, string> = {
   'backup.restore': '백업에서 복원',
   'backup.warning': '백업에는 PIN이 없는 용어집이 읽을 수 있는 텍스트로 들어 있습니다. 안전한 곳에 보관하세요. 보호된 용어집은 암호화된 상태로 유지됩니다.',
   'backup.done': '추가됨: {added} · 이미 있음: {skipped}',
+  'backup.last': '마지막 백업: {date}',
+  'backup.never': '아직 백업하지 않았습니다',
+  'reminder.title': '용어집을 백업하세요',
+  'reminder.bodyNever': '변경을 {count}번 했고 아직 백업하지 않았습니다. 용어집은 이 브라우저에만 저장되므로 백업 파일이 있으면 안전합니다.',
+  'reminder.bodySince': '마지막 백업 이후 변경을 {count}번 했습니다. 용어집은 이 브라우저에만 저장되므로 백업 파일이 있으면 안전합니다.',
+  'reminder.now': '지금 백업',
+  'reminder.later': '나중에 알림',
   'backup.error': 'TermBox 백업이 아닙니다.',
 
   'search.showMore': '더 보기',

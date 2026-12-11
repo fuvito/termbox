@@ -222,6 +222,13 @@ const pt: Record<string, string> = {
   'backup.restore': 'Restaurar de um backup',
   'backup.warning': 'Um backup contém glossários sem PIN como texto legível. Guarde-o em local seguro. Os glossários protegidos continuam criptografados.',
   'backup.done': 'Adicionados: {added} · Já existentes: {skipped}',
+  'backup.last': 'Último backup: {date}',
+  'backup.never': 'Nenhum backup feito ainda',
+  'reminder.title': 'Faça backup dos seus glossários',
+  'reminder.bodyNever': 'Você fez {count} alterações e ainda não fez um backup. Seus glossários ficam guardados apenas neste navegador; um arquivo de backup os mantém seguros.',
+  'reminder.bodySince': 'Você fez {count} alterações desde o último backup. Seus glossários ficam guardados apenas neste navegador; um arquivo de backup os mantém seguros.',
+  'reminder.now': 'Fazer backup agora',
+  'reminder.later': 'Lembrar mais tarde',
   'backup.error': 'Este não é um backup do TermBox.',
 
   'search.showMore': 'Mostrar mais',

@@ -222,6 +222,13 @@ const ja: Record<string, string> = {
   'backup.restore': 'バックアップから復元',
   'backup.warning': 'バックアップには、PINのない用語集が読める形で含まれます。安全な場所に保管してください。保護された用語集は暗号化されたままです。',
   'backup.done': '追加: {added} · 既にあり: {skipped}',
+  'backup.last': '前回のバックアップ：{date}',
+  'backup.never': 'まだバックアップはありません',
+  'reminder.title': '用語集をバックアップしましょう',
+  'reminder.bodyNever': '{count} 件の変更があり、まだバックアップしていません。用語集はこのブラウザーにだけ保存されています。バックアップファイルがあれば安全です。',
+  'reminder.bodySince': '前回のバックアップから {count} 件の変更があります。用語集はこのブラウザーにだけ保存されています。バックアップファイルがあれば安全です。',
+  'reminder.now': '今すぐバックアップ',
+  'reminder.later': '後で知らせる',
   'backup.error': 'これはTermBoxのバックアップではありません。',
 
   'search.showMore': 'もっと見る',

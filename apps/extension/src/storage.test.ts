@@ -13,6 +13,7 @@ import {
   setSecureTerms,
   getLastActivity, setSessionDek,setSources,setTerms, touchActivity, 
   StorageError,
+  countChange, dismissReminder, getBackupState, markBackup,
 } from './storage'
 import type { GlossarySource, SecureSourceMeta, TermEntry } from '@termbox/core/types'
 
@@ -364,5 +365,28 @@ describe('repeated term ids', () => {
     const dek = generateDekHex()
     await setSecureTerms('src', twins(), dek)
     expect(new Set((await getSecureTerms('src', dek)).map(t => t.id)).size).toBe(3)
+  })
+})
+
+// ─── backup reminder state ────────────────────────────────────────────────────
+
+describe('backup state', () => {
+  it('starts empty', async () => {
+    expect(await getBackupState()).toEqual({ lastBackup: null, changes: 0, dismissedAt: null })
+  })
+
+  it('counts every change, even quick ones in a row, and keeps the active glossary', async () => {
+    await setActiveSourceId('abc')
+    await Promise.all([countChange(), countChange(), countChange(), setActiveSourceId('abc')])
+    expect((await getBackupState()).changes).toBe(3)
+    expect(await getActiveSourceId()).toBe('abc')
+  })
+
+  it('a backup records the time, resets the count and clears "later"; "later" records its time', async () => {
+    await countChange()
+    await dismissReminder(new Date('2026-12-01T10:00:00Z'))
+    expect((await getBackupState()).dismissedAt).toBe('2026-12-01T10:00:00.000Z')
+    await markBackup(new Date('2026-12-02T10:00:00Z'))
+    expect(await getBackupState()).toEqual({ lastBackup: '2026-12-02T10:00:00.000Z', changes: 0, dismissedAt: null })
   })
 })

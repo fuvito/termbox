@@ -89,9 +89,45 @@ export async function getActiveSourceId(): Promise<string | 'all' | null> {
   return prefs?.activeSourceId ?? null
 }
 
+// Each change reads the saved choices, changes some and writes them back. Changes are queued one after
+// another, so two quick ones (two edits counted, or an edit and the active glossary) cannot overwrite each other.
+let prefsQueue: Promise<unknown> = Promise.resolve()
+function updatePrefs(change: (prefs: Record<string, unknown>) => Record<string, unknown>): Promise<void> {
+  const run = prefsQueue.then(async () => {
+    await storageSet(PREFS_KEY, change((await storageGet<Record<string, unknown>>(PREFS_KEY)) ?? {}))
+  })
+  prefsQueue = run.catch(() => undefined)
+  return run
+}
+
 export async function setActiveSourceId(id: string | 'all' | null): Promise<void> {
-  const prefs = (await storageGet<Record<string, unknown>>(PREFS_KEY)) ?? {}
-  await storageSet(PREFS_KEY, { ...prefs, activeSourceId: id })
+  await updatePrefs(prefs => ({ ...prefs, activeSourceId: id }))
+}
+
+// ── Backup reminder ───────────────────────────────────────────────────────────
+
+export interface BackupState {
+  lastBackup: string | null    // ISO time of the last backup file made here
+  changes: number              // edits to glossaries or terms since then
+  dismissedAt: string | null   // "Remind me later"
+}
+
+export async function getBackupState(): Promise<BackupState> {
+  const p = await storageGet<{ lastBackup?: string; changesSinceBackup?: number; reminderDismissedAt?: string }>(PREFS_KEY)
+  return { lastBackup: p?.lastBackup ?? null, changes: p?.changesSinceBackup ?? 0, dismissedAt: p?.reminderDismissedAt ?? null }
+}
+
+// One more edit to count toward the reminder. Never fails the edit it belongs to.
+export async function countChange(): Promise<void> {
+  await updatePrefs(p => ({ ...p, changesSinceBackup: ((p.changesSinceBackup as number | undefined) ?? 0) + 1 })).catch(() => undefined)
+}
+
+export async function markBackup(now = new Date()): Promise<void> {
+  await updatePrefs(({ reminderDismissedAt: _later, ...p }) => ({ ...p, lastBackup: now.toISOString(), changesSinceBackup: 0 }))
+}
+
+export async function dismissReminder(now = new Date()): Promise<void> {
+  await updatePrefs(p => ({ ...p, reminderDismissedAt: now.toISOString() }))
 }
 
 // ── Secure source meta ────────────────────────────────────────────────────────

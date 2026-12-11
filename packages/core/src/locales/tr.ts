@@ -222,6 +222,13 @@ const tr: Record<string, string> = {
   'backup.restore': 'Yedekten geri yükle',
   'backup.warning': 'Yedek, PIN’siz sözlükleri okunabilir metin olarak içerir. Güvenli bir yerde saklayın. Korumalı sözlükler şifreli kalır.',
   'backup.done': 'Eklenen: {added} · Zaten var: {skipped}',
+  'backup.last': 'Son yedek: {date}',
+  'backup.never': 'Henüz yedek alınmadı',
+  'reminder.title': 'Sözlüklerinizi yedekleyin',
+  'reminder.bodyNever': '{count} değişiklik yaptınız ve henüz yedek almadınız. Sözlükleriniz yalnızca bu tarayıcıda saklanır; bir yedek dosyası onları güvende tutar.',
+  'reminder.bodySince': 'Son yedeğinizden bu yana {count} değişiklik yaptınız. Sözlükleriniz yalnızca bu tarayıcıda saklanır; bir yedek dosyası onları güvende tutar.',
+  'reminder.now': 'Şimdi yedekle',
+  'reminder.later': 'Sonra hatırlat',
   'backup.error': 'Bu bir TermBox yedeği değil.',
 
   'search.showMore': 'Daha fazla göster',

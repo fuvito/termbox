@@ -9,7 +9,7 @@ const B = 'fix-b'
 const src = (id: string, name: string, extra: object = {}) => ({ id, name, type: 'file', url: null, termCount: 1, lastLoaded: new Date().toISOString(), autoRefresh: false, secured: false, author: null, authorUrl: null, ...extra })
 const term = (id: string, t: string) => ({ id: `${id}_0`, term: t, fullForm: null, definition: `${t} means something`, domain: null, sourceReference: null, aliases: [], sourceId: id })
 
-async function open(page: Page, opts: { second?: boolean; locked?: boolean; extra?: Record<string, string>; active?: string; dark?: boolean } = {}) {
+async function open(page: Page, opts: { second?: boolean; locked?: boolean; extra?: Record<string, string>; active?: string; dark?: boolean; prefs?: object } = {}) {
   await page.emulateMedia({ colorScheme: opts.dark ? 'dark' : 'light' })
   await page.addInitScript(({ opts, A, B, sources, terms }) => {
     const P = '__termbox_'
@@ -17,7 +17,7 @@ async function open(page: Page, opts: { second?: boolean; locked?: boolean; extr
     if (opts.locked) list[1] = { ...list[1], secured: true }
     localStorage.setItem(`${P}termbox_sources`, JSON.stringify(list))
     for (const [id, t] of Object.entries(terms)) localStorage.setItem(`${P}termbox_terms_${id}`, JSON.stringify(t))
-    localStorage.setItem(`${P}termbox_prefs`, JSON.stringify({ activeSourceId: opts.active ?? A }))
+    localStorage.setItem(`${P}termbox_prefs`, JSON.stringify({ activeSourceId: opts.active ?? A, ...(opts.prefs ?? {}) }))
     for (const [k, v] of Object.entries(opts.extra ?? {})) localStorage.setItem(k, v)
     void B
   }, { opts, A, B, sources: [src(A, 'Alpha'), src(B, 'Beta')], terms: { [A]: [term(A, 'API')], [B]: [term(B, 'APIX')] } })
@@ -294,6 +294,62 @@ test.describe('backup and restore on the Glossaries screen', () => {
     await page.getByRole('button', { name: 'Back up library' }).focus()
     await expect(page.getByRole('button', { name: 'Back up library' })).toBeFocused()
   })
+})
+
+test.describe('the backup reminder and the last backup date', () => {
+  const reminder = (page: Page) => page.getByRole('region', { name: 'Back up your glossaries' })
+  const prefs = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('__termbox_termbox_prefs') ?? '{}'))
+
+  test('stays quiet after a few changes, and shows after five', async ({ page }) => {
+    await open(page, { prefs: { changesSinceBackup: 4 } })
+    await expect(box(page)).toBeVisible()
+    await expect(reminder(page)).toHaveCount(0)
+    await page.getByTitle(/Manage glossaries/).click()
+    await page.getByRole('button', { name: /New glossary/ }).click()
+    await page.getByRole('textbox').fill('Fresh')
+    await page.getByRole('button', { name: 'Create' }).click()
+    await expect(reminder(page)).toContainText('You have made 5 changes and have not made a backup yet')
+  })
+
+  test('"Remind me later" hides it, also after the popup is opened again', async ({ page }) => {
+    await open(page, { prefs: { changesSinceBackup: 7 } })
+    await expect(reminder(page)).toBeVisible()
+    await reminder(page).getByRole('button', { name: 'Remind me later' }).click()
+    await expect(reminder(page)).toHaveCount(0)
+    expect((await prefs(page)).reminderDismissedAt).toBeTruthy()
+    await page.getByTitle(/Manage glossaries/).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await expect(box(page)).toBeVisible()
+    await expect(reminder(page)).toHaveCount(0)
+  })
+
+  test('"Back up now" saves the file, counts from zero and shows the date on the Glossaries screen', async ({ page }) => {
+    await open(page, { prefs: { changesSinceBackup: 7 } })
+    const download = page.waitForEvent('download')
+    await reminder(page).getByRole('button', { name: 'Back up now' }).click()
+    expect((await download).suggestedFilename()).toMatch(/^termbox-backup-/)
+    await expect(reminder(page)).toHaveCount(0)
+    const saved = await prefs(page)
+    expect(saved.changesSinceBackup).toBe(0)
+    expect(saved.lastBackup).toBeTruthy()
+    expect(saved.activeSourceId).toBe(A) // the other choices stay
+    await page.getByTitle(/Manage glossaries/).click()
+    await expect(page.getByText(/^Last backup: /)).toBeVisible()
+  })
+
+  test('the Glossaries screen says when no backup was made', async ({ page }) => {
+    await open(page)
+    await page.getByTitle(/Manage glossaries/).click()
+    await expect(page.getByText('You have not made a backup yet.')).toBeVisible()
+  })
+
+  for (const dark of [false, true]) {
+    test(`the reminder has no accessibility violations (${dark ? 'dark' : 'light'})`, async ({ page }) => {
+      await open(page, { prefs: { changesSinceBackup: 7 }, dark })
+      await expect(reminder(page)).toBeVisible()
+      expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations).toEqual([])
+    })
+  }
 })
 
 test.describe('the add-term dialog', () => {

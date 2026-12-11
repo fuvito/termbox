@@ -222,6 +222,13 @@ const vi: Record<string, string> = {
   'backup.restore': 'Khôi phục từ bản sao lưu',
   'backup.warning': 'Bản sao lưu chứa các bảng thuật ngữ không có PIN dưới dạng văn bản đọc được. Hãy cất ở nơi an toàn. Các bảng được bảo vệ vẫn được mã hóa.',
   'backup.done': 'Đã thêm: {added} · Đã có: {skipped}',
+  'backup.last': 'Bản sao lưu gần nhất: {date}',
+  'backup.never': 'Chưa có bản sao lưu nào',
+  'reminder.title': 'Hãy sao lưu các bảng thuật ngữ',
+  'reminder.bodyNever': 'Bạn đã thực hiện {count} thay đổi và chưa sao lưu lần nào. Các bảng thuật ngữ chỉ được lưu trong trình duyệt này; một tệp sao lưu sẽ giữ chúng an toàn.',
+  'reminder.bodySince': 'Bạn đã thực hiện {count} thay đổi kể từ lần sao lưu gần nhất. Các bảng thuật ngữ chỉ được lưu trong trình duyệt này; một tệp sao lưu sẽ giữ chúng an toàn.',
+  'reminder.now': 'Sao lưu ngay',
+  'reminder.later': 'Nhắc tôi sau',
   'backup.error': 'Đây không phải bản sao lưu của TermBox.',
 
   'search.showMore': 'Xem thêm',

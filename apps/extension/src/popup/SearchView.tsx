@@ -3,9 +3,9 @@ import { plainLabel } from '@termbox/core/labels'
 import { rankTerms, type SearchResult } from '@termbox/core/search'
 import { BRAND } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocale } from '../locale'
-import { getSecureTerms, getSessionDek, getSources, getTerms, setSecureTerms, setSources, setTerms, setActiveSourceId } from '../storage'
+import { countChange, getSecureTerms, getSessionDek, getSources, getTerms, setSecureTerms, setSources, setTerms, setActiveSourceId } from '../storage'
 import { HeaderMenu } from './HeaderMenu'
 import { LanguageModal } from './LanguageModal'
 import { Icon, Marked, type Prefs, RESULT_PAGE, type Theme } from './shared'
@@ -55,6 +55,8 @@ export function SearchView({
   const [editForm, setEditForm] = useState({ term: '', fullForm: '', definition: '' })
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [overflows, setOverflows] = useState(false)
 
   useEffect(() => {
     if (!contextMenu) return
@@ -96,6 +98,7 @@ export function SearchView({
       const terms = await getTerms(r.sourceId)
       await setTerms(r.sourceId, terms.map(t => t.id === r.id ? { ...t, ...patch } : t))
     }
+    await countChange()
     setEditingId(null)
     await onReload()
   }
@@ -115,6 +118,7 @@ export function SearchView({
       await setTerms(r.sourceId, updated)
     }
     await setSources((await getSources()).map(s => s.id === r.sourceId ? { ...s, termCount: updated.length } : s))
+    await countChange()
     setContextMenu(null)
     setConfirmDeleteId(null)
     await onReload()
@@ -175,6 +179,13 @@ export function SearchView({
       firstFocus.current = false
     }
   }, [boxShown])
+  // With no results to focus, a scrolling area needs to be focusable itself, or the keyboard cannot scroll it
+  // (it happens when something such as the backup reminder takes room above it).
+  useLayoutEffect(() => {
+    const el = scrollRef.current
+    if (el) setOverflows(el.scrollHeight > el.clientHeight)
+  })
+
   // results follow the query, mode and glossary, so nothing goes stale when one changes
   const { results, hasMore, total } = useMemo(
     () => canSearch ? rankTerms(glossary, query, searchMode, limit) : { results: [] as SearchResult[], hasMore: false, total: 0 },
@@ -371,7 +382,7 @@ export function SearchView({
           </div>
 
           {/* Results area */}
-          <div style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}>
+          <div ref={scrollRef} tabIndex={overflows && results.length === 0 ? 0 : undefined} data-scroll style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}>
             {!hasSearched && (
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '48px 20px 56px', color: theme.muted }}>
                 <svg aria-hidden="true" width="54" height="54" fill="none" stroke="currentColor" strokeWidth={1.2} viewBox="0 0 24 24" style={{ marginBottom: 12, opacity: 0.35 }}>

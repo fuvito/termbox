@@ -222,6 +222,13 @@ const fr: Record<string, string> = {
   'backup.restore': 'Restaurer une sauvegarde',
   'backup.warning': 'Une sauvegarde contient les glossaires sans code PIN en texte lisible. Conservez-la en lieu sûr. Les glossaires protégés restent chiffrés.',
   'backup.done': 'Ajoutés : {added} · Déjà présents : {skipped}',
+  'backup.last': 'Dernière sauvegarde : {date}',
+  'backup.never': 'Aucune sauvegarde pour l\'instant',
+  'reminder.title': 'Sauvegardez vos glossaires',
+  'reminder.bodyNever': 'Vous avez fait {count} modifications et n\'avez pas encore fait de sauvegarde. Vos glossaires ne sont conservés que dans ce navigateur ; un fichier de sauvegarde les protège.',
+  'reminder.bodySince': 'Vous avez fait {count} modifications depuis votre dernière sauvegarde. Vos glossaires ne sont conservés que dans ce navigateur ; un fichier de sauvegarde les protège.',
+  'reminder.now': 'Sauvegarder maintenant',
+  'reminder.later': 'Me le rappeler plus tard',
   'backup.error': 'Ce n’est pas une sauvegarde TermBox.',
 
   'search.showMore': 'Afficher plus',

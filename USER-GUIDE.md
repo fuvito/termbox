@@ -182,7 +182,7 @@ Your data is not synced between devices. To move a glossary, export it on one an
 
 On the web your glossaries live only in your browser, on your device. TermBox helps you keep them:
 
-- **Backups.** After several changes without a recent backup, TermBox shows a reminder with **Back up now**. Settings shows when you last backed up.
+- **Backups.** After several changes without a recent backup, TermBox shows a reminder with **Back up now**. The date of your last backup is shown in Settings (web) or on the Glossaries screen (browser extension). The reminder has **Remind me later**, which keeps it quiet for 14 days.
 - **Storage.** Settings shows whether the browser promised to keep your data and how much space it uses. If it did not, use **Ask the browser to keep it**.
 - **Safari** may delete the data of sites you have not opened for about a week. Add TermBox to your Home Screen (**Share → Add to Home Screen**) or keep a recent backup.
 - **Clearing site data** in the browser removes your glossaries. Restore from a backup to get them back.

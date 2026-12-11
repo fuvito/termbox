@@ -222,6 +222,13 @@ const sw: Record<string, string> = {
   'backup.restore': 'Rejesha kutoka nakala rudufu',
   'backup.warning': 'Nakala rudufu ina kamusi zisizo na PIN kama maandishi yanayosomeka. Iweke mahali salama. Kamusi zilizolindwa hubaki zimefichwa.',
   'backup.done': 'Zilizoongezwa: {added} · Tayari zipo: {skipped}',
+  'backup.last': 'Nakala ya mwisho: {date}',
+  'backup.never': 'Bado hakuna nakala rudufu',
+  'reminder.title': 'Hifadhi nakala ya orodha zako',
+  'reminder.bodyNever': 'Umefanya mabadiliko {count} na bado hujafanya nakala rudufu. Orodha zako zinahifadhiwa kwenye kivinjari hiki tu; faili ya nakala rudufu inazilinda.',
+  'reminder.bodySince': 'Umefanya mabadiliko {count} tangu nakala yako ya mwisho. Orodha zako zinahifadhiwa kwenye kivinjari hiki tu; faili ya nakala rudufu inazilinda.',
+  'reminder.now': 'Hifadhi nakala sasa',
+  'reminder.later': 'Nikumbushe baadaye',
   'backup.error': 'Hii si nakala rudufu ya TermBox.',
 
   'search.showMore': 'Onyesha zaidi',

@@ -222,6 +222,13 @@ const rw: Record<string, string> = {
   'backup.restore': 'Garura ukoresheje kopi',
   'backup.warning': 'Kopi iba irimo inkoranyamagambo zidafite PIN nk’inyandiko isomeka. Yibike ahantu hizewe. Inkoranyamagambo zirinzwe zikomeza kuba ibanga.',
   'backup.done': 'Byongewe: {added} · Byari bihari: {skipped}',
+  'backup.last': 'Kopi y\'ubwanyuma: {date}',
+  'backup.never': 'Nta kopi irabikwa',
+  'reminder.title': 'Bika kopi y\'inyandiko zawe',
+  'reminder.bodyNever': 'Wakoze impinduka {count} kandi ntiwari wabika kopi. Inyandiko zawe zibikwa muri iki gikoresho gusa; dosiye ya kopi irazirinda.',
+  'reminder.bodySince': 'Wakoze impinduka {count} kuva kuri kopi yawe ya nyuma. Inyandiko zawe zibikwa muri iki gikoresho gusa; dosiye ya kopi irazirinda.',
+  'reminder.now': 'Bika kopi ubu',
+  'reminder.later': 'Nyibutsa nyuma',
   'backup.error': 'Iyi si kopi ya TermBox.',
 
   'search.showMore': 'Erekana byinshi',

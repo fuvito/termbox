@@ -80,7 +80,8 @@ Five glossaries are already loaded: **AI / ML** (selected at first), **Biotest D
 Open the **list** button in the header for an alphabetical list of every term in the selected glossary.
 
 - Terms are grouped by first letter
-- **On the web** a bar stays at the top while you scroll: the glossary, the number of terms, an **Add terms** menu and the letters A–Z in one row. The letter you are reading is marked; choose a letter to jump to it, or the glossary name to switch glossary. After a long scroll, **Back to top** takes you to the start. On a wide screen the term you opened stays beside the list
+- **On the web** a bar stays at the top while you scroll: the glossary, the number of terms, an **Add terms** menu and the letters A–Z in one row. The letter you are reading is marked; choose a letter to jump to it, or the glossary name to switch glossary. After a long scroll, **Back to top** takes you to the start. On a wide screen this bar runs across the whole width, with the list below it on the left and the term you opened on the right, starting under the bar and staying in view as you scroll
+- **In the extension and on the iPhone** a row of letters sits above the list: choose a letter to jump to it. On the iPhone the list is then drawn from that letter on, and a button at the top (for example **‹ A–K**) brings the earlier letters back; the glossary name at the top opens the glossary list
 - Choose a term to **copy its definition** and see its aliases and source reference
 - Choose it again to close it
 - Go **back** to return to search

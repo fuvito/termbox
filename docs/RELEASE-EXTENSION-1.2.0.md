@@ -1,6 +1,6 @@
 # Browser extension 1.2.0 — release notes and checks (2026-12-10)
 
-Version 1.1.0 → **1.2.0** (new features, so a minor version). Packages rebuilt 2026-12-10 (22:05) from the commits up to `a8d61f3`; `npm run check` passes. Each zip holds 25 files, manifest version 1.2.0, permission `storage` only, the open shortcut; the Firefox zip has the `termbox@fuvito` id.
+Version 1.1.0 → **1.2.0** (new features, so a minor version). Packages rebuilt 2026-12-12 (the Browse letter strip and the windowed Browse of large glossaries are in; nothing was uploaded to a store before, so these stay version 1.2.0); `npm run check` passes. Each zip holds 25 files, manifest version 1.2.0, permission `storage` only, the open shortcut; the Firefox zip has the `termbox@fuvito` id.
 
 ## What's new (for the store listings)
 
@@ -20,6 +20,7 @@ Short (Chrome Web Store "what's new", Edge, Firefox release notes):
 > • Edit a term with the same dialog (other names, domain, source reference)
 > • CSV files separated by semicolons or tabs (Excel in many countries) are read
 > • Terms saved with a repeated id by old versions are repaired; "1 term" instead of "1 terms"
+> • Browse has a row of letters (A–Z) to jump to a letter, and a very large glossary (over 1,500 terms) opens and scrolls quickly
 > • Smaller permission list: the unused website-access permission is gone, only "storage" remains
 
 ## Store paperwork that changed

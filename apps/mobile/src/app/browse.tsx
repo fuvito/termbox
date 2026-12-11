@@ -42,11 +42,12 @@ export default function BrowseScreen() {
   // The rows differ in height, so jumping to a far letter by position is a guess that often failed. Instead the
   // list is drawn from the chosen letter on (a fresh list, so it starts exactly there); a button at the top brings
   // the earlier letters back.
-  const [from, setFrom] = useState(0)
-  useEffect(() => setFrom(0), [sections])
+  // the choice belongs to the glossary it was made in; another glossary starts at its first letter
+  const [pick, setPick] = useState({ of: sections, at: 0 })
+  const from = pick.of === sections ? pick.at : 0
   const shown = useMemo(() => sections.slice(from), [sections, from])
   function jumpTo(index: number) {
-    setFrom(index)
+    setPick({ of: sections, at: index })
     setCurrent(sections[index]?.title ?? null)
   }
   const viewable = useRef(({ viewableItems }: { viewableItems: { section?: { title: string } }[] }) => {

@@ -1,4 +1,5 @@
 import { BackupError, createBackup } from '@termbox/core/backup'
+import { IDLE_LOCK_CHOICES } from '@termbox/core/idle'
 import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack, type Strings } from '@termbox/core/i18n'
 import * as DocumentPicker from 'expo-document-picker'
 import { File } from 'expo-file-system'
@@ -13,7 +14,7 @@ import { Icon } from '../Icon'
 import { BRAND, type Theme, useStyles, useTheme } from '../theme'
 
 export default function SettingsScreen() {
-  const { t, theme: themeChoice, textSize, locale, packs, autoLock, copyOnOpen, update } = useSettings()
+  const { t, theme: themeChoice, textSize, locale, packs, autoLock, idleLock, copyOnOpen, update } = useSettings()
   const { library, restore } = useLibrary()
   const theme = useTheme()
   const s = useStyles(makeStyles)
@@ -158,6 +159,13 @@ export default function SettingsScreen() {
           {([0, 1, 5, 15, -1] as const).map(minutes => button(
             minutes === 0 ? t('settings.autoLock.now') : minutes < 0 ? t('settings.autoLock.never') : t('settings.autoLock.minutes', { count: minutes }),
             () => { save(() => ({ autoLock: minutes })) }, autoLock === minutes, `lock-${minutes}`))}
+        </View>
+
+        <Text style={s.section} accessibilityRole="header">{t('settings.autoLockIdle')}</Text>
+        <View style={s.row}>
+          {IDLE_LOCK_CHOICES.map(minutes => button(
+            minutes < 0 ? t('settings.autoLockIdle.never') : t('settings.autoLock.minutes', { count: minutes }),
+            () => { save(() => ({ idleLock: minutes })) }, idleLock === minutes, `idle-${minutes}`))}
         </View>
 
         <Text style={s.section} accessibilityRole="header">{t('backup.title')}</Text>

@@ -25,6 +25,7 @@ export interface Prefs {
   welcomeSeen?: boolean // the first-visit welcome was dismissed
   changesSinceBackup?: number // edits to glossaries or terms since the last backup
   reminderDismissedAt?: string // "Remind me later" on the backup reminder
+  autoLock?: number // minutes without use before protected glossaries lock; -1 never (default 15)
   copyOnOpen?: boolean // opening a result also copies its definition (default on)
   lastBackup?: string // when the last backup file was made (ISO time)
 }

@@ -152,8 +152,8 @@ A glossary can be protected with a PIN. While locked, its terms are encrypted (A
 
 Select the locked glossary and enter the PIN.
 
-- **On a computer and on the web:** it stays unlocked until you close the browser tab (web) or the browser (extension), or choose **Lock now**.
-- **On iPhone:** unlocking can take several seconds. It locks again when the app is closed, or after it has been in the background for the time chosen in **Settings** (immediately, 1, 5 or 15 minutes, or never; 5 by default). **Lock now** is also available.
+- **On a computer and on the web:** it stays unlocked until you close the browser tab (web) or the browser (extension), choose **Lock now**, or stop using TermBox for the time chosen in **Settings** (web) or the **⋯** menu (extension): 1, 5, 15 or 30 minutes, or never; 15 by default.
+- **On iPhone:** unlocking can take several seconds. It locks again when the app is closed, or after it has been in the background for the time chosen in **Settings** (immediately, 1, 5 or 15 minutes, or never; 5 by default). It also locks after 1, 5, 15 or 30 minutes without a touch while the app is open (15 by default, or never). **Lock now** is also available.
 
 **Remove PIN protection** decrypts the glossary permanently.
 

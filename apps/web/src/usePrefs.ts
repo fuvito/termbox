@@ -1,3 +1,4 @@
+import { DEFAULT_IDLE_LOCK } from '@termbox/core/idle'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { applyTextSize, knownLocale, resolveTheme, type TextSize, type ThemePref, withoutPack, withPack } from './settings'
 import { store } from './storage/browser'
@@ -11,6 +12,7 @@ export interface PrefsState {
   packs: LangPacks
   lastBackup: string | null
   welcomeSeen: boolean
+  autoLock: number // minutes without use before protected glossaries lock; -1 never
   copyOnOpen: boolean // opening a result also copies its definition
   changes: number // edits since the last backup
   reminderDismissedAt: string | null
@@ -26,11 +28,12 @@ export interface PrefsActions {
   markBackup: () => void
   setWelcomeSeen: (seen: boolean) => void
   setCopyOnOpen: (on: boolean) => void
+  setAutoLock: (minutes: number) => void
   countChange: () => void
   dismissReminder: () => void
 }
 
-const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null, welcomeSeen: true, copyOnOpen: true, changes: 0, reminderDismissedAt: null, ready: false }
+const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null, welcomeSeen: true, copyOnOpen: true, autoLock: DEFAULT_IDLE_LOCK, changes: 0, reminderDismissedAt: null, ready: false }
 
 // Display and language choices: loaded once, applied to the page as they change, and saved.
 // Needs a browser, so it is covered by the browser tests rather than unit tests.
@@ -60,6 +63,7 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
         lastBackup: p.lastBackup ?? null,
         welcomeSeen: p.welcomeSeen ?? false,
         copyOnOpen: p.copyOnOpen ?? true,
+        autoLock: p.autoLock ?? DEFAULT_IDLE_LOCK,
         changes: p.changesSinceBackup ?? 0,
         reminderDismissedAt: p.reminderDismissedAt ?? null,
         ready: true,
@@ -121,6 +125,10 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
     setCopyOnOpen: useCallback(copyOnOpen => {
       change(p => ({ ...p, copyOnOpen }))
       void store.setPrefs({ copyOnOpen })
+    }, [change]),
+    setAutoLock: useCallback(autoLock => {
+      change(p => ({ ...p, autoLock }))
+      void store.setPrefs({ autoLock })
     }, [change]),
     markBackup: useCallback(() => {
       const lastBackup = new Date().toISOString()

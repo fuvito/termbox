@@ -39,7 +39,7 @@ export function App() {
 function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: PrefsActions }) {
   const t = useT()
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash))
-  const { library, terms, unlocked, failed, actions, pin } = useLibrary(prefActions.countChange)
+  const { library, terms, unlocked, failed, actions, pin } = useLibrary(prefActions.countChange, prefs.autoLock)
   const applyUpdate = useAppUpdate()
   const install = useInstall()
 

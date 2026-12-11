@@ -1,4 +1,5 @@
 import { BackupError } from '@termbox/core/backup'
+import { IDLE_LOCK_CHOICES } from '@termbox/core/idle'
 import { BUILTIN_LOCALES, BUILTIN_NAMES, normalizeLangCode, parseLanguagePack } from '@termbox/core/languages'
 import { useEffect, useId, useRef, useState } from 'react'
 import { isSafari } from '../browser'
@@ -125,6 +126,21 @@ export function SettingsScreen({
               { value: 'on', label: t('settings.on') },
               { value: 'off', label: t('settings.off') },
             ]}
+          />
+        </div>
+      </Card>
+
+      <Card>
+        <div className="tb-stack">
+          <h2 className="tb-h2">{t('settings.autoLockIdle')}</h2>
+          <Segmented<string>
+            label={t('settings.autoLockIdle')}
+            value={String(prefs.autoLock)}
+            onChange={v => actions.setAutoLock(Number(v))}
+            options={IDLE_LOCK_CHOICES.map(m => ({
+              value: String(m),
+              label: m < 0 ? t('settings.autoLockIdle.never') : t('settings.autoLock.minutes', { count: m }),
+            }))}
           />
         </div>
       </Card>

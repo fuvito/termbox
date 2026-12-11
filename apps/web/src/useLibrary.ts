@@ -1,4 +1,5 @@
 import type { TermDraft } from '@termbox/core/edit'
+import { DEFAULT_IDLE_LOCK, idleExpired } from '@termbox/core/idle'
 import { findExistingSource, LinkError } from '@termbox/core/link'
 import type { TermChanges } from '@termbox/core/refresh'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
@@ -77,7 +78,7 @@ function saveFile(filename: string, mime: string, text: string) {
 }
 
 // The glossaries on this device, the terms of the active one, and what can be done to them.
-export function useLibrary(onChange?: () => void) {
+export function useLibrary(onChange?: () => void, autoLock = DEFAULT_IDLE_LOCK) {
   const [library, setLibrary] = useState<Library | null>(null)
   const [terms, setTerms] = useState<TermEntry[]>([])
   const [unlocked, setUnlocked] = useState<string[]>([])
@@ -182,6 +183,31 @@ export function useLibrary(onChange?: () => void) {
       saveFile(f.filename, f.mime, f.text)
     },
   }
+
+  // Protected glossaries lock again after a time without use. A tab that was hidden counts as
+  // unused, so the check also runs when the person comes back.
+  // refresh and current only read refs and setters, so they are not dependencies.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
+  useEffect(() => {
+    if (autoLock < 0 || unlocked.length === 0) return
+    let last = Date.now()
+    const seen = () => {
+      last = Date.now()
+    }
+    const check = () => {
+      if (!idleExpired(last, Date.now(), autoLock)) return
+      void Promise.all(unlocked.map(id => lockNow(store, id))).then(() => refresh(current()))
+    }
+    const events = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const
+    for (const e of events) window.addEventListener(e, seen, { passive: true })
+    document.addEventListener('visibilitychange', check)
+    const timer = setInterval(check, 15_000)
+    return () => {
+      for (const e of events) window.removeEventListener(e, seen)
+      document.removeEventListener('visibilitychange', check)
+      clearInterval(timer)
+    }
+  }, [autoLock, unlocked])
 
   // Changing the lock state reloads the terms, because they are only readable while unlocked.
   const refresh = async (next: Library) => {

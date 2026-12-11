@@ -3,7 +3,8 @@ import { type BackupLibrary, mergeBackup, parseBackup } from '@termbox/core/back
 import { importGlossary } from '@termbox/core/import'
 import { changePin, createProtection, openTerms, sealTerms, unlockWithPin, unlockWithRecoveryKey } from '@termbox/core/secure'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
-import { AppState } from 'react-native'
+import { idleExpired } from '@termbox/core/idle'
+import { AppState, View } from 'react-native'
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { addDefaults } from './defaults'
 import { clearExports } from './exportGlossary'
@@ -50,7 +51,8 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   const queue = useRef(Promise.resolve())
   const [unlocked, setUnlocked] = useState<Record<string, Unlocked>>({})
   const open = useRef<Record<string, Unlocked>>({})
-  const { t, autoLock } = useSettings()
+  const { t, autoLock, idleLock } = useSettings()
+  const lastTouch = useRef(Date.now())
   const translate = useRef(t)
   translate.current = t
 
@@ -74,6 +76,20 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     })
     return () => subscription.remove()
   }, [autoLock])
+
+  // ...and after a time without a touch while the app stays open.
+  const anyOpen = Object.keys(unlocked).length > 0
+  useEffect(() => {
+    if (idleLock < 0 || !anyOpen) return
+    lastTouch.current = Date.now()
+    const timer = setInterval(() => {
+      if (!idleExpired(lastTouch.current, Date.now(), idleLock)) return
+      open.current = {}
+      setUnlocked({})
+      clearExports()
+    }, 15_000)
+    return () => clearInterval(timer)
+  }, [idleLock, anyOpen])
 
   useEffect(() => {
     async function load() {
@@ -229,7 +245,11 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     termsOf: (id: string) => unlocked[id]?.terms ?? library?.terms[id] ?? [],
   }), [library, unlocked])
 
-  return <LibraryCtx.Provider value={{ library, loadError, ...actions, ...access }}>{children}</LibraryCtx.Provider>
+  return (
+    <LibraryCtx.Provider value={{ library, loadError, ...actions, ...access }}>
+      <View style={{ flex: 1 }} onTouchStart={() => { lastTouch.current = Date.now() }}>{children}</View>
+    </LibraryCtx.Provider>
+  )
 }
 
 // The selected glossary, or every glossary when none is selected.

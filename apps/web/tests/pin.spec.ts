@@ -223,3 +223,38 @@ for (const scheme of ['light', 'dark'] as const) {
     await clean()
   })
 }
+
+test('a protected glossary locks after 15 minutes without use, and use keeps it open', async ({ page }) => {
+  await page.clock.install()
+  await protect(page)
+  await page.clock.runFor('10:00')
+  await page.mouse.click(5, 5) // use resets the time
+  await page.clock.runFor('10:00')
+  await expect(row(page).getByText('Locked', { exact: true })).toHaveCount(0)
+  await page.clock.runFor('06:00')
+  await expect(row(page).getByText('Locked', { exact: true })).toBeVisible()
+})
+
+test('the lock time can be changed or set to never, and is kept', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('#/settings')
+  await expect(page.getByRole('radio', { name: '15 min' })).toBeChecked()
+  await page.getByRole('radio', { name: 'Never' }).check()
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise<string>(resolve => {
+            const open = indexedDB.open('termbox-web', 1)
+            open.onsuccess = () => {
+              const get = open.result.transaction('kv').objectStore('kv').get('termbox_prefs')
+              get.onsuccess = () => resolve(JSON.stringify(get.result ?? null))
+            }
+          }),
+      ),
+    )
+    .toContain('"autoLock":-1')
+  await protect(page)
+  await page.clock.runFor('02:00:00')
+  await expect(row(page).getByText('Locked', { exact: true })).toHaveCount(0)
+})

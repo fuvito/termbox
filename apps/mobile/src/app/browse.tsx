@@ -42,19 +42,23 @@ export default function BrowseScreen() {
 
   // The rows differ in height, so a far letter is not drawn yet: go to a close guess first, then to the letter.
   const target = useRef(0)
+  const tries = useRef(0)
   function go(index: number) {
-    list.current?.scrollToLocation({ sectionIndex: index, itemIndex: 0, viewOffset: 0, animated: false })
+    list.current?.scrollToLocation({ sectionIndex: index, itemIndex: 0, viewOffset: 28, animated: false })
   }
   function jumpTo(index: number) {
     target.current = index
+    tries.current = 0
     setCurrent(sections[index]?.title ?? null)
     go(index)
   }
   function missed(info: { index: number, averageItemLength: number }) {
-    const y = info.index * info.averageItemLength
+    // never go to the top for lack of a measurement: guess a row height, then try again as more rows are drawn
+    const y = info.index * (info.averageItemLength || 110)
     ;(list.current?.getScrollResponder() as unknown as { scrollTo: (o: { y: number, animated: boolean }) => void } | null)
       ?.scrollTo({ y, animated: false })
-    setTimeout(() => go(target.current), 120)
+    tries.current += 1
+    if (tries.current <= 10) setTimeout(() => go(target.current), 150)
   }
   const viewable = useRef(({ viewableItems }: { viewableItems: { section?: { title: string } }[] }) => {
     const first = viewableItems[0]?.section?.title

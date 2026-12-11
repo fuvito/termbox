@@ -1,9 +1,9 @@
 import { groupByLetter } from '@termbox/core/browse'
 import type { TermDraft } from '@termbox/core/edit'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n'
-import { Card, EmptyState } from '../ui'
+import { Card, EmptyState, IconButton } from '../ui'
 import type { PinActions } from '../useLibrary'
 import { useWide } from '../useWide'
 import { GlossaryPicker } from './GlossaryPicker'
@@ -27,6 +27,65 @@ interface BrowseProps {
   copyOnOpen: boolean
 }
 
+// Keeps what the sticky bar needs: its height (headings stop below it when jumped to), the letter being
+// read, and whether the person has scrolled far enough to want a way back to the top.
+function useBrowseScroll(letters: string[], on: boolean) {
+  const bar = useRef<HTMLDivElement>(null)
+  const strip = useRef<HTMLElement>(null)
+  const [current, setCurrent] = useState<string | null>(null)
+  const [far, setFar] = useState(false)
+
+  useEffect(() => {
+    const el = bar.current
+    if (!on || !el) return
+    const setHeight = () => document.documentElement.style.setProperty('--tb-browsebar-h', `${el.offsetHeight}px`)
+    setHeight()
+    const ro = new ResizeObserver(setHeight)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      document.documentElement.style.removeProperty('--tb-browsebar-h')
+    }
+  }, [on])
+
+  useEffect(() => {
+    if (!on) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = (bar.current?.getBoundingClientRect().bottom ?? 0) + 8
+      let found: string | null = letters[0] ?? null
+      for (const l of letters) {
+        const h = document.getElementById(letterId(l))
+        if (h && h.getBoundingClientRect().top <= line) found = l
+        else if (h) break
+      }
+      setCurrent(found)
+      setFar(window.scrollY > window.innerHeight * 1.5)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [letters, on])
+
+  // the strip is one row that scrolls sideways: bring the current letter into it (without moving the page)
+  useEffect(() => {
+    const row = strip.current
+    const btn = current ? row?.querySelector<HTMLElement>(`[data-letter="${CSS.escape(current)}"]`) : null
+    if (row && btn) row.scrollTo({ left: btn.offsetLeft - row.clientWidth / 2 + btn.offsetWidth / 2 })
+  }, [current])
+
+  return { bar, strip, current, far }
+}
+
 const letterId = (letter: string) => `tb-letter-${letter === '#' ? 'other' : letter}`
 
 // Every term of the chosen glossary, A to Z, grouped by first letter with a row of letters to jump to.
@@ -42,6 +101,7 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
   const locked = !!active?.secured && activeId !== 'all' && !unlocked.includes(active.id)
   const target = activeId !== 'all' && active && !locked ? active : undefined
   const groups = useMemo(() => groupByLetter(terms), [terms])
+  const letters = useMemo(() => groups.map(g => g.letter), [groups])
   const { sourceById, canEdit, add, addMany, edit, remove, dialogs } = useTermEditing({
     sources,
     unlocked,
@@ -55,6 +115,8 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
 
   const selected = terms.find(x => x.id === selectedId) ?? (wide ? groups[0]?.terms[0] : undefined)
   const detailOnly = !wide && selectedId !== null && selected !== undefined
+  const listShown = !loading && sources.length > 0 && !detailOnly && !locked && terms.length > 0
+  const { bar, strip, current, far } = useBrowseScroll(letters, listShown)
 
   if (loading) {
     return (
@@ -114,8 +176,9 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
   return (
     <div className="tb-split">
       <div className="tb-stack tb-split__list">
-        <div className="tb-stack">
-          <h1 className="tb-h1">{t('browse.title')}</h1>
+        <h1 className="tb-h1">{t('browse.title')}</h1>
+        {/* One bar that stays in view while the list scrolls: glossary, count, Add, and the letters. */}
+        <div className="tb-browsebar" ref={bar}>
           <GlossaryPicker
             sources={sources}
             value={activeId === 'all' ? 'all' : (active?.id ?? '')}
@@ -125,8 +188,26 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
             }}
             onAddTerm={target ? () => add() : undefined}
             onAddMany={target ? addMany : undefined}
+            addAsMenu
           />
           {!locked && terms.length > 0 && <p className="tb-small tb-muted">{t('browse.termCount', { count: terms.length.toLocaleString(), plural: terms.length })}</p>}
+          {listShown && (
+            <nav className="tb-letters" aria-label={t('browse.letters')} ref={strip}>
+              {groups.map(g => (
+                <button
+                  key={g.letter}
+                  type="button"
+                  className="tb-letters__btn"
+                  data-letter={g.letter}
+                  aria-current={current === g.letter ? 'true' : undefined}
+                  aria-label={t('browse.jump', { letter: g.letter === '#' ? '0–9 / #' : g.letter })}
+                  onClick={() => document.getElementById(letterId(g.letter))?.scrollIntoView({ block: 'start' })}
+                >
+                  {g.letter}
+                </button>
+              ))}
+            </nav>
+          )}
         </div>
 
         {locked && active ? (
@@ -144,21 +225,7 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
             </EmptyState>
           </Card>
         ) : (
-          <>
-            <nav className="tb-letters" aria-label={t('browse.title')}>
-              {groups.map(g => (
-                <button
-                  key={g.letter}
-                  type="button"
-                  className="tb-letters__btn"
-                  aria-label={t('browse.jump', { letter: g.letter === '#' ? '0–9 / #' : g.letter })}
-                  onClick={() => document.getElementById(letterId(g.letter))?.scrollIntoView({ block: 'start' })}
-                >
-                  {g.letter}
-                </button>
-              ))}
-            </nav>
-            {groups.map(g => (
+          groups.map(g => (
               <section key={g.letter} className="tb-letter-group">
                 <h2 id={letterId(g.letter)} className="tb-letter">
                   {g.letter}
@@ -180,12 +247,16 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
                   ))}
                 </ul>
               </section>
-            ))}
-          </>
+          ))
         )}
       </div>
       {dialogs}
       {wide && <div className="tb-split__detail">{detail}</div>}
+      {far && (
+        <div className="tb-totop">
+          <IconButton icon="chevronUp" label={t('browse.top')} text={t('browse.top')} onClick={() => window.scrollTo({ top: 0 })} />
+        </div>
+      )}
     </div>
   )
 }

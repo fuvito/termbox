@@ -19,12 +19,14 @@ export function Menu({
   items,
   tone = 'plain',
   header,
+  text,
 }: {
   label: string
   icon?: IconName
   items: MenuItem[]
   tone?: 'plain' | 'onBrand'
   header?: ReactNode
+  text?: string // shown beside the icon on wide screens
 }) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
@@ -67,6 +69,7 @@ export function Menu({
       <IconButton
         icon={icon}
         label={label}
+        text={text}
         tone={tone}
         aria-haspopup="menu"
         aria-expanded={open}

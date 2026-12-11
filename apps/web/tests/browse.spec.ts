@@ -4,6 +4,11 @@ import { type Page, expect, test } from '@playwright/test'
 const toast = (page: Page) => page.locator('.tb-toast-region')
 const detail = (page: Page) => page.locator('.tb-split__detail')
 const items = (page: Page) => page.locator('.tb-result')
+const bar = (page: Page) => page.locator('.tb-browsebar')
+const addMenu = async (page: Page, item: string) => {
+  await bar(page).getByRole('button', { name: 'Add terms' }).click()
+  await page.getByRole('menuitem', { name: item }).click()
+}
 
 async function open(page: Page) {
   await page.goto('#/browse')
@@ -59,7 +64,7 @@ test('choosing another glossary or all of them changes the list', async ({ page 
 
 test('a new term appears in its place in the list; edit and delete work from here', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: 'Add term' }).click()
+  await addMenu(page, 'Add term')
   await page.getByRole('dialog').getByLabel('Term *').fill('Aaardvark')
   await page.getByRole('dialog').getByLabel('Definition *').fill('An animal')
   await page.getByRole('dialog').getByRole('button', { name: 'Add term' }).click()
@@ -84,7 +89,7 @@ test('an empty glossary says so and offers Add term', async ({ page }) => {
   await page.getByRole('button', { name: 'Create' }).click()
   await page.goto('#/browse')
   await expect(page.getByText('No terms loaded.')).toBeVisible()
-  await page.getByRole('button', { name: 'Add term' }).first().click()
+  await page.getByRole('button', { name: 'Add term', exact: true }).click()
   await expect(page.getByRole('dialog')).toContainText('Adding to: Empty')
 })
 
@@ -117,3 +122,51 @@ for (const scheme of ['light', 'dark'] as const) {
     await ctx.close()
   })
 }
+
+test('after scrolling far down, the glossary, count, Add menu and letters are still in view', async ({ page }) => {
+  await open(page)
+  await page.mouse.wheel(0, 9000)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(3000)
+  const b = bar(page)
+  await expect(b.getByRole('combobox')).toBeInViewport()
+  await expect(b.getByText('410 terms', { exact: true })).toBeInViewport()
+  await expect(b.getByRole('button', { name: 'Add terms' })).toBeInViewport()
+  await expect(b.locator('.tb-letters__btn').first()).toBeInViewport()
+  // the bar is a few lines high, not a third of the window
+  expect((await b.boundingBox())?.height ?? 999).toBeLessThan(160)
+  // the letters are one row
+  const tops = await b.locator('.tb-letters__btn').evaluateAll(els => new Set(els.map(e => Math.round(e.getBoundingClientRect().top))).size)
+  expect(tops).toBe(1)
+})
+
+test('the letter being read is marked, and a letter jumps to its heading just below the bar', async ({ page }) => {
+  await open(page)
+  await bar(page).getByRole('button', { name: 'Jump to M' }).click()
+  await expect(bar(page).getByRole('button', { name: 'Jump to M' })).toHaveAttribute('aria-current', 'true')
+  const gap = await page.evaluate(() => {
+    const h = document.querySelector('.tb-letter-group:has(.tb-letter:is([id$="-M"])) .tb-letter')!.getBoundingClientRect().top
+    return h - document.querySelector('.tb-browsebar')!.getBoundingClientRect().bottom
+  })
+  expect(gap).toBeGreaterThanOrEqual(0)
+  expect(gap).toBeLessThan(60)
+  await expect(bar(page).locator('[aria-current="true"]')).toHaveCount(1)
+})
+
+test('Back to top shows after a long scroll and returns to the start', async ({ page }) => {
+  await open(page)
+  await expect(page.getByRole('button', { name: 'Back to top' })).toHaveCount(0)
+  await page.mouse.wheel(0, 9000)
+  await page.getByRole('button', { name: 'Back to top' }).click()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await expect(page.getByRole('button', { name: 'Back to top' })).toHaveCount(0)
+})
+
+test('the Add menu offers Add term and Add many, and both work from far down the list', async ({ page }) => {
+  await open(page)
+  await page.mouse.wheel(0, 9000)
+  await addMenu(page, 'Add many')
+  await expect(page.getByRole('dialog', { name: 'Add many terms' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await addMenu(page, 'Add term')
+  await expect(page.getByRole('dialog')).toContainText('Adding to:')
+})

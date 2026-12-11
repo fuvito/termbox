@@ -23,12 +23,14 @@ export function Dialog({
   title,
   children,
   actions,
+  wide,
 }: {
   open: boolean
   onClose: () => void
   title: string
   children: ReactNode
   actions?: ReactNode
+  wide?: boolean // for a table: nearly the whole window
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
@@ -55,7 +57,7 @@ export function Dialog({
     // biome-ignore lint/a11y/useKeyWithClickEvents: Esc already closes the dialog natively; the click only handles the dimmed area
     <dialog
       ref={ref}
-      className="tb-dialog"
+      className={wide ? "tb-dialog tb-dialog--wide" : "tb-dialog"}
       aria-labelledby={titleId}
       onClose={() => {
         // after the browser's own focus handling, which in Safari leaves focus on the page body (or

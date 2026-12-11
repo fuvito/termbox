@@ -127,6 +127,8 @@ To add a term:
 
 **Term** and **Definition** are required. **Full form** is optional (for example "Application Programming Interface" for "API"). Choose **More fields** for **other names** (separate them with `;`, and a search for any of them finds the term), a **domain** and a **source reference**.
 
+**Many terms at once (web):** on the Search or Browse screen, with one glossary chosen, choose **Add many**. Each row of the table is one term (term, full form, definition, other names). You can paste rows copied from a spreadsheet, or type: **Enter** moves to the next row, and **Tab** from the last cell adds a row. A row needs both a term and a definition; rows that are empty are ignored. Terms that repeat an earlier row or are already in the glossary are pointed out but still added. **Add terms** saves them all at once.
+
 ---
 
 ## 7. Managing glossaries

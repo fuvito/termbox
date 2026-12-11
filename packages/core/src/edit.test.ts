@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addTerm, draftOf, emptySource, exportFileName, isCompleteDraft, removeTerm, splitAliases, updateTerm } from './edit'
+import { addTerm, addTerms, draftOf, emptySource, exportFileName, isCompleteDraft, removeTerm, splitAliases, updateTerm } from './edit'
 
 const draft = { term: ' API ', fullForm: ' ', definition: ' An interface ' }
 
@@ -74,5 +74,13 @@ describe('exportFileName', () => {
     expect(exportFileName('AI / ML', 'csv')).toBe('ai-ml.csv')
     expect(exportFileName('Türkçe: terimler', 'json')).toBe('türkçe-terimler.json')
     expect(exportFileName('../', 'csv')).toBe('glossary.csv')
+  })
+})
+
+describe('addTerms', () => {
+  it('adds every draft in order with new ids', () => {
+    const out = addTerms([], [{ term: 'A', fullForm: '', definition: 'a' }, { term: 'B', fullForm: '', definition: 'b', aliases: 'x; y' }], 's')
+    expect(out.map(t => [t.id, t.term])).toEqual([['s_0', 'A'], ['s_1', 'B']])
+    expect(out[1].aliases).toEqual(['x', 'y'])
   })
 })

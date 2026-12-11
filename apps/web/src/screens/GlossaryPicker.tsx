@@ -8,11 +8,13 @@ export function GlossaryPicker({
   value,
   onChange,
   onAddTerm,
+  onAddMany,
 }: {
   sources: GlossarySource[]
   value: string // a glossary id, or 'all'
   onChange: (id: string) => void
   onAddTerm?: () => void
+  onAddMany?: () => void // table entry for many terms
 }) {
   const t = useT()
   return (
@@ -33,9 +35,12 @@ export function GlossaryPicker({
         </span>
       </label>
       {onAddTerm && (
-        <Button variant="ghost" icon="plus" onClick={onAddTerm}>
-          {t('sources.addTerm.title')}
-        </Button>
+        <span className="tb-row">
+          <Button variant="ghost" icon="plus" onClick={onAddTerm}>
+            {t('sources.addTerm.title')}
+          </Button>
+          {onAddMany && <Button variant="ghost" onClick={onAddMany}>{t('bulk.button')}</Button>}
+        </span>
       )}
     </div>
   )

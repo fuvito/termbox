@@ -1,6 +1,6 @@
 import { type BackupLibrary, backupFileName, createBackup, mergeBackup, parseBackup } from '@termbox/core/backup'
 import { termEntriesToCsv, termEntriesToSourcePackJson } from '@termbox/core/csv'
-import { addTerm, emptySource, exportFileName, isCompleteDraft, removeTerm, type TermDraft, updateTerm } from '@termbox/core/edit'
+import { addTerm, addTerms, emptySource, exportFileName, isCompleteDraft, removeTerm, type TermDraft, updateTerm } from '@termbox/core/edit'
 import { importGlossary } from '@termbox/core/import'
 import { LinkError, MAX_DOWNLOAD_BYTES } from '@termbox/core/link'
 import { diffTerms, type TermChanges } from '@termbox/core/refresh'
@@ -142,6 +142,23 @@ export async function saveTerm(
   const sources = library.sources.map(s => (s.id === sourceId ? { ...s, termCount: next.length } : s))
   await store.setSources(sources)
   return { library: { ...library, sources }, term }
+}
+
+// Many new terms in one write: either all of them are saved or none.
+export async function saveTerms(
+  store: Store,
+  library: Library,
+  sourceId: string,
+  drafts: TermDraft[],
+): Promise<Library> {
+  const source = library.sources.find(s => s.id === sourceId)
+  if (!source) throw new Error('This glossary cannot be edited')
+  if (drafts.length === 0 || !drafts.every(isCompleteDraft)) throw new Error('A term and a definition are needed')
+  const next = addTerms(await readTerms(store, source), drafts, sourceId)
+  await writeTerms(store, source, next)
+  const sources = library.sources.map(s => (s.id === sourceId ? { ...s, termCount: next.length } : s))
+  await store.setSources(sources)
+  return { ...library, sources }
 }
 
 export async function deleteTerm(store: Store, library: Library, sourceId: string, termId: string): Promise<Library> {

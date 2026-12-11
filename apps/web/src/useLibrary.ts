@@ -19,6 +19,7 @@ import {
   removeSource,
   restoreFromBackup,
   saveTerm,
+  saveTerms,
 } from './library'
 import {
   addProtection,
@@ -60,6 +61,7 @@ export interface GlossaryActions {
   checkUpdate: (id: string) => Promise<PendingUpdate>
   download: (id: string, format: 'csv' | 'json') => Promise<void>
   saveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<TermEntry>
+  saveTerms: (sourceId: string, drafts: TermDraft[]) => Promise<void>
   deleteTerm: (sourceId: string, termId: string) => Promise<void>
   backup: () => Promise<void>
   restore: (file: File) => Promise<{ added: number; skipped: number }>
@@ -162,6 +164,10 @@ export function useLibrary(onChange?: () => void, autoLock = DEFAULT_IDLE_LOCK) 
       setLibrary(next)
       touch()
       return term
+    },
+    async saveTerms(sourceId, drafts) {
+      setLibrary(await saveTerms(store, current(), sourceId, drafts))
+      touch()
     },
     async deleteTerm(sourceId, termId) {
       setLibrary(await deleteTerm(store, current(), sourceId, termId))

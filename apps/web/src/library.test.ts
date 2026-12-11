@@ -2,7 +2,7 @@ import { BackupError } from '@termbox/core/backup'
 import { LinkError } from '@termbox/core/link'
 import type { GlossarySource } from '@termbox/core/types'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { addFromText, applyUpdate, compareWithDownload, createEmpty, deleteTerm, exportFile, type Library, makeBackup, removeSource, restoreFromBackup, saveTerm } from './library'
+import { addFromText, applyUpdate, compareWithDownload, createEmpty, deleteTerm, exportFile, type Library, makeBackup, removeSource, restoreFromBackup, saveTerm, saveTerms } from './library'
 import { memoryKv } from './storage/kv'
 import { createStore, type Store } from './storage/store'
 
@@ -200,6 +200,16 @@ describe('saveTerm and deleteTerm', () => {
     const locked = { ...library, sources: library.sources.map(s => ({ ...s, secured: true })) }
     await expect(saveTerm(store, locked, id, draft('A'), null)).rejects.toThrow('locked')
     await expect(deleteTerm(store, locked, id, 'x')).rejects.toThrow('locked')
+  })
+  it('adds several terms in one write, and saves none when one is incomplete', async () => {
+    const { library, id } = await mine()
+    const after = await saveTerms(store, library, id, [draft('A'), draft('B', 'b', 'Bee')])
+    expect(after.sources[0]?.termCount).toBe(2)
+    expect((await store.getTerms(id)).map(t => t.id)).toEqual([`${id}_0`, `${id}_1`])
+    await expect(saveTerms(store, after, id, [draft('C'), draft('D', ' ')])).rejects.toThrow('needed')
+    await expect(saveTerms(store, after, id, [])).rejects.toThrow('needed')
+    await expect(saveTerms(store, after, 'missing', [draft('E')])).rejects.toThrow('cannot be edited')
+    expect(await store.getTerms(id)).toHaveLength(2)
   })
   it('deletes a term and updates the count', async () => {
     const { library, id } = await mine()

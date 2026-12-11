@@ -139,6 +139,7 @@ a { color: var(--tb-primary); }
   margin: auto; border: 0; border-radius: var(--tb-radius-lg); padding: 0; width: min(480px, calc(100vw - 32px));
   background: var(--tb-surface); color: var(--tb-text); box-shadow: 0 24px 64px rgb(0 0 0 / 30%);
 }
+.tb-dialog--wide { width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 32px); }
 .tb-dialog::backdrop { background: rgb(17 24 39 / 55%); }
 .tb-dialog__body { padding: var(--tb-space-5); display: grid; gap: var(--tb-space-4); }
 .tb-dialog__title { font-size: 1.25rem; font-weight: 700; }
@@ -342,3 +343,12 @@ select.tb-field__input { appearance: auto; }
   .tb-split__detail { position: static; }
   a { color: #000; text-decoration: none; }
 }
+
+/* ── Table entry (many terms) ───────────────────────────── */
+.tb-bulk { overflow: auto; max-height: 60vh; border: 1px solid var(--tb-border); border-radius: var(--tb-radius); }
+.tb-bulk__table { border-collapse: collapse; width: 100%; min-width: 760px; }
+.tb-bulk__table th, .tb-bulk__table td { padding: var(--tb-space-1); text-align: left; vertical-align: top; font-weight: 600; font-size: 0.8125rem; }
+.tb-bulk__table thead th { position: sticky; top: 0; background: var(--tb-surface); z-index: 1; }
+.tb-bulk__n { width: 2.5rem; color: var(--tb-muted); text-align: center !important; }
+.tb-bulk__cell { width: 100%; min-width: 9rem; font-weight: 400; font-size: 0.9375rem; resize: vertical; }
+.tb-bulk__cell[aria-invalid='true'] { border-color: var(--tb-error, #b3261e); }

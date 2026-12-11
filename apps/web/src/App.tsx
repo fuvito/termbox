@@ -147,6 +147,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           onSaveTerm={async (sourceId, draft, termId) => {
             await actions.saveTerm(sourceId, draft, termId)
           }}
+          onSaveTerms={actions.saveTerms}
           onDeleteTerm={actions.deleteTerm}
           copyOnOpen={prefs.copyOnOpen}
         />
@@ -163,6 +164,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
           onSaveTerm={async (sourceId, draft, termId) => {
             await actions.saveTerm(sourceId, draft, termId)
           }}
+          onSaveTerms={actions.saveTerms}
           onDeleteTerm={actions.deleteTerm}
           copyOnOpen={prefs.copyOnOpen}
         />

@@ -66,6 +66,11 @@ export function addTerm(terms: TermEntry[], draft: TermDraft, sourceId: string):
   }]
 }
 
+// Several new terms at once (table entry), in order. The caller checks them with isCompleteDraft.
+export function addTerms(terms: TermEntry[], drafts: TermDraft[], sourceId: string): TermEntry[] {
+  return drafts.reduce((all, d) => addTerm(all, d, sourceId), terms)
+}
+
 export function updateTerm(terms: TermEntry[], id: string, draft: TermDraft): TermEntry[] {
   return terms.map(t => t.id === id ? { ...t, ...fields(draft) } : t)
 }

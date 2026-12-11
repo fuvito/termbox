@@ -37,6 +37,7 @@ interface SearchProps {
   pin: PinActions
   onSelectSource: (id: string | 'all') => void
   onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
+  onSaveTerms: (sourceId: string, drafts: TermDraft[]) => Promise<void>
   onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
   copyOnOpen: boolean
 }
@@ -50,6 +51,7 @@ function SearchBody({
   pin,
   onSelectSource,
   onSaveTerm,
+  onSaveTerms,
   onDeleteTerm,
   copyOnOpen,
 }: SearchProps) {
@@ -75,11 +77,13 @@ function SearchBody({
   const showDetailOnly = !wide && selectedId !== null && selected !== undefined
   const examples = useMemo(() => pickExamples(terms), [terms])
   const target = activeId !== 'all' && active && !locked ? active : undefined // where a new term goes
-  const { sourceById, canEdit, add, edit, remove, dialogs } = useTermEditing({
+  const { sourceById, canEdit, add, addMany, edit, remove, dialogs } = useTermEditing({
     sources,
     unlocked,
     target,
+    terms,
     onSaveTerm,
+    onSaveTerms,
     onDeleteTerm,
     onDeleted: () => setSelectedId(null),
   })
@@ -179,6 +183,7 @@ function SearchBody({
           change('')
         }}
         onAddTerm={target ? () => add() : undefined}
+            onAddMany={target ? addMany : undefined}
       />
       <SearchField
         value={query}

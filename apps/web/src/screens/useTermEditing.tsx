@@ -3,6 +3,7 @@ import type { GlossarySource, TermEntry } from '@termbox/core/types'
 import { useMemo, useState } from 'react'
 import { useT } from '../i18n'
 import { Button, Dialog, useToast } from '../ui'
+import { BulkEntryDialog } from './BulkEntryDialog'
 import { TermFormDialog } from './TermFormDialog'
 
 type Form = { mode: 'add'; prefill: string } | { mode: 'edit'; term: TermEntry }
@@ -13,20 +14,25 @@ export function useTermEditing({
   sources,
   unlocked,
   target,
+  terms,
   onSaveTerm,
+  onSaveTerms,
   onDeleteTerm,
   onDeleted,
 }: {
   sources: GlossarySource[]
   unlocked: string[]
   target: GlossarySource | undefined
+  terms: TermEntry[] // the terms of `target`, to point out repeats
   onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
+  onSaveTerms: (sourceId: string, drafts: TermDraft[]) => Promise<void>
   onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
   onDeleted?: () => void
 }) {
   const t = useT()
   const toast = useToast()
   const [form, setForm] = useState<Form | null>(null)
+  const [many, setMany] = useState(false)
   const [deleting, setDeleting] = useState<TermEntry | null>(null)
   const sourceById = useMemo(() => new Map(sources.map(s => [s.id, s])), [sources])
   const formInitial = useMemo<TermDraft | null>(
@@ -42,6 +48,11 @@ export function useTermEditing({
     if (!form || !formSource) return
     await onSaveTerm(formSource.id, draft, form.mode === 'edit' ? form.term.id : null)
     toast(t(form.mode === 'edit' ? 'term.saved' : 'term.added', { term: draft.term.trim(), name: formSource.name }))
+  }
+  async function saveMany(drafts: TermDraft[]) {
+    if (!target) return
+    await onSaveTerms(target.id, drafts)
+    toast(t('bulk.saved', { count: drafts.length, name: target.name }))
   }
   async function confirmDelete() {
     const gone = deleting
@@ -62,6 +73,7 @@ export function useTermEditing({
         prefillTerm={form?.mode === 'add' ? form.prefill : ''}
         onSave={save}
       />
+      <BulkEntryDialog open={many} onClose={() => setMany(false)} glossaryName={target?.name ?? ''} existing={terms} onSave={saveMany} />
       <Dialog
         open={deleting !== null}
         onClose={() => setDeleting(null)}
@@ -89,6 +101,7 @@ export function useTermEditing({
       const source = sourceById.get(term.sourceId)
       return !source?.secured || unlocked.includes(source.id)
     },
+    addMany: () => setMany(true),
     add: (prefill = '') => setForm({ mode: 'add', prefill }),
     edit: (term: TermEntry) => setForm({ mode: 'edit', term }),
     remove: (term: TermEntry) => setDeleting(term),

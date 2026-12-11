@@ -22,6 +22,7 @@ interface BrowseProps {
   pin: PinActions
   onSelectSource: (id: string | 'all') => void
   onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
+  onSaveTerms: (sourceId: string, drafts: TermDraft[]) => Promise<void>
   onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
   copyOnOpen: boolean
 }
@@ -30,7 +31,7 @@ const letterId = (letter: string) => `tb-letter-${letter === '#' ? 'other' : let
 
 // Every term of the chosen glossary, A to Z, grouped by first letter with a row of letters to jump to.
 // Like the search screen it gets the library as input and never touches storage itself.
-export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin, onSelectSource, onSaveTerm, onDeleteTerm, copyOnOpen }: BrowseProps) {
+export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin, onSelectSource, onSaveTerm, onSaveTerms, onDeleteTerm, copyOnOpen }: BrowseProps) {
   const t = useT()
   const copy = useCopyDefinition()
   const wide = useWide()
@@ -41,11 +42,13 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
   const locked = !!active?.secured && activeId !== 'all' && !unlocked.includes(active.id)
   const target = activeId !== 'all' && active && !locked ? active : undefined
   const groups = useMemo(() => groupByLetter(terms), [terms])
-  const { sourceById, canEdit, add, edit, remove, dialogs } = useTermEditing({
+  const { sourceById, canEdit, add, addMany, edit, remove, dialogs } = useTermEditing({
     sources,
     unlocked,
     target,
+    terms,
     onSaveTerm,
+    onSaveTerms,
     onDeleteTerm,
     onDeleted: () => setSelectedId(null),
   })
@@ -121,6 +124,7 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
               setSelectedId(null)
             }}
             onAddTerm={target ? () => add() : undefined}
+            onAddMany={target ? addMany : undefined}
           />
           {!locked && terms.length > 0 && <p className="tb-small tb-muted">{t('browse.termCount', { count: terms.length.toLocaleString() })}</p>}
         </div>

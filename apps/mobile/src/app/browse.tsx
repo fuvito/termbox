@@ -25,7 +25,6 @@ export default function BrowseScreen() {
   )
   const [openId, setOpenId] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
-  const list = useRef<SectionList<TermEntry>>(null)
   const [current, setCurrent] = useState<string | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
@@ -40,25 +39,15 @@ export default function BrowseScreen() {
     timer.current = setTimeout(() => setCopiedId(null), 1500)
   }
 
-  // The rows differ in height, so a far letter is not drawn yet: go to a close guess first, then to the letter.
-  const target = useRef(0)
-  const tries = useRef(0)
-  function go(index: number) {
-    list.current?.scrollToLocation({ sectionIndex: index, itemIndex: 0, viewOffset: 28, animated: false })
-  }
+  // The rows differ in height, so jumping to a far letter by position is a guess that often failed. Instead the
+  // list is drawn from the chosen letter on (a fresh list, so it starts exactly there); a button at the top brings
+  // the earlier letters back.
+  const [from, setFrom] = useState(0)
+  useEffect(() => setFrom(0), [sections])
+  const shown = useMemo(() => sections.slice(from), [sections, from])
   function jumpTo(index: number) {
-    target.current = index
-    tries.current = 0
+    setFrom(index)
     setCurrent(sections[index]?.title ?? null)
-    go(index)
-  }
-  function missed(info: { index: number, averageItemLength: number }) {
-    // never go to the top for lack of a measurement: guess a row height, then try again as more rows are drawn
-    const y = info.index * (info.averageItemLength || 110)
-    ;(list.current?.getScrollResponder() as unknown as { scrollTo: (o: { y: number, animated: boolean }) => void } | null)
-      ?.scrollTo({ y, animated: false })
-    tries.current += 1
-    if (tries.current <= 10) setTimeout(() => go(target.current), 150)
   }
   const viewable = useRef(({ viewableItems }: { viewableItems: { section?: { title: string } }[] }) => {
     const first = viewableItems[0]?.section?.title
@@ -111,7 +100,12 @@ export default function BrowseScreen() {
             </Pressable>
           ))}
         </ScrollView>}
-      <SectionList ref={list} onScrollToIndexFailed={missed} onViewableItemsChanged={viewable.current} sections={sections} keyExtractor={item => item.id} renderItem={renderItem}
+      <SectionList key={from} onViewableItemsChanged={viewable.current} sections={shown}
+        ListHeaderComponent={from > 0 ? (
+          <Pressable onPress={() => jumpTo(0)} accessibilityRole="button" accessibilityLabel={t('browse.letters')} style={s.earlier}>
+            <Text style={s.earlierText}>{`‹ ${sections[0]?.title}–${sections[from - 1]?.title}`}</Text>
+          </Pressable>
+        ) : undefined} keyExtractor={item => item.id} renderItem={renderItem}
         extraData={`${openId} ${copiedId}`} stickySectionHeadersEnabled
         renderSectionHeader={({ section }) => <Text style={s.letter} accessibilityRole="header">{section.title}</Text>}
         contentContainerStyle={s.list}
@@ -132,6 +126,8 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   stripOn: { backgroundColor: c.primary },
   stripText: { color: c.secondary, fontSize: 14, fontWeight: '700' },
   stripTextOn: { color: '#fff' },
+  earlier: { alignSelf: 'flex-start', margin: 10, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  earlierText: { color: c.primary, fontSize: 14, fontWeight: '700' },
   list: { paddingBottom: 40 },
   letter: { backgroundColor: c.border, color: c.secondary, fontSize: 13, fontWeight: '700', paddingHorizontal: 14, paddingVertical: 4 },
   item: { paddingHorizontal: 14, paddingVertical: 10, gap: 4, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.border },

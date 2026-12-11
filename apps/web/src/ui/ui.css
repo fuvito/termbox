@@ -10,7 +10,7 @@
   --tb-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 16px rgb(0 0 0 / 6%);
 }
 
-html { font-size: 100%; }
+html { font-size: 100%; overflow-y: scroll; } /* the scroll bar track is always there, so the page does not shift sideways when the page grows tall enough to need one */
 body { font-size: 0.9375rem; line-height: 1.5; }
 
 .tb-skip { position: absolute; left: var(--tb-space-3); top: -48px; z-index: 50; padding: var(--tb-space-2) var(--tb-space-4); border-radius: var(--tb-radius-md); background: var(--tb-surface); color: var(--tb-text); border: 2px solid var(--tb-brand); font-weight: 600; text-decoration: none; }

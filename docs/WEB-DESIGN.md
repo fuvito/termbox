@@ -51,6 +51,8 @@ Line height 1.5 for body text. The text-size setting scales everything (rem unit
 - **Phone (under 720 px):** one column. Search on top, results below; opening a result shows it full width with a back button
 - **Tablet and computer (720 px and wider):** two columns. Results on the left (340-420 px), the opened term on the right, so reading and scanning happen together
 - Header: brand name left, three icon buttons right (Browse A-Z, Glossaries, More), same as the extension
+- Browse: a sticky bar (`.tb-browsebar`) holds the glossary picker, the count, the **Add terms** menu and the A–Z letters as one row that scrolls sideways; the letter being read has `aria-current`. Headings stop below the bar (`--tb-browsebar-h`, set from its measured height). **Back to top** appears after 1.5 screens of scrolling. On wide screens the detail card is sticky and scrolls inside itself
+- Beside the glossary picker (Search and Browse) there is one **Add terms** menu, not two buttons: two did not fit in the narrow column and wrapped
 
 ## Components
 

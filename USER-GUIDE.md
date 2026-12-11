@@ -78,6 +78,7 @@ Five glossaries are already loaded: **AI / ML** (selected at first), **Biotest D
 Open the **list** button in the header for an alphabetical list of every term in the selected glossary.
 
 - Terms are grouped by first letter
+- **On the web** a bar stays at the top while you scroll: the glossary, the number of terms, an **Add terms** menu and the letters A–Z in one row. The letter you are reading is marked; choose a letter to jump to it, or the glossary name to switch glossary. After a long scroll, **Back to top** takes you to the start. On a wide screen the term you opened stays beside the list
 - Choose a term to **copy its definition** and see its aliases and source reference
 - Choose it again to close it
 - Go **back** to return to search
@@ -127,7 +128,7 @@ To add a term:
 
 **Term** and **Definition** are required. **Full form** is optional (for example "Application Programming Interface" for "API"). Choose **More fields** for **other names** (separate them with `;`, and a search for any of them finds the term), a **domain** and a **source reference**.
 
-**Many terms at once (web):** on the Search or Browse screen, with one glossary chosen, choose **Add many**. Each row of the table is one term (term, full form, definition, other names). You can paste rows copied from a spreadsheet, or type: **Enter** moves to the next row, and **Tab** from the last cell adds a row. A row needs both a term and a definition; rows that are empty are ignored. Terms that repeat an earlier row or are already in the glossary are pointed out but still added. **Add terms** saves them all at once.
+**Many terms at once (web):** on the Search or Browse screen, with one glossary chosen, open the **Add terms** menu beside the glossary picker and choose **Add many** (the same menu has **Add term**). Each row of the table is one term (term, full form, definition, other names). You can paste rows copied from a spreadsheet, or type: **Enter** moves to the next row, and **Tab** from the last cell adds a row. A row needs both a term and a definition; rows that are empty are ignored. Terms that repeat an earlier row or are already in the glossary are pointed out but still added. **Add terms** saves them all at once.
 
 ---
 

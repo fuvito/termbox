@@ -7,8 +7,6 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Changed
-- Web: on the search screen the glossary picker and the two add buttons no longer wrap onto separate lines: one **Add terms** menu (Add term, Add many) sits beside the picker, as in Browse
-- Web: Browse keeps a bar in view while you scroll: the glossary, the term count, one **Add terms** menu (Add term, Add many) and the letters A–Z as one row that marks the letter you are reading; a **Back to top** button appears after a long scroll, and on wide screens the opened term stays beside the list
 - iPhone: on a wide screen (an iPad, or a phone turned sideways) every screen keeps its content in a centred, readable column instead of running the full width
 
 ### Fixed
@@ -23,6 +21,15 @@ All notable changes to this project are documented here.
 
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
+
+## [Web 1.6.0] — 2026-12-11
+
+### Changed
+- **Browse stays usable while you scroll.** A bar stays at the top of the list: the glossary, the term count, one **Add terms** menu (Add term, Add many) and the letters A–Z as a single row that marks the letter you are reading. A **Back to top** button appears after a long scroll. On wide screens the opened term stays beside the list, and a long definition scrolls inside its card
+- On the search screen the glossary picker and the two add buttons no longer wrap onto separate lines: the same **Add terms** menu sits beside the picker
+
+### Fixed
+- Counts say "1 term" instead of "1 terms" (and "1 change" in the backup reminder), in English, German, Spanish, French, Portuguese, Kiswahili and Kinyarwanda. Language packs can give a singular and other plural forms for a text (`key.one`, `key.few`, …); older packs keep working
 
 ## [Web 1.5.0] — 2026-12-10
 
@@ -78,38 +85,17 @@ All notable changes to this project are documented here.
 ## [Web 1.2.0] — 2026-12-10
 
 ### Added
-- Web: **About** links to the browser extension, the iPhone app and the page about putting a glossary on your own website
-- Web: a notice appears while you are offline, saying TermBox still works
-- Web: the search screen says your glossaries and searches stay on this device, and the More menu shows when you last made a backup (it opens Settings)
-- Web: printing a term, results or the A–Z list prints only the content, without the header and buttons
 
 ## [Web 1.1.0] — 2026-12-10
 
 ### Changed
-- Web: each glossary on the **Glossaries** screen now looks the same: a main **Search** (or **Unlock**) button and one **Actions** menu with Download CSV/JSON, Add term, Check for updates, PIN protection and **Delete glossary** (last, in red); the **Searching** tag sits under the name on every row
 - All products (English and the other 11 languages): "sources" is now "glossaries" everywhere you see or hear it (for example **All glossaries**, **Manage glossaries**, **Delete glossary**). The Kinyarwanda and Kiswahili wording is new and still needs a native speaker to check it
-- Web: when there are more results than shown, the list says **Showing 10 of 18**
-- Web: cards have a soft shadow; placeholder rows show while your glossaries open; a small **/** badge in the search box (on computers) teaches the search shortcut
-- Web: when your browser can install TermBox as an app, **Install** appears in the More menu
 
 ## [Web 1.0.1] — 2026-12-10
 
 ### Fixed
-- Web: a very long word or pasted address no longer makes the page scroll sideways on a phone
-- Web: opening Glossaries directly no longer flashes an unfinished "Coming soon" screen
-- Web: the developer design gallery is no longer part of the public app
-- Web: opening **Add from URL** without an address now shows a field to type it in
-- Web: an unknown address goes back to search instead of showing Search under the wrong address
-- Web: the storage error message now says what to try and has a **Try again** button
 
 ### Changed
-- Web: every screen has its own page title, and changing screen moves focus to the page heading, so screen readers announce where you are
-- Web: on a computer the header names **Browse** and **Glossaries**; Help has its own question-mark icon
-- Web: the first visit on a phone is shorter, so the search box is visible; the welcome button now says **Start searching**
-- Web: the term pane opens beside the results from 960 px wide (was 720 px), so its buttons no longer wrap on a tablet; Help is centred on wide screens
-- Web: the dialog button after adding a term says **Close** (English)
-- Web: shared links show a title, description and picture, and a page without JavaScript explains what to do
-- Web: loads about 27% less on the first visit; a language other than English is downloaded only when you choose it
 
 ## [Web 1.0.0] — 2026-12-10
 

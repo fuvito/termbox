@@ -1,0 +1,38 @@
+name: Check
+
+# Runs the same thing as `npm run check` on a computer: lint, typecheck, unit tests with their
+# coverage limits, and the browser tests (extension on a mock and in a real Chromium, web in
+# Chromium, WebKit and the built app).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium webkit
+      - run: npm run check
+      - name: Keep the browser test reports when something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-reports
+          path: |
+            apps/*/playwright-report
+            apps/*/test-results
+          if-no-files-found: ignore
+          retention-days: 7

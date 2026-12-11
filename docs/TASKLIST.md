@@ -96,7 +96,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] Store screenshots and promo images retaken with the new look (2026-12-06; the promo scripts now use real popup screenshots)
 - [ ] Upload 1.1.0 to the Chrome Web Store and Firefox (AMO), and build and submit Safari; then tag the release and create the GitHub release
 - [x] (2026-12-10) Repair duplicate term IDs already saved by users: the extension repairs them when a glossary is read (`repairTermIds` in core; the first term keeps its id, later ones get new ids; saved at once, protected glossaries at the next change)
-- [ ] Add continuous integration running `npm run check`
+- [x] (2026-12-10, written and committed, NOT pushed yet; the first run on GitHub has to be watched) Add continuous integration running `npm run check`: `.github/workflows/check.yml` (Node 24, Ubuntu, Chromium and WebKit installed by Playwright; runs on pushes to main and on pull requests)
 - [x] Test in Safari after the redesign (2026-12-06: new look and functions work; Xcode needed the app bundle ID lowercased to `com.fuatyazar.termbox`)
 - [ ] Test in Firefox and Edge after the redesign
 - [ ] Test a 100-character query on both apps (layout and typing)

@@ -242,6 +242,11 @@ const rw: Record<string, string> = {
   'search.context.copy': 'Koporora',
 
   'search.resultCount': 'Ibyabonetse: {count}',
+  'about.shortcut': "Fungura ukoresheje",
+  'sources.actions': "Ibikorwa",
+  'sources.error.storageFull': "Nta mwanya uhagije wo kubika. Siba inkoranyamagambo utagikeneye, cyangwa ukoreshe dosiye ntoya. Nta kintu cyabitswe.",
+  'sources.error.saveFailed': "Ntibishobotse kubika. Nta cyahinduwe.",
+  'search.glossary': "Inkoranyamagambo",
 }
 
 export default rw

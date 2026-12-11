@@ -242,6 +242,11 @@ const sw: Record<string, string> = {
   'search.context.copy': 'Nakili',
 
   'search.resultCount': 'Matokeo: {count}',
+  'about.shortcut': "Fungua kwa",
+  'sources.actions': "Vitendo",
+  'sources.error.storageFull': "Hakuna nafasi ya kutosha ya kuhifadhi. Futa faharasa usiyohitaji tena, au tumia faili ndogo zaidi. Hakuna kilichohifadhiwa.",
+  'sources.error.saveFailed': "Imeshindwa kuhifadhi. Hakuna kilichobadilishwa.",
+  'search.glossary': "Faharasa",
 }
 
 export default sw

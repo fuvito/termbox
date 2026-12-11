@@ -239,6 +239,11 @@ const vi: Record<string, string> = {
   'search.context.copy': 'Sao chép',
 
   'search.resultCount': 'Kết quả: {count}',
+  'about.shortcut': "Mở bằng",
+  'sources.actions': "Thao tác",
+  'sources.error.storageFull': "Không đủ dung lượng lưu trữ. Hãy xóa một bảng thuật ngữ không cần nữa hoặc dùng tệp nhỏ hơn. Chưa lưu gì cả.",
+  'sources.error.saveFailed': "Không thể lưu. Chưa có gì thay đổi.",
+  'search.glossary': "Bảng thuật ngữ",
 }
 
 export default vi

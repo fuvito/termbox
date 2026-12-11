@@ -239,6 +239,11 @@ const ko: Record<string, string> = {
   'search.context.copy': '복사',
 
   'search.resultCount': '결과: {count}',
+  'about.shortcut': "여는 키",
+  'sources.actions': "작업",
+  'sources.error.storageFull': "저장 공간이 부족합니다. 필요 없는 용어집을 삭제하거나 더 작은 파일을 사용하세요. 아무것도 저장되지 않았습니다.",
+  'sources.error.saveFailed': "저장할 수 없습니다. 변경된 내용이 없습니다.",
+  'search.glossary': "용어집",
 }
 
 export default ko

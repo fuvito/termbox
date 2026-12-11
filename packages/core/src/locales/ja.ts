@@ -239,6 +239,11 @@ const ja: Record<string, string> = {
   'search.context.copy': 'コピー',
 
   'search.resultCount': '結果: {count}',
+  'about.shortcut': "開くキー",
+  'sources.actions': "操作",
+  'sources.error.storageFull': "保存容量が足りません。不要な用語集を削除するか、小さいファイルを使ってください。何も保存されていません。",
+  'sources.error.saveFailed': "保存できませんでした。何も変更されていません。",
+  'search.glossary': "用語集",
 }
 
 export default ja

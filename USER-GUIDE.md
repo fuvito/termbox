@@ -46,6 +46,8 @@ Stores update at different times. If your buttons look different from this guide
 
 **On a computer:** click the **TermBox icon** in the browser toolbar. If you don't see it, open the **Extensions** button (a puzzle piece) in the toolbar and pin TermBox. In Safari, the extension is turned on under **Safari → Settings → Extensions**.
 
+**Keyboard shortcut (browser extension):** press **Ctrl+Shift+K** (**Command+Shift+K** on a Mac) to open TermBox without the mouse. If another extension already uses the keys, change them in your browser's extension shortcut settings (`chrome://extensions/shortcuts` in Chrome and Edge); **About** shows the key now in use.
+
 **On iPhone:** tap the TermBox app.
 
 **On the web:** open the TermBox page. Your glossaries stay in that browser on that device, so use the same browser each time (see [On the web: keeping your glossaries safe](#on-the-web-keeping-your-glossaries-safe)).
@@ -335,6 +337,8 @@ Choose **Install from file…**, pick a `.json` pack, and give it a code of 1–
 You can resize the window by dragging its edges.
 
 **On iPhone**, **About** and **Settings** are at the top left, **Browse A–Z** and **Glossaries** at the top right. Theme, text size, language, auto-lock and backup are in **Settings**.
+
+**Copy when opening a result** (on by default): opening a result copies its definition. Turn it off in **Settings** (web and iPhone) or the **⋯** menu (extension) if you only want to copy with the **Copy** button.
 
 Both follow your system's dark mode until you choose otherwise.
 

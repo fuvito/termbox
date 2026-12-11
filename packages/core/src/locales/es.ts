@@ -244,6 +244,11 @@ const es: Record<string, string> = {
   'search.context.copy': 'Copiar',
 
   'search.resultCount': 'Resultados: {count}',
+  'about.shortcut': "Abrir con",
+  'sources.actions': "Acciones",
+  'sources.error.storageFull': "No hay espacio suficiente. Elimina un glosario que ya no necesites o usa un archivo más pequeño. No se guardó nada.",
+  'sources.error.saveFailed': "No se pudo guardar. No se cambió nada.",
+  'search.glossary': "Glosario",
 }
 
 export default es

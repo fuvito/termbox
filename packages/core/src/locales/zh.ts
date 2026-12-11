@@ -239,6 +239,11 @@ const zh: Record<string, string> = {
   'search.context.copy': '复制',
 
   'search.resultCount': '结果：{count}',
+  'about.shortcut': "打开快捷键",
+  'sources.actions': "操作",
+  'sources.error.storageFull': "存储空间不足。请删除不再需要的词汇表，或使用更小的文件。未保存任何内容。",
+  'sources.error.saveFailed': "无法保存。未做任何更改。",
+  'search.glossary': "词汇表",
 }
 
 export default zh

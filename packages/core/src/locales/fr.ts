@@ -244,6 +244,11 @@ const fr: Record<string, string> = {
   'search.context.copy': 'Copier',
 
   'search.resultCount': 'Résultats : {count}',
+  'about.shortcut': "Ouvrir avec",
+  'sources.actions': "Actions",
+  'sources.error.storageFull': "Espace de stockage insuffisant. Supprimez un glossaire dont vous n'avez plus besoin ou utilisez un fichier plus petit. Rien n'a été enregistré.",
+  'sources.error.saveFailed': "Enregistrement impossible. Rien n'a été modifié.",
+  'search.glossary': "Glossaire",
 }
 
 export default fr

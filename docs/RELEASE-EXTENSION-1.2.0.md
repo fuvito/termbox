@@ -24,7 +24,7 @@ Short (Chrome Web Store "what's new", Edge, Firefox release notes):
 
 ## Store paperwork that changed
 
-- **Permissions:** `optional_host_permissions` is removed from the manifest, the Chrome Web Store checklist and the publishing guide. The "permission justification" box for it must be empty or removed in the Chrome Web Store dashboard (Privacy practices tab). The extension now asks for `storage` only.
+- **Permissions:** `optional_host_permissions` is removed from the manifest and the Chrome Web Store checklist. The publishing guide, the Firefox and Safari checklists and the two packaging scripts still mention it, only to say that the build strips that key from the manifest (nothing is left to strip; harmless). The "permission justification" box for it must be empty or removed in the Chrome Web Store dashboard (Privacy practices tab). The extension now asks for `storage` only.
 - **Privacy policy (`PRIVACY.md`):** the row about optional website access is removed. If the policy is published at a separate address, update it there too.
 - **New in the manifest:** `commands._execute_action` (suggested key). No permission is needed for it. Chrome ignores a suggested key that another extension already uses; the person can set it at `chrome://extensions/shortcuts`.
 - **Safari:** the converter keeps the commands block; check the key in Safari (it may need another default).

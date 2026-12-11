@@ -239,6 +239,11 @@ const tr: Record<string, string> = {
   'search.context.copy': 'Kopyala',
 
   'search.resultCount': 'Sonuçlar: {count}',
+  'about.shortcut': "Şununla aç",
+  'sources.actions': "İşlemler",
+  'sources.error.storageFull': "Yeterli depolama alanı yok. Artık gerekmeyen bir sözlüğü kaldırın veya daha küçük bir dosya kullanın. Hiçbir şey kaydedilmedi.",
+  'sources.error.saveFailed': "Kaydedilemedi. Hiçbir şey değiştirilmedi.",
+  'search.glossary': "Sözlük",
 }
 
 export default tr

@@ -487,7 +487,7 @@ export function SourcesView({
       </div>
       {addTermSourceId && (
         <TermDialog glossaryName={sources.find(x => x.id === addTermSourceId)?.name ?? ''} theme={theme} fontSize={fs}
-          onAdd={handleAddTerm} onClose={() => { setAddTermSourceId(null); void onReload() }} />
+          onSave={handleAddTerm} onClose={() => { setAddTermSourceId(null); void onReload() }} />
       )}
     </div>
   )

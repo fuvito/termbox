@@ -1,3 +1,4 @@
+import { isCompleteDraft, draftOf, type TermDraft, updateTerm } from '@termbox/core/edit'
 import { matchedAlias } from '@termbox/core/highlight'
 import { plainLabel } from '@termbox/core/labels'
 import { rankTerms, type SearchResult } from '@termbox/core/search'
@@ -8,6 +9,7 @@ import { useLocale } from '../locale'
 import { countChange, getSecureTerms, getSessionDek, getSources, getTerms, setSecureTerms, setSources, setTerms, setActiveSourceId } from '../storage'
 import { HeaderMenu } from './HeaderMenu'
 import { LanguageModal } from './LanguageModal'
+import { TermDialog } from './TermDialog'
 import { Icon, Marked, type Prefs, RESULT_PAGE, type Theme } from './shared'
 
 export function SearchView({
@@ -51,8 +53,7 @@ export function SearchView({
   const [contextMenu, setContextMenu] = useState<{ id: string; x: number; y: number } | null>(null)
   const [showLangModal, setShowLangModal] = useState(false)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
-  const [editingId, setEditingId] = useState<string | null>(null)
-  const [editForm, setEditForm] = useState({ term: '', fullForm: '', definition: '' })
+  const [editing, setEditing] = useState<SearchResult | null>(null)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -80,26 +81,22 @@ export function SearchView({
   }
 
   function startEdit(r: SearchResult) {
-    setEditingId(r.id)
-    setEditForm({ term: r.term, fullForm: r.fullForm ?? '', definition: r.definition })
+    setEditing(r)
     setContextMenu(null)
   }
 
-  async function handleEditSave(r: SearchResult) {
-    if (!editForm.term.trim() || !editForm.definition.trim()) return
-    const patch = { term: editForm.term.trim(), fullForm: editForm.fullForm.trim() || null, definition: editForm.definition.trim() }
+  // Throws when saving fails, so the dialog can say so and keep what was typed.
+  async function handleEditSave(r: SearchResult, draft: TermDraft) {
+    if (!isCompleteDraft(draft)) return
     const src = sources.find(s => s.id === r.sourceId)
     if (src?.secured) {
       const dek = await getSessionDek(r.sourceId)
       if (!dek) return
-      const terms = await getSecureTerms(r.sourceId, dek)
-      await setSecureTerms(r.sourceId, terms.map(t => t.id === r.id ? { ...t, ...patch } : t), dek)
+      await setSecureTerms(r.sourceId, updateTerm(await getSecureTerms(r.sourceId, dek), r.id, draft), dek)
     } else {
-      const terms = await getTerms(r.sourceId)
-      await setTerms(r.sourceId, terms.map(t => t.id === r.id ? { ...t, ...patch } : t))
+      await setTerms(r.sourceId, updateTerm(await getTerms(r.sourceId), r.id, draft))
     }
     await countChange()
-    setEditingId(null)
     await onReload()
   }
 
@@ -259,6 +256,10 @@ export function SearchView({
       {showLangModal && (
         <LanguageModal theme={theme} prefs={prefs} onClose={() => setShowLangModal(false)} />
       )}
+      {editing && (
+        <TermDialog initial={draftOf(editing)} glossaryName={sourceMap[editing.sourceId] ?? ''} theme={theme} fontSize={prefs.fontSize}
+          onSave={draft => handleEditSave(editing, draft)} onClose={() => setEditing(null)} />
+      )}
 
       {/* Empty state when no sources */}
       {noSources ? (
@@ -411,52 +412,18 @@ export function SearchView({
                     key={r.id}
                     style={{
                       padding: '12px 16px', borderBottom: `1px solid ${theme.border}`,
-                      cursor: editingId === r.id ? 'default' : 'pointer',
+                      cursor: 'pointer',
                       background: expanded === r.id || hoveredId === r.id ? theme.bg : theme.surface,
                       transition: 'background-color 0.1s',
                     }}
-                    onMouseEnter={() => { if (editingId !== r.id) setHoveredId(r.id) }}
+                    onMouseEnter={() => setHoveredId(r.id)}
                     onMouseLeave={() => setHoveredId(null)}
-                    onClick={() => { if (editingId === r.id) return; if (prefs.copyOnOpen) copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) }}
+                    onClick={() => { if (prefs.copyOnOpen) copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) }}
                     onContextMenu={e => openContextMenu(e, r)}
-                    tabIndex={editingId === r.id ? -1 : 0}
-                    onKeyDown={(e) => { if (editingId === r.id || e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (prefs.copyOnOpen) copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) } }}>
+                    // biome-ignore lint/a11y/noNoninteractiveTabindex: a result is opened with Enter or Space
+                    tabIndex={0}
+                    onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (prefs.copyOnOpen) copyDefinition(r.id, r.definition); setExpanded(expanded === r.id ? null : r.id) } }}>
 
-                    {editingId === r.id ? (
-                      /* ── Inline edit form ── */
-                      // biome-ignore lint/a11y/noStaticElementInteractions: stop propagation wrapper only
-                      <div role="presentation" style={{ display: 'flex', flexDirection: 'column', gap: 6 }} onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
-                        {/* biome-ignore lint/a11y/noAutofocus: focus moves to edit field when inline edit opens */}
-                        <input autoFocus value={editForm.term}
-                          onChange={e => setEditForm(f => ({ ...f, term: e.target.value }))}
-                          onKeyDown={e => { if (e.key === 'Escape') setEditingId(null) }}
-                          placeholder={t('search.edit.termPlaceholder')}
-                          style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
-                        <input value={editForm.fullForm}
-                          onChange={e => setEditForm(f => ({ ...f, fullForm: e.target.value }))}
-                          onKeyDown={e => { if (e.key === 'Escape') setEditingId(null) }}
-                          placeholder={t('search.edit.fullFormPlaceholder')}
-                          style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
-                        <input value={editForm.definition}
-                          onChange={e => setEditForm(f => ({ ...f, definition: e.target.value }))}
-                          onKeyDown={e => { if (e.key === 'Enter' && editForm.term.trim() && editForm.definition.trim()) { void handleEditSave(r) } else if (e.key === 'Escape') setEditingId(null) }}
-                          placeholder={t('search.edit.definitionPlaceholder')}
-                          style={{ border: `1px solid ${theme.fieldBorder}`, borderRadius: 5, padding: '5px 8px', fontSize: fs - 1, background: theme.bg, color: theme.text, outline: 'none' }} />
-                        <div style={{ display: 'flex', gap: 6 }}>
-                          <button type="button" onClick={() => { void handleEditSave(r) }}
-                            disabled={!editForm.term.trim() || !editForm.definition.trim()}
-                            style={{ flex: 1, background: BRAND, color: '#fff', border: 'none', borderRadius: 5, padding: '5px 0', fontSize: fs - 1, cursor: 'pointer', opacity: editForm.term.trim() && editForm.definition.trim() ? 1 : 0.5 }}>
-                            {t('search.edit.save')}
-                          </button>
-                          <button type="button" onClick={() => setEditingId(null)}
-                            style={{ background: 'none', border: `1px solid ${theme.border}`, borderRadius: 5, padding: '5px 10px', fontSize: fs - 1, cursor: 'pointer', color: theme.secondary }}>
-                            {t('search.edit.cancel')}
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      /* ── Normal result display ── */
-                      <>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
                           <strong style={{ fontSize: fs + 1, color: theme.text }}>{searchMode === 'term' ? <Marked text={r.term} query={query} theme={theme} /> : r.term}</strong>
                           {r.fullForm && (
@@ -531,8 +498,6 @@ export function SearchView({
                             )}
                           </div>
                         )}
-                      </>
-                    )}
                   </li>
                 ))}
               </ul>

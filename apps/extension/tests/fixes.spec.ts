@@ -352,6 +352,66 @@ test.describe('the backup reminder and the last backup date', () => {
   }
 })
 
+test.describe('editing a term in the result list', () => {
+  async function startEdit(page: Page) {
+    await box(page).fill('api')
+    const edit = page.getByRole('button', { name: 'Edit', exact: true })
+    if (!(await edit.isVisible())) await page.getByText(/means something|Changed|Never/).first().click() // an opened result stays open
+    await edit.click()
+    return page.getByRole('dialog', { name: 'Edit' })
+  }
+
+  test('More fields change other names, domain and source reference; a search finds the term by its other name', async ({ page }) => {
+    await open(page)
+    const dialog = await startEdit(page)
+    await expect(dialog.getByPlaceholder('Other names (separate with ;)')).toHaveCount(0)
+    await dialog.getByRole('button', { name: /More fields/ }).click()
+    await dialog.getByPlaceholder('Other names (separate with ;)').fill('gadget; gizmo')
+    await dialog.getByPlaceholder('Domain (optional)').fill('Hardware')
+    await dialog.getByPlaceholder('Source reference (optional)').fill('Manual p. 4')
+    await dialog.getByRole('button', { name: 'Save' }).click()
+    await expect(dialog).toHaveCount(0)
+    await box(page).fill('gizmo')
+    await expect(page.getByText('API means something')).toBeVisible()
+    const again = await startEdit(page)
+    await expect(again.getByPlaceholder('Other names (separate with ;)')).toHaveValue('gadget; gizmo') // opens with More fields shown
+    await expect(again.getByPlaceholder('Domain (optional)')).toHaveValue('Hardware')
+  })
+
+  test('changing only the basic fields keeps the other names', async ({ page }) => {
+    await open(page, { extra: {} })
+    await page.addInitScript(() => {
+      const k = '__termbox_termbox_terms_fix-a'
+      if (!localStorage.getItem(`${k}_seeded`)) {
+        const t = JSON.parse(localStorage.getItem(k) ?? '[]')
+        t[0].aliases = ['interface']
+        localStorage.setItem(k, JSON.stringify(t))
+        localStorage.setItem(`${k}_seeded`, '1')
+      }
+    })
+    await page.reload()
+    const dialog = await startEdit(page)
+    await dialog.getByPlaceholder('Definition *').fill('Changed text')
+    await dialog.getByRole('button', { name: 'Save' }).click()
+    await box(page).fill('interface')
+    await expect(page.getByText('Changed text')).toBeVisible()
+  })
+
+  test('Cancel leaves the term as it was, and a failed save keeps what was typed', async ({ page }) => {
+    await open(page)
+    let dialog = await startEdit(page)
+    await dialog.getByPlaceholder('Definition *').fill('Never saved')
+    await dialog.getByRole('button', { name: 'Cancel' }).click()
+    await expect(page.getByText('Never saved')).toHaveCount(0)
+    dialog = await startEdit(page)
+    await dialog.getByPlaceholder('Definition *').fill('Not saved either')
+    await page.evaluate(() => localStorage.setItem('__termbox_fail_writes', '1'))
+    await dialog.getByRole('button', { name: 'Save' }).click()
+    await expect(dialog.getByRole('alert')).toBeVisible()
+    await expect(dialog.getByPlaceholder('Definition *')).toHaveValue('Not saved either')
+  })
+})
+
 test.describe('the add-term dialog', () => {
   const full = (page: Page) => page.evaluate(() => localStorage.setItem('__termbox_fail_writes', '1'))
   async function openDialog(page: Page) {

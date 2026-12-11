@@ -4,7 +4,9 @@ export default defineConfig({
   testDir: 'tests',
   timeout: 30_000,
   expect: { timeout: 5_000 },
-  use: { baseURL: 'http://localhost:5174/termbox/web/' },
+  // No fading: the accessibility checks read colours, and on a slow machine (CI) a check could catch a
+  // button half way between light and dark. The app turns its transitions off for this setting.
+  use: { baseURL: 'http://localhost:5174/termbox/web/', reducedMotion: 'reduce' },
   projects: [
     // Everything except the offline tests runs against the dev server.
     { name: 'chromium', testIgnore: 'pwa/**', use: { ...devices['Desktop Chrome'] } },

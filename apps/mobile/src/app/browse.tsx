@@ -11,7 +11,7 @@ import { useGlossary } from '../LibraryContext'
 import { type Theme, useStyles } from '../theme'
 
 export default function BrowseScreen() {
-  const { t } = useSettings()
+  const { t, copyOnOpen } = useSettings()
   const s = useStyles(makeStyles)
   const { sources, active, glossary, locked } = useGlossary()
   const sections = useMemo(
@@ -26,6 +26,7 @@ export default function BrowseScreen() {
 
   async function press(item: TermEntry) {
     setOpenId(openId === item.id ? null : item.id)
+    if (!copyOnOpen) return
     await Clipboard.setStringAsync(item.definition)
     setCopiedId(item.id)
     clearTimeout(timer.current)

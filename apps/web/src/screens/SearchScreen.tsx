@@ -11,6 +11,7 @@ import { LockedNotice } from './LockedNotice'
 import { ResultItem } from './ResultItem'
 import { nextIndex, pickExamples, RESULT_PAGE } from './searchHelpers'
 import { TermDetail } from './TermDetail'
+import { useCopyDefinition } from './useCopyDefinition'
 import { useTermEditing } from './useTermEditing'
 
 type Mode = 'term' | 'definition'
@@ -37,6 +38,7 @@ interface SearchProps {
   onSelectSource: (id: string | 'all') => void
   onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
   onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
+  copyOnOpen: boolean
 }
 
 function SearchBody({
@@ -49,8 +51,10 @@ function SearchBody({
   onSelectSource,
   onSaveTerm,
   onDeleteTerm,
+  copyOnOpen,
 }: SearchProps) {
   const t = useT()
+  const copy = useCopyDefinition()
   const wide = useWide()
   const [query, setQuery] = useState('')
   const [mode, setMode] = useState<Mode>('term')
@@ -258,6 +262,7 @@ function SearchBody({
                   selected={wide && selected?.id === r.id}
                   sourceName={activeId === 'all' ? sourceById.get(r.sourceId)?.name : undefined}
                   onOpen={() => {
+                    if (copyOnOpen) copy(r.definition)
                     setSelectedId(r.id)
                     setOpened(n => n + 1)
                   }}

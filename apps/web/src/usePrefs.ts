@@ -11,6 +11,7 @@ export interface PrefsState {
   packs: LangPacks
   lastBackup: string | null
   welcomeSeen: boolean
+  copyOnOpen: boolean // opening a result also copies its definition
   changes: number // edits since the last backup
   reminderDismissedAt: string | null
   ready: boolean // the saved choices have been read
@@ -24,11 +25,12 @@ export interface PrefsActions {
   removePack: (code: string) => void
   markBackup: () => void
   setWelcomeSeen: (seen: boolean) => void
+  setCopyOnOpen: (on: boolean) => void
   countChange: () => void
   dismissReminder: () => void
 }
 
-const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null, welcomeSeen: true, changes: 0, reminderDismissedAt: null, ready: false }
+const DEFAULTS: PrefsState = { theme: 'system', textSize: 'normal', locale: 'en', packs: {}, lastBackup: null, welcomeSeen: true, copyOnOpen: true, changes: 0, reminderDismissedAt: null, ready: false }
 
 // Display and language choices: loaded once, applied to the page as they change, and saved.
 // Needs a browser, so it is covered by the browser tests rather than unit tests.
@@ -57,6 +59,7 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
         packs,
         lastBackup: p.lastBackup ?? null,
         welcomeSeen: p.welcomeSeen ?? false,
+        copyOnOpen: p.copyOnOpen ?? true,
         changes: p.changesSinceBackup ?? 0,
         reminderDismissedAt: p.reminderDismissedAt ?? null,
         ready: true,
@@ -114,6 +117,10 @@ export function usePrefs(): { prefs: PrefsState; actions: PrefsActions } {
     setWelcomeSeen: useCallback(welcomeSeen => {
       change(p => ({ ...p, welcomeSeen }))
       void store.setPrefs({ welcomeSeen })
+    }, [change]),
+    setCopyOnOpen: useCallback(copyOnOpen => {
+      change(p => ({ ...p, copyOnOpen }))
+      void store.setPrefs({ copyOnOpen })
     }, [change]),
     markBackup: useCallback(() => {
       const lastBackup = new Date().toISOString()

@@ -117,6 +117,15 @@ export function SettingsScreen({
             options={SIZES.map(s => ({ value: s, label: t(`settings.size.${s}`) }))}
           />
           <p className="tb-small tb-muted">{t('settings.sizeHint')}</p>
+          <Segmented<'on' | 'off'>
+            label={t('settings.copyOnOpen')}
+            value={prefs.copyOnOpen ? 'on' : 'off'}
+            onChange={v => actions.setCopyOnOpen(v === 'on')}
+            options={[
+              { value: 'on', label: t('settings.on') },
+              { value: 'off', label: t('settings.off') },
+            ]}
+          />
         </div>
       </Card>
 

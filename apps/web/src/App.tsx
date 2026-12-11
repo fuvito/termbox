@@ -148,6 +148,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
             await actions.saveTerm(sourceId, draft, termId)
           }}
           onDeleteTerm={actions.deleteTerm}
+          copyOnOpen={prefs.copyOnOpen}
         />
         </>
       ) : route.name === 'browse' ? (
@@ -163,6 +164,7 @@ function Screens({ prefs, prefActions }: { prefs: PrefsState; prefActions: Prefs
             await actions.saveTerm(sourceId, draft, termId)
           }}
           onDeleteTerm={actions.deleteTerm}
+          copyOnOpen={prefs.copyOnOpen}
         />
       ) : route.name === 'import' ? (
         <ImportScreen url={route.params.url} sources={library?.sources ?? []} loading={library === null} actions={actions} />

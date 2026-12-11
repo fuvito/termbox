@@ -229,7 +229,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] 1. Extension: remove Add from URL (dead code, `optional_host_permissions`). Mobile keeps it. Later idea: bring it back with auto sync (backlog)
 - [ ] 2. Keep the 10 MB storage limit (no `unlimitedStorage`): nothing to build
 - [x] 3a. "Copy when a result is opened" is a setting (default on) in the EXTENSION (header menu)
-- [ ] 3b. Same setting in the web and the iPhone app (backlog, do together with the idle lock)
+- [x] 3b. Same setting in the web (Settings, On/Off, default on; opening a result copies) and the iPhone app (Settings; Browse already copied on tap, Search now does too; iPhone typechecked only, look at it in the simulator)
 - [ ] 4. Look up selected text (right-click): NOT now, backlog
 - [x] 5. Extension: backup and restore as a JSON file (shared core format; last-backup date and reminder not done, backlog)
 - [x] 6. Add term in a dialog with an optional "More fields" part (aliases, domain, source reference) in the extension, web and iPhone. DONE in all three (core draft + 12 languages, extension dialog, web More fields incl. editing, iPhone More fields; iPhone typechecked only, look at the Add term screen in the simulator). Editing a term still has only the three basic fields in the extension's result list (backlog)

@@ -13,7 +13,7 @@ import { Icon } from '../Icon'
 import { BRAND, type Theme, useStyles, useTheme } from '../theme'
 
 export default function SettingsScreen() {
-  const { t, theme: themeChoice, textSize, locale, packs, autoLock, update } = useSettings()
+  const { t, theme: themeChoice, textSize, locale, packs, autoLock, copyOnOpen, update } = useSettings()
   const { library, restore } = useLibrary()
   const theme = useTheme()
   const s = useStyles(makeStyles)
@@ -145,6 +145,12 @@ export default function SettingsScreen() {
           {button('A−', () => { save(c => ({ textSize: Math.max(TEXT_SIZE_MIN, c.textSize - 1) })) }, false, t('header.decreaseFontSize'))}
           {button('A+', () => { save(c => ({ textSize: Math.min(TEXT_SIZE_MAX, c.textSize + 1) })) }, false, t('header.increaseFontSize'))}
           <Text style={s.size}>{textSize > 0 ? `+${textSize}` : textSize}</Text>
+        </View>
+
+        <Text style={s.section} accessibilityRole="header">{t('settings.copyOnOpen')}</Text>
+        <View style={s.row}>
+          {button(t('settings.on'), () => { save(() => ({ copyOnOpen: true })) }, copyOnOpen, 'copy-on')}
+          {button(t('settings.off'), () => { save(() => ({ copyOnOpen: false })) }, !copyOnOpen, 'copy-off')}
         </View>
 
         <Text style={s.section} accessibilityRole="header">{t('settings.autoLock')}</Text>

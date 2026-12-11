@@ -68,7 +68,7 @@ Five glossaries are already loaded: **AI / ML** (selected at first), **Biotest D
 
 **Opening a result** shows more detail with **Copy**, **Edit** and **Delete** (Delete asks first).
 
-- **On a computer:** clicking a result also copies its definition. Right-click a result for Edit and Delete.
+- **On a computer:** clicking a result also copies its definition (you can turn this off in Settings, or in the ⋯ menu of the extension). Right-click a result for Edit and Delete.
 - **On iPhone:** tap **Copy** to copy the definition.
 
 ---

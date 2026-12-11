@@ -75,6 +75,28 @@ test('text size scales the whole page and is kept', async ({ page }) => {
   await expect.poll(size).toBe('16px')
 })
 
+test('copy when opening a result: on by default, can be turned off, and is kept', async ({ page, context, browserName }) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const open = async () => {
+    await page.goto('')
+    await page.getByRole('searchbox', { name: 'Search terms…' }).fill('api')
+    await page.locator('.tb-result').first().click()
+  }
+  await expect(page.getByRole('radio', { name: 'On' })).toBeChecked()
+  await open()
+  await expect(toast(page)).toContainText(/Copied|copy/i)
+  if (browserName === 'chromium') expect((await page.evaluate(() => navigator.clipboard.readText())).length).toBeGreaterThan(10)
+
+  await page.goto('#/settings')
+  await page.getByRole('radio', { name: 'Off' }).check()
+  await saved(page, 'termbox_prefs', '"copyOnOpen":false')
+  await page.reload()
+  await expect(page.getByRole('radio', { name: 'Off' })).toBeChecked()
+  await open()
+  await expect(page.locator('.tb-detail__term, .tb-detail').first()).toBeVisible()
+  await expect(toast(page)).not.toContainText(/Copied|copy/i)
+})
+
 test('the largest text size still fits a phone and a 200% zoom width', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 })
   await page.getByRole('radio', { name: 'Largest' }).check()

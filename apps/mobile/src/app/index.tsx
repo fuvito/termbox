@@ -2,7 +2,8 @@ import type { IconName } from '@termbox/core/icons'
 import { matchedAlias } from '@termbox/core/highlight'
 import { rankTerms, type SearchResult } from '@termbox/core/search'
 import { router, Stack } from 'expo-router'
-import { useMemo, useState } from 'react'
+import * as Clipboard from 'expo-clipboard'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Icon } from '../Icon'
@@ -16,7 +17,7 @@ import { BRAND, type Theme, useStyles, useTheme } from '../theme'
 const RESULT_PAGE = 20    // shown at first, and added by each "show more"
 
 export default function SearchScreen() {
-  const { t } = useSettings()
+  const { t, copyOnOpen } = useSettings()
   const theme = useTheme()
   const s = useStyles(makeStyles)
   const { library, loadError } = useLibrary()
@@ -24,12 +25,22 @@ export default function SearchScreen() {
   const [mode, setMode] = useState<'term' | 'definition'>('term')
   const [openId, setOpenId] = useState<string | null>(null)
   const [limit, setLimit] = useState(RESULT_PAGE)
+  const [copiedId, setCopiedId] = useState<string | null>(null)
+  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(copyTimer.current), [])
 
   const { sources, active, glossary, locked } = useGlossary()
   const { results, hasMore } = useMemo(
     () => rankTerms(glossary, query, mode, limit),
     [glossary, query, mode, limit],
   )
+
+  async function copyOpened(item: SearchResult) {
+    await Clipboard.setStringAsync(item.definition)
+    setCopiedId(item.id)
+    clearTimeout(copyTimer.current)
+    copyTimer.current = setTimeout(() => setCopiedId(null), 1500)
+  }
 
   const openSources = () => router.push('/sources')
 
@@ -43,7 +54,7 @@ export default function SearchScreen() {
     const open = openId === item.id
     const sourceName = !active && sources.length > 1 ? sources.find(x => x.id === item.sourceId)?.name : null
     return (
-      <Pressable style={s.card} onPress={() => setOpenId(open ? null : item.id)} accessibilityRole="button"
+      <Pressable style={s.card} onPress={() => { setOpenId(open ? null : item.id); if (!open && copyOnOpen) void copyOpened(item) }} accessibilityRole="button"
         accessibilityState={{ expanded: open }}>
         <Text style={s.term}>{mode === 'term' ? <Marked text={item.term} query={query} /> : item.term}</Text>
         {item.fullForm && <Text style={s.fullForm}>{item.fullForm}</Text>}
@@ -58,6 +69,7 @@ export default function SearchScreen() {
         {open && item.sourceReference &&
           <Text style={s.detail}>{t('search.sourceRef', { ref: item.sourceReference })}</Text>}
         {sourceName && <Text style={s.detail}>{sourceName}</Text>}
+        {copiedId === item.id && <Text style={s.copied}>{t('browse.copied')}</Text>}
         {open && <TermActions term={item} />}
       </Pressable>
     )
@@ -120,7 +132,7 @@ export default function SearchScreen() {
       {locked && active && <LockedNotice source={active} title="search.lockedTitle" body="search.lockedBody" action="search.enterPin" />}
       {loadError && <Text style={s.error}>{loadError}</Text>}
       <FlatList data={results} keyExtractor={item => item.id} renderItem={renderResult}
-        extraData={openId} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
+        extraData={`${openId} ${copiedId}`} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
         contentContainerStyle={s.list} ListEmptyComponent={locked ? undefined : empty}
         ListFooterComponent={hasMore ? (
           <Pressable style={s.secondary} onPress={() => setLimit(n => n + RESULT_PAGE)} accessibilityRole="button">
@@ -133,6 +145,7 @@ export default function SearchScreen() {
 
 const makeStyles = (c: Theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: c.bg },
+  copied: { color: c.primary, fontSize: 12, textAlign: 'right' },
   headerButtons: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   headerButton: { paddingHorizontal: 8, paddingVertical: 4 },
   glossaryChip: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, marginHorizontal: 12, marginTop: 12, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, maxWidth: '92%' },

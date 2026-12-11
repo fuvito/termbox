@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
+- Web and iPhone: **Copy when opening a result** (Settings, on by default): opening a result copies its definition, as the browser extension does; turn it off to copy only with the Copy button. On the web this is new; on the iPhone, Search now copies like Browse did
 - iPhone: **More fields** when adding or editing a term: other names (aliases), domain and source reference
 - TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
 

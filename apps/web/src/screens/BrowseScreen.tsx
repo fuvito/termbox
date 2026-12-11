@@ -10,6 +10,7 @@ import { GlossaryPicker } from './GlossaryPicker'
 import { LockedNotice } from './LockedNotice'
 import { ResultItem } from './ResultItem'
 import { TermDetail } from './TermDetail'
+import { useCopyDefinition } from './useCopyDefinition'
 import { useTermEditing } from './useTermEditing'
 
 interface BrowseProps {
@@ -22,14 +23,16 @@ interface BrowseProps {
   onSelectSource: (id: string | 'all') => void
   onSaveTerm: (sourceId: string, draft: TermDraft, termId: string | null) => Promise<void>
   onDeleteTerm: (sourceId: string, termId: string) => Promise<void>
+  copyOnOpen: boolean
 }
 
 const letterId = (letter: string) => `tb-letter-${letter === '#' ? 'other' : letter}`
 
 // Every term of the chosen glossary, A to Z, grouped by first letter with a row of letters to jump to.
 // Like the search screen it gets the library as input and never touches storage itself.
-export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin, onSelectSource, onSaveTerm, onDeleteTerm }: BrowseProps) {
+export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin, onSelectSource, onSaveTerm, onDeleteTerm, copyOnOpen }: BrowseProps) {
   const t = useT()
+  const copy = useCopyDefinition()
   const wide = useWide()
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [opened, setOpened] = useState(0) // goes up each time a term is opened, moves focus to it
@@ -164,6 +167,7 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
                         selected={wide && selected?.id === r.id}
                         sourceName={activeId === 'all' ? sourceById.get(r.sourceId)?.name : undefined}
                         onOpen={() => {
+                          if (copyOnOpen) copy(r.definition)
                           setSelectedId(r.id)
                           setOpened(n => n + 1)
                         }}

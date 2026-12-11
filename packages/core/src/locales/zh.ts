@@ -129,6 +129,7 @@ const zh: Record<string, string> = {
   'browse.lockedBody': '请输入PIN以浏览此词汇表。',
   'browse.enterPin': '输入PIN',
   'browse.noTerms': '未加载词条。',
+  'browse.letters': '字母',
   'browse.copied': '✓ 已复制到剪贴板',
   'browse.alsoKnownAs': '又称：{aliases}',
   'browse.sourceRef': '来源：{ref}',

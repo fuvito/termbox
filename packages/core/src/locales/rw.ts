@@ -132,6 +132,7 @@ const rw: Record<string, string> = {
   'browse.lockedBody': 'Injiza PIN kugira ngo usuzume inkoranyamagambo iyi.',
   'browse.enterPin': 'Injiza PIN',
   'browse.noTerms': 'Nta magambo yapakirwe.',
+  'browse.letters': 'Inyuguti',
   'browse.copied': '✓ Yakopishijwe ku kibaho',
   'browse.alsoKnownAs': 'Nanone bita: {aliases}',
   'browse.sourceRef': 'Inkomoko: {ref}',

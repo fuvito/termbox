@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Changed
+- Extension and iPhone: Browse has a row of letters (A–Z) above the list; tap a letter to jump to it, and the current letter is marked
 - iPhone: on a wide screen (an iPad, or a phone turned sideways) every screen keeps its content in a centred, readable column instead of running the full width
 
 ### Fixed

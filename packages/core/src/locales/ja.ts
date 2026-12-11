@@ -129,6 +129,7 @@ const ja: Record<string, string> = {
   'browse.lockedBody': 'この用語集を閲覧するにはPINを入力してください。',
   'browse.enterPin': 'PINを入力',
   'browse.noTerms': '用語が読み込まれていません。',
+  'browse.letters': '文字',
   'browse.copied': '✓ クリップボードにコピーしました',
   'browse.alsoKnownAs': '別名：{aliases}',
   'browse.sourceRef': '出典：{ref}',

@@ -256,6 +256,13 @@ test.describe('browse view', () => {
     await expect(page.getByText(/Also known as/)).not.toBeVisible()
   })
 
+  test('letter strip lists the letters and jumps to one', async ({ page }) => {
+    const strip = page.getByRole('navigation', { name: 'Letters' })
+    await expect(strip.getByRole('button')).toHaveText(['A', 'D', 'P'])
+    await strip.getByRole('button', { name: 'P', exact: true }).click()
+    await expect(strip.getByRole('button', { name: 'P', exact: true })).toHaveAttribute('aria-current', 'true')
+  })
+
   test('← back returns to search view', async ({ page }) => {
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await expect(page.getByPlaceholder('Search terms…')).toBeVisible()

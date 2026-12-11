@@ -129,6 +129,7 @@ const ko: Record<string, string> = {
   'browse.lockedBody': '이 용어집을 찾아보려면 PIN을 입력하세요.',
   'browse.enterPin': 'PIN 입력',
   'browse.noTerms': '로드된 용어가 없습니다.',
+  'browse.letters': '글자',
   'browse.copied': '✓ 클립보드에 복사됨',
   'browse.alsoKnownAs': '다른 이름: {aliases}',
   'browse.sourceRef': '출처: {ref}',

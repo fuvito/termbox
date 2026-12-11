@@ -45,7 +45,7 @@ describe('parseLanguagePack', () => {
 
 describe('translations', () => {
   it('has every English key in every built-in language', () => {
-    const keys = Object.keys(BUILTIN_STRINGS.en).filter(k => !k.endsWith('.one') && (k === 'about.shortcut' || k === 'sources.actions' || k === 'sources.error.storageFull' || k === 'sources.error.saveFailed' || k === 'search.glossary' || k.startsWith('settings.') || k.startsWith('import.') || k.startsWith('update.') || k.startsWith('backup.') || k === 'search.showMore' || k === 'header.more' || k === 'search.matchedAlias' || k === 'search.context.copy' || k === 'search.resultCount' || k === 'settings.autoLock' || k.startsWith('sources.addTerm.') || k.startsWith('bulk.') || k.startsWith('reminder.') || k.startsWith('settings.autoLock.')))
+    const keys = Object.keys(BUILTIN_STRINGS.en).filter(k => !k.endsWith('.one') && (k === 'about.shortcut' || k === 'sources.actions' || k === 'sources.error.storageFull' || k === 'sources.error.saveFailed' || k === 'search.glossary' || k === 'browse.letters' || k.startsWith('settings.') || k.startsWith('import.') || k.startsWith('update.') || k.startsWith('backup.') || k === 'search.showMore' || k === 'header.more' || k === 'search.matchedAlias' || k === 'search.context.copy' || k === 'search.resultCount' || k === 'settings.autoLock' || k.startsWith('sources.addTerm.') || k.startsWith('bulk.') || k.startsWith('reminder.') || k.startsWith('settings.autoLock.')))
     for (const code of BUILTIN_LOCALES) {
       for (const key of keys) expect(BUILTIN_STRINGS[code][key], `${code} ${key}`).toBeTruthy()
     }

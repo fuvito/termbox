@@ -3,7 +3,7 @@ import { Column } from '../Column'
 import type { TermEntry } from '@termbox/core/types'
 import * as Clipboard from 'expo-clipboard'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native'
+import { Pressable, ScrollView, SectionList, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useSettings } from '../settings'
 import { LockedNotice } from '../LockedNotice'
@@ -21,6 +21,8 @@ export default function BrowseScreen() {
   )
   const [openId, setOpenId] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const list = useRef<SectionList<TermEntry>>(null)
+  const [current, setCurrent] = useState<string | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -32,6 +34,11 @@ export default function BrowseScreen() {
     setCopiedId(item.id)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopiedId(null), 1500)
+  }
+
+  function jumpTo(index: number) {
+    setCurrent(sections[index]?.title ?? null)
+    list.current?.scrollToLocation({ sectionIndex: index, itemIndex: 0, viewOffset: 0, animated: false })
   }
 
   if (locked && active) {
@@ -66,7 +73,17 @@ export default function BrowseScreen() {
         <Text style={s.summaryText} numberOfLines={1}>{active ? active.name : t('browse.allSources')}</Text>
         <Text style={s.detail}>{t('browse.termCount', { count: glossary.length })}</Text>
       </View>
-      <SectionList sections={sections} keyExtractor={item => item.id} renderItem={renderItem}
+      {sections.length > 1 &&
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.strip} contentContainerStyle={s.stripContent}
+          accessibilityLabel={t('browse.letters')}>
+          {sections.map((sec, i) => (
+            <Pressable key={sec.title} onPress={() => jumpTo(i)} accessibilityRole="button"
+              accessibilityState={{ selected: current === sec.title }} style={[s.stripBtn, current === sec.title && s.stripOn]}>
+              <Text style={[s.stripText, current === sec.title && s.stripTextOn]}>{sec.title}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>}
+      <SectionList ref={list} onScrollToIndexFailed={() => {}} sections={sections} keyExtractor={item => item.id} renderItem={renderItem}
         extraData={`${openId} ${copiedId}`} stickySectionHeadersEnabled
         renderSectionHeader={({ section }) => <Text style={s.letter} accessibilityRole="header">{section.title}</Text>}
         contentContainerStyle={s.list}
@@ -80,6 +97,12 @@ const makeStyles = (c: Theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: c.bg },
   summary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 8 },
   summaryText: { flex: 1, color: c.text, fontSize: 14, fontWeight: '600' },
+  strip: { flexGrow: 0, borderBottomWidth: 1, borderBottomColor: c.border },
+  stripContent: { paddingHorizontal: 8, paddingVertical: 4, gap: 2 },
+  stripBtn: { minWidth: 32, minHeight: 36, alignItems: 'center', justifyContent: 'center', borderRadius: 6, paddingHorizontal: 6 },
+  stripOn: { backgroundColor: c.primary },
+  stripText: { color: c.secondary, fontSize: 14, fontWeight: '700' },
+  stripTextOn: { color: '#fff' },
   list: { paddingBottom: 40 },
   letter: { backgroundColor: c.border, color: c.secondary, fontSize: 13, fontWeight: '700', paddingHorizontal: 14, paddingVertical: 4 },
   item: { paddingHorizontal: 14, paddingVertical: 10, gap: 4, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.border },

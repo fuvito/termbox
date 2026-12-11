@@ -129,6 +129,7 @@ const tr: Record<string, string> = {
   'browse.lockedBody': "Bu sözlüğe göz atmak için PIN'i girin.",
   'browse.enterPin': 'PIN Gir',
   'browse.noTerms': 'Hiç terim yüklenmedi.',
+  'browse.letters': 'Harfler',
   'browse.copied': '✓ Panoya kopyalandı',
   'browse.alsoKnownAs': 'Ayrıca bilinir: {aliases}',
   'browse.sourceRef': 'Kaynak: {ref}',

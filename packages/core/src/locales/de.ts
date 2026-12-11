@@ -132,6 +132,7 @@ const de: Record<string, string> = {
   'browse.lockedBody': 'Gib den PIN ein, um dieses Glossar zu durchsuchen.',
   'browse.enterPin': 'PIN eingeben',
   'browse.noTerms': 'Keine Begriffe geladen.',
+  'browse.letters': 'Buchstaben',
   'browse.copied': '✓ In Zwischenablage kopiert',
   'browse.alsoKnownAs': 'Auch bekannt als: {aliases}',
   'browse.sourceRef': 'Quelle: {ref}',

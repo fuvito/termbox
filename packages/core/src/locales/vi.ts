@@ -129,6 +129,7 @@ const vi: Record<string, string> = {
   'browse.lockedBody': 'Nhập PIN để duyệt bảng thuật ngữ này.',
   'browse.enterPin': 'Nhập PIN',
   'browse.noTerms': 'Chưa tải thuật ngữ nào.',
+  'browse.letters': 'Chữ cái',
   'browse.copied': '✓ Đã sao chép vào bộ nhớ tạm',
   'browse.alsoKnownAs': 'Còn được gọi là: {aliases}',
   'browse.sourceRef': 'Nguồn: {ref}',

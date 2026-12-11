@@ -136,6 +136,7 @@ const en: Record<string, string> = {
   'browse.lockedBody': 'Enter the PIN to browse this glossary.',
   'browse.enterPin': 'Enter PIN',
   'browse.noTerms': 'No terms loaded.',
+  'browse.letters': 'Letters',
   'browse.copied': '✓ Copied to clipboard',
   'browse.alsoKnownAs': 'Also known as: {aliases}',
   'browse.sourceRef': 'Source: {ref}',

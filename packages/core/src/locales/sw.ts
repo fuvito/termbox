@@ -132,6 +132,7 @@ const sw: Record<string, string> = {
   'browse.lockedBody': 'Ingiza PIN ili kuvinjari faharasa hii.',
   'browse.enterPin': 'Ingiza PIN',
   'browse.noTerms': 'Hakuna maneno yaliyopakiwa.',
+  'browse.letters': 'Herufi',
   'browse.copied': '✓ Imenakiliwa kwenye ubao wa kunakili',
   'browse.alsoKnownAs': 'Pia inajulikana kama: {aliases}',
   'browse.sourceRef': 'Chanzo: {ref}',

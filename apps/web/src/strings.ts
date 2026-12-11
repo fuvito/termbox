@@ -124,7 +124,6 @@ export const WEB_STRINGS: Record<string, string> = {
   'browse.jump': 'Jump to {letter}',
   'browse.add': 'Add terms',
   'browse.top': 'Back to top',
-  'browse.letters': 'Letters',
   'term.added': 'Added “{term}” to {name}',
   'term.saved': 'Saved “{term}”',
   'term.deleted': 'Deleted “{term}”',

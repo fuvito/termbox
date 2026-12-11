@@ -1,7 +1,7 @@
 import { groupByLetter } from '@termbox/core/browse'
 import { BRAND } from '@termbox/core/tokens'
 import type { GlossarySource, TermEntry } from '@termbox/core/types'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useLocale } from '../locale'
 import { BackButton, type Prefs, type Theme } from './shared'
 
@@ -30,6 +30,27 @@ export function BrowseView({
   const subtitle = activeSourceId === 'all' ? t('browse.allSources') : (activeSrc?.name ?? '')
 
   const groups = groupByLetter(glossary)
+  const scroller = useRef<HTMLDivElement>(null)
+  const [current, setCurrent] = useState<string | null>(null)
+
+  function jumpTo(letter: string) {
+    const box = scroller.current
+    const head = box?.querySelector<HTMLElement>(`[data-letter-head="${CSS.escape(letter)}"]`)
+    if (!box || !head) return
+    box.scrollTop = head.offsetTop
+    setCurrent(letter)
+  }
+
+  function trackLetter() {
+    const box = scroller.current
+    if (!box) return
+    let found: string | null = null
+    for (const head of box.querySelectorAll<HTMLElement>('[data-letter-head]')) {
+      if (head.offsetTop > box.scrollTop + 4) break
+      found = head.dataset.letterHead ?? null
+    }
+    setCurrent(found)
+  }
 
   function copyDef(id: string, definition: string) {
     void navigator.clipboard.writeText(definition).then(() => {
@@ -77,9 +98,28 @@ export function BrowseView({
           <p style={{ fontSize: fs, color: theme.muted, textAlign: 'center' }}>{t('browse.noTerms')}</p>
         </div>
       ) : (
-        <div style={{ flex: 1, overflowY: 'auto' }}>
+        <>
+        <nav aria-label={t('browse.letters')} style={{
+          display: 'flex', gap: 2, overflowX: 'auto', flexShrink: 0, padding: '4px 8px',
+          background: theme.surface, borderBottom: `1px solid ${theme.border}`,
+        }}>
+          {groups.map(({ letter }) => (
+            <button key={letter} type="button" data-letter={letter}
+              aria-current={current === letter ? 'true' : undefined}
+              onClick={() => jumpTo(letter)}
+              style={{
+                flexShrink: 0, minWidth: 24, border: 'none', borderRadius: 4, padding: '3px 5px', cursor: 'pointer',
+                fontFamily: 'inherit', fontSize: fs - 1, fontWeight: 700,
+                background: current === letter ? BRAND : 'transparent',
+                color: current === letter ? '#fff' : theme.secondary,
+              }}>
+              {letter}
+            </button>
+          ))}
+        </nav>
+        <div ref={scroller} onScroll={trackLetter} style={{ flex: 1, overflowY: 'auto', position: 'relative' }}>
           {groups.map(({ letter, terms }) => (
-            <div key={letter}>
+            <div key={letter} data-letter-head={letter}>
               <div style={{
                 position: 'sticky', top: 0, zIndex: 1,
                 background: theme.border, color: theme.secondary,
@@ -150,6 +190,7 @@ export function BrowseView({
             </div>
           ))}
         </div>
+        </>
       )}
     </div>
   )

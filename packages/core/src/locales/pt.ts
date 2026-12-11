@@ -132,6 +132,7 @@ const pt: Record<string, string> = {
   'browse.lockedBody': 'Insira o PIN para navegar neste glossário.',
   'browse.enterPin': 'Inserir PIN',
   'browse.noTerms': 'Nenhum termo carregado.',
+  'browse.letters': 'Letras',
   'browse.copied': '✓ Copiado para a área de transferência',
   'browse.alsoKnownAs': 'Também conhecido como: {aliases}',
   'browse.sourceRef': 'Fonte: {ref}',

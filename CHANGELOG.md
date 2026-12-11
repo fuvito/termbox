@@ -10,7 +10,6 @@ All notable changes to this project are documented here.
 - iPhone: on a wide screen (an iPad, or a phone turned sideways) every screen keeps its content in a centred, readable column instead of running the full width
 
 ### Fixed
-- Web: Browse of a very large glossary no longer freezes the page. With 20,000 terms it drew 160,000 page elements (3.5 s on a fast computer, about 19 s on a computer eight times slower); it now draws only the terms near the screen (about 1,100 elements, 0.5 s and 4 s). Glossaries under 1,500 terms are drawn whole, as before. In a very large glossary the browser's own find-in-page finds only the terms near the screen; use TermBox search
 - Extension: the Actions button on each glossary row, the glossary picker label, the "open with" key in About and the two storage-error messages are now translated (they showed in English in every language)
 - All products: counts now say "1 term" instead of "1 terms" (and "1 change" in the backup reminder) in English, German, Spanish, French, Portuguese, Kiswahili and Kinyarwanda. Language packs can give a singular and other plural forms for a text (`key.one`, `key.few`, …); packs made before keep working
 
@@ -23,6 +22,11 @@ All notable changes to this project are documented here.
 
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
+
+## [Web 1.6.2] — 2026-12-11
+
+### Fixed
+- Browse of a very large glossary no longer freezes the page. With 20,000 terms it drew 160,000 page elements (3.5 s on a fast computer, about 19 s on a computer eight times slower); it now draws only the terms near the screen (about 1,100 elements, 0.5 s and 4 s). Glossaries under 1,500 terms are drawn whole, as before. In a very large glossary the browser's own find-in-page finds only the terms near the screen; use TermBox search
 
 ## [Web 1.6.1] — 2026-12-11
 

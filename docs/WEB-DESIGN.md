@@ -52,6 +52,7 @@ Line height 1.5 for body text. The text-size setting scales everything (rem unit
 - **Tablet and computer (720 px and wider):** two columns. Results on the left (340-420 px), the opened term on the right, so reading and scanning happen together
 - Header: brand name left, three icon buttons right (Browse A-Z, Glossaries, More), same as the extension
 - Browse: a sticky bar (`.tb-browsebar`) holds the glossary picker, the count, the **Add terms** menu and the A–Z letters as one row that scrolls sideways; the letter being read has `aria-current`. Headings stop below the bar (`--tb-browsebar-h`, set from its measured height). **Back to top** appears after 1.5 screens of scrolling. On wide screens the detail card is sticky and scrolls inside itself
+- Browse of 1,500 terms or more is windowed (`BrowseList.tsx`): blocks of 40 terms are drawn only within 1,200 px of the screen, the others are empty boxes of the height measured earlier (estimated at first), so scroll bar, headings and the A–Z jump keep working; the opened term's block is always drawn. 20,000 terms: 1,107 page elements instead of 160,280, reload to first result 0.5 s / 1.2 s / 4.3 s at normal / 4x / 8x slower CPU (was 3.5 / 10 / 18.6 s). Smaller glossaries are drawn whole
 - Beside the glossary picker (Search and Browse) there is one **Add terms** menu, not two buttons: two did not fit in the narrow column and wrapped
 
 ## Components

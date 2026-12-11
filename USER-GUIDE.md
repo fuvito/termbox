@@ -84,6 +84,7 @@ Open the **list** button in the header for an alphabetical list of every term in
 - Choose a term to **copy its definition** and see its aliases and source reference
 - Choose it again to close it
 - Go **back** to return to search
+- In a very large glossary (1,500 terms or more) the web version draws only the terms near the screen, so the page stays fast; the browser's own *Find in page* then finds only those terms. Use TermBox's search box to find any term
 
 > **Tip:** Browse helps when you can't remember what a term is called.
 

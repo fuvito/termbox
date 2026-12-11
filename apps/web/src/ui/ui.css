@@ -209,6 +209,7 @@ a { color: var(--tb-primary); }
 .tb-split__list { min-width: 0; }
 .tb-split__detail { min-width: 0; position: sticky; top: var(--tb-space-4); max-height: calc(100vh - 2 * var(--tb-space-4)); overflow-y: auto; }
 .tb-results { list-style: none; display: grid; gap: var(--tb-space-2); }
+.tb-blocks { display: grid; gap: var(--tb-space-2); }
 .tb-result {
   width: 100%; text-align: left; display: grid; gap: 6px; font: inherit; color: inherit; cursor: pointer;
   background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: var(--tb-radius-md);

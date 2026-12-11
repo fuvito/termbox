@@ -162,3 +162,59 @@ for (const format of ['CSV', 'JSON'] as const) {
     expect(again.join('\n')).toContain('Line one')
   })
 }
+
+async function openBigBrowse(page: Page, n: number) {
+  await page.goto('#/glossaries')
+  await page.getByLabel('Glossary name').waitFor()
+  await upload(page, bigCsv(n))
+  await expect(page.locator('.tb-toast-region')).toContainText(`(${n} terms)`, { timeout: 30000 })
+  await page.goto('#/browse')
+  await expect(page.locator('.tb-result').first()).toBeVisible({ timeout: 30000 })
+}
+
+const inView = (page: Page, within = '') =>
+  page.evaluate(w => {
+    const root = w ? document.querySelector(w) : document
+    return [...(root?.querySelectorAll('.tb-result') ?? [])].filter(e => {
+      const r = e.getBoundingClientRect()
+      return r.bottom > 0 && r.top < window.innerHeight
+    }).length
+  }, within)
+
+test('Browse of a big glossary draws only the terms near the screen, however far it is scrolled', async ({ page }) => {
+  await openBigBrowse(page, 3000)
+  const drawn = () => page.locator('.tb-result').count()
+  expect(await drawn()).toBeLessThan(500)
+  expect(await page.evaluate(() => document.getElementsByTagName('*').length)).toBeLessThan(6000) // 3,000 terms drawn whole is about 24,000
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2))
+  await expect.poll(() => inView(page)).toBeGreaterThan(0)
+  expect(await drawn()).toBeLessThan(500)
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect.poll(() => inView(page)).toBeGreaterThan(0)
+  expect(await drawn()).toBeLessThan(500)
+})
+
+test('in a big glossary a letter jumps to its heading, just below the bar, with its terms drawn', async ({ page }) => {
+  await openBigBrowse(page, 3000)
+  await page.getByRole('button', { name: 'Jump to M' }).click()
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const h = document.querySelector('[id$="-M"]')!.getBoundingClientRect().top
+        return Math.round(h - document.querySelector('.tb-browsebar')!.getBoundingClientRect().bottom)
+      }),
+    )
+    .toBeLessThan(40)
+  await expect.poll(() => inView(page, '.tb-letter-group:has([id$="-M"])')).toBeGreaterThan(0)
+  await expect(page.getByRole('button', { name: 'Jump to M' })).toHaveAttribute('aria-current', 'true')
+})
+
+test('a term opened in a big glossary can be found again in the list', async ({ page }) => {
+  await openBigBrowse(page, 3000)
+  await page.getByRole('button', { name: 'Jump to H' }).click()
+  const first = page.locator('.tb-letter-group:has([id$="-H"]) .tb-result').first()
+  await expect(first).toBeVisible()
+  await first.click()
+  await expect(page.locator('.tb-split__detail')).toContainText('Definition')
+  await expect(page.locator('.tb-result[aria-current="true"]')).toHaveCount(1)
+})

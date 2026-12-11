@@ -6,6 +6,7 @@ import { useT } from '../i18n'
 import { Card, EmptyState, IconButton } from '../ui'
 import type { PinActions } from '../useLibrary'
 import { useWide } from '../useWide'
+import { BrowseList, WINDOW_FROM } from './BrowseList'
 import { GlossaryPicker } from './GlossaryPicker'
 import { LockedNotice } from './LockedNotice'
 import { ResultItem } from './ResultItem'
@@ -113,6 +114,14 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
     onDeleted: () => setSelectedId(null),
   })
 
+  // A–Z jump. In a big glossary the boxes above the target are drawn and measured as it arrives, which can
+  // move the heading a little, so it is put in place again once they have settled.
+  const jumpTo = (letter: string) => {
+    const go = () => document.getElementById(letterId(letter))?.scrollIntoView({ block: 'start' })
+    go()
+    if (terms.length >= WINDOW_FROM) for (const ms of [80, 300]) setTimeout(go, ms)
+  }
+
   const selected = terms.find(x => x.id === selectedId) ?? (wide ? groups[0]?.terms[0] : undefined)
   const detailOnly = !wide && selectedId !== null && selected !== undefined
   const listShown = !loading && sources.length > 0 && !detailOnly && !locked && terms.length > 0
@@ -200,7 +209,7 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
                   data-letter={g.letter}
                   aria-current={current === g.letter ? 'true' : undefined}
                   aria-label={t('browse.jump', { letter: g.letter === '#' ? '0–9 / #' : g.letter })}
-                  onClick={() => document.getElementById(letterId(g.letter))?.scrollIntoView({ block: 'start' })}
+                  onClick={() => jumpTo(g.letter)}
                 >
                   {g.letter}
                 </button>
@@ -224,29 +233,28 @@ export function BrowseScreen({ sources, activeId, terms, loading, unlocked, pin,
             </EmptyState>
           </Card>
         ) : (
-          groups.map(g => (
-              <section key={g.letter} className="tb-letter-group">
-                <h2 id={letterId(g.letter)} className="tb-letter">
-                  {g.letter}
-                </h2>
-                <ul className="tb-results">
-                  {g.terms.map(r => (
-                    <li key={r.id}>
-                      <ResultItem
-                        r={r}
-                        selected={wide && selected?.id === r.id}
-                        sourceName={activeId === 'all' ? sourceById.get(r.sourceId)?.name : undefined}
-                        onOpen={() => {
-                          if (copyOnOpen) copy(r.definition)
-                          setSelectedId(r.id)
-                          setOpened(n => n + 1)
-                        }}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-          ))
+          <BrowseList
+            groups={groups}
+            total={terms.length}
+            keepId={selected?.id}
+            heading={letter => (
+              <h2 id={letterId(letter)} className="tb-letter">
+                {letter}
+              </h2>
+            )}
+            renderTerm={r => (
+              <ResultItem
+                r={r}
+                selected={wide && selected?.id === r.id}
+                sourceName={activeId === 'all' ? sourceById.get(r.sourceId)?.name : undefined}
+                onOpen={() => {
+                  if (copyOnOpen) copy(r.definition)
+                  setSelectedId(r.id)
+                  setOpened(n => n + 1)
+                }}
+              />
+            )}
+          />
         )}
       </div>
       {dialogs}

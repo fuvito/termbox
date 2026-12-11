@@ -1,12 +1,20 @@
 import Constants from 'expo-constants'
-import { Column } from '../Column'
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useSettings } from '../settings'
+import { Column } from '../Column'
 import { useLibrary } from '../LibraryContext'
+import { useSettings } from '../settings'
 import { type Theme, useStyles } from '../theme'
 
 const REPO = 'https://github.com/fuvito/termbox'
+
+// "1.0.0 (8)": the version and the build number, as TestFlight shows them. In Expo Go (the simulator while
+// developing) there is no build of ours, only the live code.
+function versionText(): string {
+  const version = Constants.expoConfig?.version ?? ''
+  const build = Constants.executionEnvironment === 'storeClient' ? 'Expo Go' : Constants.nativeBuildVersion
+  return build ? `${version} (${build})` : version
+}
 
 export default function AboutScreen() {
   const { t, packs } = useSettings()
@@ -38,7 +46,7 @@ export default function AboutScreen() {
       <ScrollView contentContainerStyle={s.content}>
         <Image source={require('../../assets/icon.png')} style={s.logo} />
         <Text style={s.title} accessibilityRole="header">TermBox</Text>
-        <Text style={s.label}>{t('about.version', { v: Constants.expoConfig?.version ?? '' })}</Text>
+        <Text style={s.label}>{t('about.version', { v: versionText() })}</Text>
         <Text style={s.tagline}>{t('about.tagline')}</Text>
 
         <View style={s.table}>

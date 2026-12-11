@@ -191,3 +191,23 @@ for (const scheme of ['light', 'dark'] as const) {
     })
   })
 }
+
+for (const [name, size] of [['a computer', { width: 1280, height: 800 }], ['a phone', { width: 390, height: 800 }]] as const) {
+  test(`a 100-character query on ${name} stays whole, the page does not scroll sideways, and the empty result names it`, async ({ page }) => {
+    await page.setViewportSize(size)
+    await open(page)
+    const q = 'what is the difference between a vector database and a plain search index for storing embeddings okay'.slice(0, 100)
+    expect(q).toHaveLength(100)
+    await box(page).fill(q)
+    await expect(box(page)).toHaveValue(q)
+    const none = page.locator('.tb-noresults')
+    await expect(none).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+    const [scroll, client] = await none.evaluate(e => [e.scrollWidth, e.clientWidth])
+    expect(scroll).toBeLessThanOrEqual(client)
+    // one long word with no spaces must not push the page wider either
+    await box(page).fill('x'.repeat(100))
+    await expect(none).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  })
+}

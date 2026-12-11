@@ -477,3 +477,19 @@ test.describe('the add-term dialog', () => {
     await expect(dialog.getByPlaceholder(/Term/)).toHaveValue('KEEP')
   })
 })
+
+test('a 100-character query with spaces is kept whole, finds nothing, and the popup does not scroll sideways', async ({ page }) => {
+  await open(page)
+  const q = 'what is the difference between a vector database and a plain search index for storing embeddings okay'.slice(0, 100)
+  expect(q).toHaveLength(100)
+  await box(page).fill(q)
+  await expect(box(page)).toHaveValue(q)
+  const msg = page.getByRole('status').filter({ hasText: 'No results' })
+  await expect(msg).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  const [scroll, client] = await msg.evaluate(e => [e.scrollWidth, e.clientWidth])
+  expect(scroll).toBeLessThanOrEqual(client)
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('lastQuery'))).toBe(q) // saved once typing pauses
+  await page.reload()
+  await expect(box(page)).toHaveValue(q) // the remembered search is not cut
+})

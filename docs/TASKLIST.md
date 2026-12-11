@@ -99,7 +99,7 @@ This is the working backlog. Rules: when a new assignment or bug comes in, **add
 - [x] (2026-12-10, green on GitHub after one fix: the web browser tests now run with reduced motion, because a dark-mode accessibility check caught a button half way through a fade on the slower CI machine; a full run takes about 12 minutes) Add continuous integration running `npm run check`: `.github/workflows/check.yml` (Node 24, Ubuntu, Chromium and WebKit installed by Playwright; runs on pushes to main and on pull requests)
 - [x] Test in Safari after the redesign (2026-12-06: new look and functions work; Xcode needed the app bundle ID lowercased to `com.fuatyazar.termbox`)
 - [ ] Test in Firefox and Edge after the redesign
-- [ ] Test a 100-character query on both apps (layout and typing)
+- [x] (2026-12-10) Test a 100-character query: browser tests for the extension and the web (computer and phone widths, with spaces and as one long word: the text is kept whole, no sideways scrolling, the empty result fits; the extension keeps it for the next opening). The iPhone app is not covered by an automated test: type 100 characters into its search box in the simulator and look at the empty-result line
 - [ ] Mobile release prep: follow `MOBILE-STORE-STEPS.md` (requirements in `MOBILE-STORE-REQUIREMENTS.md`; store text in `MOBILE-RELEASE.md`) (accounts, builds, splash screen, store listing, Kinyarwanda and Swahili review)
 - [ ] Mobile: Face ID or fingerprint unlock; tablet layout (optional)
 - [x] Extension: keyboard shortcut to open (done in 1.2.0); semicolon and tab separated imports (done 2026-12-10 in core, so for the extension, web and iPhone: the header line decides the separator)

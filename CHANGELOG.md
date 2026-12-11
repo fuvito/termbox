@@ -7,13 +7,19 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
-- Web and iPhone: protected glossaries also lock after a time without use (Settings: 1, 5, 15, 30 minutes or never; default 15), as in the browser extension. On the web a tab left in the background counts as unused. On the iPhone this is in addition to locking after leaving the app
-- Web and iPhone: **Copy when opening a result** (Settings, on by default): opening a result copies its definition, as the browser extension does; turn it off to copy only with the Copy button. On the web this is new; on the iPhone, Search now copies like Browse did
+- iPhone: protected glossaries also lock after a time without a touch (Settings: 1, 5, 15, 30 minutes or never; default 15), in addition to locking after leaving the app
+- iPhone: **Copy when opening a result** (Settings, on by default); Search now copies like Browse did
 - iPhone: **More fields** when adding or editing a term: other names (aliases), domain and source reference
 - TermBox for iPhone 1.0.0: the same glossary lookup as an iPhone app, with five built-in glossaries, add from file or web address, PIN protection and backup (submitted to the App Store, review pending)
 
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
+
+## [Web 1.4.0] — 2026-12-10
+
+### Added
+- Protected glossaries lock after a time without use (Settings: 1, 5, 15, 30 minutes or never; default 15), as in the browser extension. A tab left in the background counts as unused
+- **Copy when opening a result** (Settings, on by default): opening a result copies its definition, as the browser extension does; turn it off to copy only with the Copy button
 
 ## [Extension 1.2.0] — 2026-12-10
 

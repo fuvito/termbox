@@ -1,4 +1,6 @@
 import { groupByLetter } from '@termbox/core/browse'
+import { useRouter } from 'expo-router'
+import { Icon } from '../Icon'
 import { Column } from '../Column'
 import type { TermEntry } from '@termbox/core/types'
 import * as Clipboard from 'expo-clipboard'
@@ -9,11 +11,13 @@ import { useSettings } from '../settings'
 import { LockedNotice } from '../LockedNotice'
 import { TermActions } from '../TermActions'
 import { useGlossary } from '../LibraryContext'
-import { type Theme, useStyles } from '../theme'
+import { type Theme, useStyles, useTheme } from '../theme'
 
 export default function BrowseScreen() {
   const { t, copyOnOpen } = useSettings()
   const s = useStyles(makeStyles)
+  const router = useRouter()
+  const theme = useTheme()
   const { sources, active, glossary, locked } = useGlossary()
   const sections = useMemo(
     () => groupByLetter(glossary).map(g => ({ title: g.letter, data: g.terms })),
@@ -70,7 +74,11 @@ export default function BrowseScreen() {
     <SafeAreaView edges={['left', 'right']} style={s.screen}>
       <Column>
       <View style={s.summary}>
-        <Text style={s.summaryText} numberOfLines={1}>{active ? active.name : t('browse.allSources')}</Text>
+        <Pressable onPress={() => router.push('/sources')} accessibilityRole="button" style={s.chip}>
+          <Icon name="book" size={14} color={theme.secondary} />
+          <Text style={s.summaryText} numberOfLines={1}>{active ? active.name : t('browse.allSources')}</Text>
+          <Icon name="chevronDown" size={14} color={theme.secondary} />
+        </Pressable>
         <Text style={s.detail}>{t('browse.termCount', { count: glossary.length })}</Text>
       </View>
       {sections.length > 1 &&
@@ -96,7 +104,8 @@ export default function BrowseScreen() {
 const makeStyles = (c: Theme) => StyleSheet.create({
   screen: { flex: 1, backgroundColor: c.bg },
   summary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 8 },
-  summaryText: { flex: 1, color: c.text, fontSize: 14, fontWeight: '600' },
+  chip: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  summaryText: { flexShrink: 1, color: c.text, fontSize: 14, fontWeight: '600' },
   strip: { flexGrow: 0, borderBottomWidth: 1, borderBottomColor: c.border },
   stripContent: { paddingHorizontal: 8, paddingVertical: 4, gap: 2 },
   stripBtn: { minWidth: 32, minHeight: 36, alignItems: 'center', justifyContent: 'center', borderRadius: 6, paddingHorizontal: 6 },

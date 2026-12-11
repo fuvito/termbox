@@ -7,7 +7,6 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Changed
-- Web: on a wide screen Browse has one bar across the whole width (glossary, Add terms, count, letters); the list is below it on the left and the opened term on the right, starting under the bar
 - Extension and iPhone: Browse has a row of letters (A–Z) above the list; tap a letter to jump to it, and the current letter is marked
 - iPhone: the glossary name at the top of Browse opens the glossary list, as on Search
 - iPhone: on a wide screen (an iPad, or a phone turned sideways) every screen keeps its content in a centred, readable column instead of running the full width
@@ -27,6 +26,11 @@ All notable changes to this project are documented here.
 
 ### Changed
 - Mobile: a share link or address for a glossary you already have now says so and offers **Open** (and **Check for updates**) instead of adding a second copy
+
+## [Web 1.6.4] — 2026-12-12
+
+### Changed
+- Web: on a wide screen Browse has one bar across the whole width (glossary, Add terms, count, letters); the list is below it on the left and the opened term on the right, starting under the bar
 
 ## [Web 1.6.3] — 2026-12-11
 

@@ -125,7 +125,7 @@ Start this when the iPhone release is submitted. Google's closed test (14 days) 
 
 ## B0 — Decisions
 
-- [x] (decided 2026-12-12: **personal** account, developer name Fuat Yazar; so the 14-day closed test with 12 testers applies) **Individual or organisation** for the Google account (Google's 12-tester rule applies to personal accounts created after 13 November 2023)
+- [x] (decided 2026-12-12: **personal** account, developer name Fuat Yazar; the Play Console login is the owner's older personal Google account (created before 13 Nov 2023, so the 12-tester closed test is expected NOT to apply; confirm in the Play Console dashboard); the public support email stays termbox365@gmail.com) **Individual or organisation** for the Google account (Google's 12-tester rule applies to personal accounts created after 13 November 2023)
 - [x] (2026-12-12: Fuat Yazar) **Developer name** to show publicly on Google Play
 - [x] (2026-12-12: termbox365@gmail.com) **Public support email** for the Play listing
 
